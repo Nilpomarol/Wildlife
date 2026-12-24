@@ -1,38 +1,31 @@
 # Wildlife UI Architecture
 
-**Status:** Adopted design and implementation contract; post-cutover content/media remediation is complete and broad UI redesign may resume
-**Visual system:** Field Guide Classic
-**Platform:** Android, Kotlin, Jetpack Compose, Material 3
+**Status:** Design agreed on 24 December 2026; not built yet
+**Visual system:** Àlbum
+**Platform:** Android phones, Kotlin, Jetpack Compose, Material 3
 **Source of visual truth:** [`style.md`](style.md)
 
 ## 1. Decision
 
-Wildlife will not wait for a final whole-app redesign. The final design system is established now and applied progressively:
+The app moves from the current look, called Ranger's Journal in the code, to **Àlbum**.
 
-- New product-facing screens are built in Compose using Field Guide Classic.
-- A materially changed product screen is migrated to the shared system as part of that slice.
-- Existing feasibility, diagnostic and account-management screens may remain utilitarian until touched.
-- A big-bang rewrite is explicitly avoided.
-
-This keeps new work production-shaped without delaying catalogue and matching validation.
+- New and converted screens use Àlbum. Nothing new is built in the old look.
+- Screens are converted one at a time and each step leaves a working app. The data layer rebuilt in December 2026 stays.
+- A screen uses one look only. When its replacement works, the old one is deleted.
+- Because the navigation changes too, the new look stays on its own branch until Records, Collection, Species and Nearby are ready. Users never get half of each.
 
 ## 2. Authority and references
 
-Use this order when resolving ambiguity:
+Use this order when something is unclear:
 
-1. Product behavior and data truth in `Wildlife_prd.md`.
-2. Visual tokens and principles in `style.md`.
-3. Component and migration rules in this document.
-4. Reference screenshots in `docs/assets/`.
+1. Product behaviour and data truth in `Wildlife_prd.md`.
+2. Look and interaction in `style.md`.
+3. Components, data and order of work in this document.
+4. The prototype, [`design-exploration/wildlife-album-matur.html`](design-exploration/wildlife-album-matur.html). Its readable source is in [`design-exploration/source/`](design-exploration/source/).
 
-The screenshots are AI-generated mood references. They establish atmosphere, density, hierarchy, photography treatment and restraint. They do **not** define exact navigation, screen content, biological facts, feature scope or production image assets.
+The prototype uses other people's openly licensed photos, loaded from the internet, and invented sightings. None of that content goes into the app. `wildlife-directions.html` and `wildlife-album.html` are earlier rounds, kept for the record; the second was rejected.
 
-| Reference | What to learn from it | What not to copy literally |
-|---|---|---|
-| [Collection](assets/field-guide-classic-collection-reference.png) | Three-column density, image-led cards, stable silhouettes, muted chrome, compact filters | Species list, counts, rarity markers, bottom-nav behavior |
-| [Species detail](assets/field-guide-classic-species-detail-reference.png) | Hero-first hierarchy, serif identity, compact facts, observation strip, calm dark surfaces | Facts, dates, images, actions or exact section order |
-
-The AI-generated reference animals must never be shipped. Production images require an approved licence and attribution record.
+The images in `docs/assets/` and `docs/reference/` show the previous look.
 
 ## 3. Architecture boundary
 
@@ -69,11 +62,12 @@ com.wildlife.feasibility
 │   ├── components
 │   ├── navigation
 │   └── screens
-│       ├── collection
-│       ├── catalogue
-│       ├── speciesdetail
+│       ├── records        home, outings, sightings, places, photos
+│       ├── collection     species by region, regions
+│       ├── species
+│       ├── nearby
 │       ├── capture
-│       └── profile
+│       └── profile        statistics, awards, goal, settings
 └── MainActivity.kt
 ```
 
@@ -81,169 +75,172 @@ This is a migration target, not permission for an unrelated repository-wide move
 
 ## 4. Theme contract
 
-`WildlifeTheme` is dark-first and owns all visual primitives. Raw hexadecimal colours belong only in theme definitions.
+`WildlifeTheme` owns every visual value. Raw colours, fonts, corners and spacing appear only in `ui/theme`.
 
-Expose two layers:
+- **Mode:** light, dark or follow system, saved on the device. Follow system is the default.
+- **`WildlifeColors`** holds the roles in `style.md` §3, with one instance per theme and region. `RegionTheme(regionKey)` provides the region's page and poster colours to everything inside it. A component asks for `page` or `number`; it never checks which region or theme it is in.
+- **Material `ColorScheme`** is filled from the same roles, so standard dialogs, forms and menus match.
+- **Type, shapes, spacing, elevation and motion** follow `style.md` §5, §6 and §11.
+- `AlwaysDark` wraps the sighting page and `CelebrationColors` the celebration.
 
-- A Material 3 `ColorScheme` for standard controls and accessibility behavior.
-- `WildlifeColors` for parchment, olive, gold, silhouette, rarity and confirmation semantics.
+Replace the current tokens; do not add a second set next to them. Region accents, level accents, rarity colours and axis colours from the old look go away with the last screen that uses them.
 
-Likewise, centralize:
+## 5. Components
 
-- Lora heading and Roboto body typography.
-- The 4dp spacing grid.
-- 8–16dp shape scale.
-- Thin outline treatment and minimal elevation.
-- Motion durations of 150–250ms, with reduced-motion-safe behavior.
-
-Gold is not the general action colour. Olive communicates selection/progress; gold communicates rarity or exceptional discovery.
-
-## 5. Small component system
-
-Build only components that recur or carry core identity:
+Look in `ui/components` before creating anything. A pattern used on two screens is one component with parameters.
 
 | Component | Contract |
 |---|---|
-| `WildlifeScaffold` | Background, safe system insets, top/bottom structure and snackbar host |
-| `WildlifeTopBar` | Serif screen title with restrained Material actions |
-| `WildlifeBottomBar` | Home, Collection, Capture, Explore and Profile; labelled 48dp targets. The four navigating destinations are tabs; Capture is a larger unfilled camera mark that launches an Activity and therefore carries a button role, never an unselectable tab role |
-| `JournalChapterRail` | Shared full-width numbered section selector for Collection and Explore: natural-width chapters arranged space-between, flat page rule, mono chapter numbers, non-colour active marker, 48dp tab targets and large-text ellipsis without horizontal scrolling or swipe ownership |
-| `CollectionProgress` | Regional-guide observed/total value and thin olive progress; only after a curated denominator exists |
-| `RegionSelector` | Browsed-guide selection in Explore only. Collection may later filter personal history by region, but never uses this control. It never changes the location-derived current region or regional progress. `RegionPill` is the read-only current-region counterpart |
-| `SpeciesGrid` | Shared responsive grid used by Collection, Explore/Near Me and achievement checklists |
-| `CollectionSearchBar` | Primary collection discovery control, sitting under the Species chapter's `RecordHead` |
-| `TaxonFilterRow` | Horizontally scrolling index-tab filter chips |
-| `SpeciesCard` | One stable layout for observed, confirmed, pending and silhouette states. Its optional Extra discovery context is a separate labelled axis and must never reuse rarity, standing or verification presentation |
-| `SpeciesGrid` | Three columns normally; two on compact/large-text layouts; one at very large text or very narrow widths |
-| `ObservationStateBadge` | Verification state only; never rarity |
-| `EncounterRarityIndicator` | Common/Uncommon/Rare/Very Rare only; independent from regional standing and verification |
-| `RegionalStandingIndicator` | Olive Essential and gold Icon treatments, with accessible copy that also preserves encounter rarity |
-| `RegionalAchievementCard` | Progress for 10 Essentials or 5 Icons, keyed by frozen catalogue version |
-| `SpeciesHero` | Licensed hero image, scrim and navigation actions |
-| `SpeciesFactsGrid` | Compact reusable facts panel; hides unavailable facts rather than inventing them |
-| `ObservationTile` | Image and date for the horizontal personal-history strip |
-| `ObservationRecordLine` | Shared ledger line for one sighting: photograph, identity, stamped metadata, an optional record-state pill and regional context, opening the public record when tapped. It takes a record-state pill, never a rubber stamp, because the stamp's ring cannot hold a word at row size |
-| `RecordHead` | The head of a personal record, shared by Collection's Species and Observations chapters and by Profile: an optional eyebrow and display headline measure, a row of `RecordTally` readouts and a stamped note, boxed in hairlines. Tallies wrap rather than scroll or clip at large type, and a tally of zero drops to faint ink instead of colouring the zero. It carries no completion bar or percentage — Collection is an all-regions record with no denominator. Collection's readouts carry no XP or rank ladder, which are the ranger's; Profile's headline *is* lifetime XP. Observations hides it entirely when the ledger is empty rather than printing three zeroes |
-| `JournalButton` | The journal's action: a stamped word in a pill, outlined or filled for the one primary action on a page. Its optional `accent` exists for a destructive action only — the one control that leaves the olive family — and never as decoration |
-| `FieldStamp` | A struck rubber stamp, for a state the *record* has reached (Research Grade, a linked identity), never for rarity or standing. The ring is sized to clear its word and therefore grows with the type scale, clamped at 1.5× |
-| `SectionHeader` | Consistent title and optional trailing action |
-| `WildlifeLoadingState` | Shared accessible initial-loading treatment; later refreshes retain existing screen content where available |
-| `CaptureButton` | Olive circular primary capture action with parchment icon |
+| `SpeciesCard` | One component for found, Icon and missing, in the three, two and five-column sizes. Takes a ready model: photo or silhouette, number, name, optional line. No repository, rule or rarity inside |
+| `SpeciesSilhouette` | Draws an exact shape solid and any other pale with an outline. Falls back to the animal group. Never empty |
+| `SpeciesGrid` | Three or two columns, fewer with large text. Lazy, with stable keys |
+| `SeriesSection` | Heading, progress and grid for one series, with the "+N to find" tile |
+| `ProgressDots` | 2 to 12 steps; above that, the count alone |
+| `RegionPoster` | `regionKey` and layers reached, 0 to 6. Drawn once per size and theme and cached |
+| `RankEmblem` | Rank and optional progress ring |
+| `AwardBadge` | Award and progress |
+| `CoverCard` | Photo, title and date for a trip, outing or place, in two sizes |
+| `MemoryPager` | The home memories. The user swipes; it never advances by itself |
+| `PhotoRows` | Rows of equal height that respect each photo's shape |
+| `PhotoMap` | The local map with photo groups; also the small map on other pages |
+| `MonthStrip` | Twelve small bars, with a text equivalent |
+| `FlipCard` | Species card with two sides; the back is also readable without turning it |
+| `GoalCard` | The current goal and three missing species |
+| `WildlifeButton`, `SegmentedTabs`, `FilterRow`, `IconCircle`, `SectionHeader`, `WildlifeSheet` | Controls in `style.md` §9 |
+| `WildlifeBottomBar` | Three tabs and the camera. The camera opens an Activity, so it is announced as a button, not a tab |
+| `WildlifeMessage` | One treatment for empty, offline and error states, with an optional action |
 
-Prefer parameters and slots over visually similar duplicate components.
+These existing pieces lose their purpose and are deleted with the last screen that uses them: `JournalChapterRail`, `RangerHeader`, `RecordHead`, `SpecimenPlate`, `SlipStack`, `FieldStamp`, `RecordLine`, `JournalButton`, `RegionalGuideHeader`, the encounter-rarity and regional standing marks, everything in `NearbyCarousel.kt`, and the painted background.
 
-## 6. Screen contracts
+### Lessons from the current code that still apply
 
-### Collection
+- Any endless animation keeps the Compose test clock busy and hangs screenshot tests. Components take the progress as a parameter, and screenshot hosts use `StillTheme`.
+- Bundled marks are drawn from their SVG path, not through an image loader, so they work offline and in screenshots. Use `TaxonSilhouette` for group drawings.
+- A menu's `Popup` needs its own `Box` with its control, or it opens at the edge of the row. Keep it mounted until its exit animation ends.
+- Use `BasicTextField` for the search field. Material's field keeps spacing that no theme setting removes.
+- Balance icons with different proportions in one shared place, not at each use.
 
-Collection owns the user's personal wildlife history through three explicit sections:
+## 6. Data the design needs
 
-- **Species** projects unique recorded collection taxa across every stored region. It never pads the personal collection with missing regional-guide entries. Region-specific rarity and standing do not decorate this all-regions projection.
-- Species-level taxa absent from their assigned region's frozen catalogue remain first-class Collection entries. Their projection carries a typed **Extra discovery** state derived from observation region plus catalogue version; this is not rarity, standing or verification. Genus-or-higher records remain awaiting identification until a species-level collection taxon exists.
-- The Species chapter opens on a `RecordHead`: recorded species as the headline measure, then observations, taxonomic-group breadth, Research Grade confirmations and species awaiting an identification as readouts, glossed by what "confirmed" means. It states what the record holds, never how complete it is — no completion percentage exists for an all-regions projection.
-- **Observations** owns the individual public-observation ledger, sync retry and public-record links.
-- **Map** owns the privacy-safe personal observation cells and the independently toggleable regional-progress layer.
-- The screen uses one shared section selector and keeps Collection selected in the bottom index strip across all three sections.
-- Search/filtering remains available for recorded species, with photograph or silhouette dominant, lazy rendering and offline behavior.
-- Without a linked account, Collection keeps its structure and shows an inline link prompt or truthful empty state rather than an account wall.
+The screens read `WildlifeRepository.snapshot`. These are new pure functions over it, tested without Compose, next to `calculateProgress`.
 
-A future region control in Collection is a personal-history scope filter (defaulting to all regions), not the location-derived current-region or browsed-guide selector.
+### 6.1 Outings
 
-### Catalogue / Explore
+An outing is everything the user recorded in one visit to a place, or on consecutive days away from home. It is calculated, never stored as truth, so corrected observations are always reflected.
 
-- Opens on the location-derived current regional catalogue at every fresh app launch. The user may
-  browse another installed guide for the rest of that app session; this temporary Explore choice
-  remains independent from current-region progress.
-- Shows licence-approved imagery only.
-- Does not label raw observation frequency as biological rarity.
-- Works unlinked and offline after the first snapshot is stored.
-- Provides two explicit sections: the stored Species guide first and one-shot Near me discovery second. The guide opens by default because it works offline and without a permission prompt.
-- The Species guide owns the regional identity/completion header, observed and missing plates, encounter rarity, Essentials and Icons. Its region selector changes only the guide being browsed.
-- The guide includes the selected region's **Extra discoveries** in the same species grid as frozen catalogue entries. These are confirmed personal discoveries absent from that frozen catalogue version. The header presents the guide size additively (for example, `800 + 3 extra`) while completion percentage and the catalogue denominator remain catalogue-only. Extras never inherit catalogue rarity or standing, and a Guide entries axis in the shared filter sheet can show all species, catalogue entries, or Extras.
-- Home carries a preview of Near me: the same one-shot request and a short ranked extract, with a
-  "See all" entry that opens Explore's Near me section. Near me is always scoped and decorated from
-  the location-derived current catalogue, even while Explore is browsing another guide. The preview
-  and section share one discovery call, so the reporting-frequency caveat is stated identically.
-- Near me requests device location only after the user acts **for its first search**, intersects returned taxa with the provisional guide, labels species-count order as reporting frequency rather than rarity and includes loading, permission/location, empty and network-error states.
-- **Near me results are cached** (`NearbyDiscoveryStore`), superseding the earlier rule that the search coordinate and results were never persisted. That rule was written to stop the app becoming a location tracker; re-running the search on every visit to Home turned out to sample location *more* often, not less. The replacement keeps the intent through four constraints, all of which are load-bearing:
-  - The stored coordinate is **coarsened to 0.01° (~1 km)** at the store boundary, so nothing finer than a cell ever reaches disk. It exists only to answer "have I moved far enough to re-search?".
-  - The automatic re-check **never prompts for permission**. With permission not already granted it does nothing, and the explicit button remains the only way in.
-  - It reads a **single last-known fix**, never a location stream, and never wakes the GPS with `getCurrentLocation`. With no recent fix the cache is judged on age and month alone.
-  - It runs **only when a cached answer already exists**, i.e. only after the user has explicitly asked for a nearby search at least once.
-- Staleness lives in `NearbyCachePolicy`, not in the ViewModel, so the thresholds are unit-tested: re-search past **5 km** of movement (a fifth of the 25 km radius), on a **calendar-month change** (the month is part of the query), on a **radius change**, or after **7 days**. A failed or stale re-check leaves the previous answer on screen rather than replacing it with an error.
-- Home renders the extract as a **carousel** of plates and Explore keeps the full ranked grid.
-  They share the reporting-frequency caveat, but intentionally not their top artwork source:
-  Home's compact carousel is the only discovery shelf allowed to present a licence-compatible
-  catalogue/provider reference photo directly, with creator and licence printed on the plate.
-  The validated local catalogue asset takes precedence over the nearby API's taxon default, whose
-  licence is often incompatible with distribution. Explore's
-  full Near me grid provides a session-only artwork chooser: silhouettes by default or
-  licence-compatible reference photos with a compact creator-and-licence credit, with a silhouette
-  fallback.
-- Nearby results use reporting counts and identity from `species_counts`, but their artwork follows
-  two explicit surface contracts. Home uses a validated local catalogue photo, an eligible
-  attributed provider default, a user observation assigned to the browsed region, the most
-  specific validated local catalogue silhouette, its validated family assignment, then the bundled
-  group mark. Explore Near me starts at the user observation and never renders either reference
-  source when silhouette artwork is selected. The explicit reference-photo option uses only
-  `CataloguePhotoPolicy.creditedUrl` plus its compact attribution, and does not become collection
-  artwork.
-  `iconic_taxon_name` is normalized to a group key (`taxonGroupForClass`) at parse time so the
-  final offline fallback cannot silently render empty.
-- Map is Collection's third section rather than an Explore section or separate bottom route. Home links to it by selecting that Collection section. It is a regional-progress and personal-history surface. It renders all bundled local regional boundaries and exposes installed-catalogue completion plus Essentials/Icons states with an accessible textual legend. Personal history remains a separately toggleable 0.1°-cell layer; it never renders exact pins and retains hidden/unavailable-location disclosure and separate Research Grade meaning.
-- Debug builds provide a clearly labelled in-memory map appearance preview with representative coarse cells and pilot-region states. It must never persist, sync or mutate a user's observations, progress or map settings, and is not shown in release builds.
-- My Map embeds MapLibre Native in Compose but uses a Wildlife-owned local style and display-only atlas: warm water, neutral land, opaque olive completion, regional outlines, selection and owner-supplied Essential/Icon sprites. It makes no basemap tile request. The 13.7 MB Natural Earth-derived boundary asset remains the assignment source of truth; a separately generated, dissolved and topology-preserving simplified atlas is used only for display. Region selection and all observation-cell projection remain on device.
+Its title comes from its place names, and its dates and counts from its sightings. Titles such as "Kenya and Tanzania" are possible; invented names are not. **Open:** the distance and gap in days that separate two outings, and how "home" is found. Test the rule on several real accounts before building the screen.
 
-### Observations
+The app has no place name from iNaturalist. `PlaceLabeler` asks the phone for one, may get nothing, and forgets the answers when the app closes. Outings and places need names that are stored and a readable fallback.
 
-- This is Collection's second section: the list of the user's public observations. A focused route remains for species-filtered/deep-linked entry and keeps the bottom bar.
-- Shows Needs ID, Research Grade, empty, unlinked and recoverable-error states.
-- Supports retrying Wildlife sync and opening the public iNaturalist record.
-- Home exposes recent observations and a “See all” entry. Profile links to it from the sync-status card. Species Detail opens the route filtered to that species.
-- Sync is an action on this screen, where its results are visible. Profile reports sync status read-only and hands the user here; it does not own the retry.
-- It contains no iNaturalist edit/delete action.
+### 6.2 Series and album numbers
 
-### Species detail
+The catalogue has order and family, but no series. The 36 series, their Catalan and English names and the order or family that belongs to each are in [`design-exploration/source/series.py`](design-exploration/source/series.py). Move them into the catalogue pipeline as reviewed content; do not copy them into a screen.
 
-- Leads with approved wildlife photography.
-- `speciesDetailState` combines the guide entry, what iNaturalist returned earlier and the user's own observations. The page opens at once with what is stored and never waits for a download.
-- A species outside the guides gets the same page with less on it: its name, group and sightings come from the user's observations; family, description, conservation status and a licensed photo are added when iNaturalist can be reached and are kept for 30 days.
-- A guide species asks iNaturalist only for a missing photo or description. The guide's own facts always win.
-- The hero tries the licensed reference photo, the user's own photo, then the silhouettes from closest to broadest. The bundled `TaxonSilhouette` stays underneath, so the hero is never empty. If a photo fails to load, **Try again** retries it.
-- A failed update is one line with **Try again**; everything stored stays readable.
-- Keeps the user's sighting photos in the personal observation strip even when a reference image leads the page.
-- Shows the reference creator/licence directly on the hero image as a tappable source credit; do not defer image attribution to the bottom of the page.
-- Common name is the primary serif identity; scientific name is italic and secondary.
-- Only sourced facts appear. Missing facts are omitted or explicitly unavailable.
-- Personal observations and their status come from the linked account.
-- Image attribution remains reachable from the detail screen.
-- Adds regional encounter rarity, catalogue/achievement membership, seasonality when sourced and the observation's valid regional unlock state.
-- May show a cached public iNaturalist distribution/observation panel as an online enhancement; the local identity, collection state and personal observation strip remain available offline.
+The album number is the position in the region's catalogue, in series order. **Open:** a new catalogue version would shift the numbers. The simple solution is to store a number per species and give new species the next free one.
+
+### 6.3 Extra fields from iNaturalist
+
+| Field | For | Today |
+|---|---|---|
+| Observation text (`description`) | The user's note on a sighting | Not downloaded |
+| All photos | Several photos per sighting | Downloaded |
+| Time and place | Sighting page, outings | Time and public coordinates downloaded; no place name |
+
+Reading one more public field keeps the app read-only. The user's text is shown as it is and never translated or summarised.
+
+### 6.4 Species names
+
+Catalan species names are needed for a Catalan-first app and the catalogue has almost none: 15 of 3,639 species. In the prototype, iNaturalist supplied names for 592 of the 800 Mediterranean species, but only 185 of 931 in East Africa and 159 of 813 in the Caribbean. Add names by language in the catalogue pipeline, with their source, and use the order Catalan, English, scientific.
+
+### 6.5 Silhouettes
+
+Each species keeps the relationship its silhouette has to it: exact, genus, family, typical of the group. The drawing depends on it. In the prototype, 305 of 800 Mediterranean shapes were exact, 149 of 931 in East Africa and 152 of 813 in the Caribbean. The rest are drawn pale, which is why the pale version has to look good.
+
+Prefer a typical animal of the same **series** over one of the same order. In the catalogue, 17 whales and dolphins fall back to an order-level shape, and that order also contains the hoofed land mammals. Review by eye the exact shapes too: the Masai and reticulated giraffe drawings are only pieces of coat pattern in PhyloPic. Whether the app shows them today has not been checked.
+
+### 6.6 Memories, goal and awards
+
+- **Memory of the day:** the first that applies of: an outing on this date in an earlier year, a large trip, a first sighting of an Icon, a place not visited for a long time, the latest outing. It changes once a day, not each time the app opens. All sentences are templates over stored facts.
+- **Goal:** one at a time, no deadline, no XP. The user picks a series; until then the app suggests the Essentials page for a small collection, or a series that is close to complete. Saved on the device.
+- **Awards:** the Essentials and Icons pages exist in the game rules. Four more were shown as proposals: first complete series, one place in all four seasons, all five animal groups, and the same species in five different years. They give no XP. **Open:** the owner agreed the look, not yet these rules one by one.
+
+### 6.7 Rarity
+
+No screen reads `encounterRarity`. The field stays in the catalogue. **Open:** the XP rules still give up to 300 XP for it, which the app could not explain on screen. The recommendation is to switch that bonus off until the data is reliable. XP is recalculated, so totals would drop.
+
+## 7. Screen contracts
+
+Layout and content are in `style.md` §10. This section has the behaviour that must survive.
+
+### Records (home)
+
+- Reads only stored data, so it opens at once and offline.
+- Without an account or sightings it explains how to begin; that state is still to be drawn.
+- After photos are handed to iNaturalist, it shows that they are on their way until a new observation appears, the user hides it or a day passes. It never claims that the observation was submitted.
+
+### Collection and regions
+
+- Replaces both the current Collection and Explore's species guide.
+- Opens on the region where the phone is, as Explore does now. The user can open another for that session. Without a location it opens the last known region and says so; it never picks one silently.
+- A sighting counts only in the region where it was made.
+- Extra discoveries are shown apart, without a number, and never change the total, the Essentials or the Icons.
+- Species from regions without a catalogue stay in the user's history and are mentioned on the regions page.
+- Captive animals do not count. Sightings without a species are not cards. Both remain visible among the outings with the reason.
+- Search covers the open region and works offline.
+- Works without a linked account: every species is still to find.
+
+### Species
+
+- `speciesDetailState` still combines the guide, earlier downloads and the user's sightings, and the page opens with what is stored.
+- A species the user has found leads with **their** photo. A missing one leads with the silhouette. The licensed reference photo appears when asked for, or directly when coming from Nearby. This replaces the current order, which puts the reference photo first.
+- Author and licence are shown with the reference photo and can be tapped.
+- A species outside the guides gets the same page with less on it. Family, description, conservation and photo are added from iNaturalist when online and kept for 30 days. The guide's own facts always win.
+- A failed download is one line with **Try again**.
+
+### Outing, sighting, place, photos, timeline
+
+- A sighting links to its species, place and outing, and to the public record on iNaturalist.
+- The app never edits or deletes an observation.
+- Community confirmation is a sentence with an icon, not a stamp.
+- One place shows when the data was last updated and allows a retry. It replaces the current Observations list; still to be drawn.
+
+### Map
+
+- The map is MapLibre with the app's own local land shapes. It requests no map tiles.
+- Photos are placed at the centre of a **0.1° cell**, about 10 km, never at the exact point. The small map on a sighting follows the same rule and says that the place is approximate.
+- Hidden, approximate and user-hidden locations are three separate states in words. The user can still hide a sighting from the map.
+- Regional progress leaves this map and moves to the regions page.
+- The exact boundary file still decides which region a sighting belongs to. The simplified one is only for drawing.
+
+### Nearby
+
+- Asks for the location only when the user acts, for the first search.
+- Uses the current region's guide, whatever region Collection has open.
+- Species order is how often they were reported. The text says so and never calls it rarity.
+- Reference photos need a reusable licence and show author and licence with the photo. Otherwise the silhouette is used. This replaces the "silhouettes by default" rule for Nearby only.
+- Results are stored in `NearbyDiscoveryStore` under four rules, all of them necessary:
+  - The stored location is **rounded to 0.01°**, about 1 km.
+  - The automatic refresh **never asks for permission**.
+  - It reads **one last-known location** and never turns on the GPS.
+  - It runs **only if the user has searched before**.
+- `NearbyCachePolicy` decides when to search again: 5 km of movement, a new month, another radius, or 7 days. If that fails, the previous results stay.
 
 ### Capture and celebration
 
-- `CaptureScreen` is one step between the phone's gallery and the official iNaturalist app. It opens the system file picker at once, shows the chosen photos and whether they carry a date and location, and shares the original files. It stores nothing.
-- Use the system file picker (`ACTION_OPEN_DOCUMENT`), never the Android photo picker, which removes the location.
-- If iNaturalist is not installed, offer installation or the website; never write through the API.
-- After sharing, the screen closes on return and Home shows an "On its way" slip until a new observation appears, the user hides it, or a day passes. It must not claim that the observation was submitted.
-- `CelebrationDialog` belongs to the app shell, so it appears over any main destination. It has three forms: the summary of existing history (once), one sighting, or a list of several. It renders `Celebration`, which `WildlifeRepository` derives from unseen news; closing the dialog marks exactly the news it showed as seen.
-- States: new, Research Grade, captive (no XP), not yet identified, no photo and large text.
+- `CaptureScreen` is one step between the gallery and the official iNaturalist app. It opens the system file picker, shows the photos and whether they have date and location, and shares the original files. It stores nothing.
+- Use `ACTION_OPEN_DOCUMENT`, never the Android photo picker, which removes the location.
+- Without iNaturalist installed, offer to install it or open the website. Never write through the API.
+- The celebration belongs to the app shell and can appear over any main screen. It has three forms: a summary of past sightings (once), one sighting, or several. It shows `Celebration`, which the repository derives from unseen news. Closing it marks exactly what was shown as seen.
+- States: new, community confirmed, captive (no XP), not identified yet, no photo and large text.
 
-### Profile
+### Profile, settings and account
 
-- The ranger's credential page, and the only screen that prints the **whole rank ladder**: every rank in the scheme, which are earned, which title is worn, and the recent XP rewards behind them. Home's masthead keeps the *next rung*; neither Collection nor Explore carries either measure.
-- Choosing an earned title happens on the ladder rung itself, as a `Role.RadioButton` selectable in a `selectableGroup` with the chapter rail's non-colour active marker. There is no title dialog.
-- The header carries the worn title, the handle, the immutable public user number and a struck `LINKED` stamp; it carries no progress bar, which would duplicate the ladder's measure.
-- The ladder is state, not a rule the composable derives: `ShellUiState.rankLadder` supplies it.
-- Local data and diagnostics are ruled `RecordLine` form lines in a `JournalSurface`, one measurement per line, over the privacy-safe copy action and the single destructive control. Deletion still confirms in a themed Material dialog and still removes only Wildlife's local data.
+- Profile owns rank, XP, awards, goal and statistics. Home shows only the emblem.
+- An earned rank can be chosen as the user's title. This exists today and was not in the prototype; keep it.
+- Settings holds theme, language, account, stored data, the privacy-safe report and deletion. Deleting asks for confirmation and removes only Wildlife's data from the phone.
+- `AccountLinkScreen` asks for a username only.
 
-### Account linking, settings and other utility screens
-
-Use standard Material 3 forms, dialogs and lists within the theme. These screens do not need custom field-guide compositions.
-
-`AccountLinkScreen` asks for a username only. States: empty, linking, not found or offline message, linked, unlink confirmation and large text.
-
-## 7. Photography and attribution
+## 8. Photography and attribution
 
 Every reusable published image record must contain:
 
@@ -262,17 +259,21 @@ selection evidence and content generation
 
 The content-authoring refresh resolves reference photos in this order: reviewed Wikimedia Commons Featured/Quality image associated with the taxon, licensed iNaturalist taxon default, compatible research-grade iNaturalist observation photo, then no reference photo. It resolves PhyloPic into two independent frozen roles for every published taxon: species→genus for the specific role and family→order for the family role. It records each assignment's real matched name even when one provider image is reused by several catalogue taxa. It records selected direct variants and provenance in frozen inputs before the network-independent Android content build. All authored and stored licence codes use exactly `pdm`, `cc0`, `cc-by` or `cc-by-sa`; the licence URL carries the version. On the phone, Species Detail may ask iNaturalist for a missing photo of its one opened species, and accepts only CC0, CC BY and CC BY-SA with a named author. Grids never look for images.
 
-Explore always shows a licensed broad-group/family silhouette for an unobserved species and favours
-the user's own sighting when observed. Collection remains personal. Home Near me is the sole compact
-exception: its carousel may render the nearby response's licence-compatible provider photo when a
-creator and licence are displayed with it. A failed direct image retains the personal-photo or local
-silhouette fallback. Images are downloaded only when shown. One Coil loader keeps them in a 250 MB
-cache in Android's cache folder and identifies the app to every image host. Do not silently fall back
-to an unlicensed URL, an AI-generated animal or an unrelated generic animal image.
+Where each kind of image appears:
+
+| Place | Image |
+|---|---|
+| Records, outings, sightings, map | The user's own photos |
+| Collection, species the user has | The user's own photo |
+| Collection, species still to find | Silhouette |
+| Species page | As above; the reference photo on request |
+| Nearby | Licensed reference photo with author and licence, otherwise the silhouette |
+
+A sighting without a usable photo shows the licensed reference photo or the silhouette, and never presents it as the user's. Images are downloaded only when shown. One Coil loader keeps them in a 250 MB cache in Android's cache folder and identifies the app to every image host. Do not silently fall back to an unlicensed URL, an AI-generated animal or an unrelated generic animal image. Silhouettes, including the animals in the posters, need their author and licence in the credits.
 
 User observation photos can represent observed cards subject to privacy and local caching rules. Reference catalogue photos and user photos are different sources and must remain distinguishable in data.
 
-## 8. State model
+## 9. State model
 
 Every product screen must design explicit states rather than treating them as exceptions:
 
@@ -297,7 +298,7 @@ Awaiting species-level identification
 Image unavailable / silhouette
 ```
 
-Rarity is orthogonal to these states.
+Rarity is not shown. See section 6.7.
 
 Regional projections additionally support:
 
@@ -310,48 +311,68 @@ Regional Essential
 Regional Essential / Icon
 ```
 
-Encounter rarity, regional standing, conservation, observed state and verification are independent fields.
+Regional standing, conservation, observed state and verification are independent fields.
 
-## 9. Navigation strategy
+## 10. Navigation
 
-The target product shell uses one Compose `Scaffold` and a bottom bar with Home, Collection, Capture, Explore and Profile. The centre Capture destination is visually distinct but remains a standard accessible action.
-
-Navigation Compose owns the stable `home`, `collection`, `explore`, `observations` and `profile` routes from `MainActivity`. Every route renders the shared labelled `WildlifeBottomBar`. Capture is deliberately an action rather than a retained tab: the centre button launches the focused Compose `CaptureActivity` and returns to the previously selected shell destination. Because it can never become the selected tab, it carries a button role. Species Detail remains a focused secondary Activity outside the bottom destinations.
-
-General Observations and Map are retained sections inside Collection rather than separate bottom destinations. Species Detail may still open the focused observation route with a taxon filter. `ObservationsViewModel` continues to own the ledger state rather than an Activity.
-
-Each destination owns one concept — Observations included, though it is not a bottom destination:
+One `Scaffold`, Navigation Compose and a bottom bar with **Records, Col·lecció, camera, A prop**. The app opens on Records.
 
 | Destination | Owns |
 |---|---|
-| Home | What is happening now: latest discovery, a Near me preview, photos on their way to iNaturalist, map and observation entries |
-| Collection | My history: recorded Species, individual Observations and the privacy-safe Map |
-| Explore | The world: regional Species guide and Near me, plus an independent browsed-guide choice |
-| Observations focused route | Species-filtered observations |
-| Profile | Identity, progression/XP, and data & diagnostics |
+| Records (`home`) | Memories, trips, recent additions, and the way into photos, places and outings |
+| Col·lecció (`collection`) | Species by region, regions, Essentials and Icons |
+| Camera | Opens `CaptureActivity` and returns to where the user was |
+| A prop (`nearby`) | What has been seen around here |
 
-A number, a control or a status line belongs to exactly one of these. Home may carry a teaser that links to the owner, but not a second copy of it.
+Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `timeline`, `regions`, `region`, `profile`, `awards`, `stats`, `goals`, `settings`. They have a back button and no bottom bar. Back returns to the same scroll position.
 
-The `observations` route lists public observations. Capture returns to the previous destination,
-not to this route.
+- Tabs keep their position and filters when switching.
+- The rank emblem on the three tabs opens the profile. There is no profile tab.
+- `explore` and `observations` disappear; their content is in Collection, Nearby and the outings.
+- A number or control has one owner. Home may show a teaser that links to it.
 
-During migration, existing Activities may still host focused workflows. Capture and Species Detail are Compose Activities outside the stable bottom destinations; account verification remains a standard themed utility flow. Do not build a custom navigation engine.
+## 11. Order of work
 
-## 10. Delivery sequence
+A proposal. Agree the plan before writing code. Each step ends with tests, screenshots in both themes and a review by the owner.
 
-**Gate note — 24 August 2026:** the historical sequence below is retained as design-system history. The species content/media gate now passes, so continue it under the current shared-component rules.
+1. **Missing designs.** Draw the states in `style.md` §15 and settle the open points in §6.
+2. **Foundation.** Fonts, tokens for both themes and three regions, posters, emblems, badges, controls and `SpeciesCard`, all with previews.
+3. **Data.** Series, numbers, outings, places, note field, Catalan names, with unit tests.
+4. **Collection and regions.** Replaces Collection and Explore's guide.
+5. **Species.**
+6. **Records, outings, sightings, places and map.**
+7. **Nearby, then the new navigation bar.**
+8. **Profile, statistics, awards and goal.**
+9. **Capture, celebration, account and settings.** Delete everything left of the old look.
 
-1. Add Compose dependencies, theme tokens, fonts and baseline components.
-2. Convert Collection to the real grid using licensed images and silhouettes.
-3. Convert Catalogue into Explore using the same `SpeciesCard` and filters.
-4. Add Species Detail and observation strip.
-5. Introduce the shared bottom navigation shell.
-6. Convert Home/capture return and reward moment.
-7. Theme Profile/account screens with standard Material components.
+Localisation is part of every step: a converted screen has no text in code.
 
-Each step must leave a usable, testable app. Do not block data work on converting unrelated screens.
+## 12. UI definition of done
 
-### Implementation status
+A screen is complete only when:
+
+- It uses `WildlifeTheme`, shared tokens and shared components.
+- It has no invented biological, personal or progression data, and shows no rarity.
+- Reference images have an approved source, author and licence, or a silhouette is used.
+- Loading, empty, offline, error and unlinked states work.
+- It has been checked in light and dark, at 360dp and 412dp, in Catalan and English, and with large text.
+- It has been checked with a small and a large collection.
+- System bars, 48dp targets, TalkBack labels, contrast and reduced motion are right.
+- Shared components have previews.
+- Unit tests pass, the debug APK builds, and it has been looked at on a real phone.
+
+## 13. Not goals
+
+- A pixel-perfect copy of the prototype.
+- Generated wildlife images.
+- Rewriting the data layer.
+- Tablets, iOS or a server.
+- A custom navigation or drawing engine.
+- Colours or components that belong to one screen.
+
+## 14. History of the previous look
+
+These notes describe how the current app was built. Where they disagree with the sections above, the sections above are right.
 
 - **Screens connected — December 2026:** every screen reads `WildlifeRepository.snapshot` and Coil loads every image. This replaces, in the notes below: background and full-region image downloads, `MediaPrefetchStatus`, runtime image repair, “Find another reference image”, bio-code verification, the stored XP ledger, Profile's quality-change list and manual refreshes between screens. Their code is deleted.
 - **Gate 1 passed — 21 August 2026:** the product owner accepted the core field loop after one week of testing. Closed beta still measures reliability; implementation work may now proceed past feasibility.
@@ -381,27 +402,3 @@ Each step must leave a usable, testable app. Do not block data work on convertin
 - **Complete:** Explore discovery/map foundation adds an explicit one-shot Near me query. My Map is a field atlas with 24 dissolved display regions, restrained completion fills, owner-supplied Essential/Icon marks, selectable regional status and an accessible legend. The regional-progress and privacy-safe coarse observation layers toggle independently. The local atlas works without external map tiles; accurate assignment continues to use the separate full-resolution versioned boundary asset. Linked, empty/unavailable-location, area-list and content states are represented. A local map-visibility override is stored separately from the replaceable iNaturalist cache, so users can exclude or restore individual observations without changing iNaturalist; obscured, unavailable and user-hidden states remain distinct in the projection and UI.
 - **Complete — destination ownership revision, 26 August 2026:** Collection now owns the user's all-regions recorded Species, the Observations ledger and My Map. The former regional Collection header/checklist moved to Explore's Species guide, which retains the independent browsed-guide selector, missing silhouettes, completion, rarity and standing. Explore now contains only Species guide and Near me. Home's map and general-observation links select the corresponding Collection section; focused species observation entry remains available. Collection keeps regional rarity/standing off its all-regions species projection because those claims require a selected regional context.
 - **Complete:** Profile exposes a retained-data inventory and privacy-safe test report using aggregate counts only. The report contract excludes login/user ID, coordinates, species labels, URLs and local paths. Confirmed local deletion clears Wildlife’s account preferences, handoff state/private capture files, observation/progression/map databases, catalogue/reference media and temporary cache, then reloads all shell projections. It does not call an iNaturalist write or deletion path. Structured user-data export remains a later privacy deliverable.
-
-## 11. UI definition of done
-
-A product-facing screen is complete only when:
-
-- It uses `WildlifeTheme` and shared tokens/components.
-- It contains no invented biological or progression data.
-- Images have approved source and attribution metadata or use a silhouette.
-- Loading, empty, error/offline and relevant observation states are handled.
-- It respects system bars and 48dp interactive targets.
-- It works with TalkBack labels and large font scaling; species grids can fall back to two or one column.
-- Text contrast and non-colour state cues are present.
-- Reusable components have representative previews where practical.
-- Android unit tests pass and the debug APK builds.
-- The screen is checked on a real phone-sized viewport in dark mode.
-
-## 12. Explicit non-goals
-
-- Pixel-perfect reproduction of AI concepts.
-- AI-generated wildlife imagery in production.
-- A one-shot rewrite of every Activity.
-- Decorative custom drawing where Material/Compose primitives suffice.
-- Fantasy-game chrome, neon feedback, paper textures or fake notebook skeuomorphism.
-- Screen-specific colour palettes or component libraries.

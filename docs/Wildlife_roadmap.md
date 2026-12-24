@@ -208,41 +208,20 @@ Implement [`progression_rules.md`](progression_rules.md) v0.2:
 **Effort: 5–9 focused days**
 
 1. Add local 24-region polygons to the map.
-2. Use restrained olive intensity for completion.
-3. Use explicit gold marks/labels for Essentials and Icons completion.
-4. Keep the current coarse personal observation cells as a separately toggleable layer.
+2. ~~Use restrained olive intensity for completion.~~ Replaced by the regions map in `style.md` §10.6.
+3. ~~Use explicit gold marks/labels for Essentials and Icons completion.~~ They are shown on each region's page.
+4. Keep the coarse 0.1° cells for the user's own map, now shown as grouped photos.
 5. Provide textual region status and an accessible legend; colour/effect is never the only state cue.
 6. Avoid continuous glow/animation; use a one-time completion transition only.
 7. Validate the local Field Atlas palette, selection, marks and completion motion across target devices.
 
 **Exit criteria:** the map remains useful without personal coordinates, remains privacy-safe with obscured data and exposes every state non-visually.
 
-## 10. Phase G — Shared-component UI and navigation improvement — Paused until the species-pipeline completion gate
+## 10. Phase G — Àlbum interface — Design agreed 24 December 2026, not started
 
-**Effort: 10–18 focused days**
+The look and behaviour are in [`style.md`](style.md). Components, data, open points and the proposed order of work are in [`ui_architecture.md`](ui_architecture.md), sections 5, 6 and 11. The effort has not been estimated again; the figures elsewhere in this roadmap were for the previous design.
 
-Build shared foundations first:
-
-- one reusable responsive `SpeciesGrid` for Collection, Explore and achievement lists;
-- `RegionSelector`;
-- `RegionalProgress` and map legend;
-- independent encounter-rarity and standing indicators;
-- observation row/tile and achievement card;
-- shared section headers, loading/empty/offline/error treatments.
-
-Then improve vertical slices in this order:
-
-1. Collection — real location-derived current region, completion and achievements.
-2. Home — current-region progress, Near Me, recent/pending observations, achievement progress and map summary.
-3. Observations — focused management experience.
-4. Species Detail — family/current facts, regional rarity, achievement membership, personal history and optional cached public distribution panel.
-5. Explore/Near Me — selected-region catalogue and missing-nearby filter.
-6. Map — region and observation layers.
-7. Profile/settings — progression, installed content, privacy/export and diagnostics.
-
-The bottom destinations remain Home, Collection, Capture, Explore and Profile. Observations, Species Detail and Map are focused secondary routes.
-
-Do not resume this phase until §12 of [`species_content_pipeline_plan.md`](species_content_pipeline_plan.md) passes. Pipeline integration may change screen state and repositories only as required to verify local-first content, direct downloads, repair and offline behavior.
+The destinations become Records, Collection, camera and Nearby. Explore, Observations and the Profile tab go away as described there.
 
 ## 11. Phase H — Offline/local packaging
 

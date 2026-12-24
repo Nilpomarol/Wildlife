@@ -1,1484 +1,404 @@
 # Wildlife UI Style Guide
 
-**Status:** Adopted visual authority for product-facing UI  
+**Status:** Agreed by the product owner on 24 December 2026. Not built yet: the app still has the previous look.
+**Style name:** Àlbum
+**Reference:** [`design-exploration/wildlife-album-matur.html`](design-exploration/wildlife-album-matur.html), with the **Softer** setting and the **Front page** home
 **Implementation contract:** [`ui_architecture.md`](ui_architecture.md)
 
-## 0. Reference use and governance
+## 1. How to use this document
 
-The two AI-generated images below are mood references for **Field Guide Classic**. They demonstrate visual character, density and hierarchy only. They are not layouts, product requirements, factual content or production image assets.
+- Product truth is in [`Wildlife_prd.md`](Wildlife_prd.md). This document decides how things look and behave. `ui_architecture.md` decides how they are built.
+- If the prototype and this document disagree, this document wins. The prototype is a picture of the intent; its **Before** setting, Gallery home and Places home were not chosen.
+- Sample counts, dates, notes and people in the prototype are invented. Never copy them into the app.
+- The prototype loads photos and silhouettes from the internet. Open it online.
+- §15 lists the screens and states that have not been drawn. Draw and agree them before building them.
 
-| Collection mood reference | Species-detail mood reference |
-|---|---|
-| ![Field Guide Classic collection reference](assets/field-guide-classic-collection-reference.png) | ![Field Guide Classic species detail reference](assets/field-guide-classic-species-detail-reference.png) |
+**The previous look.** Until a screen is converted it keeps the look it has now, called Ranger's Journal in the code. Do not mix the two on one screen and do not build anything new in the old one. Its rules are in git: `git show d082ef9:docs/style.md`. The images in `docs/assets/` and `docs/reference/` belong to it and are no longer references.
 
-When guidance conflicts, product truth in `Wildlife_prd.md` takes priority, followed by this style guide and then `ui_architecture.md`. Never copy invented facts, species states, counts or AI wildlife images from a concept.
+## 2. Direction
 
-This system applies immediately to new or materially changed product-facing screens. Existing feasibility and account-management screens may stay utilitarian until touched; they must not become competing design systems.
+> A premium naturalist's collection album: distinctive, mature and rewarding, with some charm.
 
-## 1. Direction
+In order of importance, the app helps the user relive their sightings, browse and complete their collection, and find wildlife nearby.
 
-**Style name:** Field Guide Classic  
-**Primary mode:** Dark  
-**Platform:** Android — Kotlin + Jetpack Compose / Material 3  
-**Design goal:** A compact digital field guide that feels like a naturalist's reference book, with just enough game language to make collecting wildlife satisfying.
+Five ideas carry the look. Everything else stays quiet.
 
-The interface should feel:
-
-- **Natural, warm, and grounded**
-- **Compact and information-dense**
-- **Scientific without feeling clinical**
-- **Game-like without looking like a mobile game**
-- **Tactile and field-guide inspired, but still practical to implement in Compose**
-
-The visual hierarchy is:
-
-1. Wildlife photography
-2. Common species name
-3. Collection / observation state
-4. Scientific and reference information
-5. Progression / rarity accents
-
----
-
-## 2. Core Visual Principles
-
-### 2.1 Dark field-guide base
-
-Use near-black surfaces with a very subtle green/olive bias rather than pure black.
-
-The UI should feel like a field guide being used outdoors at dusk, not a generic dark Material app.
-
-### 2.2 Warm reference-book typography
-
-Large headings use a restrained serif face to create the natural-history-book character.
-
-Body copy, navigation, filters, metadata, and controls remain sans-serif for readability.
-
-Do **not** use serif typography everywhere.
-
-### 2.3 Wildlife is the color
-
-Most UI chrome stays muted. Species photography supplies most of the visual richness.
-
-Accent colors are limited to:
-
-- muted olive
-- parchment / cream
-- warm gold
-- small rarity-specific accents
-
-Avoid saturated interface colors.
-
-### 2.4 Compact Pokédex
-
-The collection should prioritize scanning many species quickly.
-
-Observed and missing species use the **same card layout** so the grid remains stable.
-
-Missing species are represented by silhouettes rather than empty placeholders.
-
-### 2.5 Game feedback is secondary
-
-XP, rarity, completion and unlocks should feel embedded in the field guide.
+1. **A card is something you have.** Cream card, your own photo, its album number and its name.
+2. **A dashed line is something still to come.** Species, poster layers, awards and undiscovered regions all use it, and nothing else does.
+3. **Each region is an album** with its own page colour and its own landscape poster.
+4. **The landscape fills in** as you find species, so early progress shows long before a percentage would.
+5. **Large condensed lettering** gives the pages their voice. Photos give them their colour.
 
 Avoid:
 
-- neon effects
-- oversized badges
-- fantasy-game panels
-- heavy gradients
-- excessive particle effects
-- arcade-style typography
+- stamps, perforated edges, postmarks and passport motifs. A stamp version was made and rejected;
+- beige or brown pages. The yellow, clay and green pages are the identity, and softening them further loses it;
+- tilted cards, sticker outlines, confetti, glow, bounce, and gradients used as decoration;
+- wood, leather, paper texture, tape and handwriting;
+- a standard Material app with new colours.
+
+## 3. Colour
+
+Raw colours live only in `ui/theme/Color.kt`. Everything else uses the role names below.
+
+### 3.1 Roles that do not change with the region
+
+| Role | Use | Light | Dark |
+|---|---|---|---|
+| `ink` | Text and icons on the page | `#3A1838` | `#F7E6C4` |
+| `surface` | Quiet panels: tabs, view buttons, sheets | `#FBF3E0` | see 3.2 |
+| `card` | Cards for things you have | `#FFFBF2` | `#EFE2C8` |
+| `onCard` | Text on a card | `#3A1838` | `#3A1838` |
+| `onCardSoft` | Secondary text on a card | `#61365A` | `#61365A` |
+| `cardNumber` | Album number on a card | `#A03A17` | `#A03A17` |
+| `cardRule` | Lines on the back of a card | `#EFDCB4` | `#E0CAA0` |
+| `button` / `onButton` | Main action, selected tab | `#3A1838` / `#FFF5DC` | `#E2BA62` / `#261829` |
+| `nav` | Navigation bar | `#3A1838` | `#352237` |
+| `navIdle` / `navActive` | Its labels and icons | `#D9B9C4` / `#FFEABD` | `#CFAEA2` / `#F7E6C4` |
+| `silhouette` | Silhouettes | `#3A1838` | `#C9986F` |
+| `mapSea` / `mapLand` / `mapLandLine` | Maps | `#3B7F7C` / `#F6E1AB` / `#CDB27A` | `#1D4648` / `#4C3549` / `#7A5070` |
+
+Cards stay cream in dark mode. They are the brightest thing on the page, like photos in an album under a lamp.
+
+### 3.2 Page colours, one set per region
+
+Screens that belong to no region use the Mediterranean set.
+
+| Role | Use | Mediterranean light | Mediterranean dark | East Africa light | East Africa dark | Caribbean light | Caribbean dark |
+|---|---|---|---|---|---|---|---|
+| `page` | Background | `#F0C973` | `#261829` | `#EAB28B` | `#2C1A15` | `#ABD3C2` | `#152829` |
+| `surface` | Quiet panels | `#FBF3E0` | `#3A273B` | `#FBF3E0` | `#432A21` | `#FBF3E0` | `#243F3D` |
+| `slot` | Behind a loading photo, empty large card | `#E7BC62` | `#332136` | `#E1A37A` | `#3B251E` | `#9AC7B4` | `#1F3836` |
+| `line` | Dividers only, never text or a control edge | `#D2A853` | `#523A50` | `#C79A78` | `#5E4033` | `#8FB5A4` | `#375652` |
+| `inkSoft` | Secondary text | `#5B3056` | `#D3BBA9` | `#54294F` | `#D3BBA9` | `#4F2A4B` | `#D3BBA9` |
+| `number` | Numbers written on the page | `#81300F` | `#E2BA62` | `#702708` | `#E2BA62` | `#76290C` | `#E2BA62` |
+| `accent` | Bars and filled marks, not text | `#A03A17` | `#E2BA62` | `#84351A` | `#E2BA62` | `#8E3B1D` | `#E2BA62` |
+
+`accent` on the light Mediterranean page has a contrast of 4.3, so small text there uses `number`.
+
+### 3.3 Poster colours
+
+| Layer | Mediterranean light | Mediterranean dark | East Africa light | East Africa dark | Caribbean light | Caribbean dark |
+|---|---|---|---|---|---|---|
+| Sky | `#F8E4B2` | `#4B2E42` | `#F5DFC0` | `#5D3429` | `#DFECE2` | `#2B514D` |
+| Sun | `#D15A35` | `#B55C3B` | `#B9502F` | `#C87A4F` | `#DBA35A` | `#D09A55` |
+| Horizon | `#7A5A74` | `#6C4A60` | `#6D4A60` | `#412739` | `#476F68` | `#1E3C39` |
+| Land and water | `#3B7F7C` | `#275C5A` | `#CD9553` | `#84542E` | `#3C8D87` | `#2C706B` |
+| Its lighter band | `#4D918B` | `#326B68` | `#B1743E` | `#6C4025` | `#5BA49C` | `#38807A` |
+| Foreground | `#2C524A` | `#1F3F39` | `#663226` | `#381A13` | `#EFDFBC` | `#B89F78` |
+| Its accent | `#C9623F` | `#B55C3B` | `#663226` | `#381A13` | `#CB8061` | `#AE6A4C` |
+| Trees | `#1F3F39` | `#142A26` | `#3A2237` | `#1B0F14` | `#2A4D47` | `#0F211F` |
+
+Animals in every poster are `#2A1029`.
+
+A new region needs one full column pair here before its album opens. Choose a page colour clearly different from its neighbours, then check every text role on it.
+
+### 3.4 Special surfaces
+
+| Surface | Background | Text | Number or accent |
+|---|---|---|---|
+| Icon species you have, light | `#3A1838` | `#FFEABD`, secondary `#E2C4AE` | `#F8C64E` |
+| Icon species you have, dark | `#F8C64E` | `#2A142C`, secondary `#4A2A3C` | `#8A290B` |
+| Completed Essentials or Icons page | `#3A1838` light, `#1B0A1C` dark | `#FFEABD` | `#F8C64E` |
+| Sighting, in both themes | `#200D21`, panels `#40233F`, lines `#5C3A57` | `#FFEABD`, secondary `#DCBCA6` | `#F8C64E` |
+| Celebration, in both themes | `#A5401D`, lines `#B9765C` | `#FFF5DC` | — |
+| Camera button | `#C14C25` | `#FFF5DC` | — |
+| "First sighting" tag | `#A5421F` | `#FFF5DC` | — |
+| Count on a map photo | `#97401F` | `#FFF5DC` | — |
+
+On a completed page the Icon cards switch to `#F8C64E` with `#2A142C` text, so they still stand out.
+
+### 3.5 Rules
+
+- Text needs a contrast of at least 4.5 on every page colour, in both themes. The tables above meet it.
+- Colour never carries meaning alone. Found and missing also differ by photo or silhouette and by solid or dashed edge; an Icon is also named on its page and to screen readers.
+- Gold means a completed page, an Icon, or the main action in dark mode. Do not use it as decoration.
+
+## 4. Themes
+
+Light, dark and follow system, with follow system as the default. Both are complete designs. Switching at sunset and sunrise can come later.
+
+Two screens look the same in both themes: a sighting, which is always dark so the photo leads, and the celebration.
+
+## 5. Type
+
+| Voice | Family | Use |
+|---|---|---|
+| Display | **Sofia Sans Extra Condensed** | Titles, species names on cards, numbers, buttons |
+| Text | **Sofia Sans** | Everything that is read as a sentence, labels, controls |
+
+Both are on Google Fonts under the SIL Open Font License. Two families only. They replace Eczar, Barlow and IBM Plex Mono.
+
+Sizes in sp, for a 412dp phone. The smaller value is for a 360dp phone.
+
+| Style | Family, weight | Size | Line height | Use |
+|---|---|---|---|---|
+| `celebration` | Display 700 | 62 / 46 | 0.90 | Species name in the celebration |
+| `pageTitleLarge` | Display 700 | 50 / 44 | 0.95 | Region, outing, profile |
+| `pageTitle` | Display 700 | 40 | 0.98 | Other pages |
+| `memoryTitle` | Display 700 | 41 / 36 | 0.97 | The memory on the home screen |
+| `section` | Display 700 | 27 | 1.00 | Section headings |
+| `series` | Display 700 | 24 | 1.02 | Series headings in the collection |
+| `cardNameLarge` | Display 700 | 29 / 26 | 0.95 | Species card on its page |
+| `cardNumberLarge` | Display 700 | 42 / 36 | 0.80 | Its number |
+| `cardNameTwo` | Display 700 | 22 | 1.02 | Card in two columns |
+| `cardName` | Display 700, 600 when missing | 18 | 1.02 | Card in three columns |
+| `button` | Display 700 | 20 | 1.00 | Buttons |
+| `lead` | Text 400 | 18 | 1.36 | First sentence under a title |
+| `body` | Text 400 | 16 | 1.40 | Normal text |
+| `label` | Text 600 | 15 | 1.20 | Tabs, filters, links |
+| `small` | Text 400 | 14 | 1.32 | Dates, counts, places, navigation |
+| `credit` | Text 400 | 13 | 1.35 | Photo credits, axis labels |
 
----
+- Common names lead. Scientific names are in the Text family, italic and secondary. When a species has no common name, its scientific name takes the main place in italics.
+- Sentence case everywhere. No capitals for labels and no letter spacing.
+- Nothing is smaller than 13sp. Names on the five-across Essentials and Icons pages are 14sp.
+- Long Catalan names wrap and hyphenate; they are never cut off with "…" on a card.
 
-## 3. Color System
+Lessons from the current fonts that still apply:
+
+- Bundle one static file per weight. Declaring one variable file at several weights makes them all draw the same.
+- Subset to Latin and Latin Extended-A, keep `l·l`, `’`, `«»` and `kern`, `liga`, `ccmp`, `mark`, `mkmk` and `tnum`.
+- Use tabular figures wherever numbers line up.
 
-These values are implementation targets, not colors sampled from the concept image pixel-for-pixel.
+## 6. Shape, spacing and depth
 
-```text
-Background              #080B09
-Surface                 #0D110D
-Surface Elevated        #141810
-Surface Warm            #191A11
+Square enough to feel printed, soft enough to feel friendly. Never pills.
 
-Outline                 #303126
-Outline Subtle          #22261D
-
-Text Primary            #F1E6CF
-Text Secondary          #C5B99F
-Text Muted              #8F8978
-
-Olive Primary           #7D8530
-Olive Strong            #9AA23D
-Olive Dark              #4F551D
-
-Parchment               #DFCDAA
-Gold                    #D9A441
-Gold Strong             #F0AA2A
-
-Success / Confirmed     #78882D
-```
-
-### Semantic use
-
-**Background**
-- app background
-- navigation background
-- unobserved card base
-
-**Surface**
-- cards
-- filter containers
-- stat sections
-- metadata panels
-
-**Parchment**
-- major headings
-- prominent icons
-- primary neutral accent
-
-**Olive**
-- selected controls
-- observation state
-- progress
-- central capture action
-
-**Gold**
-- rarity
-- collection highlights
-- stars
-- special discoveries
-
-Do not make gold the default interactive color. It should retain meaning.
-
----
-
-## 4. Encounter rarity and regional standing
-
-Encounter rarity should be communicated through a **small icon, border, or label**, never by recoloring an entire screen.
-
-```text
-Common       #A8A48F
-Uncommon     #899A55
-Rare         #D39A3D
-Very Rare    #C57B3A
-```
-
-Always pair color with text or an icon.
-
-**Regional standing** is separate from encounter rarity and has two levels: the region's
-10 **Essentials** and its 5 **Icons**. Icon is the higher of the two: use gold (`#CFA53E`)
-and the owner-supplied **Icon glyph**. A species can be both `Common` encounter rarity and
-a `Regional Icon`. Accessibility text and Species Detail must expose both values rather
-than replacing one with the other.
-
-Standing never implies threat, scarcity, Research Grade or biological rarity.
-
-There was formerly a third designation, a `Legendary` prestige tier drawn in the same gold.
-It named exactly the region's five Icons and nothing else, so it was removed rather than
-kept as a second name for one thing; the Icon standing inherited its glyph and its gold.
-
----
-
-## 5. Typography
+| Element | Corner | Photo inside |
+|---|---|---|
+| Card, three columns | 8dp | 5dp |
+| Card, two columns | 10dp | 6dp |
+| Card, five across | 6dp | 4dp |
+| Large cards, outing covers, region cards, view buttons, maps | 10dp | 6dp |
+| Species card on its page, completed page | 13dp | 8dp |
+| Buttons, filters | 12dp | — |
+| Segmented tabs | 14dp, inner 11dp | — |
+| Bottom sheet | 16dp, top only | — |
+| Photo on a map | 8dp | 5dp |
+| Tag | 6dp | — |
 
-Recommended implementation:
-
-```text
-Display:            Eczar (heavy wedge serif, bundled OFL, static weights, Latin subset)
-UI / body / labels: Barlow (bundled OFL)
-Scientific names:   Barlow Italic
-```
-
-**Three families, and only three** (§30 adds IBM Plex Mono as the record voice; the rule
-below is otherwise unchanged). Eczar carries the display moments — screen titles, species
-identity, stat numbers and level moments. It replaced Newsreader, which was easy to read
-but too neutral to be the app's voice, which in turn replaced Fraunces. Eczar's weight is
-the point: the display face has to hold its own against large marks and a painted
-background. Barlow carries everything else: body,
-metadata, controls, and every small-caps field label. Both are bundled under the SIL Open
-Font License (see `docs/licenses/`).
+- Spacing stays on the 4dp grid: 4, 8, 12, 16, 24, 32. The page margin is 16dp. Sections are 32dp apart.
+- The three-column grid has 8dp between columns and 10dp between rows; the two-column grid has 10dp and 12dp.
+- The cream border around a photo is 5dp in three columns, 7dp in two, 9dp on the species page.
+- Depth is one soft shadow under cards. Panels and buttons have none. In code this is a single shared elevation.
+- The dashed line is 1.5dp, `ink` at 62% over the page. On the species page it is 2dp at 70%.
 
-**Ship a static file per weight, never one variable file declared at several weights.**
-Compose does not set the `wght` axis for you, so four `Font(...)` entries pointing at one
-variable TTF resolve to four identical faces at that file's default weight — every Medium
-and Bold in the app renders the same, with the platform synthesising a difference where it
-manages one at all. `FontVariation.Settings` is not a reliable fix; separate instances are.
+## 7. Cards and spaces
 
-**The display face carries no italic.** The only italic style in the app is
-`ScientificNameStyle`, which is set in the body sans, so a display italic would be bundled
-weight that nothing draws.
+### 7.1 A species you have
 
-**Subset bundled fonts to the scripts actually drawn.** Eczar ships Devanagari alongside
-Latin at 264KB per weight; four full weights would have cost a megabyte of APK for glyphs
-that never render. Subset with `fontTools.subset`, keeping Latin, Latin Extended-A,
-punctuation, currency and the arrows, plus the `kern`, `liga`, `ccmp`, `mark`, `mkmk`,
-`onum` and `tnum` features — dropping `onum`/`tnum` would lose the old-style and tabular
-figures the stat rows rely on.
+- Square photo with a cream border, then the album number and the name on the same line.
+- The photo is the user's own. The best one is used, not necessarily the first.
+- An **Icon** has a dark card in light mode and a gold card in dark mode. It is the only variation. An Essential looks like any other card; its page is what makes it special.
+- The two-column card adds the date it was found. No other badge, count, status or button goes on a card.
 
-Barlow was chosen over wider grotesques because the design leans heavily on letterspaced
-small-caps labels (stat captions, rarity pills, section rules, regional standing), and
-because localised strings run longer than their English equivalents and need the room.
+### 7.2 A species still to find
 
-Two faces were removed in the Ranger's Journal revision: **Lora**, which duplicated
-the display serif at a single size, and **Baloo 2**, whose chunky "game" voice belonged to the
-earlier bolder-gamified direction rather than to this one. Controls that used Baloo now
-take Barlow through their Material style.
+- Same size and position, so the page does not move when it is found.
+- Dashed edge, no fill, silhouette, number and name.
 
-The app sans is declared once, as `BodyFontFamily` in `ui/theme/Type.kt`. Do not reach for
-`FontFamily.SansSerif` — that is the system default, not a chosen face.
+### 7.3 Silhouettes
 
-### Type scale
+| What we have | How it is drawn |
+|---|---|
+| That exact species | Solid `silhouette` colour |
+| A relative in the same genus, the family, or a typical animal of the group | Pale: 26% fill with a 1.3dp outline |
+| Nothing closer than the class | The drawing for that animal group, also pale |
 
-```text
-Display Large       32sp / serif / medium
-Display             28sp / serif / medium
-Title Large         24sp / serif / medium
-Title               20sp / serif / medium
+- There is never an empty space and never a label such as "similar silhouette" in the collection.
+- The species page explains an approximate shape in one sentence, for example "The pale shape is approximate: it shows a close relative in the same genus."
+- Screen readers hear "not found yet", not a description of the shape.
+- An exact match can still be a bad drawing. Two giraffes had only a coat-pattern fragment. Check silhouettes by eye before publishing them.
 
-Body Large          16sp / sans
-Body                14sp / sans
-Label               12sp / sans
-Metadata            11–12sp / sans
-Scientific name     11–14sp / italic
-```
+### 7.4 The album number
 
-### Rules
+The number is the species' place in its region's catalogue, series by series. It is not a rank or a count. A species outside the catalogue has no number. Which rules keep numbers stable when a catalogue changes is open; see the architecture document.
 
-- Common species names are always more prominent than scientific names.
-- Scientific names are italic.
-- Avoid uppercase section headings except for very small labels.
-- Keep line lengths short on species detail screens.
-- Use tabular numbers for completion values when available.
+## 8. Illustration
 
----
+All illustration is flat vector shapes in a few colours. No generated images, outlines, textures or shading. The prototype's **The parts** section shows every piece, and [`design-exploration/source/art.js`](design-exploration/source/art.js) holds the shapes.
 
-## 6. Spacing
+### 8.1 Region poster
 
-Use a simple 4dp base grid.
+One landscape per region in six layers. Layers not reached yet are pale shapes with a dashed edge.
 
-```text
-4dp    micro spacing
-8dp    related elements
-12dp   card internal spacing
-16dp   normal screen spacing
-24dp   section separation
-32dp   large structural separation
-```
+| Species found in the region | Layer that fills in |
+|---:|---|
+| 1 | The sky |
+| 10 | The horizon |
+| 25 | Land and water |
+| 50 | The foreground |
+| 100 | The trees |
+| 250 | The animals |
 
-Default horizontal screen padding:
+A caption says how many species are missing for the next layer. The poster never shows a percentage.
 
-```text
-16dp
-```
+### 8.2 Rank emblem
 
-Collection grid gap:
+One small round landscape that gains something at each rank: sun and ground, hill, tree, mountains, tent, eagle, sunrays. Where progress is shown, a ring around it fills towards the next rank. Colours are those in `art.js` at 85% saturation. Ranks not reached are grey.
 
-```text
-6–8dp
-```
+### 8.3 Awards
 
-Compactness is intentional. Do not inflate spacing to make the app look more "premium."
+A flat disc with one simple shape. Earned: filled. Not yet: dashed circle, shape at 55%, and the count, for example "3 of 5".
 
----
+### 8.4 Icons
 
-## 7. Shape Language
+Simple 1.7dp outline icons on a 24dp grid with round ends. Material Symbols are fine if they match that weight. Animal group marks reuse the existing group drawings.
 
-The design should be softly rounded, not bubbly.
+## 9. Controls
 
-```text
-Small controls       8dp
-Filter chips         10–12dp
-Cards                10–12dp
-Large panels         12–16dp
-Capture button       circular
-```
+- **Button:** full width, at least 52dp high. Main: filled with `button`. Secondary: 2dp outline. One main button per screen.
+- **Segmented tabs:** for two or three exclusive views of the same thing. Selected is filled.
+- **Filter:** text and a group mark in a row that scrolls sideways. Selected has a 2dp outline.
+- **Round icon button:** 48dp, on `surface` when it floats over a picture.
+- **Text link in a heading:** text plus a small chevron, 48dp high.
+- **Bottom sheet:** for order and columns, and any other choice that does not deserve a screen.
+- **Navigation bar:** aubergine, 86dp including the system inset. Three destinations with labels and a camera button in third place. The current one has brighter, bolder text and a short underline. The camera is a 64dp plain circle that rises 12dp above the bar.
+- Every target is at least 48dp, even when the drawing is smaller.
+- Pressing shows a ripple in the shape of the thing pressed.
 
-Avoid large 24–32dp corner radii on ordinary cards.
+## 10. Screens
 
-Thin borders are preferred over heavy elevation.
+Names are Catalan first, with English in brackets.
 
-```text
-Border width: 1dp
-```
+### 10.1 Records (Memories) — opens first
 
-Use tonal separation instead of strong shadows.
+1. **One memory chosen for today**, with two or three to swipe between. A strip of the region's poster, a large photo with two smaller ones over its corner, a sentence and a line of detail.
+2. Three buttons with counts: photos, places, outings.
+3. Trips, as tall covers.
+4. Just added: the three newest species.
+5. One goal, with three species still missing.
+6. Outings close to home, as small covers.
 
----
+The rank emblem at the top right opens the profile. With a small collection, trips are replaced by the user's outings.
 
-## 8. Species Photography
+Every sentence is built from stored facts: dates, places, counts, first sightings. The app never invents a mood, the weather or an event.
 
-Photography should feel like a natural-history field guide rather than stock imagery.
+### 10.2 Sortida (Outing)
 
-Prefer:
+Large photo, name, dates, a sentence with the counts, the species that were new, a map when there were several places, then the photos day by day in rows of equal height. The names of everything seen follow each day, with new species in bold.
 
-- animal clearly visible
-- natural habitat
-- muted backgrounds
-- slightly warm / earthy grading
-- strong subject separation
-- no artificial studio backgrounds
+### 10.3 Trobada (Sighting)
 
-### Card treatment
+Always dark. The photo at full width, all its photos as dots, then the species name, day and time, the user's note, whether the community has confirmed it, a map, the place, the outing it belongs to, and the user's other sightings of that species.
 
-Images should generally fill the card.
+### 10.4 Espècie (Species)
 
-Apply a subtle dark scrim at the bottom so labels remain readable.
+- The region poster behind one large card.
+- **Found:** the user's photo. Tapping turns the card over to show first date, place, times seen, places and family. The turn takes 550ms. The same facts are also available without turning the card. Below: every sighting, the months it was seen, a map, facts, text about the species, and a button for the reference photo.
+- **Not found:** a dashed card with the silhouette, one sentence if the shape is approximate, how many were seen nearby this month, and a button that shows the reference photo.
+- Facts are a short list: Icon or Essential, its series and progress, and conservation status when it is Near Threatened or worse. A missing fact is left out.
 
-Do not place text inside opaque blocks over the image unless necessary for accessibility.
+### 10.5 Col·lecció (Collection)
 
-### Stock/reference photography boundary
+- One region at a time. Poster, region name, which opens the regions, and "48 species found of 800". The found number leads.
+- Animal groups, each with the count found. Then All, Found and To find. Both rows stay visible while scrolling.
+- Species in **series**, such as Waders or Marine mammals. Each series shows everything found, then only enough spaces to complete the row, and a "+23 to find" tile that opens the rest. This avoids a wall of blanks.
+- Series with something found come first.
+- **Tot el catàleg (The whole catalogue)** shows one small square per species, so all 800 fit on a few screens. Tapping a series jumps to it.
+- Order: by series, most recently found, seen most often, name. Columns: three by default, or two.
 
-Home's **Near me** carousel presents licensed provider/reference photography directly. It may use
-any supported reusable licence when the creator and licence are printed with the plate. Its order
-is the validated local catalogue photo, an eligible nearby-provider default, the user's regional
-observation photo, the validated catalogue silhouette, then the bundled group mark. An
-incompatible provider default is never used to fill a visual gap.
+### 10.6 Regions
 
-Explore's full Near me grid offers an explicit, session-only artwork choice: silhouettes by
-default, or licence-gated reference photos. The grid's reference-photo mode may use only a
-licence-compatible catalogue/provider image with its compact creator-and-licence credit;
-unavailable or ineligible images fall back to silhouettes. Collection, achievement grids and other
-compact catalogue surfaces remain
-personal-photo-or-silhouette views. Species Detail may still lead with its explicitly attributed
-reference hero because it is the source-bearing record for that image, not a stock-image grid
-treatment.
+A world map and one card per open region with its poster. Found regions are filled, open ones without sightings are dashed, and the rest are neutral. A region page shows its poster, the next layer, its Essentials and Icons as two pages of cards, the most advanced series and a map.
 
----
+### 10.7 Mapa and Lloc (Map and Place)
 
-## 9. Collection and Explore guide
+Flat land and sea with the user's photos on it, grouped with a count when they are close. A list of places follows, each with the months the user has been there. A place page adds the species seen there most and its outings.
 
-Collection is the user's personal record. Explore's Species guide is the regional
-Pokédex/checklist and inherits the established plate-grid visual identity.
+### 10.8 A prop (Nearby)
 
-### Structure
+Species seen nearby this month that the user does not have, with **real photos**, because the aim is to recognise the animal. Species that belong to the current goal come first. Those the user already has are listed after. The number is how often a species was reported, and the text never calls it rarity.
 
-```text
-Collection top bar
-Species | Observations | Map selector
-Personal species/observation summary
-Recorded-species grid, observation ledger or field atlas
-Bottom navigation
-```
+Each reference photo shows its author and licence with it. The prototype has a single line at the bottom of the page, which is not enough.
 
-```text
-Explore top bar + browsed-region selector
-Species guide | Near me selector
-Regional identity + completion header
-Taxonomic filter chips
-Observed-and-missing species grid
-Bottom navigation
-```
+### 10.9 Carnet (Profile)
 
-### Grid
+Large emblem, rank, XP and what is left to the next rank, then all the ranks, three figures, the goal, awards and where the XP comes from. Statistics has species found over time, a table of groups by month, and the species seen most.
 
-Use:
+### 10.10 Celebration
 
-```kotlin
-LazyVerticalGrid(
-    columns = GridCells.Fixed(3)
-)
-```
+See motion below. It says what happened in this order: the photo, the name, the XP and its reasons, and what changed in the collection.
 
-Three columns should be the default on normal phone widths.
+## 11. Motion
 
-Use two columns only when accessibility font scaling makes three columns impractical.
+Motion answers the user or marks a discovery. Nothing moves on its own and nothing loops.
 
-### Species card
+| Moment | Motion |
+|---|---|
+| Screen and state changes | 150–250ms fade |
+| Turning the species card | 550ms |
+| Celebration, 0.1s | The card settles from 24dp above with a slight scale, 500ms. It is straight, not tilted |
+| 0.95s | The photo fills the silhouette from the bottom up, 800ms |
+| 1.7s | Name and XP fade in, 400ms |
+| 2.3s | What changed in the collection, 400ms |
+| 2.7s | A new poster layer rises 30dp into place, 1s |
 
-Each card contains:
+A tap skips to the end of the celebration. With reduced motion everything appears at once and the card changes sides without turning.
 
-```text
-Image or silhouette
-State / encounter-rarity marker
-Optional regional standing glyph
-Common name
-Scientific name
-```
+Screenshot tests hang if any animation loops forever, so a component that animates takes its progress as a parameter.
 
-Keep cards compact.
+## 12. Words
 
-Recommended proportions:
+- Catalan first, then Spanish and English. All text is in string resources from the first screen, with plural forms.
+- Interface language and species names are separate. A species without a Catalan name shows its English name, then its scientific name. A missing name never blocks a Catalan interface.
+- Short, plain sentences that speak to the user. Nothing apologises and nothing exclaims.
+- Say what the user has before what is missing.
 
-```text
-width  ≈ 1
-height ≈ 1.25–1.4
-```
+| Idea | Catalan | English |
+|---|---|---|
+| Home | Records | Memories |
+| Collection | Col·lecció | Collection |
+| Nearby | A prop | Nearby |
+| Outing, sighting, species | Sortida, trobada, espècie | Outing, sighting, species |
+| Found, to find | Trobades, per trobar | Found, to find |
+| Essentials, Icons | Imprescindibles, icones | Essentials, Icons |
+| Awards | Distincions | Awards |
 
-Do not add buttons inside every card.
+## 13. What is never shown
 
-The whole card is the tap target.
+- **Encounter rarity**, until its data is reliable. No label, icon, colour, filter or order uses it.
+- A percentage of a catalogue. Use counts, series and poster layers.
+- "Similar silhouette" labels in the collection.
+- A fact, name, photo credit or achievement that is not in the data.
 
----
+Essential and Icon, conservation status, community confirmation and found or missing are four separate things. Never use one mark for two of them.
 
-## 10. Species States
+## 14. Accessibility
 
-### Observed
+- 48dp targets and labels on every navigation item.
+- Text grows with the system setting. Three columns become two at large sizes and one at very large sizes; the five-across pages become three. No sentence is cut off or has to be scrolled sideways.
+- Screen readers hear the name, "found" or "not found yet", and "Icon" when it applies. Poster, emblem and progress have a text equivalent.
+- Reduced motion is respected.
+- Check outdoor reading in light mode on a real phone. This has not been done yet.
 
-- user's own image when available
-- full-color card
-- normal species labels
-- subtle observed indicator
+## 15. Not drawn yet
 
-### Confirmed / Research Grade
+The prototype covers the main path. These need a design in this style before they are built:
 
-Use a small olive circular microscope indicator. The symbol communicates that
-the observation has reached research grade, rather than merely being selected
-or completed.
+| Missing | What must be kept |
+|---|---|
+| Search by name | It exists today and must not disappear. It belongs in Collection |
+| First launch and no linked account | The app is usable without an account |
+| Loading, empty, offline and error states | Stored content stays readable and errors say what to do |
+| Sync status and retry | Shown in one place, with stale data explained |
+| Choosing photos and handing them to iNaturalist | Behaviour in the PRD, section 4 |
+| "On its way" after sharing | Never claims that the sighting was submitted |
+| Several news items, community confirmation, summary of past sightings | The other forms of the celebration |
+| Species outside the catalogue (Extra discoveries) | No number; never counted in the catalogue total |
+| Sightings identified only to genus or higher, and captive animals | Shown with the reason they do not count |
+| Species from regions without a catalogue | They count in the user's history |
+| Sightings without a photo or without a place | Common in real accounts |
+| Hidden and approximate locations | Three separate states, in words |
+| Settings, account linking, data deletion | Standard Material forms with this theme |
+| Large text, landscape and small phones for each screen | See section 14 |
 
-This is a verification state, not a rarity marker.
+## 16. Checks before accepting a screen
 
-### Observed but unverified
-
-Use the normal image without the confirmed check.
-
-If clarification is needed, surface the verification label on the detail page rather than cluttering the grid.
-
-### Not observed
-
-- very dark card
-- silhouette centered in upper area
-- low-contrast species text
-- no fake image
-- encounter-rarity marker and regional standing may remain visible if known
-
-The missing state should feel mysterious, not disabled.
-
----
-
-## 11. Silhouettes
-
-Silhouettes are an important part of the collection identity.
-
-Use:
-
-```text
-Foreground   #343832
-Background   #0B0E0C
-```
-
-Characteristics:
-
-- recognizable profile
-- realistic proportions
-- no internal detail required
-- consistent visual weight across species
-- centered with generous breathing room
-
-Avoid generic Material animal icons as species silhouettes.
-
----
-
-## 12. Filter Chips
-
-Filters should resemble small field-guide index tabs.
-
-Unselected:
-
-```text
-dark surface
-thin outline
-parchment text
-```
-
-Selected:
-
-```text
-warm olive / brown-olive fill
-parchment text
-```
-
-Prefer horizontal scrolling over multi-line wrapping.
-
-Example:
-
-```text
-All | Mammals | Birds | Reptiles | Amphibians | …
-```
-
----
-
-## 13. Species Detail Screen
-
-### Structure
-
-```text
-Large hero wildlife image
-Navigation actions
-Common name
-Scientific name
-Observation state
-Compact scientific facts
-User observations
-About
-Additional scientific sections
-```
-
-The top portion should be image-led.
-
-### Hero image
-
-Approximate height:
-
-```text
-260–320dp
-```
-
-The image can bleed to the top edge.
-
-Use a soft dark fade/scrim only where needed for controls and title transition.
-
-### Species identity
-
-```text
-European robin
-Erithacus rubecula
-```
-
-Common name:
-- serif
-- prominent
-
-Scientific name:
-- sans-serif italic
-- muted
-
-### Facts panel
-
-Use one reusable compact grid.
-
-Example:
-
-```text
-Rarity        Seen by you       Season
-Common        12 times          Year-round
-
-Habitat       Activity          Family
-Forests       Day               Muscicapidae
-```
-
-Prefer this to separate cards for every statistic.
-
----
-
-## 14. Observation Strip
-
-User observations appear as compact photo tiles.
-
-Each tile should contain only:
-
-```text
-Photo
-Date
-Optional rarity / favorite marker
-```
-
-Use a horizontal `LazyRow`.
-
-Do not reproduce the full observation record here.
-
-A final `+N` tile can open all observations.
-
----
-
-## 15. Bottom Navigation
-
-Recommended destinations:
-
-```text
-Home
-Collection
-[Capture]
-Explore
-Profile
-```
-
-The center capture action is intentionally visually distinct.
-
-### Capture button
-
-- circular
-- olive
-- parchment camera icon
-- subtle outer ring
-- slightly raised relative to navigation bar
-
-Do not make it enormous.
-
-It should be prominent without becoming the visual identity of every screen.
-
-Implementation can remain a normal Compose button layered over the navigation bar; a custom-drawn navigation component is unnecessary.
-
----
-
-## 16. Icons
-
-Use Material Symbols / Material Icons wherever possible.
-
-Preferred style:
-
-- outlined
-- medium stroke
-- visually simple
-- warm cream tint
-
-Use custom icons only for:
-
-- rarity
-- badges
-- special collection states
-- wildlife silhouettes
-
-This keeps the design maintainable for a solo developer.
-
----
-
-## 17. Cards and Surfaces
-
-Prefer one reusable base card style:
-
-```text
-background: Surface
-border: Outline Subtle
-corner radius: 10–12dp
-elevation: minimal / none
-```
-
-Variants should be produced through parameters, not separate custom implementations.
-
-Example:
-
-```kotlin
-WildlifeCard(
-    selected = false,
-    observed = true,
-    rarity = Rarity.Rare
-)
-```
-
----
-
-## 18. Progress
-
-Progress indicators should be thin and understated.
-
-Examples:
-
-```text
-512 / 801 (64%)
-████████░░
-```
-
-Use olive for normal progression.
-
-Gold is reserved for exceptional progression and the Regional Icon standing.
-
-Avoid large circular progress widgets unless the percentage itself is the focus of the screen.
-
----
-
-## 19. Motion
-
-Motion should feel like discovery, not arcade feedback.
-
-Recommended:
-
-```text
-150–250ms fades
-small scale-in on unlock
-crossfade silhouette → photograph
-subtle card appearance
-progress value animation
-```
-
-For a newly confirmed species:
-
-1. silhouette fades
-2. photograph appears
-3. species name brightens
-4. small confirmation / XP feedback appears
-
-Keep the sequence under roughly 1 second.
-
-Prefer built-in Compose animation APIs:
-
-```kotlin
-AnimatedVisibility
-AnimatedContent
-animateFloatAsState
-animateColorAsState
-Crossfade
-```
-
-Avoid custom physics or complex particle systems unless the interaction proves important.
-
----
-
-## 20. Material 3 Usage
-
-Material 3 is the implementation foundation, not the visual identity.
-
-Use:
-
-- `Scaffold`
-- `NavigationBar`
-- `TopAppBar`
-- `LazyVerticalGrid`
-- `LazyRow`
-- `Card`
-- `FilterChip`
-- `IconButton`
-- `HorizontalDivider`
-
-Customize colors, shapes, typography and spacing through `MaterialTheme`.
-
-Avoid fighting Compose with heavily custom layouts where standard primitives produce the same result.
-
----
-
-## 21. Compose Theme Structure
-
-Recommended:
-
-```kotlin
-@Composable
-fun WildlifeTheme(
-    darkTheme: Boolean = true,
-    content: @Composable () -> Unit
-)
-```
-
-Keep the normal Material color scheme for standard controls and expose app-specific semantic colors separately.
-
-Example:
-
-```kotlin
-data class WildlifeColors(
-    val parchment: Color,
-    val olive: Color,
-    val gold: Color,
-    val silhouette: Color,
-    val confirmed: Color
-)
-```
-
-Do not scatter raw hex values throughout composables.
-
----
-
-## 22. Reusable Component Set
-
-Keep the custom design system deliberately small.
-
-Core components:
-
-```text
-WildlifeTopBar
-RegionSelector
-TaxonFilterRow
-SpeciesCard
-SpeciesGrid
-ObservationTile
-SpeciesFactsGrid
-CollectionProgress
-EncounterRarityIndicator
-RegionalStandingIndicator
-ObservationStateBadge
-CaptureButton
-WildlifeBottomBar
-SectionHeader
-```
-
-Most screens should be compositions of these elements.
-
-Avoid creating custom components for one-off visual differences.
-
----
-
-## 23. Solo Developer / AI Implementation Rules
-
-The visual design should remain ambitious where it matters and simple everywhere else.
-
-### Spend custom implementation effort on
-
-1. Species cards
-2. Silhouette / observed state transition
-3. Species detail hero
-4. Capture / reward moment
-5. Collection progress
-
-### Use standard components for
-
-- settings
-- dialogs
-- forms
-- dropdowns
-- permissions
-- confirmation screens
-- account management
-- simple lists
-
-### Prefer
-
-```text
-one component + parameters
-```
-
-over:
-
-```text
-multiple visually similar components
-```
-
-Do not introduce:
-
-- custom rendering engines
-- elaborate Canvas drawings
-- bespoke navigation systems
-- complex shader effects
-- screen-specific design systems
-
-unless there is a clear product benefit.
-
----
-
-## 24. Accessibility
-
-The field-guide aesthetic must not reduce usability.
-
-Requirements:
-
-- 48dp minimum interactive target
-- support Android font scaling
-- no state communicated by color alone
-- content descriptions for wildlife images where useful
-- sufficient contrast for scientific names
-- silhouettes require accessible species labels
-- rarity icons require text equivalents
-- navigation icons always include labels
-
-When font scaling is large, allow the collection grid to fall back from 3 columns to 2.
-
----
-
-## 25. What to Avoid
-
-Do **not** drift toward:
-
-### Generic Material app
-Bright primary color, white cards, oversized rounded rectangles.
-
-### Fantasy RPG
-Ornate badges, shields everywhere, glowing gold, decorative frames.
-
-### Scientific database
-Dense tables, cold blues, excessive metadata on the main collection screen.
-
-### Rustic scrapbook
-Handwriting fonts, fake tape, torn edges, or skeuomorphic notebook UI. (Restrained paper
-grain is permitted under §30; what is ruled out is the craft-scrapbook pastiche, not
-printed-paper character as such.)
-
-The intended midpoint is:
-
-> **A modern Android wildlife collection app that feels like carrying a beautiful old field guide.**
-
----
-
-## 26. Reference Screen Character
-
-> **Superseded by §30.** Explore's Species guide is the reference plate screen; see
-> "The regional guide is the reference screen" there. This section is kept for the reasoning behind it.
-
-### Collection
-
-**Feel:** dense, collectible, mysterious.
-
-The user should immediately see:
-
-- how much of the region they have collected
-- which species they know
-- which remain silhouettes
-- which discoveries are special
-
-### Species detail
-
-**Feel:** calm, authoritative, personal.
-
-The user should immediately see:
-
-- the animal
-- its identity
-- whether they have observed it
-- essential biological context
-- their own history with that species
-
----
-
-## 27. Final Design Test
-
-Before adding a new UI treatment, ask:
-
-1. Does this make the wildlife more important, or the interface more important?
-2. Would this plausibly belong in a modern field guide?
-3. Can it be implemented cleanly with standard Compose primitives?
-4. Can it become a reusable component?
-5. Does it still work without animation or decoration?
-
-If the answer to 3–5 is repeatedly no, simplify it.
-
----
-
-## 28. Adopted revision — a bolder game layer
-
-This revision deliberately pushes the collection experience further toward a *collectible
-game* feel than the original restrained baseline, while keeping the field-guide soul. It
-adjusts, but does not discard, §2.5 and §25.
-
-### Now embraced (previously understated)
-
-- **Eczar display type** for titles, species identity and collection/level headers.
-- **Encounter-rarity markers** on species cards, tier-coloured per §4, paired with an
-  accessible label. Rare and Very Rare may also tint the card border.
-- **Standing glyphs** on Regional Essentials and Icons. The visible label names the
-  standing, while screen-reader/detail copy also states the independent encounter rarity
-  (for example “Common encounter rarity; Regional Icon”).
-- **A collector header** on Collection: region selector, a completion meter, a collector
-  rank and an XP figure — the "HUD" the baseline avoided is now welcome, kept compact.
-- **Stronger image scrims and taller cards** (width ≈ 1, height ≈ 1.35) so photography and
-  labels both read boldly.
-- **Warmer, slightly brighter olive/gold accents** for the game moments.
-
-### Field marks
-
-The game layer uses a deliberately small, Wildlife-specific mark language instead of generic
-game icons:
-
-- **Encounter rarity:** owner-supplied Uncommon, Rare and Very Rare glyphs; Common intentionally
-  has no glyph. Every glyph is paired with a rarity label in TalkBack and on Species Detail.
-- **Regional Essential:** owner-supplied Essential artwork, tinted olive.
-- **Regional Icon:** owner-supplied artwork, tinted gold. This is the mark originally
-  supplied for the Legend tier; when that tier was removed the Icon standing took it over,
-  along with the gold, since the tier had only ever named the same five species.
-
-### Still prohibited
-
-Neon, fantasy frames, arcade fonts and hard skeuomorphism (fake tape, torn-off sticky
-notes, handwriting faces) remain out. The line is "a beautiful modern field guide with
-real game feel," not a mobile arcade game.
-
-**Superseded by §30.** Blanket bans on paper texture, glow and gradients no longer hold —
-see §30 for what is now permitted and the constraints on it.
-
-### Placeholder rarity and completion (v1)
-
-Regional cards read the frozen `encounterRarity` field and achievement membership, which
-are independent of each other. Unknown rarity stays unmarked and is labelled “under
-editorial review” on Species Detail; it must never be presented as Common. Icon standing
-remains visually prominent but is never encoded as
-biological rarity.
-
-## 29. Regional map and achievement character
-
-Regional progress uses a local world-map polygon layer:
-
-- neutral/dark fill: no progress;
-- restrained olive intensity: catalogue completion;
-- gold outline or compact `ESS.` stamp: Regional Essentials complete;
-- stronger gold `ICON` stamp/label: Regional Icons complete;
-- one-time discovery animation only; no continuous glow or pulsing map.
-
-Always provide a legend and textual status. Colour or visual effect alone never communicates
-completion. Observation cells remain a separate toggleable layer so personal history does
-not become confused with regional catalogue progress.
-
-
----
-
-## 30. Adopted revision — Ranger's Journal (2026)
-
-This revision replaces the visual language of §28 while keeping its *intent*: a real game
-layer over a field-guide soul. Where §28 pushed brightness and HUD density, this one
-pushes **place and craft**. The app should feel like a ranger's field pamphlet studied by
-lamplight, not a dark-mode utility.
-
-It supersedes the parts of §5, §26 and §28 it contradicts. Where this section and an
-earlier one disagree, this section wins.
-
-### The regional guide is the reference screen
-
-**Explore's Species guide is the canonical plate-grid implementation of this revision. When
-this document and that screen disagree, the screen wins — and the document is the thing to fix.**
-
-![Regional guide reference (historical filename)](reference/collection-reference.png)
-![Filter sheet](reference/collection-filter-sheet.png)
-
-It supersedes §26 as the reference screen. Those captures are produced by
-`CollectionScenarioScreenshotTest` and `FilterSheetScreenshotTest`; regenerate them with
-
-```bash
-./gradlew :app:testDebugUnitTest -Proborazzi.test.record=true
-```
-
-Every other screen should be brought to it rather than reinterpreting the rules from prose.
-What to take, in rough order of how much it matters:
-
-1. **The page** — `FieldGuidePage`, with the painted ground, grain and vignette.
-2. **The header** — `RangerHeader`: its own ground fading in from the top, closed by a
-   hairline, region emblem and rank badge flanking the name, one headline measure.
-3. **The controls** — a built `BasicTextField` search pill, `WildlifeDropdown` selectors
-   with per-axis accents, and a filter sheet for anything that will not fit inline.
-4. **The plates** — square `SpeciesCard` tiles, caption over the artwork, neutral ground,
-   marks large enough to be scanned rather than read.
-5. **The type and palette** — Eczar, Barlow and IBM Plex Mono, and the tokens in
-   `ui/theme/Color.kt`. Never a raw colour or `FontFamily` at a call site.
-
-Screens still to bring across fully: **Collection's Map section, SpeciesDetail**. They
-inherit the tokens, the card and the type already, but keep bespoke headers and furniture.
-
-Two things on this screen are deliberately not general rules:
-
-- **Filters are four axes** because a collection is browsed by narrowing. A screen with one
-  meaningful axis should use one selector, not a sheet.
-- **The Icon beacon** is specific to regional standing. It is not a pattern for drawing
-  attention to arbitrary items.
-
-### Three voices: the reference, the personal ledger and the dated entry
-
-Explore's Species guide is the guide's **reference section** — regional plates in a grid,
-browsed by narrowing. Collection is the **personal ledger** — recorded species, individual
-observations and the field atlas, with no missing-species silhouettes.
-Home is the **loose dated page** at the front, where a ranger records what happened today.
-Both sit on the same ground, palette and type; what differs is the furniture.
-
-### Destination chapters
-
-Collection's Species, Observations and Map views and Explore's Species guide and Near me
-view use one shared **numbered chapter rail**. It is page furniture, not a segmented control:
-
-- a quiet hairline starts the rail;
-- each chapter pairs a two-digit IBM Plex Mono number with a Barlow small-caps name;
-- fine vertical rules separate adjacent chapters;
-- the selected chapter gains a short physical marker, stronger label weight and brighter ink;
-- no chapter receives a filled card, rounded container, underline or animated cut-tab surface;
-- chapters span the full available width with space between natural-width targets, placing the first at the left content edge and the last at the right;
-- section changes happen by tapping a chapter; the rail does not own a swipe gesture;
-- every chapter remains a 48dp-high accessible tab target.
-
-The rail stays fixed in the same position when its destination changes section. The bottom
-index strip continues to show the owning destination—Collection or Explore—throughout.
-
-The reference voice is in `ui/components/FieldGuide.kt`: the ranger header, the record
-head, section rules, plate surfaces, field-mark pills. The dated-entry voice is in `ui/components/JournalEntry.kt`:
-
-- **`Masthead`** — Home's header. A compact identity line places the dateline on the left
-  and `WILDLIFE` followed by the installed app icon, cropped as a round journal seal, on
-  the right; it must not grow into a second title above the ranger identity. The masthead
-  carries the *ranger*, where `RangerHeader` carries the *region*. Lifetime XP and the rank
-  ladder live here and nowhere else, which is the exact
-  measure Explore's regional-guide header refuses. Home's current-region projection stays in
-  its own card below the masthead, so regional completion and lifetime progression never
-  share a header or progress system. Its Essential and Icon counts use their owner-supplied
-  standing marks as well as text.
-- **`SpecimenPlate`** — Home's latest record as a compact horizontal field note: a clean
-  square photograph with common name followed immediately by scientific name and known
-  region-scoped encounter rarity. The destination sits at the card's top-right; the plain
-  observation-region name sits directly above the date/count at the bottom. Unknown rarity
-  and unavailable region are omitted rather than presented as values. A plate is not
-  obscured by its own description, and an absent photo does not create a large empty hero.
-- **`SlipStack`** — outstanding paperwork as a pile of loose slips, depth saturating at
-  three. The quantity is felt before a number is read.
-- **`FieldStamp`**, **`RecordLine`**, **`JournalButton`** — struck stamps, ruled form lines
-  with dot leaders, and stamped-word actions in place of Material buttons.
-
-**Home is not a menu.** Every card it used to carry linked to a destination already one tap
-away in the index strip. A screen whose whole content is links to other tabs has no content.
-
-### The third face
-
-**IBM Plex Mono** is the *record* voice, added with Home and scoped narrowly: datelines,
-coordinates, tallies and stamps — text a ranger would have typed onto a form rather than
-written into a sentence. `FieldStampStyle` for labels, `FieldTallyStyle` for the numerals.
-
-It is never body copy and never a heading. Eczar numerals stay with **identity and
-achievement**; mono numerals are things **read off a record** — XP remaining, report counts,
-slip totals. A number's face says which kind it is before it is read.
-
-It is deliberately **not a handwriting face**. A script would read as scrapbook, which §25
-prohibits; a typewriter reads as record, which is the brief.
-
-### The ground
-
-A **painted moonlit canopy** (`R.drawable.field_guide_background`) sits behind every page,
-**fixed rather than scrolling**, so the app reads as a clearing you are standing in. Its
-dark, busy edges frame the content and its open, foggy centre is where content lives.
-
-Over it: a vertical scrim for legibility, faint **paper grain**, and a **vignette** so the
-light feels local rather than uniform.
-
-The painting replaced the generated topographic contours at page level — two depictions of
-terrain fought each other. **Contours remain** in one place only: unfilled species plates,
-where they signal "not yet found" rather than describing the page.
-
-### The header
-
-Screens that carry identity open with a **full-bleed header** that sits directly on the page
-painting — it draws no scene of its own, only a ground of its own. Home uses the installed
-app icon as its product mark; regional headers use the region name and emblem alongside the
-progression rank patch and progress measure.
-
-This costs roughly a third of a phone viewport, which is correct for Collection and wrong
-for busier screens — `RangerHeader` therefore has a **compact variant**. Use it anywhere
-identity is not the point of the screen.
-
-### The record head
-
-Collection does not use that header. It is the personal ledger, and a ledger has no
-denominator: it spans every region the user has ever recorded in, so there is nothing for a
-completion bar to complete. Its chapters open instead on a **record head** (`RecordHead`) —
-a form's summary box rather than a painted ground: an eyebrow, one display headline measure,
-a row of readouts and a stamped note, boxed in hairlines.
-
-- **The headline is the achievement**, so it takes the display serif: recorded species on
-  the Species chapter. The readouts under it annotate the same record.
-- **Readouts measure, they do not rank.** Observations, taxonomic-group breadth, Research
-  Grade confirmations and species awaiting an identification. Regional standing and encounter
-  rarity are absent because they need a selected region and belong to Explore; lifetime XP
-  and the rank ladder are absent because they belong to Home.
-- **A tally of nothing is stated, not announced** — a zero drops to the faint ink rather
-  than colouring the number.
-- **Warm accents are kept apart.** Brass and copper side by side in a row of readouts read
-  as one colour; separate them with a neutral or a green.
-- **Readouts wrap, never scroll or clip.** Four of them cannot share a phone line at large
-  type, and a count pushed off the edge is a count nobody reads.
-- **No percentage, ever**, until a curated denominator exists — and for the all-regions
-  personal projection, none can.
-
-### The credential page
-
-Profile is the fourth thing a field pamphlet carries: the **credential page** at the back,
-where the ranger's own standing is recorded rather than the wildlife's. It shares the
-record head and the section rules with Collection, and the stamps, buttons and form lines
-with Home; what it owns is the ladder.
-
-- **Home prints the next rung; Profile prints the whole ladder.** The masthead is a status
-  line — today's rank and the bar to the one after it. Profile prints every rank in the
-  scheme, which have been earned, which title is worn, and the rewards that paid for them.
-  This is the one place the §"The header" rule about lifetime XP is *extended* rather than
-  contradicted: the measure still belongs to the ranger, and Collection and Explore still
-  refuse it.
-- **Its header carries no progress bar.** A bar there would answer the ladder's question a
-  second time and leave two screens' headers reading as one duplicated component. It
-  carries the worn title, the handle, the immutable public user number and — as the only
-  state on it the ranger did not choose — a struck `LINKED` stamp.
-- **The ladder is the control.** An earned rung is where its title is chosen, marked with
-  the chapter rail's physical marker as well as brighter ink. A dialog was tried here and
-  rejected: it covered the very thing being chosen between. Locked rungs keep a silhouette
-  badge, the plates' "not yet found" language.
-- **A worn title is only stated where another could have been worn.** With one rank earned
-  the rung says `CURRENT RANK`, because calling it a title implies a choice not on offer.
-- **Diagnostics are paperwork, not settings.** They are ruled `RecordLine` form lines in a
-  `JournalSurface`, one measurement per line — three counts on one line wrap mid-value at
-  large type, and a leader pointing at a paragraph is no longer a form line.
-- **The destructive control is the one thing that leaves the olive family**, through
-  `JournalButton`'s `accent`, and it stays outlined: the page offers it, it does not
-  recommend it.
-
-### Drawn marks, not icon fonts
-
-Field-guide marks are **drawn as paths**, not taken from Material icons: a **rank patch per
-progression level** whose mark escalates across the ladder, stat glyphs (tick, sparkle,
-rosette), and the magnifier and clear cross that make up the search pill. Product identity
-is the installed app-icon artwork; do not maintain a second, UI-only app emblem.
-
-Owner-supplied field marks (rarity and regional standing) remain the mark language of §28
-and are unchanged in meaning. They now render by parsing the bundled SVG path rather than
-through an image loader, so they work offline and tint cleanly.
-
-**Every bundled mark goes through the path layer**, taxon silhouettes included. The last
-Coil holdout, `TaxonGroupGlyph`, is gone: an async image loader made the group marks render
-inconsistently between screenshot runs, and it put a load on the composition for artwork
-that ships in the APK. Use `TaxonSilhouette` (potrace origin) and `FieldMark` (Inkscape
-origin). Coil remains for species photography and the map, which are genuinely remote.
-
-**Region emblems** live in `assets/region_marks/<regionKey>.svg` and are tinted with the
-region accent from `regionVisual()`. `RegionMark` returns false when a region has no
-artwork, and `RegionEmblem` then falls back to the installed app icon — regions ship before
-their emblems do, and a missing file must never render an empty space.
-
-### Filters are axes, not one list
-
-Collection filters split into four independent axes — **Status**, **Standing**, **Rarity**
-and **Group** — each defaulting to "Any" and combining with AND. They were once a single
-nine-option exclusive enum, which made the screen's most useful questions unaskable:
-"which Essentials am I still missing?" and "which Icons do I not have yet?" each need two
-axes at once.
-
-Rules that follow from the split:
-
-- **Status is one axis, not two.** Confirmed and Awaiting ID are narrower cases of
-  Recorded, not peers of Missing. Splitting them out would offer selections that cannot
-  describe anything.
-- **Rarity offers every tier.** The header teaches four tallies, so the filter has to let
-  the user act on all four. (These tiers remain the §4 placeholder, so filtering to one
-  presents placeholder data as a definite claim — a known, deliberate exposure.)
-- **The matching logic is a pure function.** `CollectionFilters.matches` lives outside any
-  composable so combinations are tested directly rather than through the UI.
-- **Sort is not a filter** and stays inline; it never narrows the set, so hiding it behind
-  the same door as the filters would misrepresent it.
-- **Status and Standing are inline too**, being the pair the split exists to combine, with
-  Rarity and Group behind the sheet. When a selector's neutral option would read "Any
-  standing", the closed pill shows just the axis name via `WildlifeDropdown`'s `pillLabel`
-  — four full labels do not fit a phone row. The accessibility label keeps the full text.
-- **Marks in a menu are all one size.** Use the bare `FieldMark`, not a matted disc like
-  `EncounterTrace`, wherever options sit together: the disc is 30dp against an 18dp glyph
-  and makes one option look heavier than its peers.
-- **Hidden filters need a count.** The Filters pill carries a badge of the axes currently
-  narrowing the grid, or a dismissed sheet leaves invisible state behind.
-- **An empty result names the axes that caused it**, so the user knows which one to relax.
-- **Clearing is reachable without opening the sheet.** A clear button sits directly beside
-  the Filters button and appears only when something is active. When clearing lived only
-  inside the sheet, getting back to the full guide meant opening a sheet to press a button
-  and dismissing it again: three actions to undo one. It shares a row with Filters rather
-  than taking one of its own — a control that appears and disappears must not change the
-  height of what is above the grid, or setting a filter shunts the results down the page.
-- **"Any" options carry no mark.** An absence of constraint has no symbol to teach, and
-  giving it one implies it is a choice like the others.
-- **Each axis owns a hue**, in the row and in the sheet: Status moss, Standing brass,
-  Rarity verdigris, Group copper (`axisStatus` and friends). With every control on
-  `oliveStrong` the row could only be parsed by reading every label. Sort and the Filters
-  button are deliberately **achromatic** — that is what separates the controls that narrow
-  the grid from the controls that do not.
-- **The row does not scroll.** A control the user has to drag sideways to find is a control
-  most people never find. Everything fits a phone at default text size.
-- **Filters sits beside the search field**, not in the selector row. Typing a name and
-  setting an axis are the same intent — narrowing what you are looking at — and the pairing
-  leaves the selector row to carry only the axes it displays. It carries no label so the
-  search field keeps a usable width; its count badge, being the only trace of filters set
-  on a dismissed sheet, is the part that must never be dropped for space.
-
-### Infinite animations and the test clock
-
-Any infinite transition in the tree keeps the Compose test clock permanently busy, so
-`waitForIdle` never returns and every screenshot containing that component hangs. Effects
-that loop therefore take their phase as a parameter plus an `animated` flag, and screenshot
-hosts wrap content in `StillTheme`, which provides `LocalPlateEffectsAnimated = false`.
-Pinning the phase also makes captures deterministic, which a running animation would not
-be. **Screenshot hosts must use `StillTheme`, never `WildlifeTheme` directly.**
-
-### Selector motion
-
-`WildlifeDropdown` moves on the same terms as the search field (§19):
-
-- **Opening brightens the pill** — fill and border lift together and the leading mark takes
-  the same small spring as the search magnifier, so the control and the menu it owns read
-  as one object while the menu is up.
-- **The menu grows from the edge nearest the pill**, top-left when it hangs below and
-  bottom-left when it flips above. `AnchoredBelow` reports which way it went so the
-  transform origin can follow; a menu that always grew from its top looked like it was
-  arriving over the control rather than out of it.
-- **Exit is kept alive by a `MutableTransitionState`.** Tying the `Popup` to `expanded`
-  directly tears it down on dismissal and the exit transition never plays — the popup must
-  stay mounted while `currentState || targetState`.
-
-### Menus anchor to their control
-
-`WildlifeDropdown` wraps its pill and its `Popup` in one `Box` and supplies an
-`AnchoredBelow` position provider. Without the wrapper a `Popup` takes its position from
-whatever laid the selector out, so every menu in a filter row opened at that row's left
-edge rather than under the control that was tapped. The provider also clamps to the window
-and flips above the anchor when there is no room below, which is what lets a selector sit
-at the right edge of the screen at all.
-
-### Inputs are built, not themed
-
-`CollectionSearchBar` is a `BasicTextField` with its own decoration, not a themed
-`OutlinedTextField`. Material's field carries chrome that no colour override reaches — a
-notched label slot, a 56dp floor and fixed internal padding — which left it reading as
-stock Material next to hand-built controls. Reach for `BasicTextField` whenever a field
-has to sit in this family.
-
-Its motion follows §19 — 120–180ms, no bounce beyond a single spring on the magnifier:
-
-- **Focus** moves border colour, border width and glyph colour together, plus a small
-  scale on the magnifier. One coordinated change, so the pill resolves as one object.
-- **The placeholder fades and lifts** instead of blinking off on the first keystroke; at
-  typing speed the instant swap read as a glitch.
-- **The clear control grows in from the centre** and expands its width, so the text does
-  not appear to jump sideways as the control claims its space.
-
-Note that inside the field's `Row`, the RowScope overload of `AnimatedVisibility` wins
-resolution and cannot animate a child of the inner `Box` — the placeholder is its own
-composable for that reason, not by accident.
-
-The pill shares `CircleShape` and the olive border language with `WildlifeDropdown`, but
-sits **quieter at rest**: a placeholder is not a choice the user has made, so the search
-field should not look as committed as a filter that is actively set. Focus is what
-promotes it — border to `oliveStrong`, width to match the selectors, glyph from faint
-parchment to olive, all animated together so the pill resolves as one object.
-
-Affordances appear only when they apply: the clear cross is absent, not disabled, while
-the field is empty.
-
-### The grid is scanned, not read
-
-Phones show **three plates across**. A guide is browsed by sweeping the page, so seeing
-more of the region at once beats caption width — the marks do the identifying and the
-caption carries only the name. Large text scales drop a column rather than letting
-captions overrun their plates.
-
-**Cards are square** (`speciesCardAspectRatio`), because the **caption sits over the
-plate**, not under it. With no fixed block of text to make room for, the tile can be the
-artwork's own shape. One column is the exception — a full-width square would be an enormous
-tile — and stays a little taller than wide.
-
-This reverses the earlier decision to move captions below the plate. That decision was
-right for two wide columns and wrong for three narrow ones: a caption block that costs a
-fixed number of lines whatever the width squeezes a narrow plate to a letterboxed band, and
-any attempt to square the card made it worse.
-
-What this costs, and what pays for it:
-
-- **The marks grew.** Standing chips are 29dp with an 18dp mark; the rarity pill's mark is
-  15dp. At three columns these, not the words, are what a scan actually lands on.
-- **The taxon chip is gone.** The silhouette on the plate already says which group it is;
-  the chip repeated the same fact inside the same picture.
-- **"Not yet recorded" is gone.** An empty plate with a silhouette says it.
-- **The observation count is gone** from the card. It was the least load-bearing thing in
-  the caption and the first thing to drop once the caption had to share space with artwork.
-- **The caption is a gradient, not a band.** A hard edge across the tile would reintroduce
-  the two-part card the square shape exists to remove.
-- **Artwork is inset from the caption** (`CaptionInset`). A silhouette that fills the
-  square outright puts half of every bird behind its own name.
-- **Plates are near-neutral, not another green.** With a painted forest behind them and
-  green marks, borders and controls on top, olive cards left the whole screen reading as
-  one colour. `plate`/`plateHigh`/`plateContour` carry a touch of warmth so they do not go
-  cold slate, and the silhouette is neutral for the same reason — a green animal on a grey
-  plate reintroduces exactly the colour the plate exists to avoid. Green stays where it
-  means something: standing frames, marks and controls.
-- **Standing marks sit top-right, record status top-left.** Standing is the card's
-  headline — the frame colour and the gilding carry it too — so it takes the corner the eye
-  rests on when sweeping a row. Photo credit follows status to the left, since the right
-  column can stack both standing marks.
-
-### Rarity and standing say different things
-
-This is the rule that keeps a plate from repeating itself:
-
-- **Rarity** is carried by the **pill** under the plate — mark plus word, so the mark is
-  teachable. Common deliberately has no mark.
-- **Regional standing** is carried by the **card frame**: moss for Essential, **gold** for
-  Icon. A recorded Icon is both lit and gilded.
-
-  Icon is gold (`WildlifeIcon`, the same value as `WildlifeGold`). It was briefly a bone
-  tone, because a separate Legend tier held the gold and two standings could not share one
-  material. With that tier gone the gold returned to the top standing, where it belongs —
-  and it must stay distinct from parchment body text, which is what bone failed at.
-
-- **An Icon is lit and, once earned, gilded.** `IconHalo` puts a gold halo behind the
-  specimen and `EdgeLight` runs a bead of light around the frame; `Gilding` lays a warm
-  corner glow and gold motes over a plate you have actually recorded. These stack on one
-  standing rather than separating two: the difference they draw is between a target and a
-  specimen you hold, not between two ranks.
-- **The Icon effect moves.** A static halo is easy to miss among nine still plates; the
-  travelling bead is what makes the card catch the eye. `EdgeLight` takes its phase as a
-  parameter and an `animated` flag rather than owning an infinite transition outright —
-  see below.
-- **The bead runs inside the frame, not on it.** Drawn at the card's edge it lands in the
-  same band as the standing border, and a brass-framed plate hides it completely. It is
-  inset past the border and drawn in three passes — wide bloom, body, crisp core — because
-  a single stroke reads as a moving hairline rather than as light.
-- **Every card gets its own start and speed.** A grid of beads launched together pulses in
-  unison and reads as one machine rather than several specimens catching the light. The
-  offset and period are derived from the species key via `stableFraction`, never from a
-  fresh random: a random taken during composition jumps on recomposition and makes
-  screenshots differ between runs. The hash is avalanched first — collection keys are
-  near-sequential, and raw hashes of `taxon:1000` and `taxon:1001` differ only in their low
-  bits, which would leave a whole row nearly in step.
-- **Gilding is earned; the Icon beacon is not.** These are different claims. Gold motes on
-  a species you have never seen read as a trophy you own, so `Gilding` is gated on
-  `SpeciesCardModel.collected`. An Icon's standing says "this is one of the notable species
-  here", which is most useful *before* you find it, so the travelling light runs on every
-  Icon — quieter (62%) while it is still a target, so a beacon never outshines a plate that
-  has been earned. Recording one adds the halo, so a specimen you hold is **lit** rather
-  than merely **flagged**.
-
-Do not colour a card border by rarity. That was the old behaviour and it made standing and
-difficulty indistinguishable.
-
-### Separating the header from the page
-
-Both surfaces share one painted background, so the header has to earn its separation
-rather than inherit it. It does that with a ground of its own — transparent at the top so
-the moon and canopy stay open behind the region name, settling to near-solid by the time
-it reaches the quest badges — closed by a **plain 1dp hairline**.
-
-The separation is carried by the value step, not by the rule. A torn-paper edge was tried
-here and rejected: a decorative boundary makes the seam the most interesting thing on the
-screen, which is the opposite of what a boundary is for. `TornEdge` has been deleted from
-the art layer along with the generated `LandscapeScene` and `PineRidge` the painting
-superseded, and the five sky/ridge/moonlight tokens that existed only to colour them.
-
-### Now permitted, with constraints
-
-- **Glow** — only as atmosphere in the page painting (the moon) or as gilding on a
-  recorded Regional Icon. Never on ordinary controls, never as a focus or press state.
-- **Gradients** — for scrims, header grounds and progress fills. Not as surface
-  decoration.
-- **Paper grain** — see the ground, above.
-- **A shield rank patch** — one, in the header, tied to real progression. "Shields
-  everywhere" from §28 remains prohibited.
-
-The test for all four: *is this depicting the natural world or the earned state of the
-collection?* If it is decorating a control, remove it.
-
-### The navigation strip
-
-The bar is **the guide's index strip**, not a Material bottom bar wearing the palette.
-There is no raised centre button and no tinted-icon selection: that arrangement *is* the
-stock Android bar, and repainting it does not stop it reading as one. An earlier attempt
-restyled the Material shape — a folder tab, a hairline arcing over a ringed lens — and was
-rejected for exactly that. **Restyling a Material shape is not a redesign of it.**
-
-What carries the strip instead:
-
-- **A printed double rule** across the top — one firm line, one hairline. That rule is the
-  separation. The strip needs no elevation, no shadow and no border, the same way the
-  header earns its edge with a value step rather than an ornament.
-- **The page's own ground**, not fully opaque at the top, so the painting bleeds through
-  the first few pixels and the strip sits *on* the page.
-- **Selection is an inversion.** The current destination is a block of cream stock carrying
-  dark ink — the printed tab of a thumb-indexed guide. It is the only light thing on the
-  screen, so it needs no accent, underline or outline to be found.
-- **Capture is a larger olive camera directly on the strip**, with no filled green
-  block behind it. Its scale separates the action from the four destinations without adding
-  a competing surface. It carries no word; the word survives as its `contentDescription`.
-
-The nav inset is **absorbed into the bar's height**, not padded around it, so the printed
-ground reaches the screen edge instead of stopping above the gesture pill.
-
-**Press feedback takes the block's shape.** The cell owns the gesture — the whole 72dp cell,
-not the 56dp block, because shrinking a touch target to match artwork trades ergonomics for
-looks — but its indication is switched off and the ripple is drawn on the block, clipped to
-the block's shape and bounds. An unselected cell presses in the shape it is about to become.
-A ripple filling the cell as a hard rectangle is not the shape of the thing being pressed,
-and is not a shape that appears anywhere else in the design.
-
-### Navigation marks
-
-The five marks are owner artwork in `assets/nav_marks/<route>.svg`, loaded by the same
-single-path loader as the field marks and rank badges, with hand-drawn fallbacks in
-`ui/art/NavMarks.kt` so a missing file never renders blank.
-
-Supplied artwork has whatever proportions it has — the camera is 2.18:1, the ranger 0.76:1
-— and fitting each into the same square box makes them cover very different amounts of it
-and read at different weights. `NavMark` scales each by the square root of its aspect
-deviation, holding the covered *area* roughly constant. **Do not fix this by baking padding
-into the artwork or by sizing each mark at its call site**: padding shrinks the mark, and
-per-call sizing breaks the drop-in contract that lets new art arrive without code.
-
-### Grid geometry
-
-Superseded by §30: cards are square tiles with the caption laid over the plate, phones show
-**three columns**, and wider layouts go to four.
+1. Does the user's own photo or the animal lead?
+2. Is everything dashed really still to come, and everything on a card really theirs?
+3. Is it recognisably Àlbum in light **and** dark, without looking like a children's game?
+4. Does it work with 24 species and with 900 sightings?
+5. Does it work with ordinary phone photos: far away, dark, vertical?
+6. Is every sentence true for this user's data?

@@ -16,12 +16,12 @@ Before planning or implementing UI, read completely:
 2. `docs/ui_architecture.md` — implementation and migration authority.
 3. The relevant product behavior in `docs/Wildlife_prd.md`.
 
-If a concept screenshot conflicts with these documents, the documents win. The screenshots in `docs/assets/` communicate mood, density and visual character only; they are not layout, content or data specifications.
+If the prototype in `docs/design-exploration/` conflicts with these documents, the documents win. Its photos, sightings and numbers are samples, never app content. The images in `docs/assets/` and `docs/reference/` show the previous look.
 
 ## UI implementation rules
 
 - Use Jetpack Compose and Material 3 for new product-facing screens.
-- Apply the final **Field Guide Classic** style whenever a product screen is newly built or materially changed. Do not add more temporary programmatic-View UI to product screens.
+- Apply the **Àlbum** style whenever a product screen is newly built or materially changed. Do not build anything new in the previous look (Ranger's Journal) and do not mix the two on one screen.
 - Existing validation and account-management screens may remain utilitarian until touched. When touched, use standard themed Material components rather than one-off decoration.
 - Reuse theme tokens and shared components. Do not scatter raw colors, typography, corner radii or spacing values through feature composables.
 - Before introducing any visual value, inspect `ui/theme/Color.kt`, `Type.kt`, `Shape.kt`, `Spacing.kt` and `WildlifeTheme.kt` for an existing semantic token. Use the existing token whenever its meaning fits; do not create a near-duplicate for a single screen.
@@ -35,7 +35,7 @@ If a concept screenshot conflicts with these documents, the documents win. The s
 - Shared components own presentation and accessibility contracts; screen state/projections own product data and decisions. Do not put repository access, taxonomy rules, rarity calculation or navigation policy inside reusable visual components.
 - Wildlife photography is the main visual content. Never ship AI reference imagery or an unlicensed remote image. Preserve source, author, licence code and attribution for every reusable photo.
 - Common names lead; scientific names are italic and secondary. Never invent biological facts, rarity, range or conservation data to satisfy a design.
-- Encounter rarity, regional standing (Essential / Icon), conservation, verification and observed state are separate concepts and must use separate semantic indicators.
+- Regional standing (Essential / Icon), conservation, verification and observed state are separate concepts and must use separate semantic indicators. Encounter rarity is not shown anywhere until its data is reliable.
 - Support system-bar insets, 48dp tap targets, font scaling, screen readers and non-colour state labels from the first implementation.
 - New product UI must include Compose previews for reusable visual components and state variants when practical.
 

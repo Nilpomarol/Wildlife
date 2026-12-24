@@ -1,5 +1,7 @@
 # Wildlife — UI Redesign Handoff
 
+> **Superseded on 24 December 2026.** This describes the previous look and is kept as history. The current handoff is [`design-exploration/HANDOFF.md`](design-exploration/HANDOFF.md).
+
 **Date:** 13 August 2026; pipeline pause reopened after the 24 August 2026 post-cutover audit
 **Scope:** Product-facing UI lift toward a bolder, gamified *Field Guide Classic*.
 **Status:** **READY TO RESUME.** The post-cutover remediation gate in `species_content_pipeline_plan.md` closed on 24 August 2026.
