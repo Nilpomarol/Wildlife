@@ -36,8 +36,8 @@ pilot curation and representative-device release checks continue independently.
 - On-device observation sync, SQLite caches and idempotent XP ledger.
 - Field Guide Classic Compose shell: Home, Collection, Capture, Explore and Profile.
 - Compose Collection, Explore/Near Me, Species Detail, Capture/reward and account flow.
-- One observation draft can contain multiple same-sighting photos.
-- EXIF inspection/repair, candidate matching, explicit confirmation and delayed retry.
+- Sharing gallery photos of one sighting with iNaturalist, keeping their date and location.
+- Celebration of observations that become public or reach Research Grade.
 - Immutable schema-v3 regional content generation with global taxon/media deduplication and monotonic sequence-based publication.
 - Validated direct thumbnail/detail URLs, a bounded 192 MiB media cache with transactional SQLite metadata, and due-time-driven persistent current-region prefetch.
 - Foreground observation lifecycle sync including Research Grade transition rewards.
@@ -47,7 +47,7 @@ pilot curation and representative-device release checks continue independently.
 - Generated and bundled pilot catalogues for Mediterranean Europe, East Africa and the Caribbean, each with 10 Essentials and 5 Icons.
 - Local regional boundary assignment, location-derived current-region progress and independent Explore browsing.
 - Regional Home progress, Explore guide/Near Me filtering and Species Detail context.
-- Focused Observations route with grouped multi-photo handoffs, candidate review, retry and iNaturalist recovery guidance.
+- Focused Observations route with sync retry and links to iNaturalist.
 
 ### Implemented but provisional
 

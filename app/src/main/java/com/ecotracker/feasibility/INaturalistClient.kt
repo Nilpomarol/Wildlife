@@ -2,9 +2,6 @@ package com.wildlife.feasibility
 
 import org.json.JSONObject
 import java.net.URL
-import java.text.SimpleDateFormat
-import java.util.Locale
-import java.util.TimeZone
 
 class INaturalistClient(
     private val http: ReadOnlyHttpClient = ReadOnlyHttpClient(),
@@ -20,18 +17,6 @@ class INaturalistClient(
             ?: error("No exact iNaturalist username match was found.")
     }
 
-    fun recentObservations(userId: Long, earliestCaptureMs: Long): List<ObservationCandidate> {
-        val formatter = SimpleDateFormat("yyyy-MM-dd", Locale.US).apply {
-            timeZone = TimeZone.getTimeZone("UTC")
-        }
-        val startDate = formatter.format(earliestCaptureMs - 24L * 60L * 60L * 1_000L)
-        val endpoint = URL(
-            "https://api.inaturalist.org/v1/observations" +
-                "?user_id=$userId&d1=$startDate&order_by=created_at&order=desc&per_page=200",
-        )
-        return parse(getJson(endpoint))
-    }
-
     fun publicObservations(
         userId: Long,
         idAbove: Long? = null,
@@ -43,25 +28,6 @@ class INaturalistClient(
                 "?user_id=$userId&order_by=id&order=asc&per_page=$perPage$cursor",
         )
         return parsePublicObservationPage(getJson(endpoint))
-    }
-
-    fun syncedObservations(userId: Long): List<SyncedObservation> {
-        val observations = mutableListOf<SyncedObservation>()
-        var cursor: Long? = null
-        do {
-            val cursorQuery = cursor?.let { "&id_above=$it" }.orEmpty()
-            val root = getJson(
-                URL(
-                    "https://api.inaturalist.org/v1/observations" +
-                        "?user_id=$userId&order_by=id&order=asc&per_page=200$cursorQuery",
-                ),
-            )
-            val page = parseSyncedObservations(root)
-            observations += page
-            val next = page.maxOfOrNull(SyncedObservation::id)
-            cursor = next?.takeIf { page.size == 200 && it != cursor }
-        } while (cursor != null)
-        return observations
     }
 
     fun nearbySpecies(
@@ -250,60 +216,6 @@ class INaturalistClient(
         return PublicObservationPage(root.optInt("total_results", observations.size), observations)
     }
 
-    internal fun parseSyncedObservations(root: JSONObject): List<SyncedObservation> {
-        val results = root.optJSONArray("results") ?: return emptyList()
-        return buildList {
-            for (index in 0 until results.length()) {
-                val raw = results.optJSONObject(index) ?: continue
-                val id = raw.optLong("id", -1L)
-                val uuid = raw.optString("uuid")
-                val observedAt = parseTimestamp(
-                    raw.optString("time_observed_at").ifBlank { raw.optString("observed_on") },
-                ) ?: continue
-                if (id <= 0 || uuid.isBlank()) continue
-                val taxon = raw.optJSONObject("taxon")
-                val taxonId = taxon?.optLong("id", -1L)?.takeIf { it > 0 }
-                val rank = taxon?.optString("rank")?.takeIf(String::isNotBlank)
-                val rankLevel = taxon?.optDouble("rank_level", Double.NaN)
-                    ?.takeUnless(Double::isNaN)
-                val infraspecies = rank in setOf("subspecies", "variety", "form") ||
-                    (rankLevel != null && rankLevel < 10.0)
-                val collectionTaxonId = if (infraspecies) {
-                    taxon?.optLong("parent_id", -1L)?.takeIf { it > 0 } ?: taxonId
-                } else {
-                    taxonId
-                }
-                val coordinates = raw.optJSONObject("geojson")?.optJSONArray("coordinates")
-                val photos = raw.optJSONArray("photos")
-                val photoUrl = photos?.optJSONObject(0)?.optString("url")
-                    ?.takeIf(String::isNotBlank)?.replace("square", "medium")
-                add(
-                    SyncedObservation(
-                        id = id,
-                        uuid = uuid,
-                        taxonId = taxonId,
-                        taxonRank = rank,
-                        collectionTaxonId = collectionTaxonId,
-                        collectionTaxonRank = if (infraspecies) "species" else rank,
-                        label = raw.optString("species_guess").takeIf(String::isNotBlank)
-                            ?: taxon?.optString("preferred_common_name")?.takeIf(String::isNotBlank)
-                            ?: taxon?.optString("name")?.takeIf(String::isNotBlank)
-                            ?: "Unidentified",
-                        observedAtMs = observedAt,
-                        latitude = coordinates?.optDouble(1)?.takeUnless(Double::isNaN),
-                        longitude = coordinates?.optDouble(0)?.takeUnless(Double::isNaN),
-                        obscured = raw.optBoolean("obscured") ||
-                            raw.optString("geoprivacy") == "obscured",
-                        createdAtMs = parseTimestamp(raw.optString("created_at")),
-                        qualityGrade = raw.optString("quality_grade").ifBlank { "unknown" },
-                        photoUrl = photoUrl,
-                        confirmed = false,
-                    ),
-                )
-            }
-        }
-    }
-
     internal fun parseExactUser(root: JSONObject, username: String): INaturalistUser? {
         val results = root.optJSONArray("results") ?: return null
         val users = buildList {
@@ -322,44 +234,6 @@ class INaturalistClient(
 
     internal fun getJson(endpoint: URL): JSONObject {
         return http.getJson(endpoint, REQUEST_POLICY)
-    }
-
-    internal fun parse(root: JSONObject): List<ObservationCandidate> {
-        val results = root.optJSONArray("results") ?: return emptyList()
-        return buildList {
-            for (index in 0 until results.length()) {
-                val observation = results.optJSONObject(index) ?: continue
-                val uuid = observation.optString("uuid").takeIf(String::isNotBlank) ?: continue
-                val observedAt = parseTimestamp(observation.optString("time_observed_at")) ?: continue
-                val createdAt = parseTimestamp(observation.optString("created_at"))
-                val coordinates = observation.optJSONObject("geojson")
-                    ?.optJSONArray("coordinates")
-                add(
-                    ObservationCandidate(
-                        uuid = uuid,
-                        observedAtMs = observedAt,
-                        latitude = coordinates?.optDouble(1)?.takeUnless(Double::isNaN),
-                        longitude = coordinates?.optDouble(0)?.takeUnless(Double::isNaN),
-                        obscured = observation.optBoolean("obscured") ||
-                            observation.optString("geoprivacy") == "obscured",
-                        createdAtMs = createdAt,
-                    ),
-                )
-            }
-        }
-    }
-
-    private fun parseTimestamp(raw: String): Long? {
-        if (raw.isBlank()) return null
-        val formats = listOf(
-            "yyyy-MM-dd'T'HH:mm:ssXXX",
-            "yyyy-MM-dd'T'HH:mm:ss.SSSXXX",
-        )
-        return formats.firstNotNullOfOrNull { pattern ->
-            runCatching { SimpleDateFormat(pattern, Locale.US).parse(raw)?.time }.getOrNull()
-        } ?: runCatching {
-            SimpleDateFormat("yyyy-MM-dd", Locale.US).parse(raw)?.time
-        }.getOrNull()
     }
 
     private fun url(endpoint: String, parameters: Map<String, String>): URL {

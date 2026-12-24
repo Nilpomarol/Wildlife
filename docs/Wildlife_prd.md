@@ -16,7 +16,7 @@
 | Decision | Choice |
 |---|---|
 | API access | **Unauthenticated read only.** OAuth is not part of the product plan |
-| Capture | **Handoff only** — photo taken in Wildlife, submitted through the official iNaturalist app |
+| Capture | **Handoff only** — photo taken with the phone's own camera, chosen in Wildlife, submitted through the official iNaturalist app |
 | Account linking | **Username + bio-code verification.** No password, no OAuth |
 | Geographic scope | 24 owner-defined world regions with staged catalogue rollout; architecture must support later additions/splits |
 | Initial catalogue rollout | Three contrasting pilot regions, beginning with Mediterranean Europe as the migration path from Catalonia |
@@ -68,47 +68,39 @@ This is required before any XP is awarded, because leaderboards without identity
 
 ---
 
-## 4. Capture — handoff
+## 4. Capture — sharing a sighting
 
-Wildlife still owns the moment of capture; it just does not own the submission.
+Wildlife does not take, keep or upload photos. It connects the phone's gallery to iNaturalist, and celebrates the result.
 
 **Flow:**
-1. Create exactly **one Wildlife observation draft** and attach one or more photos from the same sighting.
-2. Store the original observed time and coordinates in Wildlife independently of iNaturalist, and preserve them in EXIF where possible. Imported photos use their original EXIF; missing values require user confirmation and are never replaced by the current upload time/location.
-3. Android share intent to the official app:
-```kotlin
-Intent(Intent.ACTION_SEND).apply {
-    type = "image/*"
-    putExtra(Intent.EXTRA_STREAM, photoUri)
-    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    setPackage("org.inaturalist.android")
-}
-```
-4. iNaturalist opens one new-observation form with the selected photo(s). The user gets **iNaturalist's AI suggestion**, which Wildlife cannot offer directly.
-5. On return, Wildlife asks whether the user submitted it. "No" returns it to draft; "Yes" changes `handed_off` to `pending_public_confirmation`.
-6. Wildlife retries the public API with backoff, fetching only observations owned by the linked immutable iNaturalist user ID. It compares original observed time/location and requires the candidate to have been created after the handoff.
-7. Ambiguous matches require user confirmation. Only a confirmed public observation updates the collection or awards XP.
+1. The user photographs with the phone's own camera, then taps the camera mark in Wildlife and chooses photos of one sighting. The system file picker is used because Android's newer photo picker removes the location from photos.
+2. Wildlife shows whether each photo carries a date and a location, and says so when both or either must be added in iNaturalist. It never invents or repairs them.
+3. The original files go to the official iNaturalist app (`org.inaturalist.android`, or iNaturalist Next) through Android's share intent, with temporary read permission. iNaturalist reads the date and location itself and gives **its AI suggestion**, which Wildlife cannot offer.
+4. When the user returns, Wildlife checks for the new public observation, then every 20 seconds for up to 10 minutes while the app is open. Home explains what is being waited for and offers to reopen iNaturalist.
+5. The observation counts and is celebrated once it is public. Nothing has to be confirmed or matched in Wildlife.
 
-**Fallbacks:** check `packageManager` for the app; if absent, offer the web new-observation page or a Play Store link.
+**Celebrations:**
+- Two moments: *your observation is now public* and *the community confirmed it* (Research Grade).
+- They apply to every new public observation, however it was created.
+- What was observed before linking is one summary, never a series of celebrations.
+- News found by a background sync waits until the app is next opened. Several pieces of news share one dialog.
+
+**Fallbacks:** without the iNaturalist app, offer the Play Store or the website, where photos must be chosen again.
 
 **Constraints to design around:**
-- There is no documented observation-creation deep-link contract or returned observation ID. Preserve EXIF date/location where possible, but do not depend on undocumented intent extras.
-- Use a `content://` URI from `FileProvider` or `MediaStore`, temporary read permission, `ActivityNotFoundException` handling and Android package-visibility declarations where required.
-- The user leaves the app. Accept this and make the return worthwhile: on next open, show the new sighting animating into the collection with its XP. The reward lives in Wildlife even though the work happened elsewhere.
-- One handoff always represents one observation. Multiple selected images are allowed only for the same sighting; photos far apart in time or location are rejected and must become separate drafts.
+- iNaturalist returns no result, so Wildlife cannot know whether the form was submitted and never claims that it was.
+- Wildlife cannot make iNaturalist upload in the background.
+- One handoff represents one sighting. Photos of different sightings are for the user to separate.
 
 **What this version gains:** iNaturalist's computer vision identification, which is unavailable to third parties through the API. The v2 in-app path had no AI at all. This is a genuine product improvement, not only a compliance workaround.
 
 ### 4.1 Observation management
 
-Capture creates exactly one new observation draft and does not act as the long-term observation-management destination.
+Capture only shares photos. The **Observations** screen lists the user's public observations.
 
-- One draft is presented as one container with a horizontal photo strip and an explicit “1 observation · N photos” label.
-- Drafts, submitted/pending handoffs, ambiguous candidates, synced observations and lifecycle status live in a focused **Observations** screen.
-- Home exposes recent/pending observations and a “See all” route. Species Detail opens the same screen filtered to that taxon.
-- The Observations screen may retry Wildlife sync, confirm a candidate, hide/restore an observation on Wildlife's map, delete Wildlife-owned local state and open the official public record.
+- Home exposes recent observations and a “See all” route. Species Detail opens the same screen filtered to that taxon.
+- The Observations screen may retry Wildlife sync and open the official public record.
 - It never edits or deletes an iNaturalist observation.
-- Wildlife cannot force the official app to upload in the background. If a submitted handoff is still unavailable publicly, Wildlife explains that the user may need to reopen iNaturalist and provides an explicit action to do so.
 
 ---
 
@@ -126,7 +118,7 @@ GET public identification activity, only if the validated API contract supports 
 |---|---|
 | App opened | Immediate sync for the linked user |
 | Background (future WorkManager slice) | Refresh only observations whose individual check time is due, for recently active users |
-| Returning from handoff | Sync attempt after a short delay, then retry |
+| Returning from sharing photos | Immediate sync, then every 20 seconds for up to 10 minutes while the app is open |
 
 **Incremental cursor.** Sync a fixed update-time window, paginate it idempotently, retain an overlap window for concurrent edits and advance the watermark only after every page succeeds. Observation ID is a pagination key, not the update watermark.
 
@@ -304,7 +296,7 @@ Resolve required iNaturalist place IDs during catalogue authoring and store them
 |---|---|---|
 | **Handoff friction kills the core loop** | **Critical** | The main risk of this version. Keep each handoff to one observation, make the return to Wildlife rewarding and measure completion in beta |
 | Public API limits or policy changes | High | Pace requests per device, cache catalogue/taxon data for long periods, avoid background polling until measured, and keep the adapter replaceable |
-| Handoff cannot be matched confidently | Critical | Validation spike, candidate ranking, manual confirmation and no false completion claims |
+| Photos were shared but no observation appears | Medium | Home explains what is awaited and links to iNaturalist; Wildlife never claims a submission |
 | Username claiming / leaderboard gaming | Medium | Bio-code verification, mandatory before XP |
 | Community backlash over gamification | Medium | Quality-weighted XP; collaborator rewards |
 | Identification drift confusing users | Medium | Never subtract XP; frame as information |
@@ -335,7 +327,7 @@ Resolve required iNaturalist place IDs during catalogue authoring and store them
 
 The product and data model must not depend on future OAuth approval. Wildlife will not create, edit or delete iNaturalist observations, access private coordinates, consume authenticated deletion feeds or create iNaturalist projects.
 
-If handoff matching remains unreliable after single-observation handoff and manual confirmation, reposition Wildlife as a discovery and collection companion. Do not create an unofficial write path or weaken privacy controls to preserve the capture claim.
+If sharing through iNaturalist proves too cumbersome, reposition Wildlife as a discovery and collection companion. Do not create an unofficial write path or weaken privacy controls to preserve the capture claim.
 
 ---
 

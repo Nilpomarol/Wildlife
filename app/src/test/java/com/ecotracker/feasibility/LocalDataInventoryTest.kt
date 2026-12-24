@@ -12,7 +12,6 @@ class LocalDataInventoryTest {
             cachedObservations = 17,
             hiddenMapObservations = 2,
             catalogueSpecies = 580,
-            pendingHandoffs = 1,
             privateCaptureFiles = 3,
             privateCaptureBytes = 2_048,
         ).privacySafeTestReport(observationSyncErrorPresent = true)

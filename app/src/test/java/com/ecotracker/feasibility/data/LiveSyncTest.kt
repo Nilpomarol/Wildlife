@@ -3,6 +3,7 @@ package com.wildlife.feasibility.data
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.wildlife.feasibility.game.Celebration
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
@@ -45,6 +46,10 @@ class LiveSyncTest {
                 progress.regions.joinToString { "${it.guide.regionKey}=${it.found.size}" },
         )
 
+        val history = repository.celebration.first() as Celebration.History
+        assertEquals(downloaded.size, history.observationCount)
+        repository.celebrationSeen(history)
+
         assertEquals(SyncResult(0, 0), timed("nothing new") { repository.sync() })
 
         // Pretend the newest was never downloaded, one is outdated, and an extra one was deleted.
@@ -54,7 +59,12 @@ class LiveSyncTest {
         database.dao().deleteObservations(listOf(newest.id))
         database.dao().saveObservations(listOf(stale.copy(qualityGrade = "outdated"), deleted))
 
-        assertEquals(SyncResult(added = 1, removed = 1), timed("one new, one deleted") { repository.sync() })
+        val repaired = timed("one new, one outdated, one deleted") { repository.sync() }
+        val confirmed = if (stale.qualityGrade == "research") 1 else 0
+        assertEquals(SyncResult(added = 1, removed = 1, confirmed), repaired)
+        val news = repository.celebration.first() as Celebration.Sightings
+        assertEquals(listOf(newest.id), news.sightings.filter { it.isNew }.map { it.observation.id })
+        assertEquals(1 + confirmed, news.sightings.size)
         assertEquals(downloaded.toSet(), repository.observations.first().toSet())
         database.close()
     }

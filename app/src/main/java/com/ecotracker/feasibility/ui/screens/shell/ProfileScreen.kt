@@ -272,10 +272,6 @@ private fun DiagnosticsAndDataCard(
             }
             DiagnosticRow("Cached observations", data.cachedObservations.toString())
             DiagnosticRow("Catalogue species", data.catalogueSpecies.toString())
-            DiagnosticRow(
-                "Capture workflow",
-                "${data.draftCaptures} draft · ${data.pendingHandoffs} pending · ${data.readyToReview} ready",
-            )
             DiagnosticRow("Hidden from My map", data.hiddenMapObservations.toString())
             DiagnosticRow(
                 "Private capture files",
@@ -392,14 +388,6 @@ private fun ObservationSyncCard(
                         strokeWidth = 2.dp,
                     )
                 }
-            }
-
-            if (state.pendingMatchesReady > 0) {
-                Text(
-                    text = "${state.pendingMatchesReady} pending handoff ready to review in Observations",
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.secondary,
-                )
             }
 
             if (state.recentQualityTransitions.isNotEmpty()) {
@@ -582,8 +570,8 @@ private fun RewardRow(event: XpEventRecord) {
 private fun rewardLabel(event: XpEventRecord): String = when (event.type) {
     XpEventType.CONFIRMED_OBSERVATION -> event.label
         ?.takeIf(String::isNotBlank)
-        ?.let { "Observation confirmed · $it" }
-        ?: "Observation confirmed"
+        ?.let { "Observation · $it" }
+        ?: "Observation"
     XpEventType.FIRST_SPECIES -> event.label
         ?.takeIf(String::isNotBlank)
         ?.let { "First species · $it" }
@@ -647,7 +635,6 @@ private fun ProfileProgressionPreview() {
                 progression = ProgressionProjection.project(510, events),
                 lastObservationSyncAtMs = 1_723_000_000_000,
                 observationDataStale = false,
-                pendingMatchesReady = 1,
                 recentQualityTransitions = listOf(
                     ObservationQualityTransition(
                         observationUuid = "robin",

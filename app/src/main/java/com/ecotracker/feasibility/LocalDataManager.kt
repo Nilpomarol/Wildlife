@@ -3,8 +3,10 @@ package com.wildlife.feasibility
 import android.content.Context
 import android.os.Build
 import androidx.core.content.pm.PackageInfoCompat
+import com.wildlife.feasibility.data.WildlifeRepository
 import java.io.File
 import java.time.Instant
+import kotlinx.coroutines.runBlocking
 
 data class LocalDataInventory(
     val appVersionName: String = "unknown",
@@ -14,9 +16,6 @@ data class LocalDataInventory(
     val cachedObservations: Int = 0,
     val hiddenMapObservations: Int = 0,
     val catalogueSpecies: Int = 0,
-    val draftCaptures: Int = 0,
-    val pendingHandoffs: Int = 0,
-    val readyToReview: Int = 0,
     val privateCaptureFiles: Int = 0,
     val privateCaptureBytes: Long = 0,
     val referenceMediaFiles: Int = 0,
@@ -43,9 +42,6 @@ data class LocalDataInventory(
         appendLine("Cached observations: $cachedObservations")
         appendLine("Map-hidden observations: $hiddenMapObservations")
         appendLine("Catalogue species: $catalogueSpecies")
-        appendLine("Draft captures: $draftCaptures")
-        appendLine("Pending handoffs: $pendingHandoffs")
-        appendLine("Ready to review: $readyToReview")
         appendLine("Private capture files: $privateCaptureFiles (${formatBytes(privateCaptureBytes)})")
         appendLine("Reference media files: $referenceMediaFiles (${formatBytes(referenceMediaBytes)} of ${formatBytes(referenceMediaCapacityBytes)}; $referenceMediaPinnedFiles pinned)")
         appendLine("Media prefetch: $mediaPrefetchQueued queued, $mediaPrefetchRunning active, $mediaPrefetchCompleted complete, $mediaPrefetchFailed failed")
@@ -61,26 +57,10 @@ data class LocalDataInventory(
 class LocalDataManager(context: Context) {
     private val appContext = context.applicationContext
 
-    /** Derived locally when a beta report is requested; it is never uploaded or retained as telemetry. */
-    fun betaMetrics(): BetaMetrics {
-        val account = AccountStore(appContext).verified()
-        val candidates = account?.let { linked ->
-            ObservationStore(appContext).use { store -> store.candidates(linked.userId) }
-        }.orEmpty()
-        return BetaMetricsProjection.project(MarkerStore(appContext).load(), candidates)
-    }
-
     fun inventory(): LocalDataInventory {
         val account = AccountStore(appContext).verified()
         val observationStore = ObservationStore(appContext)
         val observations = account?.let { observationStore.observations(it.userId) }.orEmpty()
-        val markers = MarkerStore(appContext).load()
-        val pendingStatus = account?.let {
-            ObservationLifecyclePolicy.pendingStatus(
-                markers = markers,
-                candidates = observationStore.candidates(it.userId),
-            )
-        }
         val captureFiles = fileSummary(File(appContext.filesDir, HANDOFF_DIRECTORY))
         val media = LocalMediaStore(appContext).summary()
         val content = PublishedContentRepositories.application(appContext)
@@ -98,11 +78,6 @@ class LocalDataManager(context: Context) {
                 observationStore.mapHiddenObservationUuids(it.userId).size
             } ?: 0,
             catalogueSpecies = content.publishedTaxonCount(),
-            draftCaptures = markers.count { it.state == MarkerState.CAPTURED },
-            pendingHandoffs = markers.count {
-                it.state == MarkerState.HANDED_OFF || it.state == MarkerState.PENDING
-            },
-            readyToReview = pendingStatus?.readyToReview ?: 0,
             privateCaptureFiles = captureFiles.first,
             privateCaptureBytes = captureFiles.second,
             referenceMediaFiles = media.fileCount,
@@ -127,7 +102,10 @@ class LocalDataManager(context: Context) {
         ObservationSyncScheduler.cancel(appContext)
         MediaPrefetchScheduler.cancel(appContext)
         check(AccountStore(appContext).unlink()) { "Account preferences could not be cleared." }
-        check(MarkerStore(appContext).clear()) { "Handoff markers could not be cleared." }
+        runBlocking { WildlifeRepository.get(appContext).unlinkAccount() }
+        ShareStore(appContext).clear()
+        // Left behind by versions that had their own camera and drafts.
+        appContext.deleteSharedPreferences("handoff_markers")
         check(ProgressionStore(appContext).clear()) {
             "Progression preferences could not be cleared."
         }
@@ -140,6 +118,10 @@ class LocalDataManager(context: Context) {
             "The local region context could not be cleared."
         }
         ObservationStore(appContext).use(ObservationStore::clearAllLocalData)
+        check(appContext.deleteDatabase(ObservationStore.RETIRED_DATABASE) ||
+            !appContext.getDatabasePath(ObservationStore.RETIRED_DATABASE).exists()) {
+            "The retired observation store could not be removed."
+        }
         RemoteTaxonStore(appContext).use(RemoteTaxonRepository::clear)
         ReferenceMediaRejectionStore(appContext).use {
             check(it.clear()) { "Reference-image rejection history could not be cleared." }

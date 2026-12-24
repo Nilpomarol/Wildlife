@@ -53,7 +53,6 @@ class StructuredLocalDataExporter(context: Context) {
                     store.records().forEach { put(it.toJson()) }
                 }
             })
-            put("pending_handoffs", JSONArray().apply { MarkerStore(appContext).load().forEach { put(it.toJson()) } })
             put("progression", JSONObject().apply {
                 put("selected_level_key", account?.let { ProgressionStore(appContext).selectedLevelKey(it.userId) } ?: JSONObject.NULL)
                 put("highest_level_key", account?.let { ProgressionStore(appContext).highestLevelKey(it.userId) } ?: JSONObject.NULL)
@@ -139,20 +138,6 @@ class StructuredLocalDataExporter(context: Context) {
         putNullable("catalogue_generation_id", catalogueGenerationId)
         put("reason", reason)
         put("rejected_at_ms", rejectedAtMs)
-    }
-
-    private fun PendingMarker.toJson() = JSONObject().apply {
-        put("id", id)
-        put("source", source)
-        put("captured_at_ms", capturedAtMs)
-        putNullable("latitude", latitude)
-        putNullable("longitude", longitude)
-        put("state", state.name)
-        putNullable("shared_at_ms", sharedAtMs)
-        putNullable("matched_observation_uuid", matchedObservationUuid)
-        putNullable("handoff_id", handoffId)
-        put("captured_at_reliable", capturedAtReliable)
-        put("location_reliable", locationReliable)
     }
 
     private fun JSONObject.putNullable(key: String, value: Any?) = put(key, value ?: JSONObject.NULL)

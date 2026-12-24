@@ -230,34 +230,6 @@ class ObservationStore(context: Context) : SQLiteOpenHelper(context, DATABASE, n
         } finally { writableDatabase.endTransaction() }
     }
 
-    fun candidates(userId: Long): List<ObservationCandidate> {
-        val cursor = readableDatabase.query(
-            "observations",
-            arrayOf("uuid", "observed_at_ms", "latitude", "longitude", "obscured", "created_at_ms"),
-            "user_id = ?",
-            arrayOf(userId.toString()),
-            null,
-            null,
-            "inat_id ASC",
-        )
-        return cursor.use {
-            buildList {
-                while (it.moveToNext()) {
-                    add(
-                        ObservationCandidate(
-                            uuid = it.getString(0),
-                            observedAtMs = it.getLong(1),
-                            latitude = if (it.isNull(2)) null else it.getDouble(2),
-                            longitude = if (it.isNull(3)) null else it.getDouble(3),
-                            obscured = it.getInt(4) == 1,
-                            createdAtMs = if (it.isNull(5)) null else it.getLong(5),
-                        ),
-                    )
-                }
-            }
-        }
-    }
-
     fun observations(userId: Long): List<SyncedObservation> {
         val cursor = readableDatabase.query(
             "observations",
@@ -790,7 +762,13 @@ class ObservationStore(context: Context) : SQLiteOpenHelper(context, DATABASE, n
     }
 
     companion object {
-        private const val DATABASE = "wildlife_observations.db"
+        /**
+         * Its own file: builds from before the rebuild left a newer [RETIRED_DATABASE] on some
+         * phones, which this code cannot open. That file stays as it was until the user deletes
+         * all local data.
+         */
+        private const val DATABASE = "wildlife_observation_cache.db"
+        const val RETIRED_DATABASE = "wildlife_observations.db"
         private const val VERSION = 8
         private const val CREATE_XP_EVENTS = """
             CREATE TABLE IF NOT EXISTS xp_events (

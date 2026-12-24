@@ -24,7 +24,12 @@ class OnDeviceWildlifeRepository(context: Context) : Closeable {
         rejectedReferenceMedia.close()
     }
 
-    fun syncObservations(account: VerifiedAccount, force: Boolean = false): ObservationSyncResult {
+    /** Copies already downloaded observations into the older store that most screens still read. */
+    fun syncObservations(
+        account: VerifiedAccount,
+        downloaded: List<SyncedObservation>,
+        force: Boolean = false,
+    ): ObservationSyncResult {
         val cachedSummary = observations.summary(account.userId)
         if (
             !force &&
@@ -37,8 +42,7 @@ class OnDeviceWildlifeRepository(context: Context) : Closeable {
                 cached = true,
             )
         }
-        val remote = iNaturalist.syncedObservations(account.userId)
-        val assignments = remote.map { observation ->
+        val assignments = downloaded.map { observation ->
             regionalBoundaries.assign(
                 observationUuid = observation.uuid,
                 latitude = observation.latitude,
@@ -46,7 +50,7 @@ class OnDeviceWildlifeRepository(context: Context) : Closeable {
                 obscured = observation.obscured,
             )
         }
-        return observations.replaceSnapshot(account.userId, remote, assignments)
+        return observations.replaceSnapshot(account.userId, downloaded, assignments)
     }
 
     fun confirmObservation(

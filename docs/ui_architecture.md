@@ -144,7 +144,7 @@ Prefer parameters and slots over visually similar duplicate components.
 Collection owns the user's personal wildlife history through three explicit sections:
 
 - **Species** projects unique recorded collection taxa across every stored region. It never pads the personal collection with missing regional-guide entries. Region-specific rarity and standing do not decorate this all-regions projection.
-- **Observations** owns the individual handoff/public-observation ledger, sync retry, candidate confirmation, public-record links and local-only deletion.
+- **Observations** owns the individual public-observation ledger, sync retry and public-record links.
 - **Map** owns the privacy-safe personal observation cells and the independently toggleable regional-progress layer.
 - The screen uses one shared section selector and keeps Collection selected in the bottom index strip across all three sections.
 - Search/filtering remains available for recorded species, with photograph or silhouette dominant, lazy rendering and offline behavior.
@@ -194,11 +194,10 @@ A future region control in Collection is a personal-history scope filter (defaul
 
 ### Observations
 
-- This is Collection's second section for general long-term observation management; Capture owns only creation of a new draft. A focused route remains for species-filtered/deep-linked entry and keeps the bottom bar.
-- Shows Draft, Pending public confirmation, Candidate ready, Needs ID, Research Grade, unavailable and recoverable-error states.
-- Supports retrying Wildlife sync, explicit candidate confirmation, opening the public iNaturalist record, local map visibility and deletion of Wildlife-owned local state.
-- One observation with several photos is rendered as one observation container with a horizontal photo strip.
-- Home exposes recent/pending observations and a “See all” entry. Profile links to it from the sync-status card. Species Detail opens the route filtered to that species.
+- This is Collection's second section: the list of the user's public observations. A focused route remains for species-filtered/deep-linked entry and keeps the bottom bar.
+- Shows Needs ID, Research Grade, empty, unlinked and recoverable-error states.
+- Supports retrying Wildlife sync and opening the public iNaturalist record.
+- Home exposes recent observations and a “See all” entry. Profile links to it from the sync-status card. Species Detail opens the route filtered to that species.
 - Sync is an action on this screen, where its results are visible. Profile reports sync status read-only and hands the user here; it does not own the retry.
 - It contains no iNaturalist edit/delete action.
 
@@ -237,16 +236,14 @@ A future region control in Collection is a personal-history scope filter (defaul
 - May show a cached public iNaturalist distribution/observation panel as an online enhancement; the local identity, collection state and personal observation strip remain available offline.
 - Uses the stale-while-revalidate remote taxon store for complete off-catalogue records and for missing-photo repair on published taxa. Published projections never merge an overlay silhouette; the frozen silhouette assignment or bundled group fallback is authoritative on every catalogue surface.
 
-### Capture and handoff
+### Capture and celebration
 
-- Keeps the single-observation rule obvious.
-- One draft may contain multiple photos only when they represent the same sighting; time and location validation runs before handoff.
-- Preserves original photo time/location locally and lets the user repair missing metadata before handoff.
-- Transfers photos only to the official iNaturalist Android app. If it is unavailable, Wildlife offers installation or the manual web uploader; it never writes through the API.
-- On return, asks whether the user submitted. A submitted draft remains pending while Wildlife retries the public API for the verified immutable user ID.
-- Candidate matches use account, handoff creation time, observation time and location where available. The user must explicitly inspect and confirm a candidate.
-- Deletion removes only Wildlife's local record and private camera copy; it never deletes an imported original or an iNaturalist observation.
-- Reward animation occurs only after a confirmed public match.
+- `CaptureScreen` is one step between the phone's gallery and the official iNaturalist app. It opens the system file picker at once, shows the chosen photos and whether they carry a date and location, and shares the original files. It stores nothing.
+- Use the system file picker (`ACTION_OPEN_DOCUMENT`), never the Android photo picker, which removes the location.
+- If iNaturalist is not installed, offer installation or the website; never write through the API.
+- After sharing, the screen closes on return and Home shows an "On its way" slip until a new observation appears, the user hides it, or a day passes. It must not claim that the observation was submitted.
+- `CelebrationDialog` belongs to the app shell, so it appears over any main destination. It has three forms: the summary of existing history (once), one sighting, or a list of several. It renders `Celebration`, which `WildlifeRepository` derives from unseen news; closing the dialog marks exactly the news it showed as seen.
+- States: new, Research Grade, captive (no XP), not yet identified, no photo and large text.
 
 ### Account, settings and diagnostics
 
@@ -332,25 +329,22 @@ The target product shell uses one Compose `Scaffold` and a bottom bar with Home,
 
 Navigation Compose owns the stable `home`, `collection`, `explore`, `observations` and `profile` routes from `MainActivity`. Every route renders the shared labelled `WildlifeBottomBar`. Capture is deliberately an action rather than a retained tab: the centre button launches the focused Compose `CaptureActivity` and returns to the previously selected shell destination. Because it can never become the selected tab, it carries a button role. Species Detail remains a focused secondary Activity outside the bottom destinations.
 
-General Observations and Map are retained sections inside Collection rather than separate bottom destinations. Species Detail and post-handoff deep links may still open the focused observation route with a taxon filter. `ObservationsViewModel` continues to own the ledger state rather than an Activity.
+General Observations and Map are retained sections inside Collection rather than separate bottom destinations. Species Detail may still open the focused observation route with a taxon filter. `ObservationsViewModel` continues to own the ledger state rather than an Activity.
 
 Each destination owns one concept — Observations included, though it is not a bottom destination:
 
 | Destination | Owns |
 |---|---|
-| Home | What is happening now: latest discovery, a Near me preview, map and observation-queue entries |
+| Home | What is happening now: latest discovery, a Near me preview, photos on their way to iNaturalist, map and observation entries |
 | Collection | My history: recorded Species, individual Observations and the privacy-safe Map |
 | Explore | The world: regional Species guide and Near me, plus an independent browsed-guide choice |
-| Observations focused route | Species-filtered or post-handoff observation management |
+| Observations focused route | Species-filtered observations |
 | Profile | Identity, progression/XP, and data & diagnostics |
 
 A number, a control or a status line belongs to exactly one of these. Home may carry a teaser that links to the owner, but not a second copy of it.
 
-The `observations` route is the Compose surface for Wildlife-owned handoff management: grouped
-draft/handoff photos, submission acknowledgement, public-match review, retry, local-only removal,
-public-record links and per-observation map visibility. Capture returns there after the
-official-app handoff and remains limited to creating a new single-sighting draft. It is not an
-iNaturalist editor or deletion surface.
+The `observations` route lists public observations. Capture returns to the previous destination,
+not to this route.
 
 During migration, existing Activities may still host focused workflows. Capture and Species Detail are Compose Activities outside the stable bottom destinations; account verification remains a standard themed utility flow. Do not build a custom navigation engine.
 
@@ -397,7 +391,7 @@ Each step must leave a usable, testable app. Do not block data work on convertin
 - **Superseded implementation:** the earlier device resolver searched PhyloPic by species, genus, family and order for Detail only. Schema v4 moves that policy to authoring and forbids its overlay result from changing a published catalogue projection. If an iNaturalist default photo is unusable, bounded missing-photo repair may still select an explicitly compatible alternative and records its direct source and recovery status.
 - **Current catalogue scope:** Explore uses the bundled pilot catalogues for Mediterranean Europe, East Africa and the Caribbean. Their curated contents prioritise mammals, birds, reptiles, fish and amphibians; plants, fungi and invertebrates are outside this pilot scope.
 - **Complete:** Shared Navigation Compose shell with Home, Collection, central Capture action, Explore and Profile. Home shows truthful local collection/catalogue/queue state; Profile exposes the existing account flow and permanent read-only boundary. Collection and Explore retain their screen/filter state when switching destinations.
-- **Complete:** Capture and the post-handoff return/reward moment migrated to Field Guide Classic Compose. It supports camera/gallery drafts, EXIF metadata repair, one-observation validation, official-app handoff, explicit submitted/not-submitted return state, public-API retry and candidate confirmation, local-only deletion, no-app fallback and a reward moment gated by successful public confirmation.
+- **Replaced — December 2026:** Capture with its own camera, drafts, submission questions and match confirmation gave way to sharing gallery photos, and celebration after sync (see Capture and celebration).
 - **Complete:** Core sync no longer depends on a local or hosted Wildlife backend. Android directly reads public APIs through an on-device repository, stores observation/catalogue/taxon projections in SQLite and records confirmation XP in an idempotent local ledger. The existing regional catalogue is reused until an explicit refresh. Stored screens remain usable offline. A future social service is optional and outside this core data path.
 - **Complete:** Species Detail separates curated reference media from personal sightings. Media pipeline v9 inspects eligible images across the linked article, uses a taxon-verified Wikidata scientific-name fallback, requires creator metadata for every reusable photo, paces and retries Wikimedia requests, and stores selected files outside Android's disposable cache while retaining attribution and repair URLs. Off-catalogue silhouette pipeline v3 stores raster files durably and does not let a broad or stale result replace a closer current match; published catalogue silhouettes use only schema-v4 assignments.
 - **Complete:** Catalogue storage schema v8 journals refresh attempts independently from the last complete snapshot. Catalogue and taxon-detail replacement is one SQLite transaction, a failed/interrupted refresh leaves the stored guide readable, and Explore requires confirmation before a refresh. Provisional revision IDs hash the stable taxon denominator instead of the fetch date. App-owned reusable media has a 384 MiB ceiling, retains valid files across catalogue refreshes and removes only abandoned temporary downloads older than 24 hours. The curated release catalogue/media pack remains a launch-content deliverable rather than something generated silently on each device.

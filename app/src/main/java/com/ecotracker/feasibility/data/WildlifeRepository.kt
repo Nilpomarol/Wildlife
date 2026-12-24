@@ -1,25 +1,30 @@
 package com.wildlife.feasibility.data
 
 import android.content.Context
+import com.wildlife.feasibility.game.Celebration
 import com.wildlife.feasibility.game.GameContent
 import com.wildlife.feasibility.game.Progress
 import com.wildlife.feasibility.game.calculateProgress
+import com.wildlife.feasibility.game.nextCelebration
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
 
-/** How many observations appeared in, or disappeared from, the local copy. */
-data class SyncResult(val added: Int, val removed: Int)
+/** How many observations appeared, disappeared or were confirmed by the community. */
+data class SyncResult(val added: Int, val removed: Int, val confirmed: Int = 0) {
+    val changed: Boolean get() = added + removed + confirmed > 0
+}
 
 /**
  * The single entry point to the user's iNaturalist data.
  *
  * Screens watch [account], [observations] and [progress]; [sync] is the only thing that changes
- * them from the network. Create one instance per process.
+ * them from the network. The app shares one instance, from [get].
  */
 class WildlifeRepository internal constructor(
     private val dao: WildlifeDao,
@@ -27,7 +32,7 @@ class WildlifeRepository internal constructor(
     loadGameContent: () -> GameContent,
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
-    constructor(context: Context) : this(
+    private constructor(context: Context) : this(
         WildlifeDatabase.open(context).dao(),
         ObservationApi(),
         Catalogue(context.applicationContext)::gameContent,
@@ -43,6 +48,21 @@ class WildlifeRepository internal constructor(
     val progress: Flow<Progress> = observations
         .map { calculateProgress(it, gameContent) }
         .flowOn(Dispatchers.Default)
+
+    /** What to celebrate now, if anything. It stays until [celebrationSeen]. */
+    val celebration: Flow<Celebration?> =
+        combine(account, observations, dao.observeNews()) { account, observations, news ->
+            nextCelebration(account, observations, news) { gameContent }
+        }.flowOn(Dispatchers.Default)
+
+    suspend fun celebrationSeen(celebration: Celebration) = when (celebration) {
+        is Celebration.History -> dao.markHistorySeen()
+        is Celebration.Sightings -> dao.deleteNews(celebration.news)
+    }
+
+    /** Follows an account whose user ID is already known. */
+    suspend fun followAccount(userId: Long, login: String): Account =
+        dao.switchAccount(userId, login)
 
     /**
      * Follows a public iNaturalist account. Returns null if the username does not exist.
@@ -66,7 +86,8 @@ class WildlifeRepository internal constructor(
      */
     suspend fun sync(): SyncResult? = syncLock.withLock {
         val account = dao.account() ?: return null
-        val known = dao.observationIds().toSet()
+        val grades = dao.grades().associate { it.id to it.qualityGrade }
+        val known = grades.keys
         val changes = withContext(Dispatchers.IO) {
             val recent = if (fullSyncDue(account)) null else recentChanges(account.userId, known)
             recent ?: allObservations(account.userId, known)
@@ -78,6 +99,9 @@ class WildlifeRepository internal constructor(
         SyncResult(
             added = changes.observations.count { it.id !in known && it.id !in changes.removedIds },
             removed = changes.removedIds.count { it in known },
+            confirmed = changes.observations.count {
+                it.qualityGrade == "research" && it.id in known && grades[it.id] != "research"
+            },
         )
     }
 
@@ -121,9 +145,15 @@ class WildlifeRepository internal constructor(
         val full: Boolean = false,
     )
 
-    private companion object {
-        const val FULL_SYNC_INTERVAL_MS = 30L * 24 * 60 * 60 * 1_000
+    companion object {
+        @Volatile private var instance: WildlifeRepository? = null
+
+        fun get(context: Context): WildlifeRepository = instance ?: synchronized(this) {
+            instance ?: WildlifeRepository(context.applicationContext).also { instance = it }
+        }
+
+        private const val FULL_SYNC_INTERVAL_MS = 30L * 24 * 60 * 60 * 1_000
         /** iNaturalist's search index can lag, so recent updates may appear out of order. */
-        const val UPDATE_OVERLAP_MS = 60L * 60 * 1_000
+        private const val UPDATE_OVERLAP_MS = 60L * 60 * 1_000
     }
 }

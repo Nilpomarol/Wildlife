@@ -5,6 +5,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.RemoteDataException
+import com.wildlife.feasibility.game.Celebration
 import com.wildlife.feasibility.game.GameContent
 import com.wildlife.feasibility.game.RegionGuide
 import java.io.IOException
@@ -77,7 +78,7 @@ class WildlifeRepositoryTest {
         server.put(452, updatedAtMs = 11 * DAY)
         server.requests.clear()
 
-        assertEquals(SyncResult(added = 1, removed = 0), repository.sync())
+        assertEquals(SyncResult(added = 1, removed = 0, confirmed = 1), repository.sync())
         assertEquals("one page of changes and one count", 2, server.requests.size)
         assertEquals("research", observation(7).qualityGrade)
         assertEquals(452, ids().size)
@@ -287,6 +288,69 @@ class WildlifeRepositoryTest {
             assertNull(observedOn)
             assertFalse(captive)
         }
+    }
+
+    @Test
+    fun `existing observations are summarised once, then only news is celebrated`() = runBlocking {
+        (1L..300L).forEach { server.put(it, updatedAtMs = DAY) }
+        linkAndSync()
+
+        val history = repository.celebration.first() as Celebration.History
+        assertEquals(300, history.observationCount)
+        repository.celebrationSeen(history)
+        assertNull(repository.celebration.first())
+
+        server.put(301, updatedAtMs = 2 * DAY)
+        repository.sync()
+        val public = repository.celebration.first() as Celebration.Sightings
+        assertEquals(301L, public.sightings.single().observation.id)
+        assertTrue(public.sightings.single().isNew)
+        repository.celebrationSeen(public)
+        repository.sync()
+        assertNull("each piece of news is shown once", repository.celebration.first())
+
+        server.put(5, updatedAtMs = 3 * DAY) { put("quality_grade", "research") }
+        repository.sync()
+        val confirmed = repository.celebration.first() as Celebration.Sightings
+        assertEquals(5L, confirmed.sightings.single().observation.id)
+        assertFalse(confirmed.sightings.single().isNew)
+    }
+
+    @Test
+    fun `news waits until it has been seen`() = runBlocking {
+        linkAndSync()
+        server.put(1, updatedAtMs = DAY)
+        repository.sync()
+        val first = repository.celebration.first() as Celebration.Sightings
+        server.put(2, updatedAtMs = 2 * DAY)
+        repository.sync()
+        // Closing the dialog that showed only the first one must not lose the second.
+        repository.celebrationSeen(first)
+
+        val second = repository.celebration.first() as Celebration.Sightings
+        assertEquals(listOf(2L), second.sightings.map { it.observation.id })
+    }
+
+    @Test
+    fun `the first ever observation is celebrated, not treated as history`() = runBlocking {
+        linkAndSync()
+        assertNull(repository.celebration.first())
+
+        server.put(1, updatedAtMs = DAY)
+        repository.sync()
+
+        assertTrue(repository.celebration.first() is Celebration.Sightings)
+    }
+
+    @Test
+    fun `a deleted observation is no longer news`() = runBlocking {
+        linkAndSync()
+        server.put(1, updatedAtMs = DAY)
+        repository.sync()
+        server.observations.clear()
+        repository.sync()
+
+        assertNull(repository.celebration.first())
     }
 
     private suspend fun linkAndSync() {

@@ -3,7 +3,11 @@ package com.wildlife.feasibility.data
 import android.content.Context
 import androidx.room.Dao
 import androidx.room.Database
+import androidx.room.Delete
 import androidx.room.Entity
+import androidx.room.ForeignKey
+import androidx.room.Insert
+import androidx.room.OnConflictStrategy
 import androidx.room.PrimaryKey
 import androidx.room.Query
 import androidx.room.Room
@@ -21,6 +25,8 @@ data class Account(
     val login: String,
     val lastSyncedAtMs: Long? = null,
     val lastFullSyncAtMs: Long? = null,
+    /** Whether the user has seen the summary of what they had already observed when linking. */
+    val historySeen: Boolean = false,
 )
 
 /** A local copy of one public iNaturalist observation. iNaturalist is always the authority. */
@@ -54,6 +60,25 @@ data class Observation(
     val photoAttribution: String?,
 )
 
+enum class NewsType { PUBLIC, RESEARCH_GRADE }
+
+/** Something good that happened to an observation and that the user has not been shown yet. */
+@Entity(
+    tableName = "news",
+    primaryKeys = ["observationId", "type"],
+    foreignKeys = [
+        ForeignKey(
+            entity = Observation::class,
+            parentColumns = ["id"],
+            childColumns = ["observationId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+)
+data class News(val observationId: Long, val type: NewsType)
+
+data class ObservationGrade(val id: Long, val qualityGrade: String)
+
 class PlaceIdsConverter {
     @TypeConverter
     fun toText(ids: List<Long>): String = ids.joinToString(",")
@@ -74,8 +99,20 @@ interface WildlifeDao {
     @Query("SELECT * FROM observation ORDER BY observedOn DESC, id DESC")
     fun observeObservations(): Flow<List<Observation>>
 
-    @Query("SELECT id FROM observation")
-    suspend fun observationIds(): List<Long>
+    @Query("SELECT id, qualityGrade FROM observation")
+    suspend fun grades(): List<ObservationGrade>
+
+    @Query("SELECT * FROM news")
+    fun observeNews(): Flow<List<News>>
+
+    @Insert(onConflict = OnConflictStrategy.IGNORE)
+    suspend fun addNews(news: List<News>)
+
+    @Delete
+    suspend fun deleteNews(news: List<News>)
+
+    @Query("UPDATE account SET historySeen = 1")
+    suspend fun markHistorySeen()
 
     @Query("SELECT MAX(updatedAtMs) FROM observation")
     suspend fun latestUpdateMs(): Long?
@@ -113,7 +150,8 @@ interface WildlifeDao {
     }
 
     /**
-     * Applies one complete sync, or nothing at all.
+     * Applies one complete sync, or nothing at all, and records what is worth celebrating.
+     * Observations that already existed when the account was linked are history, not news.
      *
      * Returns false when the account changed while the download was running.
      */
@@ -126,20 +164,38 @@ interface WildlifeDao {
         full: Boolean,
     ): Boolean {
         val account = account()?.takeIf { it.userId == userId } ?: return false
+        val gradesBefore = grades().associate { it.id to it.qualityGrade }
         saveObservations(observations)
         // Older Android versions allow at most 999 values in one SQL statement.
         removedIds.chunked(500).forEach { deleteObservations(it) }
+        val linkedBefore = account.lastFullSyncAtMs != null
+        if (linkedBefore) {
+            addNews(newsIn(observations.filterNot { it.id in removedIds }, gradesBefore))
+        }
         saveAccount(
             account.copy(
                 lastSyncedAtMs = syncedAtMs,
                 lastFullSyncAtMs = if (full) syncedAtMs else account.lastFullSyncAtMs,
+                // A new iNaturalist user has no history to summarise.
+                historySeen = account.historySeen || (full && !linkedBefore && observations.isEmpty()),
             ),
         )
         return true
     }
 }
 
-@Database(entities = [Account::class, Observation::class], version = 1)
+private fun newsIn(observations: List<Observation>, gradesBefore: Map<Long, String>): List<News> =
+    observations.flatMap { observation ->
+        val before = gradesBefore[observation.id]
+        buildList {
+            if (before == null) add(News(observation.id, NewsType.PUBLIC))
+            if (observation.qualityGrade == "research" && before != "research") {
+                add(News(observation.id, NewsType.RESEARCH_GRADE))
+            }
+        }
+    }
+
+@Database(entities = [Account::class, Observation::class, News::class], version = 1)
 @TypeConverters(PlaceIdsConverter::class)
 abstract class WildlifeDatabase : RoomDatabase() {
     abstract fun dao(): WildlifeDao

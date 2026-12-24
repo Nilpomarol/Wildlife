@@ -11,8 +11,6 @@ import com.wildlife.feasibility.RegionContextStore
 import com.wildlife.feasibility.CollectionProjection
 import com.wildlife.feasibility.CollectionSpecies
 import com.wildlife.feasibility.EncounterRarity
-import com.wildlife.feasibility.MarkerState
-import com.wildlife.feasibility.MarkerStore
 import com.wildlife.feasibility.LocalDataInventory
 import com.wildlife.feasibility.LocalDataManager
 import com.wildlife.feasibility.ObservationStore
@@ -23,10 +21,18 @@ import com.wildlife.feasibility.ProgressionProjection
 import com.wildlife.feasibility.ProgressionState
 import com.wildlife.feasibility.ProgressionStore
 import com.wildlife.feasibility.PublishedContentRepositories
+import com.wildlife.feasibility.ShareStore
 import com.wildlife.feasibility.VerifiedAccount
+import com.wildlife.feasibility.XpEventRecord
+import com.wildlife.feasibility.XpEventType
+import com.wildlife.feasibility.data.Observation
+import com.wildlife.feasibility.data.WildlifeRepository
+import com.wildlife.feasibility.game.Progress
+import com.wildlife.feasibility.game.RewardType
 import com.wildlife.feasibility.ui.ProjectionLoadGate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -67,11 +73,10 @@ data class ShellUiState(
     val observationSyncError: String? = null,
     val lastObservationSyncAtMs: Long? = null,
     val observationDataStale: Boolean = true,
-    val pendingMatchesReady: Int = 0,
     val recentQualityTransitions: List<ObservationQualityTransition> = emptyList(),
     val catalogueSpecies: Int = 0,
-    val pendingHandoffs: Int = 0,
-    val draftObservations: Int = 0,
+    /** Photos were shared with iNaturalist recently and no new observation has appeared yet. */
+    val awaitingShared: Boolean = false,
     val localData: LocalDataInventory = LocalDataInventory(),
     val regionalProgress: RegionalHomeProgress? = null,
     val errorMessage: String? = null,
@@ -136,7 +141,12 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
-    private fun load(syncing: Boolean, syncError: String?): ShellUiState = runCatching {
+    fun dismissSharedReminder() {
+        ShareStore(getApplication()).clear()
+        uiState = uiState.copy(awaitingShared = false)
+    }
+
+    private suspend fun load(syncing: Boolean, syncError: String?): ShellUiState = runCatching {
         val context = getApplication<Application>()
         val account = AccountStore(context).verified()
         val observationStore = account?.let { ObservationStore(context) }
@@ -208,23 +218,18 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
                 )
             }
         }
-        val progression = account?.let {
+        val repository = WildlifeRepository.get(context)
+        val progress = account?.let { repository.progress.first() }
+        val progression = if (account == null || progress == null) null else {
             val progressionStore = ProgressionStore(context)
             val projected = ProgressionProjection.project(
-                totalXp = summary?.totalXp ?: 0,
-                events = observationStore?.xpEvents(it.userId).orEmpty(),
-                selectedLevelKey = progressionStore.selectedLevelKey(it.userId),
-                highestLevelKey = progressionStore.highestLevelKey(it.userId),
+                totalXp = progress.xp,
+                events = progress.recentEvents(repository.observations.first()),
+                selectedLevelKey = progressionStore.selectedLevelKey(account.userId),
+                highestLevelKey = progressionStore.highestLevelKey(account.userId),
             )
-            progressionStore.recordHighestLevel(it.userId, projected.currentLevel.key)
+            progressionStore.recordHighestLevel(account.userId, projected.currentLevel.key)
             projected
-        }
-        val markers = MarkerStore(context).load()
-        val pendingStatus = account?.let {
-            ObservationLifecyclePolicy.pendingStatus(
-                markers = markers,
-                candidates = observationStore?.candidates(it.userId).orEmpty(),
-            )
         }
         val now = System.currentTimeMillis()
         val state = ShellUiState(
@@ -232,7 +237,7 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
             collectionEntries = collection.size,
             identifiedSpecies = collection.count { !it.awaitingSpeciesIdentification },
             observations = observations.size,
-            totalXp = summary?.totalXp ?: 0,
+            totalXp = progress?.xp ?: 0,
             latestDiscovery = latestDiscovery,
             progression = progression,
             observationSyncing = syncing,
@@ -242,15 +247,11 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
                 summary?.lastSyncedAtMs,
                 now,
             ),
-            pendingMatchesReady = pendingStatus?.readyToReview ?: 0,
             recentQualityTransitions = account?.let {
                 observationStore?.qualityTransitions(it.userId).orEmpty()
             }.orEmpty(),
             catalogueSpecies = PublishedContentRepositories.application(context).publishedTaxonCount(),
-            pendingHandoffs = markers.count {
-                it.state == MarkerState.HANDED_OFF || it.state == MarkerState.PENDING
-            },
-            draftObservations = markers.count { it.state == MarkerState.CAPTURED },
+            awaitingShared = ShareStore(context).isWaiting(ShareStore.REMINDER_MS),
             localData = LocalDataManager(context).inventory(),
             regionalProgress = regionalProgress,
         )
@@ -260,3 +261,31 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
         ShellUiState(errorMessage = error.message ?: "Local Wildlife data could not be read.")
     }
 }
+
+/** The latest rewards, in the form Profile lists them. */
+private fun Progress.recentEvents(observations: List<Observation>): List<XpEventRecord> {
+    val byId = observations.associateBy(Observation::id)
+    return rewards.takeLast(RECENT_REWARDS).mapNotNull { reward ->
+        val observation = byId[reward.observationId] ?: return@mapNotNull null
+        XpEventRecord(
+            eventKey = "${reward.type}:${reward.observationId}",
+            type = when (reward.type) {
+                RewardType.OBSERVATION -> XpEventType.CONFIRMED_OBSERVATION
+                RewardType.NEW_SPECIES -> XpEventType.FIRST_SPECIES
+                RewardType.RESEARCH_GRADE -> XpEventType.RESEARCH_GRADE
+                RewardType.REGIONAL_DISCOVERY -> XpEventType.REGIONAL_DISCOVERY
+                RewardType.REGIONAL_RARITY -> XpEventType.REGIONAL_RARITY
+                RewardType.REGIONAL_ICON -> XpEventType.REGIONAL_ICON_DISCOVERY
+                RewardType.ESSENTIALS_COMPLETE -> XpEventType.REGIONAL_ESSENTIALS
+                RewardType.ICONS_COMPLETE -> XpEventType.REGIONAL_ICONS
+            },
+            observationUuid = observation.uuid,
+            subjectTaxonId = observation.taxonId,
+            label = observation.commonName ?: observation.scientificName,
+            points = reward.xp,
+            createdAtMs = observation.createdAtMs ?: observation.updatedAtMs,
+        )
+    }
+}
+
+private const val RECENT_REWARDS = 5
