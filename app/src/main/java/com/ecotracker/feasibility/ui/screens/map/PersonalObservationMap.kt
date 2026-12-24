@@ -1,10 +1,7 @@
 package com.wildlife.feasibility.ui.screens.map
 
-import com.wildlife.feasibility.InstalledRegionalAchievement
-import com.wildlife.feasibility.InstalledRegionalCatalogue
-import com.wildlife.feasibility.InstalledRegionalTaxon
-import com.wildlife.feasibility.ObservationRegion
-import com.wildlife.feasibility.SyncedObservation
+import com.wildlife.feasibility.data.Observation
+import com.wildlife.feasibility.game.RegionProgress
 import kotlin.math.floor
 
 data class PersonalObservationMapCell(
@@ -21,7 +18,6 @@ data class PersonalObservationMapCell(
 data class PersonalMapObservation(
     val uuid: String,
     val label: String,
-    val observedAtMs: Long,
     val mapVisible: Boolean,
     val locationAvailable: Boolean,
     val obscured: Boolean,
@@ -52,72 +48,34 @@ data class RegionalMapProgress(
         get() = if (totalSpecies == 0) 0f else (observedSpecies.toFloat() / totalSpecies).coerceIn(0f, 1f)
 }
 
-/**
- * Builds the regional map layer from frozen catalogue membership and persisted observation
- * assignments. Observations only contribute to the single region assigned at sync time.
- */
-internal object RegionalMapProgressProjection {
-    fun build(
-        catalogues: List<InstalledRegionalCatalogue>,
-        taxaByRegion: Map<String, List<InstalledRegionalTaxon>>,
-        achievementsByRegion: Map<String, List<InstalledRegionalAchievement>>,
-        observations: List<SyncedObservation>,
-        assignmentsByObservationUuid: Map<String, ObservationRegion>,
-    ): List<RegionalMapProgress> {
-        val observedByRegion = observations.asSequence()
-            .mapNotNull { observation ->
-                val assignment = assignmentsByObservationUuid[observation.uuid]
-                    ?.takeIf(ObservationRegion::earnsRegionalProgress)
-                    ?: return@mapNotNull null
-                val regionKey = assignment.regionKey ?: return@mapNotNull null
-                val taxonId = observation.collectionTaxonId ?: observation.taxonId
-                    ?: return@mapNotNull null
-                regionKey to taxonId
-            }
-            .groupBy({ it.first }, { it.second })
-            .mapValues { (_, taxa) -> taxa.toSet() }
-
-        return catalogues.map { catalogue ->
-            val catalogueTaxa = taxaByRegion[catalogue.regionKey].orEmpty()
-                .mapTo(hashSetOf(), InstalledRegionalTaxon::taxonId)
-            val observedTaxa = observedByRegion[catalogue.regionKey].orEmpty()
-                .intersect(catalogueTaxa)
-            val achievements = achievementsByRegion[catalogue.regionKey].orEmpty()
-            val essentials = achievements.firstOrNull { it.label.equals("essentials", ignoreCase = true) }
-                ?.taxonIds.orEmpty()
-            val icons = achievements.firstOrNull { it.label.equals("icons", ignoreCase = true) }
-                ?.taxonIds.orEmpty()
-            RegionalMapProgress(
-                regionKey = catalogue.regionKey,
-                displayName = catalogue.displayName,
-                observedSpecies = observedTaxa.size,
-                totalSpecies = catalogueTaxa.size,
-                essentialsComplete = essentials.isNotEmpty() && observedTaxa.containsAll(essentials),
-                iconsComplete = icons.isNotEmpty() && observedTaxa.containsAll(icons),
-            )
-        }
-    }
-}
+internal fun RegionProgress.toMapProgress(displayName: String) = RegionalMapProgress(
+    regionKey = guide.regionKey,
+    displayName = displayName,
+    observedSpecies = found.size,
+    totalSpecies = guide.rarity.size,
+    essentialsComplete = guide.essentials.isNotEmpty() && essentialsFound == guide.essentials.size,
+    iconsComplete = guide.icons.isNotEmpty() && iconsFound == guide.icons.size,
+)
 
 internal object PersonalObservationMapProjection {
     // Roughly 8–11 km in Catalonia. Exact public coordinates are never rendered as pins.
     const val CELL_SIZE_DEGREES = 0.1
     private const val MIN_VIEW_SPAN_DEGREES = 0.25
 
+    /** Expects the newest sighting first. */
     fun build(
-        observations: List<SyncedObservation>,
+        observations: List<Observation>,
         hiddenObservationUuids: Set<String> = emptySet(),
     ): PersonalObservationMap {
         val observationRows = observations.map { observation ->
             PersonalMapObservation(
                 uuid = observation.uuid,
                 label = observation.displayLabel(),
-                observedAtMs = observation.observedAtMs,
                 mapVisible = observation.uuid !in hiddenObservationUuids,
                 locationAvailable = observation.hasUsableLocation(),
                 obscured = observation.obscured,
             )
-        }.sortedByDescending(PersonalMapObservation::observedAtMs)
+        }
         val visible = observations.filterNot { it.uuid in hiddenObservationUuids }
         val located = visible.filter { observation ->
             observation.hasUsableLocation()
@@ -129,14 +87,14 @@ internal object PersonalObservationMapProjection {
                 latitudeIndex to longitudeIndex
             }
             .map { (indices, cellObservations) ->
-                val latest = cellObservations.maxBy(SyncedObservation::observedAtMs)
+                val latest = cellObservations.first()
                 PersonalObservationMapCell(
                     key = "${indices.first}:${indices.second}",
                     latitude = (indices.first + 0.5) * CELL_SIZE_DEGREES,
                     longitude = (indices.second + 0.5) * CELL_SIZE_DEGREES,
                     observationCount = cellObservations.size,
                     researchGradeCount = cellObservations.count { it.qualityGrade == "research" },
-                    obscuredCount = cellObservations.count(SyncedObservation::obscured),
+                    obscuredCount = cellObservations.count(Observation::obscured),
                     latestObservationUuid = latest.uuid,
                     latestLabel = latest.displayLabel(),
                 )
@@ -162,13 +120,12 @@ internal object PersonalObservationMapProjection {
     }
 
 
-    private fun SyncedObservation.hasUsableLocation(): Boolean =
+    private fun Observation.hasUsableLocation(): Boolean =
         latitude?.let { it.isFinite() && it in -90.0..90.0 } == true &&
             longitude?.let { it.isFinite() && it in -180.0..180.0 } == true
 
-    private fun SyncedObservation.displayLabel(): String = label
-        .takeUnless { it.isBlank() || it.equals("null", ignoreCase = true) }
-        ?: "Unidentified observation"
+    private fun Observation.displayLabel(): String =
+        commonName ?: scientificName ?: "Unidentified observation"
 
     private fun paddedBounds(values: List<Double>): Pair<Double, Double> {
         if (values.isEmpty()) return 0.0 to 1.0

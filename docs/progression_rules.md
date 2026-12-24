@@ -159,7 +159,7 @@ One observation of each species in a guide, before Research Grade, gives:
 
 ## 5. Rewards and unlocks
 
-The runtime grants profile titles only. A user may display any title at or below the highest level they have reached.
+The runtime grants profile titles only. A user may display any title at or below their current level.
 
 | Reward type | Runtime rule |
 |---|---|
@@ -170,11 +170,7 @@ The runtime grants profile titles only. A user may display any title at or below
 | Competitive advantage | Prohibited |
 | Physical or monetary reward | Out of scope |
 
-If thresholds change after beta begins, an account must not lose an already reached title. Wildlife
-stores `highest_level_achieved` locally the first time a title is reached; a later threshold rise
-can lower the projected current level but cannot remove that cosmetic title entitlement. Workbook
-imports also preserve every existing level key, so a historic entitlement always has a current
-title definition.
+A level can go down, and its title goes with it. No highest level is stored.
 
 ## 6. Badge and streak configuration
 

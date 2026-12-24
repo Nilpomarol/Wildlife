@@ -51,6 +51,8 @@ class ShareStore(context: Context) {
 
     fun clear() = preferences.edit().clear().apply()
 
+    fun changes() = preferences.changes()
+
     /** Whether photos were shared in the last [periodMs] and no observation has appeared since. */
     fun isWaiting(periodMs: Long, nowMs: Long = System.currentTimeMillis()): Boolean =
         nowMs - preferences.getLong(KEY_SHARED_AT, 0L) in 0 until periodMs

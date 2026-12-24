@@ -33,7 +33,7 @@ import com.wildlife.feasibility.NearbySpecies
 import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.ProgressionProjection
 import com.wildlife.feasibility.ProgressionState
-import com.wildlife.feasibility.VerifiedAccount
+import com.wildlife.feasibility.data.Account
 import com.wildlife.feasibility.ui.components.FieldGuidePage
 import com.wildlife.feasibility.ui.components.JournalButton
 import com.wildlife.feasibility.ui.components.JournalProgressBar
@@ -401,8 +401,9 @@ private fun dateline(nowMs: Long): String {
 }
 
 private fun discoveryCaption(highlight: HomeHighlight): String {
-    val date = SimpleDateFormat("d MMM yyyy", Locale.getDefault())
-        .format(Date(highlight.observedAtMs))
+    val date = highlight.observedAtMs
+        ?.let { SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(Date(it)) }
+        ?: "Date unknown"
     val observations = if (highlight.observationCount == 1) {
         "1 observation"
     } else {
@@ -687,7 +688,7 @@ private fun HomePreview() {
                 totalXp = 510,
                 catalogueSpecies = 568,
                 awaitingShared = true,
-                account = VerifiedAccount(1, "naturalist", 0),
+                account = Account(1, "naturalist"),
                 regionalProgress = RegionalHomeProgress(
                     displayName = "Mediterranean Europe",
                     observedSpecies = 57,

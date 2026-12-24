@@ -1,12 +1,9 @@
 package com.wildlife.feasibility
 
-/**
- * The regional catalogue context in which a confirmed species is an Extra discovery.
- *
- * This is deliberately not a Boolean on the taxon. A species can be outside one frozen
- * regional guide and inside another, and a later catalogue version may classify it
- * differently without changing the user's observation history or XP ledger.
- */
+import com.wildlife.feasibility.data.Observation
+import com.wildlife.feasibility.game.GameContent
+
+/** A region where a species was seen although that version of its guide does not list it. */
 data class ExtraDiscoveryContext(
     val regionKey: String,
     val regionName: String,
@@ -15,37 +12,26 @@ data class ExtraDiscoveryContext(
 
 object ExtraDiscoveryProjection {
     /**
-     * Returns every frozen regional context in which each confirmed species-level taxon is
-     * absent from the catalogue. Uncertain, unsupported and worldwide-marine assignments do
-     * not make a regional claim.
+     * The species found outside the guides, with the regions they are extra in. A species can be
+     * extra in one region and part of the guide of another. Sightings in a region without a guide,
+     * or without a public region, make no such claim.
      */
     fun contextsByTaxon(
-        observations: List<SyncedObservation>,
-        regionsByObservationUuid: Map<String, ObservationRegion>,
-        catalogues: List<InstalledRegionalCatalogue>,
-        catalogueTaxaByRegion: Map<String, Set<Long>>,
+        observations: List<Observation>,
+        content: GameContent,
+        guides: List<InstalledRegionalCatalogue>,
     ): Map<Long, List<ExtraDiscoveryContext>> {
-        val cataloguesByRegion = catalogues.associateBy(InstalledRegionalCatalogue::regionKey)
-        return observations.asSequence()
-            .filter { it.confirmed && it.collectionTaxonRank == "species" }
+        val contexts = guides.associate {
+            it.regionKey to ExtraDiscoveryContext(it.regionKey, it.displayName, it.version)
+        }
+        return observations
+            .filter { !it.captive && it.speciesId != null }
             .mapNotNull { observation ->
-                val taxonId = observation.collectionTaxonId ?: return@mapNotNull null
-                val assignment = regionsByObservationUuid[observation.uuid]
-                    ?.takeIf(ObservationRegion::earnsRegionalProgress)
-                    ?: return@mapNotNull null
-                val regionKey = assignment.regionKey ?: return@mapNotNull null
-                val catalogue = cataloguesByRegion[regionKey] ?: return@mapNotNull null
-                if (taxonId in catalogueTaxaByRegion[regionKey].orEmpty()) return@mapNotNull null
-                taxonId to ExtraDiscoveryContext(
-                    regionKey = regionKey,
-                    regionName = catalogue.displayName,
-                    catalogueVersion = catalogue.version,
-                )
+                val guide = content.guideOf(observation) ?: return@mapNotNull null
+                if (content.guideTaxon(guide, observation) != null) return@mapNotNull null
+                content.collectionTaxon(observation)!! to contexts.getValue(guide.regionKey)
             }
             .groupBy({ it.first }, { it.second })
-            .mapValues { (_, contexts) ->
-                contexts.distinctBy { Triple(it.regionKey, it.catalogueVersion, it.regionName) }
-                    .sortedWith(compareBy(ExtraDiscoveryContext::regionName, ExtraDiscoveryContext::catalogueVersion))
-            }
+            .mapValues { (_, regions) -> regions.distinct().sortedBy(ExtraDiscoveryContext::regionName) }
     }
 }

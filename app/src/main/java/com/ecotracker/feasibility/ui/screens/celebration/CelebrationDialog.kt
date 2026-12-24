@@ -28,7 +28,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextOverflow
@@ -36,8 +35,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.window.Dialog
 import coil.compose.AsyncImage
-import coil.request.ImageRequest
-import com.wildlife.feasibility.WildlifeNetworkIdentity
 import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.game.CelebratedSighting
 import com.wildlife.feasibility.game.Celebration
@@ -196,10 +193,7 @@ private fun SightingRow(sighting: CelebratedSighting) {
 @Composable
 private fun SightingPhoto(observation: Observation, modifier: Modifier) {
     AsyncImage(
-        model = ImageRequest.Builder(LocalContext.current)
-            .data(observation.photoUrl)
-            .setHeader("User-Agent", WildlifeNetworkIdentity.REFERENCE_MEDIA_USER_AGENT)
-            .build(),
+        model = observation.photoUrl,
         contentDescription = null,
         contentScale = ContentScale.Crop,
         modifier = modifier,

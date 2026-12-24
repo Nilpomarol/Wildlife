@@ -24,7 +24,7 @@ These images render real Jetpack Compose screens with **sample test state**. The
 
 **Watch your collection grow.** Browse species you have recorded across regions, revisit individual observations, and see your progress on the map. A species outside a regional checklist still joins your collection as an **Extra discovery**. Linked public sightings can earn XP and unlock regional progress; a later Research Grade status has its own confirmation state and reward.
 
-Wildlife uses iNaturalist's public data as the biological source of truth. It never asks for your iNaturalist password or token, and it never creates, edits, or deletes an iNaturalist observation. Account linking uses a temporary code in your public profile bio. Wildlife stores its own collection and game state locally and provides local-data deletion.
+Wildlife uses iNaturalist's public data as the biological source of truth. It never asks for your iNaturalist password or token, and it never creates, edits, or deletes an iNaturalist observation. Account linking needs only your public username. Wildlife stores its own collection and game state locally and provides local-data deletion.
 
 ## Inside the repository
 

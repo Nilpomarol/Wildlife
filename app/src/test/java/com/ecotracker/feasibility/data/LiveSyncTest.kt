@@ -40,11 +40,15 @@ class LiveSyncTest {
                 "withPlaces=${downloaded.count { it.placeIds.isNotEmpty() }} undated=${downloaded.count { it.observedOn == null }}",
         )
 
-        val progress = timed("progress") { repository.progress.first() }
+        val progress = timed("progress") { repository.snapshot.first().progress }
         println(
             "xp=${progress.xp} level=${progress.level.displayName} species=${progress.speciesCount} " +
                 progress.regions.joinToString { "${it.guide.regionKey}=${it.found.size}" },
         )
+
+        val offGuide = downloaded.first { it.speciesId != null && catalogue.species(it.speciesId!!) == null }
+        timed("species page") { repository.downloadSpecies(offGuide.speciesId!!) }
+        assertEquals(offGuide.speciesId, repository.species(offGuide.speciesId!!).first()?.taxonId)
 
         val history = repository.celebration.first() as Celebration.History
         assertEquals(downloaded.size, history.observationCount)

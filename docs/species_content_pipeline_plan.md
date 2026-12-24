@@ -2,6 +2,7 @@
 
 **Status:** Post-cutover engineering remediation completed 24 August 2026; broad UI redesign may resume. Pilot curation and representative-device release checks remain open.
 **Date:** 24 August 2026
+**Update, December 2026:** the app no longer downloads images in the background, repairs missing ones or stores them itself. Sections 6–8 are history for the phone; authoring rules still apply. See [`ui_architecture.md`](ui_architecture.md).
 **Scope:** Replace the provisional species metadata, reference-media and silhouette pipeline with a deterministic system that scales to all 24 adopted regions and at least one future region.
 **Authority:** Product behavior remains in [`Wildlife_prd.md`](Wildlife_prd.md); regional content rules remain in [`regional_catalogues.md`](regional_catalogues.md).
 

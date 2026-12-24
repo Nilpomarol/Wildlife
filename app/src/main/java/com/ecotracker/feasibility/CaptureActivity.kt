@@ -15,6 +15,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
+import com.wildlife.feasibility.data.WildlifeRepository
 import com.wildlife.feasibility.ui.screens.capture.CaptureScreen
 import com.wildlife.feasibility.ui.screens.capture.CaptureUiState
 import com.wildlife.feasibility.ui.screens.capture.SharedPhotoUi
@@ -51,6 +52,11 @@ class CaptureActivity : ComponentActivity() {
             shared = savedInstanceState.getBoolean(KEY_SHARED)
             addPhotos(savedInstanceState.getStringArrayList(KEY_PHOTOS).orEmpty().map(Uri::parse))
         }
+        lifecycleScope.launch {
+            WildlifeRepository.get(this@CaptureActivity).account.collect {
+                state = state.copy(accountLinked = it != null)
+            }
+        }
         setContent {
             WildlifeTheme {
                 CaptureScreen(
@@ -76,7 +82,6 @@ class CaptureActivity : ComponentActivity() {
         super.onResume()
         // Back from iNaturalist: the main screen takes over and looks for the observation.
         if (shared) finish()
-        state = state.copy(accountLinked = AccountStore(this).verified() != null)
     }
 
     override fun onSaveInstanceState(outState: Bundle) {

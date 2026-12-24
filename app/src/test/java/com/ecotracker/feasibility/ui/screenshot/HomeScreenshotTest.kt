@@ -8,7 +8,7 @@ import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.NearbySpecies
 import com.wildlife.feasibility.EncounterRarity
-import com.wildlife.feasibility.VerifiedAccount
+import com.wildlife.feasibility.data.Account
 import com.wildlife.feasibility.ui.screens.explore.NearbyDiscoveryState
 import com.wildlife.feasibility.ui.screens.shell.HomeHighlight
 import com.wildlife.feasibility.ui.screens.shell.HomeScreen
@@ -124,7 +124,7 @@ private object HomeScenarios {
         HomeScenario(
             key = "2-first-entry",
             state = ShellUiState(
-                account = VerifiedAccount(1, "newranger", 0),
+                account = Account(1, "newranger"),
                 regionalProgress = region,
             ),
             nearby = NearbyDiscoveryState(),
@@ -134,7 +134,7 @@ private object HomeScenarios {
         HomeScenario(
             key = "3-recorded",
             state = ShellUiState(
-                account = VerifiedAccount(1, "naturalist", 0),
+                account = Account(1, "naturalist"),
                 totalXp = 510,
                 observations = 89,
                 regionalProgress = region,
@@ -158,7 +158,7 @@ private object HomeScenarios {
         HomeScenario(
             key = "4-shared",
             state = ShellUiState(
-                account = VerifiedAccount(1, "naturalist", 0),
+                account = Account(1, "naturalist"),
                 totalXp = 4_200,
                 observations = 310,
                 regionalProgress = region,

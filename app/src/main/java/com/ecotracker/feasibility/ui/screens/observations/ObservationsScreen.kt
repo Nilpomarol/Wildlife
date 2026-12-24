@@ -205,7 +205,7 @@ private fun publicMeta(observation: PublicObservationUi): String = buildList {
     observation.place?.let { add(if (observation.location?.obscured == true) "$it area" else it) }
 }.joinToString(" · ")
 
-private fun dateMedium(ms: Long) = DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(ms))
+private fun dateMedium(ms: Long?) = if (ms == null) "Date unknown" else DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(ms))
 
 @Preview(showBackground = true, backgroundColor = 0xFF0E1209, widthDp = 390, heightDp = 1000)
 @Composable

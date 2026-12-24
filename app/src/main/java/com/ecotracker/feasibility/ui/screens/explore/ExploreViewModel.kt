@@ -6,50 +6,43 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import androidx.lifecycle.Observer
-import androidx.work.WorkInfo
-import com.wildlife.feasibility.AccountStore
 import com.wildlife.feasibility.CollectionProjection
 import com.wildlife.feasibility.CollectionSpecies
+import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.ExtraDiscoveryContext
 import com.wildlife.feasibility.ExtraDiscoveryProjection
-import com.wildlife.feasibility.RegionContextStore
+import com.wildlife.feasibility.INaturalistClient
+import com.wildlife.feasibility.InstalledRegionalAchievement
 import com.wildlife.feasibility.InstalledRegionalCatalogue
 import com.wildlife.feasibility.InstalledRegionalTaxon
-import com.wildlife.feasibility.NearbySpecies
-import java.time.LocalDate
-import com.wildlife.feasibility.NearbyDiscoveryStore
 import com.wildlife.feasibility.NearbyCachePolicy
-import com.wildlife.feasibility.ObservationStore
-import com.wildlife.feasibility.OnDeviceWildlifeRepository
-import com.wildlife.feasibility.OffCatalogueTaxonEnricher
-import com.wildlife.feasibility.RemoteTaxonStore
-import com.wildlife.feasibility.PublishedContentRepositories
-import com.wildlife.feasibility.SyncedObservation
-import com.wildlife.feasibility.TaxonDetails
-import com.wildlife.feasibility.toLocalTaxonDetails
-import com.wildlife.feasibility.LocalMediaStore
-import com.wildlife.feasibility.MediaPrefetchScheduler
-import com.wildlife.feasibility.InstalledRegionalAchievement
+import com.wildlife.feasibility.NearbyDiscoveryStore
+import com.wildlife.feasibility.NearbySpecies
 import com.wildlife.feasibility.ProgressionProjection
 import com.wildlife.feasibility.ProgressionState
 import com.wildlife.feasibility.ProgressionStore
-import com.wildlife.feasibility.EncounterRarity
-import com.wildlife.feasibility.ui.components.SpeciesCardRarity
-import com.wildlife.feasibility.MediaPrefetchStore
-import com.wildlife.feasibility.MediaPrefetchSummary
+import com.wildlife.feasibility.RegionContextStore
+import com.wildlife.feasibility.data.Catalogue
+import com.wildlife.feasibility.data.Observation
+import com.wildlife.feasibility.data.Snapshot
+import com.wildlife.feasibility.data.SpeciesImages
+import com.wildlife.feasibility.data.WildlifeRepository
+import com.wildlife.feasibility.taxonGroupForClass
 import com.wildlife.feasibility.ui.components.SpeciesCardModel
 import com.wildlife.feasibility.ui.components.SpeciesCardPhotoKind
+import com.wildlife.feasibility.ui.components.SpeciesCardRarity
 import com.wildlife.feasibility.ui.components.SpeciesCardStatus
-import com.wildlife.feasibility.ui.ProjectionLoadGate
-import com.wildlife.feasibility.ui.screens.collection.taxonGroupFor
 import com.wildlife.feasibility.ui.screens.map.PersonalObservationMap
 import com.wildlife.feasibility.ui.screens.map.PersonalObservationMapProjection
 import com.wildlife.feasibility.ui.screens.map.RegionalMapProgress
-import com.wildlife.feasibility.ui.screens.map.RegionalMapProgressProjection
+import com.wildlife.feasibility.ui.screens.map.toMapProgress
+import java.time.LocalDate
+import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
@@ -61,10 +54,10 @@ data class ExploreSpecies(
     val observed: Boolean,
     val encounterRarity: EncounterRarity? = null,
     val card: SpeciesCardModel,
-    /** Validated local catalogue photo reserved for Home Near me and source-bearing Detail. */
-    val localReferencePhotoUrl: String? = null,
-    val localReferencePhotoAttribution: String? = null,
-    val localReferencePhotoLicenseCode: String? = null,
+    /** Guide photo for Near me, which has room for its credit. The guide grid never shows it. */
+    val referencePhotoUrl: String? = null,
+    val referencePhotoAttribution: String? = null,
+    val referencePhotoLicenseCode: String? = null,
 )
 
 /** The frozen regional content pack currently used by Explore. */
@@ -80,7 +73,7 @@ data class ExploreUiState(
     val browsedCatalogue: RegionalExploreCatalogue? = null,
     val installedCatalogues: List<InstalledRegionalCatalogue> = emptyList(),
     val entries: List<ExploreSpecies> = emptyList(),
-    /** Confirmed species outside the browsed frozen catalogue; excluded from all guide totals. */
+    /** Species found outside the browsed guide; excluded from all guide totals. */
     val extraDiscoveries: List<ExploreSpecies> = emptyList(),
     val achievements: List<InstalledRegionalAchievement> = emptyList(),
     val observedRegionalTaxa: Set<Long> = emptySet(),
@@ -93,7 +86,6 @@ data class ExploreUiState(
     val regionalMapProgress: List<RegionalMapProgress> = emptyList(),
     val nearby: NearbyDiscoveryState = NearbyDiscoveryState(),
     val errorMessage: String? = null,
-    val mediaPrefetch: MediaPrefetchSummary = MediaPrefetchSummary(0, 0, 0, 0),
 ) {
     val observedCount: Int get() = entries.count(ExploreSpecies::observed)
 }
@@ -111,50 +103,46 @@ data class NearbyDiscoveryState(
 )
 
 internal object ExploreProjection {
+    /** One entry per guide species. [found] holds the sightings that fill each entry. */
     fun regionalEntries(
         taxa: List<InstalledRegionalTaxon>,
-        observations: List<SyncedObservation>,
-        detailsByTaxon: Map<Long, TaxonDetails> = emptyMap(),
+        found: Map<Long, List<Observation>>,
+        images: Map<Long, SpeciesImages> = emptyMap(),
         achievements: List<InstalledRegionalAchievement> = emptyList(),
     ): List<ExploreSpecies> {
-        val collectionByTaxon = CollectionProjection.species(observations)
-            .mapNotNull { entry -> entry.taxonId?.let { it to entry } }
-            .toMap()
         val achievementTypesByTaxon = achievements
             .flatMap { achievement -> achievement.taxonIds.map { it to achievement.label } }
             .groupBy({ it.first }, { it.second })
         return taxa.map { taxon ->
-            val collected = collectionByTaxon[taxon.taxonId]
-            val details = detailsByTaxon[taxon.taxonId]
-            val personalPhoto = collected?.photoUrl
-            // Reference photography belongs to detail. The guide stays silhouette-first and
-            // only shows a photograph when it is the user's own observation.
-            val displayedPhoto = personalPhoto.takeIf { collected != null }
+            val sightings = found[taxon.taxonId]
+            val photo = images[taxon.taxonId]?.photo
+            val silhouettes = images[taxon.taxonId]?.silhouettes.orEmpty()
+            // The grid stays silhouette-first: the only photographs in it are the user's own.
+            val personalPhoto = sightings?.firstNotNullOfOrNull(Observation::photoUrl)
             val status = when {
-                collected?.bestQualityGrade == "research" -> SpeciesCardStatus.RESEARCH_GRADE
-                collected != null -> SpeciesCardStatus.OBSERVED
-                else -> SpeciesCardStatus.NONE
+                sightings == null -> SpeciesCardStatus.NONE
+                sightings.any { it.qualityGrade == "research" } -> SpeciesCardStatus.RESEARCH_GRADE
+                else -> SpeciesCardStatus.OBSERVED
             }
-            val silhouetteUrl = details?.silhouetteLocalUri ?: details?.silhouetteUrl
             ExploreSpecies(
                 taxonId = taxon.taxonId,
-                taxonGroup = taxonGroupFor(taxon.taxonClass),
+                taxonGroup = taxonGroupForClass(taxon.taxonClass),
                 commonName = taxon.commonName,
                 scientificName = taxon.scientificName,
-                observed = collected != null,
+                observed = sightings != null,
                 encounterRarity = taxon.rarity,
                 card = SpeciesCardModel(
                     key = "taxon:${taxon.taxonId}",
-                    collected = collected != null,
+                    collected = sightings != null,
                     label = taxon.commonName,
                     supportingText = taxon.scientificName,
-                    photoUrl = displayedPhoto,
-                    photoKind = displayedPhoto?.let { SpeciesCardPhotoKind.PERSONAL },
+                    photoUrl = personalPhoto,
+                    photoKind = personalPhoto?.let { SpeciesCardPhotoKind.PERSONAL },
                     photoAttribution = null,
-                    silhouetteUrl = silhouetteUrl,
-                    silhouetteFallbackUrl = details?.silhouetteFallbackUrl,
-                    silhouetteMatchRank = details?.silhouetteMatchRank,
-                    fallbackSilhouetteGroup = taxonGroupFor(taxon.taxonClass),
+                    silhouetteUrl = silhouettes.firstOrNull()?.thumbnailUrl,
+                    silhouetteFallbackUrl = silhouettes.getOrNull(1)?.thumbnailUrl,
+                    silhouetteMatchRank = silhouettes.firstOrNull()?.shownRank,
+                    fallbackSilhouetteGroup = taxonGroupForClass(taxon.taxonClass),
                     supportingTextItalic = true,
                     status = status,
                     rarity = when (taxon.rarity) {
@@ -167,24 +155,23 @@ internal object ExploreProjection {
                     regionalEssential = "essentials" in achievementTypesByTaxon[taxon.taxonId].orEmpty(),
                     regionalIcon = "icons" in achievementTypesByTaxon[taxon.taxonId].orEmpty(),
                 ),
-                localReferencePhotoUrl = details?.photoUrl,
-                localReferencePhotoAttribution = details?.photoAttribution,
-                localReferencePhotoLicenseCode = details?.photoLicenseCode,
+                referencePhotoUrl = photo?.thumbnailUrl,
+                referencePhotoAttribution = photo?.author,
+                referencePhotoLicenseCode = photo?.licence,
             )
         }
     }
 
     fun extraEntries(
         entries: List<CollectionSpecies>,
-        detailsByTaxon: Map<Long, TaxonDetails> = emptyMap(),
+        images: Map<Long, SpeciesImages> = emptyMap(),
         context: ExtraDiscoveryContext,
     ): List<ExploreSpecies> = entries.mapNotNull { collected ->
         val taxonId = collected.taxonId ?: return@mapNotNull null
-        val details = detailsByTaxon[taxonId]
-        val commonName = details?.commonName ?: collected.label
-        val scientificName = details?.scientificName ?: collected.scientificName
-            ?: "Scientific name unavailable"
-        val group = taxonGroupFor(details?.taxonGroup.orEmpty()) ?: collected.taxonGroup
+        val silhouettes = images[taxonId]?.silhouettes.orEmpty()
+        val commonName = collected.label
+        val scientificName = collected.scientificName ?: "Scientific name unavailable"
+        val group = collected.taxonGroup
         val photo = collected.photoUrl
         ExploreSpecies(
             taxonId = taxonId,
@@ -199,9 +186,9 @@ internal object ExploreProjection {
                 supportingText = scientificName,
                 photoUrl = photo,
                 photoKind = photo?.let { SpeciesCardPhotoKind.PERSONAL },
-                silhouetteUrl = details?.silhouetteLocalUri,
-                silhouetteFallbackUrl = details?.silhouetteFallbackUrl ?: details?.silhouetteUrl,
-                silhouetteMatchRank = details?.silhouetteMatchRank,
+                silhouetteUrl = silhouettes.firstOrNull()?.thumbnailUrl,
+                silhouetteFallbackUrl = silhouettes.getOrNull(1)?.thumbnailUrl,
+                silhouetteMatchRank = silhouettes.firstOrNull()?.shownRank,
                 fallbackSilhouetteGroup = group,
                 supportingTextItalic = scientificName != "Scientific name unavailable",
                 collected = true,
@@ -227,7 +214,7 @@ internal object NearbyDiscoveryProjection {
         return nearby.filter { it.taxonId in catalogueTaxa }
     }
 
-    fun withLocalMedia(
+    fun withGuideImages(
         nearby: List<NearbySpecies>,
         catalogue: List<ExploreSpecies>,
     ): List<NearbySpecies> {
@@ -235,19 +222,18 @@ internal object NearbyDiscoveryProjection {
         return nearby.map { species ->
             val entry = cards[species.taxonId]
             val card = entry?.card
-            val localReferencePhotoUrl = entry?.localReferencePhotoUrl
+            val referencePhotoUrl = entry?.referencePhotoUrl
             species.copy(
-                // The API default remains discovery evidence. Home gets the validated local
-                // catalogue asset whenever one is available, avoiding the wall of silhouettes
-                // caused by the mostly non-commercial default-photo licences.
-                photoUrl = localReferencePhotoUrl ?: species.photoUrl,
-                photoAttribution = if (localReferencePhotoUrl != null) {
-                    entry?.localReferencePhotoAttribution
+                // Most default photos on iNaturalist have licences that do not allow reuse here,
+                // so the guide's own photo comes first.
+                photoUrl = referencePhotoUrl ?: species.photoUrl,
+                photoAttribution = if (referencePhotoUrl != null) {
+                    entry?.referencePhotoAttribution
                 } else {
                     species.photoAttribution
                 },
-                photoLicenseCode = if (localReferencePhotoUrl != null) {
-                    entry?.localReferencePhotoLicenseCode
+                photoLicenseCode = if (referencePhotoUrl != null) {
+                    entry?.referencePhotoLicenseCode
                 } else {
                     species.photoLicenseCode
                 },
@@ -261,427 +247,230 @@ internal object NearbyDiscoveryProjection {
 }
 
 class ExploreViewModel(application: Application) : AndroidViewModel(application) {
-    private val mediaWork = MediaPrefetchScheduler.workInfos(application)
-    private val mediaObserver = Observer<List<WorkInfo>> { refreshMediaProgress() }
-    private var mediaSummaryJob: Job? = null
-    private var loadJob: Job? = null
-    private val loadGate = ProjectionLoadGate()
-    private var visiblePrefetchJob: Job? = null
-    private var visibleDemand: Pair<String, Set<Long>>? = null
-    /**
-     * Seeded from the cache, so Home and Explore open with the last answer rather than a
-     * button. A restored answer stays marked [NearbyDiscoveryState.fromCache] until something
-     * re-checks it.
-     */
-    private var nearbyState = NearbyDiscoveryState()
-    private var nearbyInitialized = false
-    private var pendingNearbyStaleCheck = false
-    private var pendingNearbyLatitude: Double? = null
-    private var pendingNearbyLongitude: Double? = null
+    private val repository = WildlifeRepository.get(application)
+    private val catalogue = Catalogue.get(application)
+    private val regionStore = RegionContextStore(application)
+    private val nearbyStore = NearbyDiscoveryStore(application)
+    private val ready = CompletableDeferred<Unit>()
+    private var loading: Job? = null
+
+    /** As found, before the guide's images and the user's own photos are added. */
+    private var nearby = NearbyDiscoveryState()
+
     var uiState by mutableStateOf(ExploreUiState(isLoading = true))
         private set
 
     init {
-        mediaWork.observeForever(mediaObserver)
-        refreshLocal()
+        viewModelScope.launch {
+            // Home and Explore open with the last answer rather than with a button.
+            withContext(Dispatchers.IO) { nearbyStore.load() }?.let { cached ->
+                if (nearby.requested) return@let
+                nearby = NearbyDiscoveryState(
+                    requested = true,
+                    species = cached.species,
+                    radiusKm = cached.radiusKm,
+                    fetchedAtMs = cached.fetchedAtMs,
+                    fromCache = true,
+                )
+            }
+            load()
+        }
     }
 
-    private fun restoreNearby(): NearbyDiscoveryState {
-        val cached = NearbyDiscoveryStore(getApplication()).load() ?: return NearbyDiscoveryState()
-        return NearbyDiscoveryState(
-            requested = true,
-            loading = false,
-            species = cached.species,
-            radiusKm = cached.radiusKm,
-            fetchedAtMs = cached.fetchedAtMs,
-            fromCache = true,
-        )
+    /** Only needed after an error: otherwise the screen follows the stored data by itself. */
+    fun load() {
+        loading?.cancel()
+        uiState = uiState.copy(isLoading = true, errorMessage = null)
+        val progression = ProgressionStore(getApplication())
+        loading = viewModelScope.launch {
+            combine(
+                repository.snapshot,
+                repository.hiddenFromMap,
+                regionStore.changes(),
+                progression.changes(),
+            ) { snapshot, hidden, _, _ ->
+                val installed = catalogue.guides.map { it.regionKey }
+                exploreState(
+                    snapshot = snapshot,
+                    catalogue = catalogue,
+                    browsedKey = checkNotNull(regionStore.browsedRegionKey(installed)),
+                    currentKey = regionStore.currentRegionKey(installed.toSet()),
+                    hiddenFromMap = hidden,
+                    selectedLevelKey = snapshot.account
+                        ?.let { progression.selectedLevelKey(it.userId) },
+                )
+            }
+                .catch { emit(ExploreUiState(errorMessage = "The species guides could not be read.")) }
+                .flowOn(Dispatchers.IO)
+                .collect { loaded ->
+                    uiState = loaded.copy(nearby = nearby.withImages(loaded))
+                    if (loaded.browsedCatalogue != null) ready.complete(Unit)
+                }
+        }
+    }
+
+    /** Browsing another guide never changes the current region, which comes from the location. */
+    fun selectRegion(regionKey: String) = regionStore.selectBrowsedRegion(regionKey)
+
+    fun setObservationMapVisible(observationUuid: String, visible: Boolean) {
+        viewModelScope.launch { repository.setHiddenFromMap(observationUuid, hidden = !visible) }
     }
 
     /**
      * Re-runs the search only if the cached answer no longer applies here and now.
      *
      * [latitude]/[longitude] are null when the caller could not read a location without
-     * prompting. The cache is then judged on age and month alone, so someone who has not
-     * granted location keeps their last answer instead of being shown an empty section.
-     *
-     * Deliberately does nothing while a search is already in flight. Cache I/O and policy
-     * evaluation run away from the UI thread.
+     * prompting. Without a coordinate there is nothing to search with, so the last answer stays
+     * up rather than being replaced by an error the user cannot act on.
      */
     fun refreshNearbyIfStale(latitude: Double?, longitude: Double?) {
-        if (uiState.nearby.loading) return
-        if (uiState.isLoading) {
-            pendingNearbyStaleCheck = true
-            pendingNearbyLatitude = latitude
-            pendingNearbyLongitude = longitude
-            return
-        }
-        if (uiState.browsedCatalogue == null) return
-        val radiusKm = uiState.nearby.radiusKm
+        if (latitude == null || longitude == null) return
         viewModelScope.launch {
-            val shouldRefresh = withContext(Dispatchers.IO) {
-                val cached = NearbyDiscoveryStore(getApplication()).load()
-                    ?: return@withContext false
-                !NearbyCachePolicy.isFresh(
-                    cached = cached,
-                    nowMs = System.currentTimeMillis(),
-                    currentMonth = LocalDate.now().monthValue,
-                    currentLatitude = latitude,
-                    currentLongitude = longitude,
-                    radiusKm = radiusKm,
-                )
+            ready.await()
+            if (nearby.loading) return@launch
+            val stale = withContext(Dispatchers.IO) {
+                nearbyStore.load()?.let { cached ->
+                    !NearbyCachePolicy.isFresh(
+                        cached = cached,
+                        nowMs = System.currentTimeMillis(),
+                        currentMonth = LocalDate.now().monthValue,
+                        currentLatitude = latitude,
+                        currentLongitude = longitude,
+                        radiusKm = nearby.radiusKm,
+                    )
+                } ?: false
             }
-            // Without a coordinate there is nothing to search with, so the stale answer stays up
-            // rather than being replaced by an error the user cannot act on.
-            if (shouldRefresh && latitude != null && longitude != null) {
-                discoverNearby(latitude, longitude)
-            }
-        }
-    }
-
-    fun refreshLocal() {
-        val revision = loadGate.next()
-        val shouldRestoreNearby = !nearbyInitialized
-        val nearbySnapshot = nearbyState
-        loadJob?.cancel()
-        uiState = uiState.copy(isLoading = true, errorMessage = null)
-        loadJob = viewModelScope.launch {
-            val loaded = withContext(Dispatchers.IO) {
-                val nearby = if (shouldRestoreNearby) restoreNearby() else nearbySnapshot
-                loadLocal(nearby)
-            }
-            if (loadGate.isLatest(revision)) {
-                if (!nearbyInitialized) {
-                    nearbyState = loaded.nearby
-                    nearbyInitialized = true
-                }
-                uiState = loaded.copy(isLoading = false, nearby = nearbyState)
-                val missingExtraTaxa = loaded.extraDiscoveries.mapNotNull { entry ->
-                    entry.taxonId.takeIf { entry.scientificName == "Scientific name unavailable" }
-                }
-                val improved = withContext(Dispatchers.IO) {
-                    OffCatalogueTaxonEnricher.enrich(getApplication(), missingExtraTaxa)
-                }
-                if (improved && loadGate.isLatest(revision)) {
-                    uiState = withContext(Dispatchers.IO) { loadLocal(nearbyState) }
-                        .copy(isLoading = false, nearby = nearbyState)
-                }
-                if (pendingNearbyStaleCheck) {
-                    pendingNearbyStaleCheck = false
-                    val latitude = pendingNearbyLatitude
-                    val longitude = pendingNearbyLongitude
-                    pendingNearbyLatitude = null
-                    pendingNearbyLongitude = null
-                    refreshNearbyIfStale(latitude, longitude)
-                }
-            }
-        }
-    }
-
-    /**
-     * Converts the grid's actual viewport into bounded, debounced media demand. Catalogue
-     * projection stays read-only: scrolling is the only routine source of visible-row work.
-     */
-    fun prioritizeVisibleTaxa(taxonIds: Set<Long>) {
-        val regionKey = uiState.browsedCatalogue?.regionKey ?: return
-        val boundedIds = taxonIds.asSequence().take(MAX_VISIBLE_PREFETCH_COUNT).toSet()
-        if (boundedIds.isEmpty()) return
-        val demand = regionKey to boundedIds
-        if (visibleDemand == demand) return
-        visibleDemand = demand
-        visiblePrefetchJob?.cancel()
-        visiblePrefetchJob = viewModelScope.launch {
-            delay(VISIBLE_PREFETCH_DEBOUNCE_MS)
-            withContext(Dispatchers.IO) {
-                MediaPrefetchScheduler.prioritizeBrowsedVisible(
-                    getApplication(), regionKey, boundedIds,
-                )
-            }
-            if (uiState.browsedCatalogue?.regionKey == regionKey) refreshMediaProgress()
-        }
-    }
-
-    /**
-     * Explore owns only the guide being browsed. This never changes the location-derived current
-     * region used for progress and background preparation.
-     */
-    fun selectRegion(regionKey: String) {
-        viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                RegionContextStore(getApplication()).selectBrowsedRegion(regionKey)
-            }
-            visibleDemand = null
-            refreshLocal()
-        }
-    }
-
-    fun setObservationMapVisible(observationUuid: String, visible: Boolean) {
-        val account = AccountStore(getApplication()).verified() ?: return
-        viewModelScope.launch {
-            withContext(Dispatchers.IO) {
-                OnDeviceWildlifeRepository(getApplication()).use {
-                    it.setObservationMapVisible(account, observationUuid, visible)
-                }
-            }
-            refreshLocal()
+            if (stale && !nearby.loading) discoverNearby(latitude, longitude)
         }
     }
 
     fun nearbyLocationStarted() {
-        if (!uiState.nearby.loading) {
-            nearbyInitialized = true
-            nearbyState = uiState.nearby.copy(
-                requested = true,
-                loading = true,
-                errorMessage = null,
-            )
-            uiState = uiState.copy(
-                nearby = nearbyState,
-            )
-        }
+        if (nearby.loading) return
+        showNearby(nearby.copy(requested = true, loading = true, errorMessage = null))
     }
 
-    fun nearbyLocationFailed(message: String) {
-        nearbyInitialized = true
-        nearbyState = uiState.nearby.copy(
-            requested = true,
-            loading = false,
-            errorMessage = message,
-        )
-        uiState = uiState.copy(
-            nearby = nearbyState,
-        )
-    }
+    fun nearbyLocationFailed(message: String) =
+        showNearby(nearby.copy(requested = true, loading = false, errorMessage = message))
+
+    /** Called when the user deletes all local data. */
+    fun forgetNearby() = showNearby(NearbyDiscoveryState())
 
     fun discoverNearby(latitude: Double, longitude: Double) {
         nearbyLocationStarted()
-        val catalogue = uiState.nearbyCatalogueEntries.ifEmpty { uiState.entries }
-        val radiusKm = uiState.nearby.radiusKm
         viewModelScope.launch {
+            ready.await()
+            val guide = uiState.nearbyCatalogueEntries
+            val radiusKm = nearby.radiusKm
             val result = runCatching {
                 withContext(Dispatchers.IO) {
-                    val species = OnDeviceWildlifeRepository(getApplication()).use {
-                        it.discoverNearbySpecies(
-                            latitude = latitude,
-                            longitude = longitude,
-                            radiusKm = radiusKm,
-                        )
-                    }
-                    val within = NearbyDiscoveryProjection.withinCatalogue(species, catalogue)
-                    val displayed = NearbyDiscoveryProjection.withLocalMedia(within, catalogue)
+                    val month = LocalDate.now().monthValue
+                    val species = NearbyDiscoveryProjection.withinCatalogue(
+                        INaturalistClient().nearbySpecies(latitude, longitude, radiusKm, month), guide,
+                    )
                     val fetchedAtMs = System.currentTimeMillis()
-                    NearbyDiscoveryStore(getApplication()).save(
+                    nearbyStore.save(
                         latitude = latitude,
                         longitude = longitude,
                         radiusKm = radiusKm,
-                        month = LocalDate.now().monthValue,
+                        month = month,
                         fetchedAtMs = fetchedAtMs,
-                        species = within,
+                        species = species,
                     )
-                    displayed to fetchedAtMs
+                    species to fetchedAtMs
                 }
             }
-            nearbyState = result.fold(
-                    onSuccess = { (within, fetchedAtMs) ->
-                        uiState.nearby.copy(
-                            requested = true,
+            showNearby(
+                result.fold(
+                    onSuccess = { (species, fetchedAtMs) ->
+                        nearby.copy(
                             loading = false,
-                            species = within,
-                            errorMessage = null,
+                            species = species,
                             fetchedAtMs = fetchedAtMs,
                             fromCache = false,
                         )
                     },
+                    // A failed check is no reason to discard an answer that was good a moment ago.
                     onFailure = { error ->
-                        // The previous answer is kept on screen. A failed re-check is not a
-                        // reason to discard a result that was good a moment ago.
-                        uiState.nearby.copy(
-                            requested = true,
+                        nearby.copy(
                             loading = false,
                             errorMessage = error.message
                                 ?: "Nearby species could not be checked. Try again with coverage.",
                         )
                     },
-                )
-            uiState = uiState.copy(
-                nearby = nearbyState,
+                ),
             )
         }
     }
 
-    private fun loadLocal(nearby: NearbyDiscoveryState): ExploreUiState = runCatching {
-        val context = getApplication<Application>()
-        val content = PublishedContentRepositories.application(context)
-        val catalogues = content.catalogues()
-        val regionStore = RegionContextStore(context)
-        val installedKeys = catalogues.map { it.regionKey }
-        val selectedKey = regionStore.browsedRegionKey(
-            installedKeys,
-        ) ?: error("No regional catalogue is installed.")
-        val currentKey = regionStore.currentRegionKey(installedKeys.toSet()) ?: selectedKey
-        val selected = catalogues.first { it.regionKey == selectedKey }
-        val mediaStore = LocalMediaStore(context)
-        fun detailsFor(regionKey: String) = content.taxaContent(regionKey)
-            .mapValues { (_, taxon) -> taxon.toLocalTaxonDetails(mediaStore) }
-        val detailsByTaxon = detailsFor(selectedKey)
-        val account = AccountStore(context).verified()
-        val observationStore = account?.let { ObservationStore(context) }
-        val observations = account?.let { observationStore?.observations(it.userId) }.orEmpty()
-        val observationRegionsByUuid = account?.let { linked ->
-            observations.mapNotNull { observation ->
-                observationStore?.observationRegion(linked.userId, observation.uuid)
-                    ?.let { assignment -> observation.uuid to assignment }
-            }.toMap()
-        }.orEmpty()
-        fun regionalObservations(regionKey: String) = account?.let {
-            observations.filter { observation ->
-                observationRegionsByUuid[observation.uuid]?.let { assignment ->
-                    assignment.earnsRegionalProgress && assignment.regionKey == regionKey
-                } == true
-            }
-        }.orEmpty()
-        val hiddenObservationUuids = account?.let {
-            observationStore?.mapHiddenObservationUuids(it.userId)
-        }.orEmpty()
-        val summary = account?.let { observationStore?.summary(it.userId) }
-        val taxaByRegion = catalogues.associate { catalogue ->
-            catalogue.regionKey to content.taxa(catalogue.regionKey)
-        }
-        val regionalMapProgress = RegionalMapProgressProjection.build(
-            catalogues = catalogues,
-            taxaByRegion = taxaByRegion,
-            achievementsByRegion = catalogues.associate { catalogue ->
-                catalogue.regionKey to content.achievements(catalogue.regionKey)
-            },
-            observations = observations,
-            assignmentsByObservationUuid = observationRegionsByUuid,
-        )
-        observationStore?.close()
-        val entries = ExploreProjection.regionalEntries(
-            taxa = content.taxa(selectedKey), observations = regionalObservations(selectedKey),
-            detailsByTaxon = detailsByTaxon,
-            achievements = content.achievements(selectedKey),
-        )
-        val extraContextsByTaxon = ExtraDiscoveryProjection.contextsByTaxon(
-            observations = observations,
-            regionsByObservationUuid = observationRegionsByUuid,
-            catalogues = catalogues,
-            catalogueTaxaByRegion = taxaByRegion.mapValues { (_, taxa) ->
-                taxa.mapTo(mutableSetOf()) { it.taxonId }
-            },
-        )
-        val selectedExtraContexts = extraContextsByTaxon.mapNotNull { (taxonId, contexts) ->
-            contexts.firstOrNull {
-                it.regionKey == selected.regionKey && it.catalogueVersion == selected.version
-            }?.let { taxonId to it }
-        }.toMap()
-        val selectedExtraDetails = RemoteTaxonStore(context).use { remote ->
-            selectedExtraContexts.keys.mapNotNull { taxonId ->
-                val detail = content.taxon(taxonId)?.toLocalTaxonDetails(mediaStore)
-                    ?: remote.cached(taxonId)
-                detail?.let { taxonId to it }
-            }.toMap()
-        }
-        val extraEntries = ExploreProjection.extraEntries(
-            entries = CollectionProjection.species(regionalObservations(selectedKey))
-                .filter { it.taxonId in selectedExtraContexts }
-                .map { entry ->
-                    entry.copy(
-                        extraDiscoveryContexts = entry.taxonId
-                            ?.let(selectedExtraContexts::get)
-                            ?.let(::listOf)
-                            .orEmpty(),
-                    )
-                },
-            detailsByTaxon = selectedExtraDetails,
-            context = ExtraDiscoveryContext(
-                selected.regionKey,
-                selected.displayName,
-                selected.version,
-            ),
-        )
-        val nearbyEntries = if (currentKey == selectedKey) {
-            entries
-        } else {
-            ExploreProjection.regionalEntries(
-                taxa = content.taxa(currentKey),
-                observations = regionalObservations(currentKey),
-                detailsByTaxon = detailsFor(currentKey),
-                achievements = content.achievements(currentKey),
-            )
-        }
-        ExploreUiState(
-            browsedCatalogue = RegionalExploreCatalogue(
-                regionKey = selected.regionKey,
-                displayName = selected.displayName,
-                version = selected.version,
-                speciesCount = content.taxa(selectedKey).size,
-            ),
-            installedCatalogues = catalogues,
-            entries = entries,
-            extraDiscoveries = extraEntries,
-            achievements = content.achievements(selectedKey),
-            observedRegionalTaxa = regionalObservations(selectedKey)
-                .mapNotNull { it.collectionTaxonId ?: it.taxonId }
-                .toSet(),
-            totalXp = summary?.totalXp ?: 0,
-            progression = account?.let {
-                val store = ProgressionStore(context)
-                ProgressionProjection.project(
-                    totalXp = summary?.totalXp ?: 0,
-                    selectedLevelKey = store.selectedLevelKey(it.userId),
-                    highestLevelKey = store.highestLevelKey(it.userId),
-                )
-            },
-            nearbyCatalogueEntries = nearbyEntries,
-            accountLinked = account != null,
-            personalMap = PersonalObservationMapProjection.build(
-                observations = observations,
-                hiddenObservationUuids = hiddenObservationUuids,
-            ),
-            regionalMapProgress = regionalMapProgress,
-            nearby = nearby.copy(
-                species = NearbyDiscoveryProjection.withLocalMedia(nearby.species, nearbyEntries),
-            ),
-            errorMessage = null,
-            mediaPrefetch = MediaPrefetchStore(context).use {
-                it.summary(content.generation().generationId, selectedKey)
-            },
-        )
-    }.getOrElse { error ->
-        ExploreUiState(
-            nearby = nearby,
-            errorMessage = error.message ?: "The offline catalogue could not be read.",
+    private fun showNearby(state: NearbyDiscoveryState) {
+        nearby = state
+        uiState = uiState.copy(nearby = state.withImages(uiState))
+    }
+
+    private fun NearbyDiscoveryState.withImages(loaded: ExploreUiState) = copy(
+        species = NearbyDiscoveryProjection.withGuideImages(species, loaded.nearbyCatalogueEntries),
+    )
+}
+
+internal fun exploreState(
+    snapshot: Snapshot,
+    catalogue: Catalogue,
+    browsedKey: String,
+    currentKey: String?,
+    hiddenFromMap: Set<String> = emptySet(),
+    selectedLevelKey: String? = null,
+): ExploreUiState {
+    val content = snapshot.content
+    fun entriesOf(regionKey: String): List<ExploreSpecies> {
+        val guide = content.guides.first { it.regionKey == regionKey }
+        val found = snapshot.observations
+            .filter { !it.captive && content.regionOf(it) == regionKey }
+            .mapNotNull { observation -> content.guideTaxon(guide, observation)?.let { it to observation } }
+            .groupBy({ it.first }, { it.second })
+        return ExploreProjection.regionalEntries(
+            taxa = catalogue.taxa(regionKey),
+            found = found,
+            images = catalogue.images,
+            achievements = catalogue.achievements(regionKey),
         )
     }
 
-    private fun refreshMediaProgress() {
-        val regionKey = uiState.browsedCatalogue?.regionKey ?: return
-        mediaSummaryJob?.cancel()
-        mediaSummaryJob = viewModelScope.launch {
-            val summary = runCatching {
-                withContext(Dispatchers.IO) {
-                    val context = getApplication<Application>()
-                    val generation = PublishedContentRepositories.application(context)
-                        .generation().generationId
-                    MediaPrefetchStore(context).use { it.summary(generation, regionKey) }
-                }
-            }.getOrNull() ?: return@launch
-            if (uiState.browsedCatalogue?.regionKey == regionKey &&
-                uiState.mediaPrefetch != summary
-            ) {
-                uiState = uiState.copy(mediaPrefetch = summary)
-            }
-        }
-    }
-
-    private companion object {
-        const val MAX_VISIBLE_PREFETCH_COUNT = 40
-        const val VISIBLE_PREFETCH_DEBOUNCE_MS = 150L
-    }
-
-    override fun onCleared() {
-        mediaWork.removeObserver(mediaObserver)
-        super.onCleared()
-    }
+    val browsed = catalogue.guides.first { it.regionKey == browsedKey }
+    val entries = entriesOf(browsedKey)
+    val extraContext = ExtraDiscoveryContext(browsed.regionKey, browsed.displayName, browsed.version)
+    val extraTaxa = ExtraDiscoveryProjection
+        .contextsByTaxon(snapshot.observations, content, catalogue.guides)
+        .filterValues { extraContext in it }.keys
+    val inRegion = snapshot.observations.filter { content.regionOf(it) == browsedKey }
+    return ExploreUiState(
+        browsedCatalogue = RegionalExploreCatalogue(
+            regionKey = browsed.regionKey,
+            displayName = browsed.displayName,
+            version = browsed.version,
+            speciesCount = entries.size,
+        ),
+        installedCatalogues = catalogue.guides,
+        entries = entries,
+        extraDiscoveries = ExploreProjection.extraEntries(
+            entries = CollectionProjection.species(inRegion, content).filter { it.taxonId in extraTaxa },
+            images = catalogue.images,
+            context = extraContext,
+        ),
+        achievements = catalogue.achievements(browsedKey),
+        observedRegionalTaxa = snapshot.progress.regions
+            .firstOrNull { it.guide.regionKey == browsedKey }?.found.orEmpty(),
+        totalXp = snapshot.progress.xp,
+        progression = snapshot.account?.let {
+            ProgressionProjection.project(snapshot.progress.xp, selectedLevelKey = selectedLevelKey)
+        },
+        nearbyCatalogueEntries = when (currentKey) {
+            null, browsedKey -> entries
+            else -> entriesOf(currentKey)
+        },
+        accountLinked = snapshot.account != null,
+        personalMap = PersonalObservationMapProjection.build(snapshot.observations, hiddenFromMap),
+        regionalMapProgress = snapshot.progress.regions.map {
+            it.toMapProgress(catalogue.regionNames.getValue(it.guide.regionKey))
+        },
+    )
 }

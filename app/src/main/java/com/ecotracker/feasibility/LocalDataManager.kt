@@ -3,10 +3,14 @@ package com.wildlife.feasibility
 import android.content.Context
 import android.os.Build
 import androidx.core.content.pm.PackageInfoCompat
+import coil.annotation.ExperimentalCoilApi
+import coil.imageLoader
+import com.wildlife.feasibility.data.Snapshot
 import com.wildlife.feasibility.data.WildlifeRepository
 import java.io.File
 import java.time.Instant
-import kotlinx.coroutines.runBlocking
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.withContext
 
 data class LocalDataInventory(
     val appVersionName: String = "unknown",
@@ -16,20 +20,8 @@ data class LocalDataInventory(
     val cachedObservations: Int = 0,
     val hiddenMapObservations: Int = 0,
     val catalogueSpecies: Int = 0,
-    val privateCaptureFiles: Int = 0,
-    val privateCaptureBytes: Long = 0,
-    val referenceMediaFiles: Int = 0,
-    val referenceMediaBytes: Long = 0,
-    val referenceMediaCapacityBytes: Long = 0,
-    val referenceMediaPinnedFiles: Int = 0,
-    val mediaPrefetchQueued: Int = 0,
-    val mediaPrefetchRunning: Int = 0,
-    val mediaPrefetchCompleted: Int = 0,
-    val mediaPrefetchFailed: Int = 0,
-    val mediaDetailQueued: Int = 0,
-    val mediaDetailRunning: Int = 0,
-    val mediaNextRetryAtMs: Long? = null,
-    val mediaFailureCodes: Map<String, Int> = emptyMap(),
+    val imageCacheBytes: Long = 0,
+    val imageCacheCapacityBytes: Long = 0,
     val lastObservationSyncAtMs: Long? = null,
 ) {
     fun privacySafeTestReport(observationSyncErrorPresent: Boolean): String = buildString {
@@ -42,118 +34,75 @@ data class LocalDataInventory(
         appendLine("Cached observations: $cachedObservations")
         appendLine("Map-hidden observations: $hiddenMapObservations")
         appendLine("Catalogue species: $catalogueSpecies")
-        appendLine("Private capture files: $privateCaptureFiles (${formatBytes(privateCaptureBytes)})")
-        appendLine("Reference media files: $referenceMediaFiles (${formatBytes(referenceMediaBytes)} of ${formatBytes(referenceMediaCapacityBytes)}; $referenceMediaPinnedFiles pinned)")
-        appendLine("Media prefetch: $mediaPrefetchQueued queued, $mediaPrefetchRunning active, $mediaPrefetchCompleted complete, $mediaPrefetchFailed failed")
-        appendLine("Detail media: $mediaDetailQueued queued, $mediaDetailRunning active")
-        appendLine("Next media retry: ${mediaNextRetryAtMs?.let(Instant::ofEpochMilli) ?: "none"}")
-        appendLine("Media failure codes: ${mediaFailureCodes.entries.joinToString { "${it.key}=${it.value}" }.ifBlank { "none" }}")
-        append("Generated: ${Instant.now()}")
+        append("Stored images: ${formatBytes(imageCacheBytes)} of ${formatBytes(imageCacheCapacityBytes)}")
     }
 
     private fun yesNo(value: Boolean) = if (value) "yes" else "no"
 }
 
+@OptIn(ExperimentalCoilApi::class)
 class LocalDataManager(context: Context) {
     private val appContext = context.applicationContext
 
-    fun inventory(): LocalDataInventory {
-        val account = AccountStore(appContext).verified()
-        val observationStore = ObservationStore(appContext)
-        val observations = account?.let { observationStore.observations(it.userId) }.orEmpty()
-        val captureFiles = fileSummary(File(appContext.filesDir, HANDOFF_DIRECTORY))
-        val media = LocalMediaStore(appContext).summary()
-        val content = PublishedContentRepositories.application(appContext)
-        val mediaPrefetch = MediaPrefetchStore(appContext).use {
-            it.diagnostics(content.generation().generationId)
-        }
+    fun inventory(
+        snapshot: Snapshot,
+        hiddenFromMap: Int,
+        catalogueSpecies: Int,
+    ): LocalDataInventory {
         val packageInfo = appContext.packageManager.getPackageInfo(appContext.packageName, 0)
-        val inventory = LocalDataInventory(
+        val images = appContext.imageLoader.diskCache
+        return LocalDataInventory(
             appVersionName = packageInfo.versionName ?: "unknown",
             appVersionCode = PackageInfoCompat.getLongVersionCode(packageInfo),
             androidSdk = Build.VERSION.SDK_INT,
-            accountLinked = account != null,
-            cachedObservations = observations.size,
-            hiddenMapObservations = account?.let {
-                observationStore.mapHiddenObservationUuids(it.userId).size
-            } ?: 0,
-            catalogueSpecies = content.publishedTaxonCount(),
-            privateCaptureFiles = captureFiles.first,
-            privateCaptureBytes = captureFiles.second,
-            referenceMediaFiles = media.fileCount,
-            referenceMediaBytes = media.totalBytes,
-            referenceMediaCapacityBytes = media.capacityBytes,
-            referenceMediaPinnedFiles = media.pinnedFiles,
-            mediaPrefetchQueued = mediaPrefetch.summary.queued,
-            mediaPrefetchRunning = mediaPrefetch.summary.running,
-            mediaPrefetchCompleted = mediaPrefetch.summary.completed,
-            mediaPrefetchFailed = mediaPrefetch.summary.failed,
-            mediaDetailQueued = mediaPrefetch.detailQueued,
-            mediaDetailRunning = mediaPrefetch.detailRunning,
-            mediaNextRetryAtMs = mediaPrefetch.nextRetryAtMs,
-            mediaFailureCodes = mediaPrefetch.failureCodes,
-            lastObservationSyncAtMs = account?.let { observationStore.summary(it.userId).lastSyncedAtMs },
+            accountLinked = snapshot.account != null,
+            cachedObservations = snapshot.observations.size,
+            hiddenMapObservations = hiddenFromMap,
+            catalogueSpecies = catalogueSpecies,
+            imageCacheBytes = images?.size ?: 0,
+            imageCacheCapacityBytes = images?.maxSize ?: 0,
+            lastObservationSyncAtMs = snapshot.account?.lastSyncedAtMs,
         )
-        observationStore.close()
-        return inventory
     }
 
-    fun clearAllLocalData() {
+    /** Deletes everything about the user. The species guides inside the app stay. */
+    suspend fun clearAllLocalData() = withContext(Dispatchers.IO) {
         ObservationSyncScheduler.cancel(appContext)
-        MediaPrefetchScheduler.cancel(appContext)
-        check(AccountStore(appContext).unlink()) { "Account preferences could not be cleared." }
-        runBlocking { WildlifeRepository.get(appContext).unlinkAccount() }
+        WildlifeRepository.get(appContext).deleteEverything()
         ShareStore(appContext).clear()
-        // Left behind by versions that had their own camera and drafts.
-        appContext.deleteSharedPreferences("handoff_markers")
-        check(ProgressionStore(appContext).clear()) {
-            "Progression preferences could not be cleared."
-        }
-        // The cached Near me answer holds a coarsened search coordinate, so it is local
-        // state the user is entitled to erase along with everything else.
-        check(NearbyDiscoveryStore(appContext).clear()) {
-            "The cached nearby search could not be cleared."
-        }
-        check(RegionContextStore(appContext).clear()) {
-            "The local region context could not be cleared."
-        }
-        ObservationStore(appContext).use(ObservationStore::clearAllLocalData)
-        check(appContext.deleteDatabase(ObservationStore.RETIRED_DATABASE) ||
-            !appContext.getDatabasePath(ObservationStore.RETIRED_DATABASE).exists()) {
-            "The retired observation store could not be removed."
-        }
-        RemoteTaxonStore(appContext).use(RemoteTaxonRepository::clear)
-        ReferenceMediaRejectionStore(appContext).use {
-            check(it.clear()) { "Reference-image rejection history could not be cleared." }
-        }
-        // Alpha cutover cleanup for the retired mutable regional catalogue cache.
-        check(appContext.deleteDatabase("wildlife_catalogue.db") ||
-            !appContext.getDatabasePath("wildlife_catalogue.db").exists()) {
-            "The retired catalogue cache could not be removed."
-        }
-        check(PublishedContentRepositories.application(appContext).removeInstalledBasePack()) {
-            "The installed regional content bundle could not be removed."
-        }
-        LocalMediaStore(appContext).clear()
+        val cleared = listOf(
+            ProgressionStore(appContext).clear(),
+            NearbyDiscoveryStore(appContext).clear(),
+            RegionContextStore(appContext).clear(),
+        )
         ObservationDensityStore(appContext).clear()
-        MediaPrefetchStore(appContext).use { it.clear() }
-        clearDirectory(File(appContext.filesDir, HANDOFF_DIRECTORY))
-        appContext.cacheDir.listFiles().orEmpty().forEach(File::deleteRecursively)
+        appContext.imageLoader.memoryCache?.clear()
+        appContext.imageLoader.diskCache?.clear()
+        check(cleared.all { it } && deleteOlderVersionsData()) { "Some data could not be deleted." }
     }
 
-    private fun clearDirectory(directory: File) {
-        check(directory.listFiles().orEmpty().all(File::deleteRecursively)) {
-            "Some private capture files could not be deleted."
+    /** What earlier versions of the app may have left behind. Returns whether it is all gone. */
+    private fun deleteOlderVersionsData(): Boolean {
+        val databases = OLDER_DATABASES.all {
+            !appContext.getDatabasePath(it).exists() || appContext.deleteDatabase(it)
         }
+        val preferences = OLDER_PREFERENCES.map(appContext::deleteSharedPreferences).all { it }
+        val folders = OLDER_FOLDERS.all { File(appContext.filesDir, it).deleteRecursively() }
+        return databases && preferences && folders
     }
 
-    private fun fileSummary(directory: File): Pair<Int, Long> {
-        val files = directory.walkTopDown().filter(File::isFile).toList()
-        return files.size to files.sumOf(File::length)
-    }
-
-    companion object {
-        private const val HANDOFF_DIRECTORY = "handoffs"
+    private companion object {
+        val OLDER_DATABASES = listOf(
+            "wildlife_observation_cache.db",
+            "wildlife_observations.db",
+            "wildlife_catalogue.db",
+            "remote-taxon-cache.db",
+            "reference-media-index.db",
+            "reference-media-rejections.db",
+            "media-prefetch.db",
+        )
+        val OLDER_PREFERENCES = listOf("linked_inaturalist_account", "handoff_markers")
+        val OLDER_FOLDERS = listOf("handoffs", "reference_media_v2", "exports", "auto-backups")
     }
 }
 

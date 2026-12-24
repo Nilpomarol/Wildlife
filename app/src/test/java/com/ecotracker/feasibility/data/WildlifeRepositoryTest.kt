@@ -58,6 +58,103 @@ class WildlifeRepositoryTest {
     }
 
     @Test
+    fun `hiding from the map survives updates and disappears with the observation`() = runBlocking {
+        server.put(1, updatedAtMs = DAY)
+        server.put(2, updatedAtMs = DAY)
+        linkAndSync()
+        repository.setHiddenFromMap("uuid-1", true)
+        repository.setHiddenFromMap("uuid-1", true)
+        repository.setHiddenFromMap("uuid-2", true)
+        repository.setHiddenFromMap("uuid-2", false)
+        repository.setHiddenFromMap("not mine", true)
+        assertEquals(setOf("uuid-1"), repository.hiddenFromMap.first())
+
+        server.put(1, updatedAtMs = 2 * DAY) { put("quality_grade", "research") }
+        repository.sync()
+        assertEquals(setOf("uuid-1"), repository.hiddenFromMap.first())
+
+        server.observations.remove(1)
+        repository.sync()
+        assertEquals(emptySet<String>(), repository.hiddenFromMap.first())
+    }
+
+    @Test
+    fun `a species outside the guides is downloaded once and kept`() = runBlocking {
+        server.species[5] = robin()
+        assertNull(repository.species(5).first())
+
+        repository.downloadSpecies(5)
+        repository.downloadSpecies(5)
+
+        assertEquals(1, server.requests.size)
+        val info = repository.species(5).first()!!
+        assertEquals("European Robin", info.commonName)
+        assertEquals("Aves", info.taxonClass)
+        assertEquals("Muscicapidae", info.family)
+        assertEquals("The robin is a small bird.", info.summary)
+        assertEquals("https://en.wikipedia.org/wiki/Erithacus_rubecula", info.wikipediaUrl)
+        assertEquals("only the global IUCN status counts", "LC", info.conservationStatus)
+        assertEquals("https://photos.test/medium.jpg", info.images.photo?.url)
+        assertEquals("cc-by", info.images.photo?.licence)
+
+        now += 31 * DAY
+        server.species[5] = robin().put("preferred_common_name", "Robin")
+        repository.downloadSpecies(5)
+        assertEquals("Robin", repository.species(5).first()?.commonName)
+    }
+
+    @Test
+    fun `an unlicensed photo and unknown facts stay empty`() = runBlocking {
+        server.species[5] = robin().apply {
+            getJSONObject("default_photo").put("license_code", "cc-by-nc")
+            put("wikipedia_summary", JSONObject.NULL)
+            remove("conservation_statuses")
+        }
+        repository.downloadSpecies(5)
+        repository.downloadSpecies(6)
+
+        val info = repository.species(5).first()!!
+        assertNull(info.images.photo)
+        assertNull(info.summary)
+        assertNull(info.conservationStatus)
+        assertNull("iNaturalist does not know it", repository.species(6).first())
+    }
+
+    @Test
+    fun `the guide wins and iNaturalist only fills its gaps`() = runBlocking {
+        val guide = SpeciesInfo(
+            taxonId = 5, scientificName = "Erithacus rubecula", commonName = "Guide robin",
+            taxonClass = "Aves", family = null, summary = "Guide text.", wikipediaUrl = "guide",
+            conservationStatus = null,
+        )
+        val withGuide = WildlifeRepository(
+            database.dao(), server.api, { content }, { guide.takeIf { _ -> it == 5L } }, { now },
+        )
+        server.species[5] = robin()
+        withGuide.downloadSpecies(5)
+
+        val info = withGuide.species(5).first()!!
+        assertEquals("Guide robin", info.commonName)
+        assertEquals("Guide text.", info.summary)
+        assertEquals("guide", info.wikipediaUrl)
+        assertEquals("Muscicapidae", info.family)
+        assertEquals("https://photos.test/medium.jpg", info.images.photo?.url)
+    }
+
+    private fun robin() = JSONObject(
+        """{"id": 5, "name": "Erithacus rubecula", "preferred_common_name": "European Robin",
+        "iconic_taxon_name": "Aves", "wikipedia_summary": "The <b>robin</b> is a small bird.",
+        "wikipedia_url": "https://en.wikipedia.org/wiki/Erithacus rubecula",
+        "ancestors": [{"rank": "class", "name": "Aves"}, {"rank": "family", "name": "Muscicapidae"}],
+        "conservation_statuses": [
+            {"status": "EN", "authority": "IUCN Red List", "place": {"id": 7}},
+            {"status": "S4", "authority": "NatureServe", "place": null},
+            {"status": "LC", "authority": "IUCN Red List", "place": null}],
+        "default_photo": {"id": 9, "medium_url": "https://photos.test/medium.jpg",
+            "license_code": "cc-by", "attribution": "(c) Photographer"}}""",
+    )
+
+    @Test
     fun `first sync downloads every page`() = runBlocking {
         (1L..450L).forEach { server.put(it, updatedAtMs = DAY) }
         server.put(900, updatedAtMs = DAY, userId = 2)
@@ -224,7 +321,7 @@ class WildlifeRepositoryTest {
     fun `progress follows a late identification and a deletion`() = runBlocking {
         server.put(1, updatedAtMs = DAY) { put("place_ids", JSONArray(listOf(6774))) }
         linkAndSync()
-        val unidentified = repository.progress.first()
+        val unidentified = repository.snapshot.first().progress
         assertEquals(0, unidentified.regions.single().essentialsFound)
 
         server.put(1, updatedAtMs = 2 * DAY) {
@@ -232,13 +329,13 @@ class WildlifeRepositoryTest {
             put("taxon", taxon(10, "Lynx pardinus", "species", 10))
         }
         repository.sync()
-        val identified = repository.progress.first()
+        val identified = repository.snapshot.first().progress
         assertEquals(1, identified.regions.single().essentialsFound)
         assertTrue(identified.xp > unidentified.xp)
 
         server.observations.clear()
         repository.sync()
-        assertEquals(0, repository.progress.first().xp)
+        assertEquals(0, repository.snapshot.first().progress.xp)
     }
 
     @Test

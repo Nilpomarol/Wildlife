@@ -31,7 +31,6 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.wildlife.feasibility.WildlifeNetworkIdentity
 import com.wildlife.feasibility.ui.theme.DisplayFontFamily
 import com.wildlife.feasibility.ui.theme.FieldStampStyle
 import com.wildlife.feasibility.ui.theme.WildlifeOutlineSubtle
@@ -185,7 +184,6 @@ private fun RecordPhoto(
         model = ImageRequest.Builder(context)
             .data(model)
             .crossfade(true)
-            .setHeader("User-Agent", WildlifeNetworkIdentity.REFERENCE_MEDIA_USER_AGENT)
             .build(),
         contentDescription = description,
         contentScale = ContentScale.Crop,

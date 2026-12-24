@@ -70,7 +70,6 @@ import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.CollectionSpecies
 import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.InstalledRegionalAchievement
-import com.wildlife.feasibility.InstalledRegionalCatalogue
 import com.wildlife.feasibility.CurrentRegionSource
 import com.wildlife.feasibility.ProgressionLevel
 import com.wildlife.feasibility.ProgressionProjection
@@ -82,7 +81,6 @@ import com.wildlife.feasibility.ui.components.SpeciesCardPhotoKind
 import com.wildlife.feasibility.ui.components.SpeciesCardRarity
 import com.wildlife.feasibility.ui.components.SpeciesCardStatus
 import com.wildlife.feasibility.ui.components.SpeciesGrid
-import com.wildlife.feasibility.ui.components.MediaPrefetchStatus
 import com.wildlife.feasibility.ui.components.WildlifeDropdown
 import com.wildlife.feasibility.ui.components.WildlifeScaffold
 import com.wildlife.feasibility.ui.components.WildlifeLoadingState
@@ -522,10 +520,7 @@ private fun EncounterRarity.toCardRarity() = when (this) {
 
 // endregion
 
-/**
- * Shown instead of replacing the whole screen: an unlinked user can still browse the regional
- * guide as silhouettes, they just have nothing collected yet.
- */
+/** Shown above the empty collection of someone who has not linked an account. */
 @Composable
 private fun UnlinkedCollectionBanner(onLinkAccount: () -> Unit) {
     Card(
@@ -540,8 +535,8 @@ private fun UnlinkedCollectionBanner(onLinkAccount: () -> Unit) {
         ) {
             Text("Nothing collected yet", style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "This is the regional guide. Link iNaturalist and your confirmed sightings " +
-                    "will fill these cards in.",
+                text = "Link iNaturalist and every species in your public observations appears " +
+                    "here. The regional guide in Explore works without an account.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -603,13 +598,6 @@ private fun CollectionScreenPreview() {
                     previewSpecies("Fire salamander", "salamander", "research", rarity = EncounterRarity.RARE, group = "amphibians"),
                 ),
                 observationCount = 12,
-                totalXp = 1_240,
-                selectedCatalogue = InstalledRegionalCatalogue("mediterranean_europe", "Mediterranean Europe", "2025.1"),
-                installedCatalogues = listOf(
-                    InstalledRegionalCatalogue("mediterranean_europe", "Mediterranean Europe", "2025.1"),
-                    InstalledRegionalCatalogue("east_africa", "East Africa", "2025.1"),
-                    InstalledRegionalCatalogue("caribbean", "Caribbean", "2025.1"),
-                ),
             ),
             onBack = {},
             onOpenSpecies = {},
@@ -632,7 +620,6 @@ private fun previewSpecies(
     taxonId = null,
     label = label,
     observationCount = 1,
-    rewardedObservationCount = 0,
     latestObservationUuid = key,
     latestObservedAtMs = 0,
     bestQualityGrade = quality,

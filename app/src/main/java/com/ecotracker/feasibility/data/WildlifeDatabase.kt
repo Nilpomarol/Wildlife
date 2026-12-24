@@ -16,6 +16,10 @@ import androidx.room.Transaction
 import androidx.room.TypeConverter
 import androidx.room.TypeConverters
 import androidx.room.Upsert
+import androidx.room.migration.Migration
+import androidx.sqlite.db.SupportSQLiteDatabase
+import java.time.LocalDate
+import java.time.ZoneId
 import kotlinx.coroutines.flow.Flow
 
 /** The iNaturalist account being followed. The table holds at most one row. */
@@ -58,7 +62,13 @@ data class Observation(
     val photoUrl: String?,
     val photoLicence: String?,
     val photoAttribution: String?,
-)
+) {
+    /** The day it was seen, as midnight on this phone, for sorting and showing dates. */
+    val observedDateMs: Long?
+        get() = observedOn?.let {
+            LocalDate.parse(it).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
+        }
+}
 
 enum class NewsType { PUBLIC, RESEARCH_GRADE }
 
@@ -76,6 +86,20 @@ enum class NewsType { PUBLIC, RESEARCH_GRADE }
     ],
 )
 data class News(val observationId: Long, val type: NewsType)
+
+/** An observation the user keeps off their own map. This never changes iNaturalist. */
+@Entity(
+    tableName = "hidden_from_map",
+    foreignKeys = [
+        ForeignKey(
+            entity = Observation::class,
+            parentColumns = ["id"],
+            childColumns = ["observationId"],
+            onDelete = ForeignKey.CASCADE,
+        ),
+    ],
+)
+data class HiddenFromMap(@PrimaryKey val observationId: Long)
 
 data class ObservationGrade(val id: Long, val qualityGrade: String)
 
@@ -96,8 +120,26 @@ interface WildlifeDao {
     @Query("SELECT * FROM account LIMIT 1")
     suspend fun account(): Account?
 
-    @Query("SELECT * FROM observation ORDER BY observedOn DESC, id DESC")
+    @Query("SELECT * FROM observation ORDER BY observedOn DESC, observedAtMs DESC, id DESC")
     fun observeObservations(): Flow<List<Observation>>
+
+    @Query("SELECT uuid FROM observation JOIN hidden_from_map ON observationId = id")
+    fun observeHiddenFromMap(): Flow<List<String>>
+
+    @Query("INSERT OR IGNORE INTO hidden_from_map SELECT id FROM observation WHERE uuid = :uuid")
+    suspend fun hideFromMap(uuid: String)
+
+    @Query("DELETE FROM hidden_from_map WHERE observationId IN (SELECT id FROM observation WHERE uuid = :uuid)")
+    suspend fun showOnMap(uuid: String)
+
+    @Query("SELECT * FROM species WHERE taxonId = :taxonId")
+    fun observeSpecies(taxonId: Long): Flow<DownloadedSpecies?>
+
+    @Upsert
+    suspend fun saveSpecies(species: DownloadedSpecies)
+
+    @Query("DELETE FROM species")
+    suspend fun deleteAllSpecies()
 
     @Query("SELECT id, qualityGrade FROM observation")
     suspend fun grades(): List<ObservationGrade>
@@ -195,14 +237,42 @@ private fun newsIn(observations: List<Observation>, gradesBefore: Map<Long, Stri
         }
     }
 
-@Database(entities = [Account::class, Observation::class, News::class], version = 1)
+@Database(
+    entities = [
+        Account::class,
+        Observation::class,
+        News::class,
+        HiddenFromMap::class,
+        DownloadedSpecies::class,
+    ],
+    version = 2,
+)
 @TypeConverters(PlaceIdsConverter::class)
 abstract class WildlifeDatabase : RoomDatabase() {
     abstract fun dao(): WildlifeDao
 
     companion object {
+        const val NAME = "wildlife.db"
+
         fun open(context: Context): WildlifeDatabase =
-            Room.databaseBuilder(context.applicationContext, WildlifeDatabase::class.java, "wildlife.db")
+            Room.databaseBuilder(context.applicationContext, WildlifeDatabase::class.java, NAME)
+                .addMigrations(ADD_MAP_AND_SPECIES)
                 .build()
+
+        private val ADD_MAP_AND_SPECIES = object : Migration(1, 2) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL(
+                    "CREATE TABLE hidden_from_map (observationId INTEGER NOT NULL PRIMARY KEY, " +
+                        "FOREIGN KEY (observationId) REFERENCES observation (id) ON DELETE CASCADE)",
+                )
+                db.execSQL(
+                    "CREATE TABLE species (taxonId INTEGER NOT NULL PRIMARY KEY, " +
+                        "scientificName TEXT NOT NULL, commonName TEXT, taxonClass TEXT, family TEXT, " +
+                        "summary TEXT, wikipediaUrl TEXT, conservationStatus TEXT, photoUrl TEXT, " +
+                        "photoAuthor TEXT, photoLicence TEXT, photoSourceUrl TEXT, " +
+                        "downloadedAtMs INTEGER NOT NULL)",
+                )
+            }
+        }
     }
 }

@@ -32,7 +32,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
@@ -40,8 +39,6 @@ import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import com.wildlife.feasibility.CataloguePhotoPolicy
 import com.wildlife.feasibility.NearbySpecies
-import com.wildlife.feasibility.WildlifeNetworkIdentity
-import coil.request.ImageRequest
 import com.wildlife.feasibility.ui.art.TaxonSilhouette
 import com.wildlife.feasibility.ui.theme.FieldStampStyle
 import com.wildlife.feasibility.ui.theme.FieldTallyStyle
@@ -99,7 +96,6 @@ private fun NearbySpeciesPlate(
     modifier: Modifier = Modifier,
 ) {
     val colors = WildlifeTheme.colors
-    val context = LocalContext.current
     val referencePhotoUrl = CataloguePhotoPolicy.creditedUrl(
         species.photoUrl,
         species.photoAttribution,
@@ -136,10 +132,7 @@ private fun NearbySpeciesPlate(
         ) {
             if (photoUrl != null) {
                 AsyncImage(
-                    model = ImageRequest.Builder(context)
-                        .data(photoUrl)
-                        .setHeader("User-Agent", WildlifeNetworkIdentity.REFERENCE_MEDIA_USER_AGENT)
-                        .build(),
+                    model = photoUrl,
                     contentDescription = if (showingReferencePhoto) {
                         "${species.commonName ?: species.scientificName}, attributed reference photo"
                     } else {
@@ -166,10 +159,7 @@ private fun NearbySpeciesPlate(
                 )
             } else if (!silhouetteFailed) {
                 AsyncImage(
-                    model = ImageRequest.Builder(context)
-                        .data(species.silhouetteUrl)
-                        .setHeader("User-Agent", WildlifeNetworkIdentity.REFERENCE_MEDIA_USER_AGENT)
-                        .build(),
+                    model = species.silhouetteUrl,
                     contentDescription = null,
                     contentScale = ContentScale.Fit,
                     colorFilter = ColorFilter.tint(colors.silhouette),

@@ -24,13 +24,10 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.NearbySpecies
-import com.wildlife.feasibility.WildlifeNetworkIdentity
 import coil.compose.AsyncImage
-import coil.request.ImageRequest
 import com.wildlife.feasibility.ui.art.TaxonSilhouette
 import com.wildlife.feasibility.ui.theme.FieldStampStyle
 import com.wildlife.feasibility.ui.theme.FieldTallyStyle
@@ -59,7 +56,6 @@ fun NearbySpeciesRow(
     modifier: Modifier = Modifier,
 ) {
     val colors = WildlifeTheme.colors
-    val context = LocalContext.current
     var photoFailed by remember(species.personalPhotoUrl) {
         mutableStateOf(species.personalPhotoUrl == null)
     }
@@ -85,10 +81,7 @@ fun NearbySpeciesRow(
         ) {
             if (!photoFailed) {
                 AsyncImage(
-                    model = ImageRequest.Builder(context)
-                        .data(species.personalPhotoUrl)
-                        .setHeader("User-Agent", WildlifeNetworkIdentity.REFERENCE_MEDIA_USER_AGENT)
-                        .build(),
+                    model = species.personalPhotoUrl,
                     contentDescription = null,
                     contentScale = ContentScale.Crop,
                     onError = { photoFailed = true },
@@ -96,10 +89,7 @@ fun NearbySpeciesRow(
                 )
             } else if (!silhouetteFailed) {
                 AsyncImage(
-                    model = ImageRequest.Builder(context)
-                        .data(species.silhouetteUrl)
-                        .setHeader("User-Agent", WildlifeNetworkIdentity.REFERENCE_MEDIA_USER_AGENT)
-                        .build(),
+                    model = species.silhouetteUrl,
                     contentDescription = null,
                     contentScale = ContentScale.Fit,
                     colorFilter = ColorFilter.tint(colors.silhouette),

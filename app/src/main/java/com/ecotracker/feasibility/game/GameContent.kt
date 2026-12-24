@@ -28,6 +28,19 @@ data class GameContent(
     fun regionOf(observation: Observation): String? =
         observation.placeIds.firstNotNullOfOrNull(placeRegions::get)
 
+    /** The guide of the region where something was seen, if that region has one. */
+    fun guideOf(observation: Observation): RegionGuide? =
+        regionOf(observation)?.let { region -> guides.firstOrNull { it.regionKey == region } }
+
+    /** The species an observation adds to the collection, or its broader group until identified. */
+    fun collectionTaxon(observation: Observation): Long? =
+        (observation.speciesId ?: observation.taxonId)?.let { renamedTaxa[it] ?: it }
+
+    /** Whether an observation belongs on the page of [taxonId]. */
+    fun isOf(observation: Observation, taxonId: Long): Boolean =
+        listOfNotNull(observation.taxonId, observation.speciesId)
+            .any { it == taxonId || renamedTaxa[it] == taxonId }
+
     /** The entry in [guide] that this observation fills, if any. */
     fun guideTaxon(guide: RegionGuide, observation: Observation): Long? =
         // The exact taxon comes first because a guide may list a subspecies.

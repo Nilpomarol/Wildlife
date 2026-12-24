@@ -29,7 +29,6 @@ class CollectionFiltersTest {
         taxonId = 1L,
         label = label,
         observationCount = observations,
-        rewardedObservationCount = 0,
         latestObservationUuid = "",
         latestObservedAtMs = 0,
         bestQualityGrade = grade,

@@ -9,14 +9,11 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.text.selection.SelectionContainer
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.outlined.OpenInNew
 import androidx.compose.material.icons.outlined.CheckCircle
-import androidx.compose.material.icons.outlined.ContentCopy
 import androidx.compose.material.icons.outlined.Link
 import androidx.compose.material.icons.outlined.Person
-import androidx.compose.material.icons.outlined.Security
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
@@ -35,46 +32,34 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import com.wildlife.feasibility.PendingAccountLink
-import com.wildlife.feasibility.VerifiedAccount
+import com.wildlife.feasibility.data.Account
+import com.wildlife.feasibility.ui.components.WildlifeLoadingState
 import com.wildlife.feasibility.ui.components.WildlifeScaffold
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 import com.wildlife.feasibility.ui.theme.WildlifeTheme
 
-enum class AccountLinkStage { START, PENDING, VERIFIED }
-
 data class AccountLinkUiState(
     val username: String = "",
-    val pending: PendingAccountLink? = null,
-    val verified: VerifiedAccount? = null,
-    val loading: Boolean = false,
+    val account: Account? = null,
+    /** The stored account is still being read. */
+    val isLoading: Boolean = false,
+    /** The username is being looked up on iNaturalist. */
+    val linking: Boolean = false,
     val message: String? = null,
-) {
-    val stage: AccountLinkStage
-        get() = when {
-            verified != null -> AccountLinkStage.VERIFIED
-            pending != null -> AccountLinkStage.PENDING
-            else -> AccountLinkStage.START
-        }
-}
+)
 
 @Composable
 fun AccountLinkScreen(
     state: AccountLinkUiState,
     onBack: () -> Unit,
     onUsernameChange: (String) -> Unit,
-    onBeginVerification: (String) -> Unit,
-    onCopyCode: (String) -> Unit,
-    onOpenProfileSettings: () -> Unit,
-    onCheckVerification: () -> Unit,
-    onStartAgain: () -> Unit,
+    onLink: () -> Unit,
     onDone: () -> Unit,
     onOpenPublicProfile: (String) -> Unit,
     onUnlink: () -> Unit,
@@ -82,6 +67,10 @@ fun AccountLinkScreen(
     var confirmUnlink by remember { mutableStateOf(false) }
 
     WildlifeScaffold(title = "Link iNaturalist", onBack = onBack) { innerPadding ->
+        if (state.isLoading) {
+            WildlifeLoadingState(label = "Opening your account…", modifier = Modifier.padding(innerPadding))
+            return@WildlifeScaffold
+        }
         LazyColumn(
             modifier = Modifier
                 .fillMaxSize()
@@ -94,46 +83,24 @@ fun AccountLinkScreen(
             verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Screen),
         ) {
             item {
-                Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
-                    Text(
-                        text = "Verify your public account without OAuth or a password.",
-                        style = MaterialTheme.typography.bodyLarge,
-                    )
-                    Text(
-                        text = "Wildlife reads public iNaturalist data only. It cannot create, edit, or delete observations.",
-                        style = MaterialTheme.typography.bodySmall,
-                        color = WildlifeTheme.colors.mutedText,
-                    )
-                }
+                Text(
+                    text = "Wildlife only reads what is public on iNaturalist. It never asks for " +
+                        "your password and cannot create, edit or delete observations.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = WildlifeTheme.colors.mutedText,
+                )
             }
-
-            state.message?.let { message ->
-                item { StatusCard(message = message, loading = state.loading) }
+            if (state.linking) {
+                item { StatusCard("Looking for this account on iNaturalist…", loading = true) }
+            } else if (state.message != null) {
+                item { StatusCard(state.message, loading = false) }
             }
-
-            when (state.stage) {
-                AccountLinkStage.START -> item {
-                    StartContent(
-                        state = state,
-                        onUsernameChange = onUsernameChange,
-                        onBeginVerification = onBeginVerification,
-                    )
-                }
-
-                AccountLinkStage.PENDING -> item {
-                    PendingContent(
-                        pending = requireNotNull(state.pending),
-                        loading = state.loading,
-                        onCopyCode = onCopyCode,
-                        onOpenProfileSettings = onOpenProfileSettings,
-                        onCheckVerification = onCheckVerification,
-                        onStartAgain = onStartAgain,
-                    )
-                }
-
-                AccountLinkStage.VERIFIED -> item {
-                    VerifiedContent(
-                        account = requireNotNull(state.verified),
+            item {
+                if (state.account == null) {
+                    UsernameContent(state, onUsernameChange, onLink)
+                } else {
+                    LinkedContent(
+                        account = state.account,
                         onDone = onDone,
                         onOpenPublicProfile = onOpenPublicProfile,
                         onRequestUnlink = { confirmUnlink = true },
@@ -144,13 +111,15 @@ fun AccountLinkScreen(
     }
 
     if (confirmUnlink) {
-        val login = state.verified?.login.orEmpty()
         AlertDialog(
             onDismissRequest = { confirmUnlink = false },
             icon = { Icon(Icons.Outlined.Link, contentDescription = null) },
-            title = { Text("Unlink $login?") },
+            title = { Text("Unlink ${state.account?.login.orEmpty()}?") },
             text = {
-                Text("Pending observations will stop checking until an account is verified again. No iNaturalist data will be changed.")
+                Text(
+                    "Your collection and XP disappear from this phone. Nothing changes on " +
+                        "iNaturalist, and linking the account again brings them back.",
+                )
             },
             confirmButton = {
                 TextButton(
@@ -168,36 +137,38 @@ fun AccountLinkScreen(
 }
 
 @Composable
-private fun StartContent(
+private fun UsernameContent(
     state: AccountLinkUiState,
     onUsernameChange: (String) -> Unit,
-    onBeginVerification: (String) -> Unit,
+    onLink: () -> Unit,
 ) {
     SectionCard {
-        StepTitle(number = "1", title = "Enter your exact username")
+        Text(
+            text = "Your iNaturalist username",
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.onSurface,
+        )
         OutlinedTextField(
             value = state.username,
             onValueChange = onUsernameChange,
             modifier = Modifier.fillMaxWidth(),
-            enabled = !state.loading,
+            enabled = !state.linking,
             singleLine = true,
-            label = { Text("iNaturalist username") },
+            label = { Text("Username") },
             leadingIcon = { Icon(Icons.Outlined.Person, contentDescription = null) },
-            keyboardOptions = KeyboardOptions(imeAction = ImeAction.Done),
-            keyboardActions = KeyboardActions(
-                onDone = { if (!state.loading) onBeginVerification(state.username) },
+            keyboardOptions = KeyboardOptions(
+                autoCorrectEnabled = false,
+                imeAction = ImeAction.Done,
             ),
+            keyboardActions = KeyboardActions(onDone = { onLink() }),
         )
-        Button(
-            onClick = { onBeginVerification(state.username) },
-            modifier = Modifier.fillMaxWidth(),
-            enabled = !state.loading,
-        ) {
-            Icon(Icons.Outlined.Security, contentDescription = null)
-            Text("Generate verification code", Modifier.padding(start = WildlifeSpacing.Small))
+        Button(onClick = onLink, modifier = Modifier.fillMaxWidth(), enabled = !state.linking) {
+            Icon(Icons.Outlined.Link, contentDescription = null)
+            Text("Link account", Modifier.padding(start = WildlifeSpacing.Small))
         }
         Text(
-            text = "Wildlife resolves the username to its permanent numeric iNaturalist user ID before creating a temporary code.",
+            text = "Every public observation you already have counts. The first download can take " +
+                "a minute.",
             style = MaterialTheme.typography.bodySmall,
             color = WildlifeTheme.colors.mutedText,
         )
@@ -205,74 +176,8 @@ private fun StartContent(
 }
 
 @Composable
-private fun PendingContent(
-    pending: PendingAccountLink,
-    loading: Boolean,
-    onCopyCode: (String) -> Unit,
-    onOpenProfileSettings: () -> Unit,
-    onCheckVerification: () -> Unit,
-    onStartAgain: () -> Unit,
-) {
-    Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Screen)) {
-        SectionCard {
-            StepTitle(number = "1", title = "Account found")
-            AccountIdentity(login = pending.login, userId = pending.userId)
-        }
-        SectionCard {
-            StepTitle(number = "2", title = "Add this code to your profile")
-            SelectionContainer {
-                Text(
-                    text = pending.code,
-                    modifier = Modifier.fillMaxWidth(),
-                    style = MaterialTheme.typography.headlineMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.secondary,
-                )
-            }
-            OutlinedButton(
-                onClick = { onCopyCode(pending.code) },
-                modifier = Modifier.fillMaxWidth(),
-                enabled = !loading,
-            ) {
-                Icon(Icons.Outlined.ContentCopy, contentDescription = null)
-                Text("Copy code", Modifier.padding(start = WildlifeSpacing.Small))
-            }
-            Text(
-                text = "Paste the code into your iNaturalist profile description and save. You can remove it after verification. The code expires after 24 hours.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            OutlinedButton(
-                onClick = onOpenProfileSettings,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = !loading,
-            ) {
-                Icon(Icons.AutoMirrored.Outlined.OpenInNew, contentDescription = null)
-                Text("Open profile settings", Modifier.padding(start = WildlifeSpacing.Small))
-            }
-        }
-        SectionCard {
-            StepTitle(number = "3", title = "Check the public profile")
-            Button(
-                onClick = onCheckVerification,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = !loading,
-            ) {
-                Icon(Icons.Outlined.CheckCircle, contentDescription = null)
-                Text("Check verification", Modifier.padding(start = WildlifeSpacing.Small))
-            }
-            TextButton(
-                onClick = onStartAgain,
-                modifier = Modifier.fillMaxWidth(),
-                enabled = !loading,
-            ) { Text("Start again with another username") }
-        }
-    }
-}
-
-@Composable
-private fun VerifiedContent(
-    account: VerifiedAccount,
+private fun LinkedContent(
+    account: Account,
     onDone: () -> Unit,
     onOpenPublicProfile: (String) -> Unit,
     onRequestUnlink: () -> Unit,
@@ -287,11 +192,11 @@ private fun VerifiedContent(
                 contentDescription = null,
                 tint = WildlifeTheme.colors.confirmed,
             )
-            Text("Verified account", style = MaterialTheme.typography.titleLarge)
+            Text("Linked account", style = MaterialTheme.typography.titleLarge)
         }
         AccountIdentity(login = account.login, userId = account.userId)
         Text(
-            text = "Wildlife fetches and matches only public observations belonging to this immutable user ID. You may remove the temporary code from your iNaturalist profile.",
+            text = "Wildlife follows this account's public observations, even if the username changes.",
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
         )
@@ -347,15 +252,6 @@ private fun SectionCard(content: @Composable ColumnScope.() -> Unit) {
 }
 
 @Composable
-private fun StepTitle(number: String, title: String) {
-    Text(
-        text = "$number · $title",
-        style = MaterialTheme.typography.titleMedium,
-        color = MaterialTheme.colorScheme.onSurface,
-    )
-}
-
-@Composable
 private fun StatusCard(message: String, loading: Boolean) {
     Card(
         modifier = Modifier.fillMaxWidth(),
@@ -382,50 +278,27 @@ private fun StatusCard(message: String, loading: Boolean) {
 
 @Preview(showBackground = true, backgroundColor = 0xFF080B09, widthDp = 390, heightDp = 780)
 @Composable
-private fun AccountLinkStartPreview() {
-    WildlifeTheme { PreviewScreen(AccountLinkUiState(username = "naturalist")) }
-}
-
-@Preview(showBackground = true, backgroundColor = 0xFF080B09, widthDp = 390, heightDp = 900)
-@Composable
-private fun AccountLinkPendingPreview() {
-    WildlifeTheme {
-        PreviewScreen(
-            AccountLinkUiState(
-                username = "naturalist",
-                pending = PendingAccountLink(42, "naturalist", "WILDLIFE-3K8P7R", 1),
-                message = "Account found. Complete the two steps below.",
-            ),
-        )
-    }
-}
+private fun AccountLinkUsernamePreview() = PreviewScreen(AccountLinkUiState(username = "naturalist"))
 
 @Preview(showBackground = true, backgroundColor = 0xFF080B09, widthDp = 390, heightDp = 780)
 @Composable
-private fun AccountLinkVerifiedPreview() {
-    WildlifeTheme {
-        PreviewScreen(
-            AccountLinkUiState(
-                verified = VerifiedAccount(42, "naturalist", 1),
-                message = "Verified successfully.",
-            ),
-        )
-    }
-}
+private fun AccountLinkNotFoundPreview() = PreviewScreen(
+    AccountLinkUiState(
+        username = "naturalsit",
+        message = "iNaturalist has no user called “naturalsit”. Check the spelling and try again.",
+    ),
+)
+
+@Preview(showBackground = true, backgroundColor = 0xFF080B09, widthDp = 390, heightDp = 780)
+@Composable
+private fun AccountLinkLinkedPreview() =
+    PreviewScreen(AccountLinkUiState(account = Account(42, "naturalist")))
 
 @Composable
-private fun PreviewScreen(state: AccountLinkUiState) {
+private fun PreviewScreen(state: AccountLinkUiState) = WildlifeTheme {
     AccountLinkScreen(
         state = state,
-        onBack = {},
-        onUsernameChange = {},
-        onBeginVerification = {},
-        onCopyCode = {},
-        onOpenProfileSettings = {},
-        onCheckVerification = {},
-        onStartAgain = {},
-        onDone = {},
-        onOpenPublicProfile = {},
+        onBack = {}, onUsernameChange = {}, onLink = {}, onDone = {}, onOpenPublicProfile = {},
         onUnlink = {},
     )
 }

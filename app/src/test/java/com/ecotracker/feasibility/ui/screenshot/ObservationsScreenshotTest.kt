@@ -7,7 +7,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.wildlife.feasibility.VerifiedAccount
+import com.wildlife.feasibility.data.Account
 import com.wildlife.feasibility.ui.screens.observations.ObservationsScreen
 import com.wildlife.feasibility.ui.screens.observations.ObservationsUiState
 import com.wildlife.feasibility.ui.screens.observations.PublicObservationUi
@@ -90,7 +90,7 @@ private const val FIXED_MS = 1_755_907_200_000L
 
 private object ObservationsScenarios {
 
-    private val account = VerifiedAccount(1L, "ranger", FIXED_MS)
+    private val account = Account(1L, "ranger")
 
     private fun record(uuid: String, label: String, grade: String, region: RegionalContextUi?) =
         PublicObservationUi(

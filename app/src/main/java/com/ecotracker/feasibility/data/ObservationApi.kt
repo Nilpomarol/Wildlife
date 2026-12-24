@@ -1,5 +1,7 @@
 package com.wildlife.feasibility.data
 
+import android.text.Html
+import com.wildlife.feasibility.INaturalistClient
 import com.wildlife.feasibility.ReadOnlyHttpClient
 import com.wildlife.feasibility.ReadOnlyRequestPolicy
 import com.wildlife.feasibility.RemoteDataException
@@ -17,7 +19,7 @@ internal data class RemoteUser(val id: Long, val login: String)
 internal data class RemoteList<T>(val items: List<T>, val complete: Boolean)
 
 /**
- * Read-only access to one user's public observations.
+ * Read-only access to one user's public observations and to basic species information.
  *
  * Uses the v2 API because it returns only the requested fields. Full v1 records are over a
  * hundred times larger, which breaks syncing for anyone with more than about a hundred of them.
@@ -63,6 +65,47 @@ internal class ObservationApi(
     fun observationCount(userId: Long): Int {
         val root = get("observations", mapOf("user_id" to "$userId", "per_page" to "0"))
         return parsing { root.getInt("total_results") }
+    }
+
+    /** Returns null when iNaturalist has no such species. */
+    fun species(taxonId: Long, nowMs: Long): DownloadedSpecies? {
+        val root = try {
+            get("taxa/$taxonId", mapOf("locale" to "en", "fields" to SPECIES_FIELDS))
+        } catch (error: RemoteDataException.HttpFailure) {
+            if (error.statusCode == 404) return null
+            throw error
+        }
+        return parsing {
+            root.getJSONArray("results").optJSONObject(0)?.let { parseSpecies(it, nowMs) }
+        }
+    }
+
+    private fun parseSpecies(raw: JSONObject, nowMs: Long): DownloadedSpecies {
+        val photo = raw.optJSONObject("default_photo")
+        // Null for licences that do not allow reuse here, in which case the photo is not kept.
+        val licence = INaturalistClient.normalizedPhotoLicence(photo?.text("license_code"))
+        val author = photo?.text("attribution")
+        val usable = photo?.takeIf { licence != null && author != null }
+        return DownloadedSpecies(
+            taxonId = raw.getLong("id"),
+            scientificName = raw.getString("name"),
+            commonName = raw.text("preferred_common_name"),
+            taxonClass = raw.text("iconic_taxon_name"),
+            family = raw.objects("ancestors").firstOrNull { it.text("rank") == "family" }?.text("name"),
+            summary = raw.text("wikipedia_summary")?.let {
+                Html.fromHtml(it, Html.FROM_HTML_MODE_LEGACY).toString()
+                    .replace(Regex("\\s+"), " ").trim().ifEmpty { null }
+            },
+            wikipediaUrl = raw.text("wikipedia_url")?.replace(' ', '_'),
+            conservationStatus = raw.objects("conservation_statuses")
+                .firstOrNull { it.text("authority") == "IUCN Red List" && it.isNull("place") }
+                ?.text("status"),
+            photoUrl = usable?.text("medium_url"),
+            photoAuthor = usable?.let { author },
+            photoLicence = usable?.let { licence },
+            photoSourceUrl = usable?.let { "https://www.inaturalist.org/photos/${it.getLong("id")}" },
+            downloadedAtMs = nowMs,
+        )
     }
 
     private fun <T> allPages(
@@ -139,6 +182,9 @@ internal class ObservationApi(
         throw RemoteDataException.InvalidResponse(policy.serviceName, error)
     }
 
+    private fun JSONObject.objects(key: String): List<JSONObject> =
+        optJSONArray(key)?.let { array -> List(array.length()) { array.getJSONObject(it) } }.orEmpty()
+
     private fun JSONObject.text(key: String): String? =
         if (isNull(key)) null else optString(key).trim().ifEmpty { null }
 
@@ -154,5 +200,10 @@ internal class ObservationApi(
                 "taxon:(id:!t,name:!t,rank:!t,rank_level:!t,min_species_taxon_id:!t," +
                 "preferred_common_name:!t,iconic_taxon_name:!t)," +
                 "photos:(url:!t,license_code:!t,attribution:!t))"
+        const val SPECIES_FIELDS =
+            "(id:!t,name:!t,preferred_common_name:!t,iconic_taxon_name:!t,wikipedia_summary:!t," +
+                "wikipedia_url:!t,ancestors:(rank:!t,name:!t)," +
+                "conservation_statuses:(status:!t,authority:!t,place:(id:!t))," +
+                "default_photo:(id:!t,medium_url:!t,license_code:!t,attribution:!t))"
     }
 }

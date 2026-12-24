@@ -15,6 +15,7 @@ import org.json.JSONObject
 internal class FakeINaturalist {
     val users = mutableMapOf("robin" to 1L, "wren" to 2L)
     val observations = sortedMapOf<Long, JSONObject>()
+    val species = mutableMapOf<Long, JSONObject>()
     val requests = mutableListOf<Map<String, String>>()
 
     /** Runs before each answer, so a test can fail or change something part-way through. */
@@ -49,6 +50,9 @@ internal class FakeINaturalist {
             val user = users.entries
                 .firstOrNull { it.key.equals(name, true) || it.value.toString() == name } ?: return null
             return page(1, listOf(JSONObject().put("id", user.value).put("login", user.key)))
+        }
+        if ("/taxa/" in url.path) {
+            return species[url.path.substringAfterLast('/').toLong()]?.let { page(1, listOf(it)) }
         }
         val since = query["updated_since"]?.let { Instant.parse(it) } ?: Instant.MIN
         val matches = observations.values.filter {

@@ -26,7 +26,6 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.Role
@@ -37,8 +36,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
-import coil.request.ImageRequest
-import com.wildlife.feasibility.WildlifeNetworkIdentity
 import com.wildlife.feasibility.ui.art.ContourField
 import com.wildlife.feasibility.ui.art.RankBadgeArt
 import com.wildlife.feasibility.ui.art.RankPatch
@@ -261,7 +258,6 @@ fun SpecimenPlate(
     stampTint: Color? = null,
 ) {
     val colors = WildlifeTheme.colors
-    val context = LocalContext.current
     Row(
         modifier
             .fillMaxWidth()
@@ -281,10 +277,7 @@ fun SpecimenPlate(
         ) {
             if (photoUrl != null) {
                 AsyncImage(
-                    model = ImageRequest.Builder(context)
-                        .data(photoUrl)
-                        .setHeader("User-Agent", WildlifeNetworkIdentity.REFERENCE_MEDIA_USER_AGENT)
-                        .build(),
+                    model = photoUrl,
                     contentDescription = photoDescription,
                     contentScale = ContentScale.Crop,
                     modifier = Modifier.fillMaxSize(),

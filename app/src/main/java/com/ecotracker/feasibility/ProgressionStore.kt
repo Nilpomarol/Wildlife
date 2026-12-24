@@ -35,6 +35,8 @@ class ProgressionStore(context: Context) {
             .apply()
     }
 
+    fun changes() = preferences.changes()
+
     fun clear(): Boolean = preferences.edit().clear().commit()
 
     companion object {

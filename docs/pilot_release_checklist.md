@@ -41,12 +41,8 @@ Run these with the frozen pilot packs on target devices:
   the observation state.
 - Installing a valid new pack and rejecting a corrupt pack must preserve local observations,
   achievements and earned XP.
-- Published Species Detail must work offline for text and broad-group silhouettes, make zero
-  provider-discovery requests for complete entries, independently upgrade a missing direct variant,
-  and persist a licence-verified targeted repair when the published photo/specific silhouette stage
-  is absent.
-- Current-region thumbnail prefetch must resume after process death, avoid duplicate/starved work
-  and recover from corruption and full-storage eviction.
+- Species Detail must work offline for text and silhouettes, for species inside and outside the guides.
+- Images already seen should appear offline; an image that cannot load must fall back and offer a retry.
 - Structured local export and full local-data deletion must be checked on-device.
 - Review beta metrics against the Gate 2 targets in the roadmap before broadening distribution.
 

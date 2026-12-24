@@ -6,8 +6,9 @@ import com.wildlife.feasibility.ExtraDiscoveryContext
 import com.wildlife.feasibility.InstalledRegionalTaxon
 import com.wildlife.feasibility.InstalledRegionalAchievement
 import com.wildlife.feasibility.NearbySpecies
-import com.wildlife.feasibility.SyncedObservation
-import com.wildlife.feasibility.TaxonDetails
+import com.wildlife.feasibility.data.SpeciesImage
+import com.wildlife.feasibility.data.SpeciesImages
+import com.wildlife.feasibility.data.testObservation
 import com.wildlife.feasibility.ui.components.SpeciesCardPhotoKind
 import com.wildlife.feasibility.ui.components.SpeciesCardStatus
 import org.junit.Assert.assertEquals
@@ -19,7 +20,7 @@ import org.junit.Test
 class ExploreProjectionTest {
     @Test
     fun `nearby discovery is scoped to published regional taxa`() {
-        val catalogue = ExploreProjection.regionalEntries(listOf(taxon()), emptyList())
+        val catalogue = ExploreProjection.regionalEntries(listOf(taxon()), emptyMap())
         val nearby = listOf(
             NearbySpecies(42, "European robin", "Erithacus rubecula", "Aves", 12),
             NearbySpecies(99, "Unscoped taxon", "Taxon example", "Plantae", 50),
@@ -35,7 +36,7 @@ class ExploreProjectionTest {
     @Test
     fun `nearby artwork uses regional personal photo then catalogue silhouette`() {
         val observedCatalogue = ExploreProjection.regionalEntries(
-            listOf(taxon()), listOf(observation()), mapOf(42L to details()),
+            listOf(taxon()), found, images,
         )
         val nearby = listOf(
             NearbySpecies(
@@ -46,35 +47,35 @@ class ExploreProjectionTest {
             ),
         )
 
-        val observed = NearbyDiscoveryProjection.withLocalMedia(nearby, observedCatalogue).single()
-        val missing = NearbyDiscoveryProjection.withLocalMedia(
+        val observed = NearbyDiscoveryProjection.withGuideImages(nearby, observedCatalogue).single()
+        val missing = NearbyDiscoveryProjection.withGuideImages(
             nearby,
             ExploreProjection.regionalEntries(
-                listOf(taxon()), emptyList(), mapOf(42L to details()),
+                listOf(taxon()), emptyMap(), images,
             ),
         ).single()
 
         assertEquals("https://example.test/personal.jpg", observed.personalPhotoUrl)
-        assertEquals("file:///stored/robin.jpg", observed.photoUrl)
+        assertEquals("https://media.test/robin-small.jpg", observed.photoUrl)
         assertEquals("Test photographer", observed.photoAttribution)
         assertEquals("cc-by", observed.photoLicenseCode)
-        assertEquals("file:///stored/robin.png", observed.silhouetteUrl)
+        assertEquals("https://media.test/robin-small.png", observed.silhouetteUrl)
         assertNull(missing.personalPhotoUrl)
-        assertEquals("file:///stored/robin.jpg", missing.photoUrl)
-        assertEquals("file:///stored/robin.png", missing.silhouetteUrl)
+        assertEquals("https://media.test/robin-small.jpg", missing.photoUrl)
+        assertEquals("https://media.test/robin-small.png", missing.silhouetteUrl)
     }
 
     @Test
-    fun `nearby keeps provider photo when no validated local reference is stored`() {
+    fun `nearby keeps provider photo when the guide has none`() {
         val providerPhoto = NearbySpecies(
             42, "European robin", "Erithacus rubecula", "birds", 12,
             photoUrl = "https://provider.test/default.jpg",
             photoAttribution = "Provider photographer",
             photoLicenseCode = "cc-by",
         )
-        val catalogue = ExploreProjection.regionalEntries(listOf(taxon()), emptyList())
+        val catalogue = ExploreProjection.regionalEntries(listOf(taxon()), emptyMap())
 
-        val projected = NearbyDiscoveryProjection.withLocalMedia(
+        val projected = NearbyDiscoveryProjection.withGuideImages(
             listOf(providerPhoto), catalogue,
         ).single()
 
@@ -86,7 +87,7 @@ class ExploreProjectionTest {
     @Test
     fun `observed species prefers personal photo and carries published identity`() {
         val entry = ExploreProjection.regionalEntries(
-            listOf(taxon()), listOf(observation()), mapOf(42L to details()),
+            listOf(taxon()), found, images,
         ).single()
 
         assertEquals("Erithacus rubecula", entry.card.supportingText)
@@ -100,7 +101,7 @@ class ExploreProjectionTest {
     fun `regional guide carries rarity and standing moved from collection`() {
         val entry = ExploreProjection.regionalEntries(
             taxa = listOf(taxon()),
-            observations = listOf(observation()),
+            found = found,
             achievements = listOf(
                 InstalledRegionalAchievement("essentials", setOf(42L)),
                 InstalledRegionalAchievement("icons", setOf(42L)),
@@ -113,25 +114,25 @@ class ExploreProjectionTest {
     }
 
     @Test
-    fun `unobserved species hides reference photo but retains local silhouette`() {
+    fun `unobserved species hides reference photo but keeps the silhouette`() {
         val entry = ExploreProjection.regionalEntries(
-            listOf(taxon()), emptyList(), mapOf(42L to details()),
+            listOf(taxon()), emptyMap(), images,
         ).single()
 
         assertNull(entry.card.photoUrl)
-        assertEquals("file:///stored/robin.png", entry.card.silhouetteUrl)
+        assertEquals("https://media.test/robin-small.png", entry.card.silhouetteUrl)
         assertTrue(entry.card.additionalPhotoFallbacks.isEmpty())
     }
 
     @Test
     fun `observed species without a personal photo still uses the silhouette`() {
         val entry = ExploreProjection.regionalEntries(
-            listOf(taxon()), listOf(observation().copy(photoUrl = null)), mapOf(42L to details()),
+            listOf(taxon()), mapOf(42L to listOf(observation.copy(photoUrl = null))), images,
         ).single()
 
         assertTrue(entry.observed)
         assertNull(entry.card.photoUrl)
-        assertEquals("file:///stored/robin.png", entry.card.silhouetteUrl)
+        assertEquals("https://media.test/robin-small.png", entry.card.silhouetteUrl)
     }
 
     @Test
@@ -144,7 +145,6 @@ class ExploreProjectionTest {
                     taxonId = 42,
                     label = "European robin",
                     observationCount = 1,
-                    rewardedObservationCount = 1,
                     latestObservationUuid = "uuid",
                     latestObservedAtMs = 1,
                     bestQualityGrade = "needs_id",
@@ -153,7 +153,7 @@ class ExploreProjectionTest {
                     extraDiscoveryContexts = listOf(context),
                 ),
             ),
-            detailsByTaxon = mapOf(42L to details()),
+            images = images,
             context = context,
         ).single()
 
@@ -175,24 +175,20 @@ class ExploreProjectionTest {
         taxonClass = "Aves", rarity = EncounterRarity.COMMON,
     )
 
-    private fun details() = TaxonDetails(
-        taxonId = 42, scientificName = "Erithacus rubecula", commonName = "European robin",
-        taxonGroup = "Aves", familyName = "Muscicapidae", wikipediaSummary = null,
-        wikipediaUrl = null, conservationStatus = null, conservationAuthority = null,
-        conservationUrl = null, photoUrl = "file:///stored/robin.jpg",
-        photoAttribution = "Test photographer", photoLicenseCode = "cc-by",
-        silhouetteUrl = "file:///stored/robin.png", silhouetteSourceUrl = "https://example.test/source",
-        silhouetteAttribution = "Artist", silhouetteLicenseCode = "cc-by-3.0",
-        silhouetteLicenseUrl = "https://example.test/license", silhouetteTaxonName = "Muscicapidae",
-        silhouetteMatchRank = "family", updatedAtMs = null,
-        photoLocalUri = "file:///stored/robin.jpg", silhouetteLocalUri = "file:///stored/robin.png",
+    private val images = mapOf(
+        42L to SpeciesImages(
+            photo = SpeciesImage(
+                "https://media.test/robin.jpg", "https://media.test/robin-small.jpg",
+                "Test photographer", "cc-by", "https://media.test/source",
+            ),
+            silhouettes = listOf(
+                SpeciesImage(
+                    "https://media.test/robin.png", "https://media.test/robin-small.png",
+                    "Artist", "cc-by", "https://media.test/art", "Muscicapidae", "family",
+                ),
+            ),
+        ),
     )
-
-    private fun observation() = SyncedObservation(
-        id = 1, uuid = "uuid", taxonId = 42, taxonRank = "species",
-        collectionTaxonId = 42, collectionTaxonRank = "species", label = "European robin",
-        observedAtMs = 0, latitude = null, longitude = null, obscured = false,
-        createdAtMs = 0, qualityGrade = "research",
-        photoUrl = "https://example.test/personal.jpg", confirmed = false,
-    )
+    private val observation = testObservation(1).copy(photoUrl = "https://example.test/personal.jpg")
+    private val found = mapOf(42L to listOf(observation))
 }

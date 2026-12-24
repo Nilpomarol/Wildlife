@@ -1,7 +1,9 @@
 package com.wildlife.feasibility.ui.screens.speciesdetail
 
-import com.wildlife.feasibility.SyncedObservation
-import com.wildlife.feasibility.TaxonDetails
+import com.wildlife.feasibility.data.SpeciesImage
+import com.wildlife.feasibility.data.SpeciesImages
+import com.wildlife.feasibility.data.SpeciesInfo
+import com.wildlife.feasibility.data.testObservation
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -9,48 +11,48 @@ import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class SpeciesDetailProjectionTest {
-    @Test
-    fun `reference photo drives hero while personal photo remains in history`() {
-        val state = build(details(photoUrl = "file:///reference.jpg"), listOf(observation()))
+    private val sighting = testObservation(1)
+        .copy(commonName = "European robin", iconicTaxon = "Aves", photoUrl = "personal.jpg")
+    private val photo =
+        SpeciesImage("robin.jpg", author = "Open photographer", licence = "cc-by", sourceUrl = null)
 
-        assertEquals("European robin", state.commonName)
-        assertEquals("file:///reference.jpg", state.heroPhotoUrl)
-        assertTrue(state.heroFromCatalogue)
+    @Test
+    fun `the reference photo and its credit come with the user's own history`() {
+        val state = build(info(photo))
+
+        assertEquals("robin.jpg", state.referencePhoto?.url)
+        assertEquals("Open photographer / CC BY", state.referencePhotoCredit)
+        assertEquals("personal.jpg", state.personalPhotoUrl)
         assertTrue(state.researchGrade)
-        assertEquals("https://example.test/personal.jpg", state.observations.single().photoUrl)
     }
 
     @Test
-    fun `personal photo becomes hero when no reusable reference exists`() {
-        val state = build(details(photoRecoveryStatus = "no_compatible_photo"), listOf(observation()))
-
-        assertEquals("https://example.test/personal.jpg", state.heroPhotoUrl)
-        assertFalse(state.heroFromCatalogue)
+    fun `a photo without a usable licence or credit is never shown`() {
+        assertNull(build(info(photo.copy(licence = "cc-by-nc"))).referencePhoto)
+        assertNull(build(info(photo.copy(author = null))).referencePhoto)
     }
 
     @Test
-    fun `cached off catalogue details are projected without a regional snapshot`() {
-        val state = build(details(silhouetteUrl = "file:///robin.png"), emptyList())
-
-        assertEquals("Muscicapidae", state.familyName)
-        assertEquals("lc", state.conservationStatus)
-        assertEquals("file:///robin.png", state.silhouetteUrl)
-    }
-
-    @Test
-    fun `observation alone produces an off catalogue detail page before enrichment`() {
-        val state = SpeciesDetailProjection.build(
-            taxonId = 42,
-            fallbackLabel = null,
-            observations = listOf(observation()),
-            details = null,
-        )
+    fun `a species nobody described yet still has a page made from the sighting`() {
+        val state = build(info = null)
 
         assertEquals("European robin", state.commonName)
-        assertEquals("https://example.test/personal.jpg", state.heroPhotoUrl)
+        assertEquals("Species 42", state.scientificName)
+        assertEquals("Birds", state.taxonGroup)
+        assertEquals("birds", state.fallbackSilhouetteGroup)
+        assertNull(state.aboutSummary)
+        assertNull(state.conservationStatus)
         assertTrue(state.observed)
-        assertTrue(state.researchGrade)
-        assertNull(state.regionalContext)
+    }
+
+    @Test
+    fun `nothing is invented for an unknown species`() {
+        val state = SpeciesDetailProjection.build(42, null, null, emptyList())
+
+        assertEquals("Unknown species", state.commonName)
+        assertNull(state.scientificName)
+        assertNull(state.taxonGroup)
+        assertFalse(state.observed)
     }
 
     @Test
@@ -94,62 +96,12 @@ class SpeciesDetailProjectionTest {
         )
     }
 
-    @Test
-    fun `wikimedia source and missing-photo state stay explicit`() {
-        val wikimedia = build(
-            details(
-                photoUrl = "file:///reference.jpg",
-                photoSourceUrl = "https://commons.wikimedia.org/wiki/File:Robin.jpg",
-                photoRecoveryStatus = "wikimedia_featured",
-            ),
-            emptyList(),
-        )
-        val missing = build(details(photoRecoveryStatus = "no_compatible_photo"), emptyList())
+    private fun build(info: SpeciesInfo?) =
+        SpeciesDetailProjection.build(42, null, info, listOf(sighting))
 
-        assertEquals("View image on Wikimedia Commons", wikimedia.referencePhotoSourceLabel)
-        assertEquals("No reusable reference photo is available.", missing.mediaMessage)
-        assertNull(missing.heroPhotoUrl)
-        assertEquals("birds", missing.fallbackSilhouetteGroup)
-        assertFalse(missing.mediaRetryAvailable)
-    }
-
-    @Test
-    fun `published media failure remains retryable`() {
-        val state = build(details(photoRecoveryStatus = "wikimedia_commons"), emptyList())
-
-        assertTrue(state.mediaRetryAvailable)
-    }
-
-    private fun build(details: TaxonDetails, observations: List<SyncedObservation>) =
-        SpeciesDetailProjection.build(42, null, observations, details)
-
-    private fun observation() = SyncedObservation(
-        id = 1, uuid = "uuid", taxonId = 42, taxonRank = "species",
-        collectionTaxonId = 42, collectionTaxonRank = "species", label = "European robin",
-        observedAtMs = 100, latitude = null, longitude = null, obscured = false,
-        createdAtMs = 100, qualityGrade = "research",
-        photoUrl = "https://example.test/personal.jpg", confirmed = true,
-    )
-
-    private fun details(
-        photoUrl: String? = null,
-        silhouetteUrl: String? = null,
-        photoSourceUrl: String? = null,
-        photoRecoveryStatus: String? = null,
-    ) = TaxonDetails(
+    private fun info(photo: SpeciesImage?) = SpeciesInfo(
         taxonId = 42, scientificName = "Erithacus rubecula", commonName = "European robin",
-        taxonGroup = "Aves", familyName = "Muscicapidae", wikipediaSummary = "A small bird.",
-        wikipediaUrl = "https://example.test/wiki", conservationStatus = "lc",
-        conservationAuthority = "IUCN Red List", conservationUrl = "https://example.test/iucn",
-        photoUrl = photoUrl, photoAttribution = photoUrl?.let { "Open photographer" },
-        photoLicenseCode = photoUrl?.let { "cc-by" }, silhouetteUrl = silhouetteUrl,
-        silhouetteSourceUrl = silhouetteUrl?.let { "https://example.test/source" },
-        silhouetteAttribution = silhouetteUrl?.let { "Artist" },
-        silhouetteLicenseCode = silhouetteUrl?.let { "cc-by-3.0" },
-        silhouetteLicenseUrl = silhouetteUrl?.let { "https://example.test/license" },
-        silhouetteTaxonName = silhouetteUrl?.let { "Erithacus rubecula" },
-        silhouetteMatchRank = silhouetteUrl?.let { "species" }, updatedAtMs = 0,
-        photoSourceUrl = photoSourceUrl, photoRecoveryStatus = photoRecoveryStatus,
-        photoLocalUri = photoUrl,
+        taxonClass = "Aves", family = "Muscicapidae", summary = "A small bird.",
+        wikipediaUrl = null, conservationStatus = "lc", images = SpeciesImages(photo),
     )
 }

@@ -33,7 +33,6 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.NearbySpecies
 import com.wildlife.feasibility.ui.components.RegionSelector
-import com.wildlife.feasibility.ui.components.MediaPrefetchStatus
 import com.wildlife.feasibility.CurrentRegionSource
 import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.ui.components.RegionalGuideHeader
@@ -69,7 +68,6 @@ fun ExploreScreen(
     onOpenTaxon: (Long) -> Unit,
     onDiscoverNearby: () -> Unit,
     onSelectRegion: (String) -> Unit,
-    onVisibleTaxaChanged: (Set<Long>) -> Unit,
     bottomBar: @Composable () -> Unit = {},
     selectedSection: ExploreSection,
     onSectionChange: (ExploreSection) -> Unit,
@@ -145,7 +143,6 @@ fun ExploreScreen(
             ExploreGrid(
                 entries = filtered,
                 onOpenTaxon = onOpenTaxon,
-                onVisibleTaxaChanged = onVisibleTaxaChanged,
                 modifier = Modifier.fillMaxSize(),
                 header = {
                     Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Card)) {
@@ -172,7 +169,6 @@ fun ExploreScreen(
                             observedTaxa = state.observedRegionalTaxa,
                             extraDiscoveryCount = state.extraDiscoveries.size,
                         )
-                        MediaPrefetchStatus(state.mediaPrefetch)
                         SpeciesSearchFilterRow(
                             query = query,
                             onQueryChange = { query = it },
@@ -401,7 +397,6 @@ private fun NearbySpecies.nearbyCard(artwork: NearbyArtwork): SpeciesCardModel {
 private fun ExploreGrid(
     entries: List<ExploreSpecies>,
     onOpenTaxon: (Long) -> Unit,
-    onVisibleTaxaChanged: (Set<Long>) -> Unit,
     modifier: Modifier = Modifier,
     header: (@Composable () -> Unit)? = null,
 ) {
@@ -409,9 +404,6 @@ private fun ExploreGrid(
         entries = entries, key = ExploreSpecies::taxonId, model = ExploreSpecies::card,
         onClick = { onOpenTaxon(it.taxonId) }, modifier = modifier, cardAspectRatio = 0.94f,
         header = header,
-        onVisibleEntriesChanged = { visible ->
-            visible.mapTo(linkedSetOf(), ExploreSpecies::taxonId).let(onVisibleTaxaChanged)
-        },
     )
 }
 
@@ -491,7 +483,6 @@ private fun ExplorePreview() {
             onOpenTaxon = {},
             onDiscoverNearby = {},
             onSelectRegion = {},
-            onVisibleTaxaChanged = {},
             selectedSection = ExploreSection.GUIDE,
             onSectionChange = {},
         )

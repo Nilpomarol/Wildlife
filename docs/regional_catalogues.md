@@ -193,10 +193,10 @@ Achievement identity includes region, catalogue version and type. Once awarded, 
 - Location is sampled after permission has been granted; it is never monitored continuously.
 - A unique supported polygon match sets the current region. The user cannot manually override it.
 - A single last-known fix is labelled as such. Unsupported, ambiguous or absent fixes remain unavailable and never fall back silently to the first catalogue.
-- Explore remembers a separate browsed catalogue. This does not change current-region progress or background preparation.
+- Explore remembers a separate browsed catalogue. This does not change current-region progress.
 - Names, taxonomy, achievement definitions, rarity, seasonality, available sourced summaries/conservation snapshots and media manifests are local for every published catalogue. Missing description/conservation renders unavailable.
-- Direct thumbnail/detail URLs are selected and validated during content authoring. They remain primary. Species Detail alone may repair a missing photo or taxon-specific silhouette for its opened taxon; the licensed result and local file (or a 30-day negative result) are persisted without modifying the published catalogue.
-- Broad-group silhouettes are bundled and the most specific reusable silhouettes available are curated incrementally. Current-region thumbnails are prefetched into bounded durable storage; another browsed region gets only visible-row preparation. Reference photos are used on detail pages, not as catalogue-grid substitutes.
+- Direct thumbnail/detail URLs are selected and validated during content authoring. They remain primary. Species Detail alone may repair a missing photo or taxon-specific silhouette for its opened taxon; the answer is kept for 30 days without modifying the published catalogue.
+- Broad-group silhouettes are bundled and the most specific reusable silhouettes available are curated incrementally. Images are downloaded only when shown. Reference photos are used on detail pages, not as catalogue-grid substitutes.
 
 ## 9. Authoring contract
 

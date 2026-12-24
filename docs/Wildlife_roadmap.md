@@ -32,14 +32,14 @@ pilot curation and representative-device release checks continue independently.
 ### Complete
 
 - Permanent read-only iNaturalist posture with official-app handoff.
-- Public bio-code account linking to immutable iNaturalist user ID.
-- On-device observation sync, SQLite caches and idempotent XP ledger.
+- Username-only linking to the permanent iNaturalist user ID.
+- On-device observation sync, SQLite storage, and progress always recalculated from it.
 - Field Guide Classic Compose shell: Home, Collection, Capture, Explore and Profile.
 - Compose Collection, Explore/Near Me, Species Detail, Capture/reward and account flow.
 - Sharing gallery photos of one sighting with iNaturalist, keeping their date and location.
 - Celebration of observations that become public or reach Research Grade.
 - Immutable schema-v3 regional content generation with global taxon/media deduplication and monotonic sequence-based publication.
-- Validated direct thumbnail/detail URLs, a bounded 192 MiB media cache with transactional SQLite metadata, and due-time-driven persistent current-region prefetch.
+- Images downloaded when shown and kept in one 250 MB cache; text always works offline.
 - Foreground observation lifecycle sync including Research Grade transition rewards.
 - Coarse personal observation map with local visibility overrides.
 - Retained-data inventory, privacy-safe test report and deletion of Wildlife-owned local data.

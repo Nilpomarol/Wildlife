@@ -97,6 +97,8 @@ class RegionContextStore(context: Context) {
         return CurrentRegionContext(regionKey, source, locatedAtMs)
     }
 
+    fun changes() = preferences.changes()
+
     fun clear() = preferences.edit().clear().commit()
 
     companion object {

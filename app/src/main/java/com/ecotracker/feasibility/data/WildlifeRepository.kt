@@ -9,6 +9,8 @@ import com.wildlife.feasibility.game.nextCelebration
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.distinctUntilChanged
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
@@ -20,34 +22,49 @@ data class SyncResult(val added: Int, val removed: Int, val confirmed: Int = 0) 
     val changed: Boolean get() = added + removed + confirmed > 0
 }
 
+/** Everything a screen needs about the user, taken at one moment so the parts always agree. */
+data class Snapshot(
+    val account: Account?,
+    /** Newest sighting first. */
+    val observations: List<Observation>,
+    val content: GameContent,
+    val progress: Progress,
+)
+
 /**
  * The single entry point to the user's iNaturalist data.
  *
- * Screens watch [account], [observations] and [progress]; [sync] is the only thing that changes
- * them from the network. The app shares one instance, from [get].
+ * Screens watch [snapshot]; [sync] is the only thing that changes the observations. The app
+ * shares one instance, from [get].
  */
 class WildlifeRepository internal constructor(
     private val dao: WildlifeDao,
     private val api: ObservationApi,
     loadGameContent: () -> GameContent,
+    private val catalogueSpecies: (Long) -> SpeciesInfo? = { null },
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
-    private constructor(context: Context) : this(
+    private constructor(context: Context, catalogue: Catalogue) : this(
         WildlifeDatabase.open(context).dao(),
         ObservationApi(),
-        Catalogue(context.applicationContext)::gameContent,
+        catalogue::gameContent,
+        catalogue::species,
     )
 
     private val syncLock = Mutex()
     private val gameContent by lazy(loadGameContent)
 
     val account: Flow<Account?> = dao.observeAccount()
-    val observations: Flow<List<Observation>> = dao.observeObservations()
+    val observations: Flow<List<Observation>> = dao.observeObservations().distinctUntilChanged()
 
-    /** XP, level and regional progress, recalculated whenever the observations change. */
-    val progress: Flow<Progress> = observations
-        .map { calculateProgress(it, gameContent) }
-        .flowOn(Dispatchers.Default)
+    /** Progress is recalculated from scratch whenever the observations change. */
+    val snapshot: Flow<Snapshot> = combine(account, observations) { account, observations ->
+        Snapshot(account, observations, gameContent, calculateProgress(observations, gameContent))
+    }.flowOn(Dispatchers.Default)
+
+    /** UUIDs of the observations the user keeps off their own map. */
+    val hiddenFromMap: Flow<Set<String>> =
+        dao.observeHiddenFromMap().map(List<String>::toSet).distinctUntilChanged()
 
     /** What to celebrate now, if anything. It stays until [celebrationSeen]. */
     val celebration: Flow<Celebration?> =
@@ -60,9 +77,33 @@ class WildlifeRepository internal constructor(
         is Celebration.Sightings -> dao.deleteNews(celebration.news)
     }
 
-    /** Follows an account whose user ID is already known. */
-    suspend fun followAccount(userId: Long, login: String): Account =
-        dao.switchAccount(userId, login)
+    suspend fun setHiddenFromMap(observationUuid: String, hidden: Boolean) =
+        if (hidden) dao.hideFromMap(observationUuid) else dao.showOnMap(observationUuid)
+
+    /**
+     * What is known about a species without using the network: the guides first, completed by
+     * what [downloadSpecies] saved earlier. Null if neither knows it.
+     */
+    fun species(taxonId: Long): Flow<SpeciesInfo?> = dao.observeSpecies(taxonId)
+        .map { downloaded ->
+            val info = downloaded?.toInfo()
+            catalogueSpecies(taxonId)?.completedBy(info) ?: info
+        }
+        .flowOn(Dispatchers.IO)
+
+    /**
+     * Fetches basic information from iNaturalist if the guides leave the species' photo or
+     * description out. Does nothing when a recent copy is already stored.
+     */
+    suspend fun downloadSpecies(taxonId: Long) = withContext(Dispatchers.IO) {
+        val known = catalogueSpecies(taxonId)
+        if (known?.summary != null && known.images.photo != null) return@withContext
+        val stored = dao.observeSpecies(taxonId).first()
+        if (stored != null && clock() - stored.downloadedAtMs in 0 until SPECIES_REFRESH_MS) {
+            return@withContext
+        }
+        api.species(taxonId, clock())?.let { dao.saveSpecies(it) }
+    }
 
     /**
      * Follows a public iNaturalist account. Returns null if the username does not exist.
@@ -77,6 +118,12 @@ class WildlifeRepository internal constructor(
 
     /** Stops following the account and deletes its local copy. iNaturalist is not affected. */
     suspend fun unlinkAccount() = dao.clear()
+
+    /** Also deletes the species pages kept for offline use. */
+    suspend fun deleteEverything() {
+        dao.clear()
+        dao.deleteAllSpecies()
+    }
 
     /**
      * Brings the local copy up to date. Returns null if no account is linked.
@@ -149,10 +196,11 @@ class WildlifeRepository internal constructor(
         @Volatile private var instance: WildlifeRepository? = null
 
         fun get(context: Context): WildlifeRepository = instance ?: synchronized(this) {
-            instance ?: WildlifeRepository(context.applicationContext).also { instance = it }
+            instance ?: WildlifeRepository(context, Catalogue.get(context)).also { instance = it }
         }
 
         private const val FULL_SYNC_INTERVAL_MS = 30L * 24 * 60 * 60 * 1_000
+        private const val SPECIES_REFRESH_MS = 30L * 24 * 60 * 60 * 1_000
         /** iNaturalist's search index can lag, so recent updates may appear out of order. */
         private const val UPDATE_OVERLAP_MS = 60L * 60 * 1_000
     }

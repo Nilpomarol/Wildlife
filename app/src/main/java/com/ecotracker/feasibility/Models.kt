@@ -1,5 +1,8 @@
 package com.wildlife.feasibility
 
+import com.wildlife.feasibility.data.Observation
+import com.wildlife.feasibility.game.GameContent
+
 data class INaturalistUser(
     val id: Long,
     val login: String,
@@ -176,13 +179,12 @@ data class CollectionSpecies(
     val taxonId: Long?,
     val label: String,
     val observationCount: Int,
-    val rewardedObservationCount: Int,
     val latestObservationUuid: String,
-    val latestObservedAtMs: Long,
+    /** Null when none of the sightings has a date. */
+    val latestObservedAtMs: Long?,
     val bestQualityGrade: String,
     val awaitingSpeciesIdentification: Boolean,
     val photoUrl: String?,
-    /** Licence-verified silhouette cached by the shared catalogue media pipeline. */
     val silhouetteUrl: String? = null,
     val silhouetteFallbackUrl: String? = null,
     val silhouetteMatchRank: String? = null,
@@ -192,34 +194,38 @@ data class CollectionSpecies(
     val encounterRarity: EncounterRarity? = null,
     /** Normalized taxonomic group key: mammals, birds, reptiles, amphibians, fish; null if unknown. */
     val taxonGroup: String? = null,
-    /** Regional/versioned contexts where this confirmed species is outside the frozen guide. */
+    /** Regions whose guide does not list this species although it was seen there. */
     val extraDiscoveryContexts: List<ExtraDiscoveryContext> = emptyList(),
 )
 
 object CollectionProjection {
-    fun species(observations: List<SyncedObservation>): List<CollectionSpecies> = observations
-        .groupBy { observation ->
-            observation.collectionTaxonId?.let { "taxon:$it" }
-                ?: observation.taxonId?.let { "taxon:$it" }
-                ?: "observation:${observation.uuid}"
-        }
-        .map { (key, sightings) ->
-            val latest = sightings.maxBy(SyncedObservation::observedAtMs)
-            CollectionSpecies(
-                key = key,
-                taxonId = latest.collectionTaxonId ?: latest.taxonId,
-                label = sightings.firstNotNullOfOrNull { it.label.takeIf(String::isNotBlank) }
-                    ?: "Unidentified",
-                observationCount = sightings.size,
-                rewardedObservationCount = sightings.count(SyncedObservation::confirmed),
-                latestObservationUuid = latest.uuid,
-                latestObservedAtMs = latest.observedAtMs,
-                bestQualityGrade = sightings.maxBy { qualityRank(it.qualityGrade) }.qualityGrade,
-                awaitingSpeciesIdentification = latest.collectionTaxonRank != "species",
-                photoUrl = sightings.firstNotNullOfOrNull(SyncedObservation::photoUrl),
-            )
-        }
-        .sortedBy { it.label.lowercase() }
+    /**
+     * One entry per species, or per broader group while a sighting is not identified further.
+     * Expects the newest sighting first. Captive and cultivated organisms are not collected.
+     */
+    fun species(observations: List<Observation>, content: GameContent): List<CollectionSpecies> =
+        observations
+            .filterNot(Observation::captive)
+            .groupBy { content.collectionTaxon(it)?.let { id -> "taxon:$id" } ?: "observation:${it.uuid}" }
+            .map { (key, sightings) ->
+                val latest = sightings.first()
+                // A subspecies carries its own name, so prefer a sighting named after the species.
+                val named = sightings.firstOrNull { it.taxonId == it.speciesId } ?: latest
+                CollectionSpecies(
+                    key = key,
+                    taxonId = content.collectionTaxon(latest),
+                    label = named.commonName ?: named.scientificName ?: "Unidentified",
+                    observationCount = sightings.size,
+                    latestObservationUuid = latest.uuid,
+                    latestObservedAtMs = latest.observedDateMs,
+                    bestQualityGrade = sightings.map(Observation::qualityGrade).maxBy(::qualityRank),
+                    awaitingSpeciesIdentification = latest.speciesId == null,
+                    photoUrl = sightings.firstNotNullOfOrNull(Observation::photoUrl),
+                    scientificName = named.scientificName,
+                    taxonGroup = taxonGroupForClass(named.iconicTaxon),
+                )
+            }
+            .sortedBy { it.label.lowercase() }
 
     private fun qualityRank(value: String): Int = when (value) {
         "research" -> 3
@@ -227,10 +233,4 @@ object CollectionProjection {
         "casual" -> 1
         else -> 0
     }
-
-    fun observedSpeciesTaxonIds(observations: List<SyncedObservation>): Set<Long> = observations
-        .asSequence()
-        .filter { it.collectionTaxonRank == "species" }
-        .mapNotNull { it.collectionTaxonId }
-        .toSet()
 }

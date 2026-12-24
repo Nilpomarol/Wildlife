@@ -38,11 +38,10 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.wildlife.feasibility.ObservationQualityTransition
 import com.wildlife.feasibility.ProgressionLevel
 import com.wildlife.feasibility.ProgressionProjection
 import com.wildlife.feasibility.ProgressionState
-import com.wildlife.feasibility.VerifiedAccount
+import com.wildlife.feasibility.data.Account
 import com.wildlife.feasibility.XpEventRecord
 import com.wildlife.feasibility.XpEventType
 import com.wildlife.feasibility.formatBytes
@@ -219,9 +218,9 @@ fun ProfileScreen(
             title = { Text("Delete Wildlife local data?") },
             text = {
                 Text(
-                    "This deletes the linked-account record, private capture copies, cached " +
-                        "observations and catalogue, XP history, map settings, reference media " +
-                        "and temporary cache. It cannot be undone. Your iNaturalist account and " +
+                    "This unlinks your account and deletes everything Wildlife stored about you " +
+                        "on this phone: your observations, title, map settings, species pages " +
+                        "and images. It cannot be undone. Your iNaturalist account and " +
                         "observations are not changed.",
                 )
             },
@@ -253,7 +252,7 @@ fun ProfileScreen(
  */
 @Composable
 private fun CredentialHeader(
-    account: VerifiedAccount?,
+    account: Account?,
     title: ProgressionLevel,
     modifier: Modifier = Modifier,
 ) {
@@ -325,15 +324,13 @@ private fun CredentialHeader(
                     )
                 }
                 if (account != null) {
-                    // A struck stamp is reserved for a state the *record* has reached. A
-                    // verified public identity is exactly that, and it is the one thing on
-                    // this header the ranger did not choose for themselves.
+                    // A struck stamp is reserved for a state the *record* has reached.
                     Spacer(Modifier.size(WildlifeSpacing.Small))
                     FieldStamp(
                         label = "LINKED",
                         tint = colors.confirmed,
                         size = 56.dp,
-                        description = "iNaturalist account linked and verified",
+                        description = "iNaturalist account linked",
                     )
                 }
             }
@@ -629,13 +626,6 @@ private fun INaturalistRecord(
                 colors.parchmentDim
             },
         )
-        if (state.recentQualityTransitions.isNotEmpty()) {
-            Spacer(Modifier.height(WildlifeSpacing.Micro))
-            Text("RECENT QUALITY CHANGES", style = FieldLabelStyle, color = colors.parchmentDim)
-            state.recentQualityTransitions.take(RECENT_TRANSITIONS).forEach { transition ->
-                QualityTransitionLine(transition)
-            }
-        }
         Spacer(Modifier.height(WildlifeSpacing.Micro))
         FlowRow(
             horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small),
@@ -650,35 +640,6 @@ private fun INaturalistRecord(
             }
             JournalButton("Open observations", onOpenObservations)
         }
-    }
-}
-
-@Composable
-private fun QualityTransitionLine(transition: ObservationQualityTransition) {
-    val colors = WildlifeTheme.colors
-    Row(
-        Modifier.fillMaxWidth().padding(top = WildlifeSpacing.Micro),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Text(
-            transition.label,
-            style = MaterialTheme.typography.bodyMedium,
-            color = colors.parchment,
-            modifier = Modifier.weight(1f),
-            maxLines = 1,
-            overflow = TextOverflow.Ellipsis,
-        )
-        Spacer(Modifier.size(WildlifeSpacing.Small))
-        Text(
-            text = "${qualityLabel(transition.fromQualityGrade)} → " +
-                qualityLabel(transition.toQualityGrade),
-            style = FieldStampStyle,
-            color = if (transition.toQualityGrade == "research") {
-                colors.confirmed
-            } else {
-                colors.parchmentDim
-            },
-        )
     }
 }
 
@@ -706,29 +667,9 @@ private fun LocalDataForm(
             RecordLine("Catalogue species", data.catalogueSpecies.toString())
             RecordLine("Hidden from My map", data.hiddenMapObservations.toString())
             RecordLine(
-                "Capture files",
-                "${data.privateCaptureFiles} · ${formatBytes(data.privateCaptureBytes)}",
+                "Stored images",
+                "${formatBytes(data.imageCacheBytes)} of ${formatBytes(data.imageCacheCapacityBytes)}",
             )
-            RecordLine(
-                "Reference media",
-                "${data.referenceMediaFiles} · ${formatBytes(data.referenceMediaBytes)}",
-            )
-            RecordLine("Media capacity", formatBytes(data.referenceMediaCapacityBytes))
-            RecordLine("Pinned media", data.referenceMediaPinnedFiles.toString())
-            // One measurement per line. Three counts on one line wrapped mid-value at large
-            // type, which is the one thing a ruled form line cannot survive: the leader
-            // stops carrying the eye to a value and starts pointing at a paragraph.
-            RecordLine("Media queued", data.mediaPrefetchQueued.toString())
-            RecordLine("Media downloading", data.mediaPrefetchRunning.toString())
-            RecordLine("Media failed", data.mediaPrefetchFailed.toString())
-            RecordLine("Detail media queued", data.mediaDetailQueued.toString())
-            RecordLine("Detail media loading", data.mediaDetailRunning.toString())
-            data.mediaNextRetryAtMs?.let { retryAt ->
-                RecordLine("Next media retry", dateTimeShort(retryAt))
-            }
-            data.mediaFailureCodes.forEach { (code, count) ->
-                RecordLine("Failure $code", count.toString())
-            }
             HeaderHairline()
             Text(
                 "COUNTS ONLY · THE COPIED REPORT EXCLUDES IDENTITY, COORDINATES, SPECIES AND " +
@@ -880,22 +821,13 @@ private fun ProfileProgressionPreview() {
     WildlifeTheme {
         ProfileScreen(
             state = ShellUiState(
-                account = VerifiedAccount(42, "naturalist", 1),
+                account = Account(42, "naturalist"),
                 collectionEntries = 57,
                 observations = 89,
                 totalXp = 510,
                 progression = ProgressionProjection.project(510, events),
                 lastObservationSyncAtMs = 1_723_000_000_000,
                 observationDataStale = false,
-                recentQualityTransitions = listOf(
-                    ObservationQualityTransition(
-                        observationUuid = "robin",
-                        label = "European robin",
-                        fromQualityGrade = "needs_id",
-                        toQualityGrade = "research",
-                        detectedAtMs = 1_723_000_000_000,
-                    ),
-                ),
             ),
             onManageAccount = {},
             onOpenPublicProfile = {},
@@ -920,7 +852,7 @@ private fun ProfileLargeTextPreview() {
     WildlifeTheme {
         ProfileScreen(
             state = ShellUiState(
-                account = VerifiedAccount(42, "naturalist", 1),
+                account = Account(42, "naturalist"),
                 collectionEntries = 210,
                 observations = 640,
                 totalXp = 2_550,

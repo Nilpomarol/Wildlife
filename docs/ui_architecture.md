@@ -41,20 +41,17 @@ The AI-generated reference animals must never be shipped. Production images requ
 UI state flows in one direction:
 
 ```text
-Frozen iNaturalist/provider source inputs
-          ↓
-Offline deterministic global content generation
-          ↓
-Versioned published catalogue + direct media manifest
-          ↓
-Read-only content repository + bounded durable media store
-          ↓
-Domain projection
-          ↓
-Screen state
-          ↓
-Compose screen + reusable components
+Bundled species guides      Public iNaturalist observations
+          ↓                              ↓
+      Catalogue                 WildlifeRepository (Room)
+          └──────────── Snapshot ────────┘
+                           ↓
+              Screen state (pure functions)
+                           ↓
+          Compose screen + reusable components
 ```
+
+`WildlifeRepository.snapshot` is the single source for every screen: account, observations, guides and progress together. It emits again after each change, so no screen refreshes by hand and no two screens can disagree. Coil loads every image through the one `ImageLoader` in `WildlifeApplication`.
 
 Composables do not make network requests, query SQLite directly or derive taxonomy rules. Activities do not own collection logic. Existing repositories and projection objects remain reusable while Activities are replaced.
 
@@ -119,8 +116,8 @@ Build only components that recur or carry core identity:
 | `WildlifeBottomBar` | Home, Collection, Capture, Explore and Profile; labelled 48dp targets. The four navigating destinations are tabs; Capture is a larger unfilled camera mark that launches an Activity and therefore carries a button role, never an unselectable tab role |
 | `JournalChapterRail` | Shared full-width numbered section selector for Collection and Explore: natural-width chapters arranged space-between, flat page rule, mono chapter numbers, non-colour active marker, 48dp tab targets and large-text ellipsis without horizontal scrolling or swipe ownership |
 | `CollectionProgress` | Regional-guide observed/total value and thin olive progress; only after a curated denominator exists |
-| `RegionSelector` | Browsed-guide selection in Explore only. Collection may later filter personal history by region, but never uses this control. It never changes the location-derived current region, regional progress or full-region prefetch. `RegionPill` is the read-only current-region counterpart |
-| `SpeciesGrid` | Shared responsive grid used by Collection, Explore/Near Me and achievement checklists; its optional viewport callback reports only visible entries and owns no repository or scheduling policy |
+| `RegionSelector` | Browsed-guide selection in Explore only. Collection may later filter personal history by region, but never uses this control. It never changes the location-derived current region or regional progress. `RegionPill` is the read-only current-region counterpart |
+| `SpeciesGrid` | Shared responsive grid used by Collection, Explore/Near Me and achievement checklists |
 | `CollectionSearchBar` | Primary collection discovery control, sitting under the Species chapter's `RecordHead` |
 | `TaxonFilterRow` | Horizontally scrolling index-tab filter chips |
 | `SpeciesCard` | One stable layout for observed, confirmed, pending and silhouette states. Its optional Extra discovery context is a separate labelled axis and must never reuse rarity, standing or verification presentation |
@@ -149,7 +146,7 @@ Prefer parameters and slots over visually similar duplicate components.
 Collection owns the user's personal wildlife history through three explicit sections:
 
 - **Species** projects unique recorded collection taxa across every stored region. It never pads the personal collection with missing regional-guide entries. Region-specific rarity and standing do not decorate this all-regions projection.
-- Confirmed species-level taxa absent from their assigned region's frozen catalogue remain first-class Collection entries. Their projection carries a typed **Extra discovery** state derived from observation region plus catalogue version; this is not rarity, standing or verification. Genus-or-higher records remain awaiting identification until a species-level collection taxon exists.
+- Species-level taxa absent from their assigned region's frozen catalogue remain first-class Collection entries. Their projection carries a typed **Extra discovery** state derived from observation region plus catalogue version; this is not rarity, standing or verification. Genus-or-higher records remain awaiting identification until a species-level collection taxon exists.
 - The Species chapter opens on a `RecordHead`: recorded species as the headline measure, then observations, taxonomic-group breadth, Research Grade confirmations and species awaiting an identification as readouts, glossed by what "confirmed" means. It states what the record holds, never how complete it is — no completion percentage exists for an all-regions projection.
 - **Observations** owns the individual public-observation ledger, sync retry and public-record links.
 - **Map** owns the privacy-safe personal observation cells and the independently toggleable regional-progress layer.
@@ -163,7 +160,7 @@ A future region control in Collection is a personal-history scope filter (defaul
 
 - Opens on the location-derived current regional catalogue at every fresh app launch. The user may
   browse another installed guide for the rest of that app session; this temporary Explore choice
-  remains independent from current-region progress and background preparation.
+  remains independent from current-region progress.
 - Shows licence-approved imagery only.
 - Does not label raw observation frequency as biological rarity.
 - Works unlinked and offline after the first snapshot is stored.
@@ -216,38 +213,19 @@ A future region control in Collection is a personal-history scope filter (defaul
 ### Species detail
 
 - Leads with approved wildlife photography.
-- Reads the published taxon's identity, short sourced description, conservation snapshot, regional context and selected media manifest locally. Those immutable fields never wait for or accept a runtime overlay.
-- Uses the authoring-selected, licence-verified reference image manifest first. It shows the bundled group silhouette and any validated local thumbnail immediately, then issues the direct stored detail-variant request when that file is absent.
-- Keeps the shared bundled `TaxonSilhouette` mounted underneath the hero media layers. A published
-  taxon uses its frozen specific and family roles in specific → family → bundled-group order on
-  Collection, Explore, Near Me and Detail. Each locally validated role becomes usable immediately;
-  an unavailable or not-yet-downloaded specific role never withholds the family fallback.
-  Device-side name matching must not invent a catalogue assignment. PhyloPic resolution is an
-  authoring operation for catalogue taxa and remains a runtime repair only for off-catalogue
-  records. Missing published photos may still use the bounded licence-verified repair overlay.
-  Retry represents a failed/incomplete downloadable stage, not provider discovery for a catalogue
-  silhouette.
-- Updates text, thumbnail, detail image and silhouette independently; one incomplete stage never withholds another completed stage.
-- Gives the open hero absolute media-queue priority. Its photo is downloaded and projected before
-  any specific-silhouette download or missing-stage repair, while the bundled group silhouette
-  remains visible underneath. Whole-region thumbnail preparation must never delay this request.
-- Offers a separate **Find another reference image** action when a reference photo is shown. It
-  records the currently shown source in a durable per-taxon rejection history, searches for a
-  different licence-compatible Wikimedia asset excluding every prior rejection, validates and
-  stores the file before display, and persists the choice as a media-only overlay. A no-result or
-  temporary failure leaves the current photo unchanged and is stated explicitly. Rejection records
-  are included in the structured local-data export with taxon, provider, catalogue generation,
-  reason and timestamp so they can feed a reviewed authoring denylist without telemetry.
-- Keeps the user's sighting photos in the personal observation strip even when a curated reference image leads the page.
+- `speciesDetailState` combines the guide entry, what iNaturalist returned earlier and the user's own observations. The page opens at once with what is stored and never waits for a download.
+- A species outside the guides gets the same page with less on it: its name, group and sightings come from the user's observations; family, description, conservation status and a licensed photo are added when iNaturalist can be reached and are kept for 30 days.
+- A guide species asks iNaturalist only for a missing photo or description. The guide's own facts always win.
+- The hero tries the licensed reference photo, the user's own photo, then the silhouettes from closest to broadest. The bundled `TaxonSilhouette` stays underneath, so the hero is never empty. If a photo fails to load, **Try again** retries it.
+- A failed update is one line with **Try again**; everything stored stays readable.
+- Keeps the user's sighting photos in the personal observation strip even when a reference image leads the page.
 - Shows the reference creator/licence directly on the hero image as a tappable source credit; do not defer image attribution to the bottom of the page.
 - Common name is the primary serif identity; scientific name is italic and secondary.
 - Only sourced facts appear. Missing facts are omitted or explicitly unavailable.
-- Personal observations and verification status are derived from the linked account cache.
-- Species Detail is addressable by every species-level taxon in the observation cache, regardless of catalogue membership. An off-catalogue record opens immediately from its stored observation identity and personal media, then builds and persists its richer read-only taxon record from iNaturalist on first open when no remote cache exists. Catalogue and regional context are optional decoration, never a routing or rendering prerequisite.
+- Personal observations and their status come from the linked account.
 - Image attribution remains reachable from the detail screen.
 - Adds regional encounter rarity, catalogue/achievement membership, seasonality when sourced and the observation's valid regional unlock state.
 - May show a cached public iNaturalist distribution/observation panel as an online enhancement; the local identity, collection state and personal observation strip remain available offline.
-- Uses the stale-while-revalidate remote taxon store for complete off-catalogue records and for missing-photo repair on published taxa. Published projections never merge an overlay silhouette; the frozen silhouette assignment or bundled group fallback is authoritative on every catalogue surface.
 
 ### Capture and celebration
 
@@ -270,6 +248,8 @@ A future region control in Collection is a personal-history scope filter (defaul
 
 Use standard Material 3 forms, dialogs and lists within the theme. These screens do not need custom field-guide compositions.
 
+`AccountLinkScreen` asks for a username only. States: empty, linking, not found or offline message, linked, unlink confirmation and large text.
+
 ## 7. Photography and attribution
 
 Every reusable published image record must contain:
@@ -287,20 +267,15 @@ checksum where the published variant is frozen
 selection evidence and content generation
 ```
 
-The content-authoring refresh resolves reference photos in this order: reviewed Wikimedia Commons Featured/Quality image associated with the taxon, licensed iNaturalist taxon default, compatible research-grade iNaturalist observation photo, then no reference photo. It resolves PhyloPic into two independent frozen roles for every published taxon: species→genus for the specific role and family→order for the family role. It records each assignment's real matched name even when one provider image is reused by several catalogue taxa. It records selected direct variants and provenance in frozen inputs before the network-independent Android content build. All authored and stored licence codes use exactly `pdm`, `cc0`, `cc-by` or `cc-by-sa`; the licence URL carries the version. Species Detail may repeat only a missing photo/download stage for its one opened taxon; grids and background catalogue loading never run provider discovery.
+The content-authoring refresh resolves reference photos in this order: reviewed Wikimedia Commons Featured/Quality image associated with the taxon, licensed iNaturalist taxon default, compatible research-grade iNaturalist observation photo, then no reference photo. It resolves PhyloPic into two independent frozen roles for every published taxon: species→genus for the specific role and family→order for the family role. It records each assignment's real matched name even when one provider image is reused by several catalogue taxa. It records selected direct variants and provenance in frozen inputs before the network-independent Android content build. All authored and stored licence codes use exactly `pdm`, `cc0`, `cc-by` or `cc-by-sa`; the licence URL carries the version. On the phone, Species Detail may ask iNaturalist for a missing photo of its one opened species, and accepts only CC0, CC BY and CC BY-SA with a named author. Grids never look for images.
 
 Explore always shows a licensed broad-group/family silhouette for an unobserved species and favours
 the user's own sighting when observed. Collection remains personal. Home Near me is the sole compact
 exception: its carousel may render the nearby response's licence-compatible provider photo when a
 creator and licence are displayed with it. A failed direct image retains the personal-photo or local
-silhouette fallback. Active-region media prefetch is resumable WorkManager work backed by a durable
-priority queue; it is not an in-memory ViewModel pass. Files use atomic validated writes,
-deduplication, pinning, storage accounting, LRU eviction and orphan cleanup. Media metadata lives in
-one application-scoped WAL SQLite index; downloads reserve capacity transactionally but run outside
-storage locks, while workers use persisted queue due times rather than generic WorkManager retry for
-normal batching. Do not silently fall back to an unlicensed URL, an AI-generated animal or an
-unrelated generic animal image. Full ownership and loading rules are in
-[`species_content_pipeline_plan.md`](species_content_pipeline_plan.md).
+silhouette fallback. Images are downloaded only when shown. One Coil loader keeps them in a 250 MB
+cache in Android's cache folder and identifies the app to every image host. Do not silently fall back
+to an unlicensed URL, an AI-generated animal or an unrelated generic animal image.
 
 User observation photos can represent observed cards subject to privacy and local caching rules. Reference catalogue photos and user photos are different sources and must remain distinguishable in data.
 
@@ -385,6 +360,7 @@ Each step must leave a usable, testable app. Do not block data work on convertin
 
 ### Implementation status
 
+- **Screens connected — December 2026:** every screen reads `WildlifeRepository.snapshot` and Coil loads every image. This replaces, in the notes below: background and full-region image downloads, `MediaPrefetchStatus`, runtime image repair, “Find another reference image”, bio-code verification, the stored XP ledger, Profile's quality-change list and manual refreshes between screens. Their code is unused until it is deleted in the next step.
 - **Gate 1 passed — 21 August 2026:** the product owner accepted the core field loop after one week of testing. Closed beta still measures reliability; implementation work may now proceed past feasibility.
 - **Content media P0 corrected — 24 August 2026:** schema v4 uses the same canonical licence codes in authoring manifests, SQLite and runtime policy; a production-path test reads every generated photo through that runtime policy. Media assignments store the real matched taxon name, permit a provider silhouette to be assigned to several catalogue taxa without conflicting provenance, and preserve genuinely absent PhyloPic creator metadata as absent. Catalogue Detail no longer merges device-discovered silhouettes, so Collection and Detail share the frozen assignment or the same bundled group fallback. The authoring resolver freezes species→genus→family→order PhyloPic candidates; provider requests never run in the Android catalogue path.
 - **Content remediation complete — 24 August 2026:** production content readers use one application-scoped, generation-bound read-only repository. Regional content is loaded with bounded batch queries and a small immutable projection cache; database integrity is not rechecked for ordinary reads. Catalogue projections are side-effect free: WorkManager transitions refresh only media progress, while Explore sends bounded, debounced demand for the grid's actual visible taxa. Home/Profile, Collection, Explore, Observations and Species Detail projections are cancellable background jobs guarded against stale completion; startup maintenance is also off the UI thread and resume refresh is route-scoped. The media index and worker lifecycle are transactional and due-time driven. Schema v4 and immutable sequence-based publication validation pass the production-path region gate.

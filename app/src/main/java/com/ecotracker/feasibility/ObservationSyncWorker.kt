@@ -9,8 +9,10 @@ import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
 import androidx.work.WorkerParameters
+import com.wildlife.feasibility.data.WildlifeRepository
 import java.util.concurrent.TimeUnit
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
 
 /**
  * Performs one conservative, read-only observation refresh. WorkManager persists the schedule
@@ -36,8 +38,8 @@ object ObservationSyncScheduler {
     private const val INTERVAL_HOURS = 12L
     private const val BACKOFF_MINUTES = 30L
 
-    fun schedule(context: Context) {
-        if (AccountStore(context).verified() == null) {
+    suspend fun schedule(context: Context) {
+        if (WildlifeRepository.get(context).account.first() == null) {
             cancel(context)
             return
         }

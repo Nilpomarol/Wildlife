@@ -46,7 +46,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.wildlife.feasibility.WildlifeNetworkIdentity
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.unit.sp
@@ -246,10 +245,6 @@ fun SpeciesCard(
                             model = ImageRequest.Builder(context)
                                 .data(activePhoto?.url)
                                 .crossfade(true)
-                                .setHeader(
-                                    "User-Agent",
-                                    WildlifeNetworkIdentity.REFERENCE_MEDIA_USER_AGENT,
-                                )
                                 .build(),
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
@@ -562,10 +557,6 @@ private fun NoPhotoState(
                 model = ImageRequest.Builder(context)
                     .data(activeSilhouetteUrl)
                     .crossfade(true)
-                    .setHeader(
-                        "User-Agent",
-                        WildlifeNetworkIdentity.REFERENCE_MEDIA_USER_AGENT,
-                    )
                     .build(),
                 contentDescription = null,
                 contentScale = ContentScale.Fit,
