@@ -1,0 +1,59 @@
+package com.wildlife.feasibility.data
+
+import androidx.room.Room
+import androidx.test.core.app.ApplicationProvider
+import androidx.test.ext.junit.runners.AndroidJUnit4
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
+import org.junit.Assert.assertEquals
+import org.junit.Assume.assumeNotNull
+import org.junit.Test
+import org.junit.runner.RunWith
+
+/**
+ * Checks sync against the real iNaturalist API. Skipped unless a public username is supplied:
+ * `WILDLIFE_LIVE_USER=<username> ./gradlew :app:testDebugUnitTest --tests "*LiveSyncTest"`
+ */
+@RunWith(AndroidJUnit4::class)
+class LiveSyncTest {
+    @Test
+    fun `syncs changes and deletions for a real account`() = runBlocking {
+        val username = System.getenv("WILDLIFE_LIVE_USER")
+        assumeNotNull(username)
+        val database = Room.inMemoryDatabaseBuilder(
+            ApplicationProvider.getApplicationContext(),
+            WildlifeDatabase::class.java,
+        ).build()
+        val api = ObservationApi(userAgent = "Android-sync-test/1.0")
+        val repository = WildlifeRepository(database.dao(), api)
+        val userId = repository.linkAccount(username!!)!!.userId
+
+        val first = timed("first sync") { repository.sync() }
+        val downloaded = repository.observations.first()
+        assertEquals(api.observationCount(userId), downloaded.size)
+        assertEquals(downloaded.size, first?.added)
+        println(
+            "observations=${downloaded.size} species=${downloaded.mapNotNull { it.speciesId }.distinct().size} " +
+                "located=${downloaded.count { it.latitude != null }} obscured=${downloaded.count { it.obscured }} " +
+                "withPlaces=${downloaded.count { it.placeIds.isNotEmpty() }} undated=${downloaded.count { it.observedOn == null }}",
+        )
+
+        assertEquals(SyncResult(0, 0), timed("nothing new") { repository.sync() })
+
+        // Pretend the newest was never downloaded, one is outdated, and an extra one was deleted.
+        val newest = downloaded.maxBy(Observation::updatedAtMs)
+        val stale = downloaded.filter { it.id != newest.id }.maxBy(Observation::updatedAtMs)
+        val deleted = newest.copy(id = 1, uuid = "deleted", updatedAtMs = 0)
+        database.dao().deleteObservations(listOf(newest.id))
+        database.dao().saveObservations(listOf(stale.copy(qualityGrade = "outdated"), deleted))
+
+        assertEquals(SyncResult(added = 1, removed = 1), timed("one new, one deleted") { repository.sync() })
+        assertEquals(downloaded.toSet(), repository.observations.first().toSet())
+        database.close()
+    }
+
+    private inline fun <T> timed(label: String, block: () -> T): T {
+        val start = System.nanoTime()
+        return block().also { println("$label: ${(System.nanoTime() - start) / 1_000_000} ms, $it") }
+    }
+}

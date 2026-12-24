@@ -1,0 +1,158 @@
+package com.wildlife.feasibility.data
+
+import com.wildlife.feasibility.ReadOnlyHttpClient
+import com.wildlife.feasibility.ReadOnlyRequestPolicy
+import com.wildlife.feasibility.RemoteDataException
+import com.wildlife.feasibility.WildlifeNetworkIdentity
+import com.wildlife.feasibility.urlWithParameters
+import java.net.URLEncoder
+import java.time.Instant
+import java.time.OffsetDateTime
+import org.json.JSONException
+import org.json.JSONObject
+
+internal data class RemoteUser(val id: Long, val login: String)
+
+/** Everything a paged query returned. [complete] is false if iNaturalist reported more. */
+internal data class RemoteList<T>(val items: List<T>, val complete: Boolean)
+
+/**
+ * Read-only access to one user's public observations.
+ *
+ * Uses the v2 API because it returns only the requested fields. Full v1 records are over a
+ * hundred times larger, which breaks syncing for anyone with more than about a hundred of them.
+ */
+internal class ObservationApi(
+    private val http: ReadOnlyHttpClient = ReadOnlyHttpClient(),
+    userAgent: String = WildlifeNetworkIdentity.BIOLOGICAL_DATA_USER_AGENT,
+) {
+    private val policy = ReadOnlyRequestPolicy(
+        serviceName = "iNaturalist",
+        userAgent = userAgent,
+        rateLimitKey = "api.inaturalist.org",
+        minimumIntervalMs = 1_100L,
+    )
+
+    /** Returns null when no account has exactly this username. */
+    fun findUser(username: String): RemoteUser? {
+        val path = URLEncoder.encode(username, Charsets.UTF_8.name())
+        val root = try {
+            get("users/$path", mapOf("fields" to "(id:!t,login:!t)"))
+        } catch (error: RemoteDataException.HttpFailure) {
+            if (error.statusCode == 404) return null
+            throw error
+        }
+        return parsing {
+            val user = root.getJSONArray("results").optJSONObject(0)
+            // The API also accepts numeric IDs here, so check that the name really matches.
+            user?.let { RemoteUser(it.getLong("id"), it.getString("login")) }
+                ?.takeIf { it.login.equals(username, ignoreCase = true) }
+        }
+    }
+
+    fun observations(userId: Long, updatedSinceMs: Long? = null): RemoteList<Observation> {
+        val filter = updatedSinceMs
+            ?.let { mapOf("updated_since" to Instant.ofEpochMilli(it).toString()) }
+            .orEmpty()
+        return allPages(userId, OBSERVATION_FIELDS, filter, Observation::id, ::parseObservation)
+    }
+
+    fun observationIds(userId: Long): RemoteList<Long> =
+        allPages(userId, "(id:!t)", emptyMap(), { it }) { it.getLong("id") }
+
+    fun observationCount(userId: Long): Int {
+        val root = get("observations", mapOf("user_id" to "$userId", "per_page" to "0"))
+        return parsing { root.getInt("total_results") }
+    }
+
+    private fun <T> allPages(
+        userId: Long,
+        fields: String,
+        filter: Map<String, String>,
+        id: (T) -> Long,
+        parse: (JSONObject) -> T,
+    ): RemoteList<T> {
+        val items = mutableListOf<T>()
+        var total: Int? = null
+        do {
+            val root = get(
+                "observations",
+                filter + mapOf(
+                    "user_id" to "$userId",
+                    "order_by" to "id",
+                    "order" to "asc",
+                    "id_above" to "${items.lastOrNull()?.let(id) ?: 0L}",
+                    "per_page" to "$PAGE_SIZE",
+                    "locale" to "en",
+                    "fields" to fields,
+                ),
+            )
+            val page = parsing {
+                // Later pages report only what remains, so the first total is the real one.
+                if (total == null) total = root.getInt("total_results")
+                val results = root.getJSONArray("results")
+                List(results.length()) { parse(results.getJSONObject(it)) }
+            }
+            items += page
+        } while (page.isNotEmpty() && items.size < total!!)
+        return RemoteList(items, complete = items.size >= total!!)
+    }
+
+    private fun parseObservation(raw: JSONObject): Observation {
+        val taxon = raw.optJSONObject("taxon")
+        val photo = raw.optJSONArray("photos")?.optJSONObject(0)
+        val location = raw.text("location")?.split(',')?.mapNotNull(String::toDoubleOrNull)
+            ?.takeIf { it.size == 2 }
+        val places = raw.optJSONArray("place_ids")
+        return Observation(
+            id = raw.getLong("id"),
+            uuid = raw.getString("uuid"),
+            observedOn = raw.text("observed_on"),
+            observedAtMs = raw.timestamp("time_observed_at"),
+            createdAtMs = raw.timestamp("created_at"),
+            updatedAtMs = raw.timestamp("updated_at") ?: 0L,
+            qualityGrade = raw.text("quality_grade") ?: "casual",
+            captive = raw.optBoolean("captive"),
+            latitude = location?.get(0),
+            longitude = location?.get(1),
+            obscured = raw.optBoolean("obscured"),
+            placeIds = List(places?.length() ?: 0) { places!!.getLong(it) },
+            taxonId = taxon?.getLong("id"),
+            speciesId = taxon?.takeIf { it.optDouble("rank_level", 100.0) <= SPECIES_RANK_LEVEL }
+                ?.let { it.optLong("min_species_taxon_id").takeIf { id -> id > 0L } ?: it.getLong("id") },
+            taxonRank = taxon?.text("rank"),
+            scientificName = taxon?.text("name"),
+            commonName = taxon?.text("preferred_common_name"),
+            iconicTaxon = taxon?.text("iconic_taxon_name"),
+            photoUrl = photo?.text("url")?.replace("/square.", "/medium."),
+            photoLicence = photo?.text("license_code"),
+            photoAttribution = photo?.text("attribution"),
+        )
+    }
+
+    private fun get(path: String, parameters: Map<String, String>): JSONObject =
+        http.getJson(urlWithParameters("https://api.inaturalist.org/v2/$path", parameters), policy)
+
+    private inline fun <T> parsing(block: () -> T): T = try {
+        block()
+    } catch (error: JSONException) {
+        throw RemoteDataException.InvalidResponse(policy.serviceName, error)
+    }
+
+    private fun JSONObject.text(key: String): String? =
+        if (isNull(key)) null else optString(key).trim().ifEmpty { null }
+
+    private fun JSONObject.timestamp(key: String): Long? = text(key)
+        ?.let { runCatching { OffsetDateTime.parse(it).toInstant().toEpochMilli() }.getOrNull() }
+
+    private companion object {
+        const val PAGE_SIZE = 200
+        const val SPECIES_RANK_LEVEL = 10.0
+        const val OBSERVATION_FIELDS =
+            "(id:!t,uuid:!t,observed_on:!t,time_observed_at:!t,created_at:!t,updated_at:!t," +
+                "quality_grade:!t,captive:!t,location:!t,obscured:!t,place_ids:!t," +
+                "taxon:(id:!t,name:!t,rank:!t,rank_level:!t,min_species_taxon_id:!t," +
+                "preferred_common_name:!t,iconic_taxon_name:!t)," +
+                "photos:(url:!t,license_code:!t,attribution:!t))"
+    }
+}
