@@ -12,11 +12,11 @@
 
 All tunable decisions are collected in the tables in Sections 3–6. A reviewer should change the values in those tables and record the decision in Section 10. Narrative sections define safety and data behavior and should change only when the underlying product contract changes.
 
-Rules use stable keys such as `confirmed_observation` and `field_ranger`; UI copy may be translated or renamed without changing stored events. Implementation must keep the rules version separate from the XP ledger so thresholds can change without rewriting earned XP.
+Rules use stable keys such as `confirmed_observation` and `field_ranger`; UI copy may be translated or renamed freely. XP is recalculated with the current rules.
 
 ## 2. Non-negotiable rules
 
-Revised 24 December 2026 for the backend rebuild. `game/Progress.kt` implements these rules. Existing screens keep the earlier ledger behaviour until they are connected to it (rebuild step 4).
+Revised 24 December 2026 for the backend rebuild. `game/Progress.kt` implements these rules for every screen.
 
 - XP, level and regional progress are always recalculated from the user's public iNaturalist observations. Nothing is stored as a separate ledger, so a new phone gives the same result.
 - XP and level can go down when an identification is corrected or an observation is deleted.

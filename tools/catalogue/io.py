@@ -19,11 +19,11 @@ def atomic_json(path: Path, value: object) -> None:
 
 
 def sha256_file(path: Path) -> str:
-    digest = hashlib.sha256()
-    with path.open("rb") as handle:
-        for block in iter(lambda: handle.read(1024 * 1024), b""):
-            digest.update(block)
-    return digest.hexdigest()
+    """Hash a file. Text counts the same with Windows and Unix line endings."""
+    data = path.read_bytes()
+    if path.suffix != ".sqlite":
+        data = data.replace(b"\r\n", b"\n")
+    return hashlib.sha256(data).hexdigest()
 
 
 def publish_directory(stage: Path, destination: Path) -> None:

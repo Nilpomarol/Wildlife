@@ -727,9 +727,6 @@ private fun PrintedNote(text: String, modifier: Modifier = Modifier) {
     )
 }
 
-/** How many recent grade changes the record prints before it stops being news. */
-private const val RECENT_TRANSITIONS = 3
-
 private fun observationSyncStatus(state: ShellUiState): String = when {
     state.observationSyncing -> "Checking public observations…"
     state.observationSyncError != null -> state.observationSyncError
@@ -737,13 +734,6 @@ private fun observationSyncStatus(state: ShellUiState): String = when {
     state.observationDataStale ->
         "Stored data may be stale · last checked ${dateTimeShort(state.lastObservationSyncAtMs)}"
     else -> "Last checked ${dateTimeShort(state.lastObservationSyncAtMs)}"
-}
-
-private fun qualityLabel(value: String): String = when (value) {
-    "needs_id" -> "Needs ID"
-    "research" -> "Research Grade"
-    "casual" -> "Casual"
-    else -> value.replace('_', ' ').replaceFirstChar { it.uppercase() }
 }
 
 private fun dateTimeShort(value: Long): String =

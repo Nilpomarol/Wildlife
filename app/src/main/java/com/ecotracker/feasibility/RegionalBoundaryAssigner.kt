@@ -6,59 +6,20 @@ import org.json.JSONObject
 
 data class BoundaryPoint(val longitude: Double, val latitude: Double)
 
+/** Map area of one region. [regionKey] is null where no region is defined. */
 data class RegionalBoundaryFeature(
     val regionKey: String?,
-    val assignmentResult: String?,
     val polygons: List<List<List<BoundaryPoint>>>,
 )
 
-/** Local-only boundary assignment. It never infers a region from a nearest country or coast. */
-class RegionalBoundaryAssigner(
-    private val boundaryVersion: String,
-    private val features: List<RegionalBoundaryFeature>,
-) {
-    fun assign(
-        observationUuid: String,
-        latitude: Double?,
-        longitude: Double?,
-        obscured: Boolean,
-    ): ObservationRegion {
-        if (obscured || latitude == null || longitude == null || !latitude.isFinite() || !longitude.isFinite() ||
-            latitude !in -90.0..90.0 || longitude !in -180.0..180.0
-        ) {
-            return observationUuid.uncertain()
-        }
+/** Finds the region of the phone's position. It never guesses from the nearest country or coast. */
+class RegionalBoundaryAssigner(private val features: List<RegionalBoundaryFeature>) {
+    /** Null at sea, outside every region, or where two regions overlap. */
+    fun regionAt(latitude: Double, longitude: Double): String? {
+        if (latitude !in -90.0..90.0 || longitude !in -180.0..180.0) return null
         val point = BoundaryPoint(longitude, latitude)
-        val matches = features.filter { feature -> feature.contains(point) }
-        if (matches.size != 1) {
-            return if (matches.isEmpty()) {
-                ObservationRegion(
-                    observationUuid, RegionalAssignmentPolicy.MARINE_WORLDWIDE, boundaryVersion,
-                    ObservationRegionAssignment.MARINE_WORLDWIDE,
-                )
-            } else {
-                observationUuid.uncertain()
-            }
-        }
-        val match = matches.single()
-        return when {
-            match.regionKey != null -> ObservationRegion(
-                observationUuid, match.regionKey, boundaryVersion, ObservationRegionAssignment.LAND_POLYGON,
-            )
-            match.assignmentResult == "unsupported_for_regional_progression" -> ObservationRegion(
-                observationUuid, null, boundaryVersion, ObservationRegionAssignment.UNSUPPORTED_LAND,
-            )
-            match.assignmentResult == RegionalAssignmentPolicy.MARINE_WORLDWIDE -> ObservationRegion(
-                observationUuid, RegionalAssignmentPolicy.MARINE_WORLDWIDE, boundaryVersion,
-                ObservationRegionAssignment.MARINE_WORLDWIDE,
-            )
-            else -> observationUuid.uncertain()
-        }
+        return features.filter { it.contains(point) }.singleOrNull()?.regionKey
     }
-
-    private fun String.uncertain() = ObservationRegion(
-        this, null, boundaryVersion, ObservationRegionAssignment.REGION_UNCERTAIN,
-    )
 
     private fun RegionalBoundaryFeature.contains(point: BoundaryPoint): Boolean = polygons.any { polygon ->
         polygon.isNotEmpty() && pointInRing(point, polygon.first()) &&
@@ -81,13 +42,11 @@ class RegionalBoundaryAssigner(
 
 /** Reads the versioned boundary asset bundled with the application; no network or live place lookup. */
 object RegionalBoundaryAssetLoader {
-    const val BOUNDARY_VERSION = "regional-boundaries-v1"
     private const val ASSET = "boundaries/regional-boundaries-v1.geojson"
 
     fun load(context: Context): RegionalBoundaryAssigner {
         val root = context.assets.open(ASSET).bufferedReader().use { JSONObject(it.readText()) }
-        val features = root.getJSONArray("features").toFeatureList()
-        return RegionalBoundaryAssigner(BOUNDARY_VERSION, features)
+        return RegionalBoundaryAssigner(root.getJSONArray("features").toFeatureList())
     }
 
     private fun JSONArray.toFeatureList(): List<RegionalBoundaryFeature> = buildList {
@@ -98,7 +57,6 @@ object RegionalBoundaryAssetLoader {
             add(
                 RegionalBoundaryFeature(
                     regionKey = properties.optString("region").takeIf(String::isNotBlank),
-                    assignmentResult = properties.optString("assignment_result").takeIf(String::isNotBlank),
                     polygons = coordinates.toPolygons(),
                 ),
             )

@@ -44,7 +44,6 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.material3.Text
-import com.wildlife.feasibility.ui.art.ContourField
 import com.wildlife.feasibility.ui.art.FieldMark
 import com.wildlife.feasibility.ui.art.Grain
 import com.wildlife.feasibility.ui.art.RankBadgeArt

@@ -8,35 +8,6 @@ import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 
-class INaturalistClientTest {
-    private val client = INaturalistClient()
-
-    @Test
-    fun resolvesOnlyAnExactUsernameToImmutableId() {
-        val users = listOf(
-            INaturalistUser(10, "wildlife-fan"),
-            INaturalistUser(42, "WildLife"),
-        )
-
-        val user = client.exactUser(users, "wildlife")
-
-        assertEquals(42L, user?.id)
-        assertEquals("WildLife", user?.login)
-    }
-
-    @Test
-    fun rejectsPartialUsernameMatch() {
-        assertNull(client.exactUser(listOf(INaturalistUser(10, "wildlife-fan")), "wildlife"))
-    }
-
-    @Test
-    fun acceptsOnlyExplicitReusablePhotoLicences() {
-        assertEquals("cc-by-sa", INaturalistClient.normalizedPhotoLicence(" CC-BY-SA "))
-        assertNull(INaturalistClient.normalizedPhotoLicence("cc-by-nc"))
-        assertNull(INaturalistClient.normalizedPhotoLicence(null))
-    }
-}
-
 /**
  * Parsing of the nearby species_counts response.
  *
@@ -86,11 +57,11 @@ class NearbySpeciesParsingTest {
 
         assertEquals("https://example.test/robin.jpg", parsed.photoUrl)
         assertEquals("cc0", parsed.photoLicenseCode)
-        assertEquals("https://example.test/robin.jpg", parsed.cardPhotoUrl())
+        assertEquals("https://example.test/robin.jpg", parsed.tilePhotoUrl())
     }
 
     @Test
-    fun withholdsACardPhotoWhoseLicenceIsNotPublicDomain() {
+    fun withholdsAPhotoWhoseLicenceForbidsReuse() {
         val parsed = client.parseNearbySpecies(
             response(
                 """{"id":1,"name":"Erithacus rubecula","iconic_taxon_name":"Aves",
@@ -99,14 +70,12 @@ class NearbySpeciesParsingTest {
             ),
         ).single()
 
-        // A card has nowhere to put a credit line, so anything short of CC0 falls back to
-        // the silhouette. The URL is still carried for surfaces that can credit it.
         assertEquals("https://example.test/robin.jpg", parsed.photoUrl)
-        assertNull(parsed.cardPhotoUrl())
+        assertNull(parsed.tilePhotoUrl())
     }
 
     @Test
-    fun withholdsACardPhotoThatArrivedWithoutAnAttribution() {
+    fun withholdsAPhotoThatArrivedWithoutAnAttribution() {
         val parsed = client.parseNearbySpecies(
             response(
                 """{"id":1,"name":"Erithacus rubecula","iconic_taxon_name":"Aves",
@@ -115,7 +84,7 @@ class NearbySpeciesParsingTest {
             ),
         ).single()
 
-        assertNull(parsed.cardPhotoUrl())
+        assertNull(parsed.tilePhotoUrl())
     }
 
     @Test
@@ -125,16 +94,11 @@ class NearbySpeciesParsingTest {
         ).single()
 
         assertNull(parsed.photoUrl)
-        assertNull(parsed.cardPhotoUrl())
+        assertNull(parsed.tilePhotoUrl())
     }
 }
 
-/**
- * The two photo bars, which differ only by whether the surface can show a credit.
- *
- * Kept separate from the parsing tests because the distinction is a licensing rule, and a
- * regression here means either a wall of silhouettes or an uncredited image.
- */
+/** A photo needs an open licence and a creator; anything else falls back to the silhouette. */
 class NearbyPhotoLicenceTest {
 
     private fun species(licence: String?, attribution: String? = "(c) someone") = NearbySpecies(
@@ -149,17 +113,10 @@ class NearbyPhotoLicenceTest {
     )
 
     @Test
-    fun ccZeroPassesBothBars() {
-        assertEquals("https://example.test/robin.jpg", species("cc0").cardPhotoUrl())
-        assertEquals("https://example.test/robin.jpg", species("cc0").tilePhotoUrl())
-    }
-
-    @Test
-    fun ccByIsAllowedOnlyWhereACreditIsShown() {
-        // The whole reason the tile bar exists: iNaturalist default photos are mostly CC-BY,
-        // and a CC0-only rule would render silhouettes for nearly every species.
-        assertNull(species("cc-by").cardPhotoUrl())
-        assertEquals("https://example.test/robin.jpg", species("cc-by").tilePhotoUrl())
+    fun openLicencesAreAllowed() {
+        listOf("cc0", "cc-by", "cc-by-sa").forEach { licence ->
+            assertEquals("https://example.test/robin.jpg", species(licence).tilePhotoUrl())
+        }
     }
 
     @Test
@@ -170,9 +127,8 @@ class NearbyPhotoLicenceTest {
     }
 
     @Test
-    fun nonCommercialAndNoDerivativesAreRejectedByBothBars() {
+    fun nonCommercialAndNoDerivativesAreRejected() {
         listOf("cc-by-nc", "cc-by-nd", "cc-by-nc-sa", "c", null).forEach { licence ->
-            assertNull("$licence must not reach a card", species(licence).cardPhotoUrl())
             assertNull("$licence must not reach a tile", species(licence).tilePhotoUrl())
         }
     }
@@ -180,7 +136,7 @@ class NearbyPhotoLicenceTest {
     @Test
     fun anImageWithNoAttributionIsRejectedEvenUnderAPermissiveLicence() {
         assertNull(species("cc-by", attribution = null).tilePhotoUrl())
-        assertNull(species("cc0", attribution = null).cardPhotoUrl())
+        assertNull(species("cc0", attribution = null).tilePhotoUrl())
     }
 }
 

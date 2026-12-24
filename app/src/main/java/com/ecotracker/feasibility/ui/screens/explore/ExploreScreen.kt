@@ -2,7 +2,6 @@ package com.wildlife.feasibility.ui.screens.explore
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -432,19 +431,6 @@ private fun EmptyCatalogue(
         ) {
             Text("Try again")
         }
-    }
-}
-
-@Composable
-private fun ExploreMessage(message: String) {
-    Box(Modifier.fillMaxSize(), contentAlignment = Alignment.Center) {
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-            modifier = Modifier.padding(WildlifeSpacing.Section),
-        )
     }
 }
 

@@ -7,7 +7,7 @@ from pathlib import Path
 
 from tools.catalogue.commons import CommonsSearchResolver, score_commons_page
 from tools.catalogue.config import PipelineConfig
-from tools.catalogue.io import atomic_json, publish_directory
+from tools.catalogue.io import atomic_json, publish_directory, sha256_file
 from tools.catalogue.pipeline import normalized_candidate_page, rarity_for, select_usable_candidates
 from tools.catalogue.progress import ConsoleProgressReporter
 from tools.reference_media_rejections import normalized_source_key
@@ -177,6 +177,17 @@ class CataloguePolicyTest(unittest.TestCase):
 
 
 class PublicationTest(unittest.TestCase):
+    def test_line_endings_do_not_make_a_text_source_stale(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            hashes = {}
+            for name in ("source.yaml", "data.sqlite"):
+                path = Path(directory) / name
+                path.write_bytes(b"one\ntwo\n")
+                unix = sha256_file(path)
+                path.write_bytes(b"one\r\ntwo\r\n")
+                hashes[name] = unix == sha256_file(path)
+        self.assertEqual({"source.yaml": True, "data.sqlite": False}, hashes)
+
     def test_directory_publication_replaces_complete_tree(self):
         with tempfile.TemporaryDirectory() as temporary:
             root = Path(temporary)

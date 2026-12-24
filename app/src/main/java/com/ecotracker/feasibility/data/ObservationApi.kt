@@ -1,7 +1,7 @@
 package com.wildlife.feasibility.data
 
 import android.text.Html
-import com.wildlife.feasibility.INaturalistClient
+import com.wildlife.feasibility.CataloguePhotoPolicy
 import com.wildlife.feasibility.ReadOnlyHttpClient
 import com.wildlife.feasibility.ReadOnlyRequestPolicy
 import com.wildlife.feasibility.RemoteDataException
@@ -83,7 +83,7 @@ internal class ObservationApi(
     private fun parseSpecies(raw: JSONObject, nowMs: Long): DownloadedSpecies {
         val photo = raw.optJSONObject("default_photo")
         // Null for licences that do not allow reuse here, in which case the photo is not kept.
-        val licence = INaturalistClient.normalizedPhotoLicence(photo?.text("license_code"))
+        val licence = CataloguePhotoPolicy.reusableLicence(photo?.text("license_code"))
         val author = photo?.text("attribution")
         val usable = photo?.takeIf { licence != null && author != null }
         return DownloadedSpecies(

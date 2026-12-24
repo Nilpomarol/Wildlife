@@ -122,18 +122,12 @@ RegionalTaxon
 
 RegionalAchievement
   region_key, catalogue_version, achievement_key, type, ordered taxon IDs
-
-ObservationRegion
-  observation_uuid, region_key, boundary_version, assignment source, confidence
 ```
 
-Taxon details and reusable media are deduplicated globally. A species may belong to several regional catalogues, but one observation unlocks only the region containing that observation. Published biological content is immutable for one content generation; mutable download/cache state and user data live outside the generated catalogue database.
+Taxon details and reusable media are deduplicated globally. A species may belong to several regional catalogues, but one observation unlocks only the region containing that observation. Published biological content is immutable for one content generation; user data lives outside the generated catalogue database.
 
-At runtime, `PublishedContentRepository` is the product-facing reader for this database. Installation
-verifies pack checksums, SQLite integrity/foreign keys, schema and generation metadata before an
-atomic staged/backup swap. Startup restores a valid backup after interruption. Release builds reject
-draft, incompatible, conflicting and older generations; a failed candidate leaves the active
-generation untouched. Region display names come from content rather than compiled app constants.
+At runtime `data/Catalogue.kt` is the only reader of this database. The guides ship inside the app
+and change only with an app update, so there is nothing to install, repair or roll back.
 
 ## 5. Catalogue content policy
 

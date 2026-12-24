@@ -21,11 +21,10 @@ The project has also changed scope:
 
 The adopted region definitions and content/data contract are in [`regional_catalogues.md`](regional_catalogues.md). The owner-supplied workbook's animal suggestions are not approved inputs and are ignored.
 
-**Current priority change — 24 August 2026:** a post-cutover audit reopened the content gate after
-device lag exposed runtime paths omitted by the original synthetic benchmark. The shared content
-repository, asynchronous projections, media storage/worker orchestration, schema/publication
-integrity and production-path 25-region gate are now corrected. Broad UI work may resume while
-pilot curation and representative-device release checks continue independently.
+**Backend rebuild — December 2026:** the data layer was rewritten small and the old one deleted.
+Observations, regions, XP and guides now have one implementation each, and progress is always
+recalculated. The sections from “Critical path” on are the August 2026 plan, kept as history where
+they mention media queues, content packs, exports, audits or the XP ledger.
 
 ## 2. Current implementation snapshot
 
@@ -52,18 +51,12 @@ pilot curation and representative-device release checks continue independently.
 
 ### Implemented but provisional
 
-- Off-catalogue taxa alone use an isolated stale-while-revalidate cache; published browsing cannot enter it.
 - Pilot encounter rarity is generated from iNaturalist occurrence evidence and is explicitly draft/editorially revisable before release.
 - Level thresholds and global first-species XP are placeholder v0.1 rules.
 - Field Atlas completion effects and broad device/accessibility validation remain provisional.
 - XP values and level thresholds are experimental internal-test tuning, not a release balance commitment.
-- Regional content packs can be generated with a deterministic checksum manifest and atomically
-  installed locally; remote delivery and publisher signing are intentionally not implemented yet.
-- A non-mutating pilot release audit reports each content, evidence, media and generated-pack
-  blocker before a pilot may be frozen; owner curation and Gate 2 device checks remain required.
-- The engineering cutover passes automated preservation/rollback tests and one connected-device
-  cold-start smoke check. Multi-device offline, storage-pressure, decode/memory and accessibility
-  checks remain release gates.
+- The release build is small and installable, but signed with a debug key until the owner creates a
+  publishing key. Multi-device, offline and accessibility checks remain release gates.
 
 ### Open product/engineering work
 

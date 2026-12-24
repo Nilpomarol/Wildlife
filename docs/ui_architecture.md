@@ -16,8 +16,6 @@ Wildlife will not wait for a final whole-app redesign. The final design system i
 
 This keeps new work production-shaped without delaying catalogue and matching validation.
 
-**Implementation gate closed 24 August 2026:** runtime/device evidence exposed defects outside the original synthetic benchmark; the audited remediation and production-path 25-region gate now pass. Broad UI work may resume. Pilot curation and the representative-device matrix remain release gates.
-
 ## 2. Authority and references
 
 Use this order when resolving ambiguity:
@@ -59,13 +57,8 @@ Composables do not make network requests, query SQLite directly or derive taxono
 
 ```text
 com.wildlife.feasibility
-├── data
-│   ├── local
-│   ├── remote
-│   └── repository
-├── domain
-│   ├── model
-│   └── projection
+├── data          iNaturalist, Room, guides, repository
+├── game          regions, XP and levels; no Android code
 ├── ui
 │   ├── theme
 │   │   ├── Color.kt
@@ -360,23 +353,9 @@ Each step must leave a usable, testable app. Do not block data work on convertin
 
 ### Implementation status
 
-- **Screens connected — December 2026:** every screen reads `WildlifeRepository.snapshot` and Coil loads every image. This replaces, in the notes below: background and full-region image downloads, `MediaPrefetchStatus`, runtime image repair, “Find another reference image”, bio-code verification, the stored XP ledger, Profile's quality-change list and manual refreshes between screens. Their code is unused until it is deleted in the next step.
+- **Screens connected — December 2026:** every screen reads `WildlifeRepository.snapshot` and Coil loads every image. This replaces, in the notes below: background and full-region image downloads, `MediaPrefetchStatus`, runtime image repair, “Find another reference image”, bio-code verification, the stored XP ledger, Profile's quality-change list and manual refreshes between screens. Their code is deleted.
 - **Gate 1 passed — 21 August 2026:** the product owner accepted the core field loop after one week of testing. Closed beta still measures reliability; implementation work may now proceed past feasibility.
-- **Content media P0 corrected — 24 August 2026:** schema v4 uses the same canonical licence codes in authoring manifests, SQLite and runtime policy; a production-path test reads every generated photo through that runtime policy. Media assignments store the real matched taxon name, permit a provider silhouette to be assigned to several catalogue taxa without conflicting provenance, and preserve genuinely absent PhyloPic creator metadata as absent. Catalogue Detail no longer merges device-discovered silhouettes, so Collection and Detail share the frozen assignment or the same bundled group fallback. The authoring resolver freezes species→genus→family→order PhyloPic candidates; provider requests never run in the Android catalogue path.
-- **Content remediation complete — 24 August 2026:** production content readers use one application-scoped, generation-bound read-only repository. Regional content is loaded with bounded batch queries and a small immutable projection cache; database integrity is not rechecked for ordinary reads. Catalogue projections are side-effect free: WorkManager transitions refresh only media progress, while Explore sends bounded, debounced demand for the grid's actual visible taxa. Home/Profile, Collection, Explore, Observations and Species Detail projections are cancellable background jobs guarded against stale completion; startup maintenance is also off the UI thread and resume refresh is route-scoped. The media index and worker lifecycle are transactional and due-time driven. Schema v4 and immutable sequence-based publication validation pass the production-path region gate.
-- **Complete — content pipeline Slice 3:** schema-v4 published content is checksum/integrity validated and atomically installed with rollback recovery. Collection, Explore, Species Detail and diagnostics read it through `PublishedContentRepository`; missing Detail photos may be filled only by the bounded media-repair overlay. Draft packs are debug-only.
-- **Complete — content pipeline Slice 4:** published variants use direct manifest URLs and a generation-aware, checksum-validated atomic store with deduplication, pinning, storage accounting, LRU eviction, corruption repair and orphan cleanup. Species Detail upgrades its hero independently without provider discovery.
-- **Complete — content pipeline Slice 5:** current-region media uses a persisted generation-scoped priority queue and unique network-constrained WorkManager chain. Work survives restart, isolates failures, applies persisted retry due times and reports aggregate state in diagnostics.
-- **Complete — media operations diagnostics:** Profile reports bounded cache use/capacity and pinned count, queued versus active work, privacy-safe open-detail priority state, the next persisted retry time and aggregate failure codes. It deliberately excludes species identity, provider IDs, URLs and local paths from both the screen and copied test report.
-- **Species observation density:** after user-facing detail media work, Species Detail may fetch an unauthenticated capped sample of publicly mappable research-grade iNaturalist observations. Raw observation records are reduced immediately to anonymous 1° cells; no observation IDs, users, dates or raw coordinates are stored. Snapshots expire after 30 days, retain stale data on network failure, are bounded to the 40 most recently used taxa and are labelled as observation activity rather than biological range.
-- **Complete — content pipeline Slice 6:** Collection and Explore use silhouettes plus personal observation photos; published reference photography is reserved for Species Detail and comes only from validated local files. Species Detail is local-first, keeps the group silhouette beneath loading media, independently upgrades manifest assets through the direct-download queue and runs persistent targeted repair for missing media stages. `MediaPrefetchStatus` is the shared compact preparing/repair contract.
-- **Implemented — content pipeline Slice 7 engineering cutover:** the mutable regional catalogue
-  schema, refresh clients and legacy projection adapters are deleted. `RemoteTaxonRepository` is
-  isolated to off-catalogue stale-while-revalidate content plus published media-only repairs. Automated preservation/rollback and
-  production-path 25-region performance gates pass, as does one device cold-start smoke check. The
-  current-region/browsed-region correction is also complete. The later post-cutover audit supersedes
-  its UI-resume declaration; strict pilot promotion and the full representative-device matrix remain release gates.
-- **Historical-status note:** legacy taxon/media bullets below are retained only as implementation history. Where they conflict with the content-pipeline plan or the Slice 7 status above, the newer pipeline is authoritative.
+- **Historical-status note:** the bullets below are implementation history. Where they conflict with the December 2026 status above, that status is right.
 - **Complete:** shared `SpeciesGrid` reads the regional encounter-rarity field and achievement membership, which are independent of each other. Its shared Field Marks use encounter traces plus Essential and Icon stamps; rarity, standing and verification remain independent.
 
 - **Complete:** Compose compiler/dependencies, dark Field Guide Classic theme, semantic colours, centralized typography/shapes/spacing, safe-edge scaffold, compact filter tabs, summary panel and reusable image-led species card.

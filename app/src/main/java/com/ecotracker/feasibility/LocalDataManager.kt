@@ -3,6 +3,7 @@ package com.wildlife.feasibility
 import android.content.Context
 import android.os.Build
 import androidx.core.content.pm.PackageInfoCompat
+import androidx.work.WorkManager
 import coil.annotation.ExperimentalCoilApi
 import coil.imageLoader
 import com.wildlife.feasibility.data.Snapshot
@@ -78,17 +79,27 @@ class LocalDataManager(context: Context) {
         ObservationDensityStore(appContext).clear()
         appContext.imageLoader.memoryCache?.clear()
         appContext.imageLoader.diskCache?.clear()
-        check(cleared.all { it } && deleteOlderVersionsData()) { "Some data could not be deleted." }
+        // The old in-app camera kept its photos here, perhaps the only copies.
+        val oldPhotos = File(appContext.filesDir, "handoffs").deleteRecursively()
+        check(cleared.all { it } && oldPhotos && deleteOlderVersionsStorage()) {
+            "Some data could not be deleted."
+        }
     }
 
-    /** What earlier versions of the app may have left behind. Returns whether it is all gone. */
-    private fun deleteOlderVersionsData(): Boolean {
-        val databases = OLDER_DATABASES.all {
+    /**
+     * Frees what earlier versions of the app stored and this one never reads, except photos taken
+     * with the old in-app camera. Returns whether it is all gone.
+     */
+    fun deleteOlderVersionsStorage(): Boolean {
+        WorkManager.getInstance(appContext).cancelAllWorkByTag(OLDER_WORK)
+        val databases = OLDER_DATABASES.map {
             !appContext.getDatabasePath(it).exists() || appContext.deleteDatabase(it)
-        }
+        }.all { it }
         val preferences = OLDER_PREFERENCES.map(appContext::deleteSharedPreferences).all { it }
-        val folders = OLDER_FOLDERS.all { File(appContext.filesDir, it).deleteRecursively() }
-        return databases && preferences && folders
+        val folders = OLDER_FOLDERS.map { File(appContext.filesDir, it).deleteRecursively() }.all { it }
+        val guides = appContext.noBackupFilesDir.listFiles { file -> file.name.startsWith(OLDER_GUIDES) }
+            .orEmpty().map(File::delete).all { it }
+        return databases && preferences && folders && guides
     }
 
     private companion object {
@@ -101,8 +112,15 @@ class LocalDataManager(context: Context) {
             "reference-media-rejections.db",
             "media-prefetch.db",
         )
-        val OLDER_PREFERENCES = listOf("linked_inaturalist_account", "handoff_markers")
-        val OLDER_FOLDERS = listOf("handoffs", "reference_media_v2", "exports", "auto-backups")
+        val OLDER_PREFERENCES = listOf(
+            "linked_inaturalist_account",
+            "handoff_markers",
+            "active_catalogue",
+            "regional_catalogue_content",
+        )
+        val OLDER_FOLDERS = listOf("reference_media", "reference_media_v2", "exports", "auto-backups")
+        const val OLDER_GUIDES = "regional-catalogue.sqlite"
+        const val OLDER_WORK = "wildlife-media-prefetch"
     }
 }
 

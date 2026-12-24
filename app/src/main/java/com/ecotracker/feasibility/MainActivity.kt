@@ -116,8 +116,7 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         lifecycleScope.launch(Dispatchers.IO) {
             ObservationSyncScheduler.schedule(this@MainActivity)
-            // Older versions downloaded whole regions of photos in the background.
-            MediaPrefetchScheduler.cancel(this@MainActivity)
+            LocalDataManager(this@MainActivity).deleteOlderVersionsStorage()
         }
         refreshLocationContext()
     }

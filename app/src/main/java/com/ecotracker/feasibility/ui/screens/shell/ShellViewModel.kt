@@ -11,7 +11,6 @@ import com.wildlife.feasibility.CollectionSpecies
 import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.LocalDataInventory
 import com.wildlife.feasibility.LocalDataManager
-import com.wildlife.feasibility.ObservationLifecyclePolicy
 import com.wildlife.feasibility.ProgressionLevel
 import com.wildlife.feasibility.ProgressionProjection
 import com.wildlife.feasibility.ProgressionRules
@@ -194,8 +193,8 @@ internal fun shellState(
             )
         },
         lastObservationSyncAtMs = snapshot.account?.lastSyncedAtMs,
-        observationDataStale =
-            ObservationLifecyclePolicy.isStale(snapshot.account?.lastSyncedAtMs, nowMs),
+        observationDataStale = snapshot.account?.lastSyncedAtMs
+            ?.let { nowMs - it > STALE_AFTER_MS } ?: true,
         catalogueSpecies = catalogue.speciesCount,
         regionalProgress = snapshot.progress.regions
             .firstOrNull { snapshot.account != null && it.guide.regionKey == currentRegionKey }
@@ -241,3 +240,5 @@ private fun Progress.recentEvents(observations: List<Observation>): List<XpEvent
 }
 
 private const val RECENT_REWARDS = 5
+
+private const val STALE_AFTER_MS = 24L * 60 * 60 * 1_000

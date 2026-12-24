@@ -15,8 +15,6 @@ if str(TOOLS) not in sys.path:
     sys.path.insert(0, str(TOOLS))
 
 from catalogue_content import validate_media  # noqa: E402
-from apply_content_review import apply_decisions, source_policy_decisions  # noqa: E402
-from refresh_catalogue_content import apply_taxonomy_evidence, media_resolution_inputs  # noqa: E402
 from content_refresh import (  # noqa: E402
     CachedHttpClient,
     INaturalistResolver,
@@ -136,38 +134,6 @@ class CandidateExtractionTest(unittest.TestCase):
         )
         with self.assertRaisesRegex(ValueError, "Unsupported"):
             inaturalist_direct_url("https://images.example/photos/99/square.jpeg", "large")
-
-    def test_applies_only_matching_active_taxonomy_evidence(self) -> None:
-        document = {"schema_version": 1, "taxa": [{
-            "taxon_id": 10,
-            "rank": "species",
-            "scientific_name": "Example species",
-            "common_names": {"en": "Old name"},
-            "taxonomy": {"class": "OldClass"},
-            "source_url": "https://www.inaturalist.org/taxa/10",
-        }]}
-        evidence = {10: {
-            "id": 10,
-            "rank": "species",
-            "name": "Example species",
-            "preferred_common_name": "Example animal",
-            "is_active": True,
-            "ancestor_ids": [2, 3],
-        }}
-        result = apply_taxonomy_evidence(
-            document,
-            {10},
-            evidence,
-            {
-                2: {"rank": "class", "name": "Aves"},
-                3: {"rank": "family", "name": "Exampleidae"},
-            },
-        )
-        self.assertEqual(
-            {"class": "Aves", "family": "Exampleidae"},
-            result["taxa"][0]["taxonomy"],
-        )
-        self.assertEqual("Example animal", result["taxa"][0]["common_names"]["en"])
 
 
 class FakeINaturalistMediaClient:
@@ -484,25 +450,6 @@ class WikimediaResolutionTest(unittest.TestCase):
         self.assertEqual([], assets)
         self.assertRegex(failures[0]["error"], "licence changed")
 
-    def test_schema_v2_assets_can_be_revalidated_from_their_source_pages(self) -> None:
-        inputs = media_resolution_inputs({
-            "schema_version": 2,
-            "assets": [{
-                "taxon_id": 10,
-                "provider": "wikimedia_commons",
-                "source_url": "https://commons.wikimedia.org/wiki/File:Example.jpg",
-                "creator": "Example Creator",
-                "licence_code": "cc-by-sa",
-                "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-                "assessment": "Reviewed exact species.",
-            }],
-            "waivers": [],
-        })
-        self.assertEqual("4.0", inputs[0]["licence_version"])
-        assets, failures = WikimediaResolver(FakeCommonsClient()).resolve(inputs, "2026-08-24")
-        self.assertEqual([], failures)
-        self.assertEqual("commons:123", assets[0]["asset_id"])
-
     def test_media_waiver_requires_reviewer_date_and_reason(self) -> None:
         document = {
             "schema_version": 2,
@@ -518,84 +465,6 @@ class WikimediaResolutionTest(unittest.TestCase):
         del document["waivers"][0]["reviewed_at"]
         with self.assertRaisesRegex(ValueError, "reviewed_at"):
             validate_media(document, {10}, {10}, strict=True)
-
-
-class ReviewedPromotionTest(unittest.TestCase):
-    def test_bulk_source_policy_approval_is_explicit_and_snapshot_bound(self) -> None:
-        snapshot = {
-            "snapshot_digest": "snapshot-one",
-            "description_candidates": [{"taxon_id": 10}],
-            "conservation_candidates": [{"taxon_id": 11}],
-        }
-        decisions = source_policy_decisions(snapshot, "Product owner", "2026-08-24")
-        self.assertEqual("snapshot-one", decisions["candidate_snapshot_digest"])
-        self.assertEqual(2, len(decisions["decisions"]))
-        self.assertIn("not individually edited", decisions["decisions"][0]["reason"])
-
-    def test_applies_only_snapshot_bound_reviewed_decisions(self) -> None:
-        description = {
-            "taxon_id": 10,
-            "locale": "en",
-            "summary": "Reviewed summary.",
-            "source_url": "https://en.wikipedia.org/wiki/Example",
-            "attribution": "Wikipedia contributors",
-            "licence_code": "cc-by-sa",
-            "licence_url": "https://creativecommons.org/licenses/by-sa/4.0/",
-            "retrieved_at": "2026-08-24",
-        }
-        snapshot = {
-            "snapshot_digest": "snapshot-one",
-            "description_candidates": [description],
-            "conservation_candidates": [],
-            "media_candidates": [],
-        }
-        review = {
-            "schema_version": 1,
-            "candidate_snapshot_digest": "snapshot-one",
-            "decisions": [
-                {
-                    "kind": "description",
-                    "taxon_id": 10,
-                    "decision": "approve",
-                    "reviewed_by": "Reviewer",
-                    "reviewed_at": "2026-08-24",
-                    "reason": "Text checked against the source.",
-                },
-                {
-                    "kind": "conservation",
-                    "taxon_id": 10,
-                    "decision": "waive",
-                    "reviewed_by": "Reviewer",
-                    "reviewed_at": "2026-08-24",
-                    "reason": "No global status is present in the source snapshot.",
-                },
-            ],
-        }
-        descriptions, conservation, media, counts = apply_decisions(
-            snapshot,
-            review,
-            {"schema_version": 1, "descriptions": [], "waivers": []},
-            {"schema_version": 1, "conservation": [], "waivers": []},
-            {"schema_version": 2, "assets": [], "waivers": []},
-            {10},
-            set(),
-        )
-        self.assertEqual([description], descriptions["descriptions"])
-        self.assertEqual(10, conservation["waivers"][0]["taxon_id"])
-        self.assertEqual([], media["assets"])
-        self.assertEqual({"approved": 1, "waived": 1, "rejected": 0}, counts)
-
-        review["candidate_snapshot_digest"] = "stale"
-        with self.assertRaisesRegex(ValueError, "current candidate snapshot"):
-            apply_decisions(
-                snapshot,
-                review,
-                {"schema_version": 1, "descriptions": [], "waivers": []},
-                {"schema_version": 1, "conservation": [], "waivers": []},
-                {"schema_version": 2, "assets": [], "waivers": []},
-                {10},
-                set(),
-            )
 
 
 if __name__ == "__main__":

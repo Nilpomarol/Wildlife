@@ -7,43 +7,30 @@ approve biological or balance decisions automatically; it makes their outstandin
 
 ## Before a pilot pack is frozen
 
-1. Refresh iNaturalist evidence and review its proposals in the content workbook.
+1. Run `.\catalogue.ps1` and review the proposed changes.
 2. Confirm the catalogue, encounter rarity, 10 Essentials and 5 Icons for the
    target regional version.
 3. Review description/conservation candidates where useful. Missing sourced values are reported and render as unavailable; do not create placeholder waivers merely for completeness.
 4. Confirm each Essential/Icon has licence-compatible media provenance plus validated direct thumbnail/detail variants; a source-page URL alone is insufficient.
-5. Pass Slices 1–7 and the completion gate in [`species_content_pipeline_plan.md`](species_content_pipeline_plan.md), including the production-path 25-region fixture.
-6. Change the approved catalogue status to `frozen` and preserve its versioned review evidence.
-7. Validate/apply the workbook, generate content and run the audit:
+5. Change the approved catalogue status to `frozen` and preserve its versioned review evidence.
+6. Validate and apply the workbook, then publish strictly. This needs at least one frozen region,
+   complete checklists and media for every Essential and Icon:
 
 ```powershell
-& 'C:\Users\nilpo\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' .\tools\import_content_workbook.py
-& 'C:\Users\nilpo\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' .\tools\generate_catalogues.py --strict
-& 'C:\Users\nilpo\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' .\tools\audit_pilot_release.py --strict
-& 'C:\Users\nilpo\.cache\codex-runtimes\codex-primary-runtime\dependencies\python\python.exe' .\tools\benchmark_content_pipeline.py
+python tools/import_content_workbook.py --apply
+.\catalogue.ps1 build -Release
 ```
-
-The audit writes `catalogues/review/pilot-release-audit.md` and `.json`. Its strict mode requires
-at least one frozen region and checks each frozen region independently, so regions can be added
-gradually while other drafts remain editable. It blocks incomplete checklists, missing required
-achievement media/evidence, unknown rarity and an invalid generated pack. Description,
-conservation, photo and silhouette coverage remain visible but non-blocking.
-Passing it remains necessary but not sufficient: provider-response validation, bounded runtime
-cache behavior, device verification and the production-path 25-region suite must also pass.
 
 ## Gate 2 operational checks
 
 Run these with the frozen pilot packs on target devices:
 
-- New observation, ambiguous observation, later-confirmed observation and retry paths must not
-  duplicate XP.
-- Offline capture, app restart, background retry and delayed connectivity recovery must preserve
-  the observation state.
-- Installing a valid new pack and rejecting a corrupt pack must preserve local observations,
-  achievements and earned XP.
+- Deleting the app and linking again must give the same XP, level and collection.
+- A sync interrupted by lost coverage or a restart must continue without missing observations.
+- An app update must keep the account, observations and hidden map points.
 - Species Detail must work offline for text and silhouettes, for species inside and outside the guides.
 - Images already seen should appear offline; an image that cannot load must fall back and offer a retry.
-- Structured local export and full local-data deletion must be checked on-device.
+- Full local-data deletion must be checked on-device.
 - Review beta metrics against the Gate 2 targets in the roadmap before broadening distribution.
 
-The audit is a readiness signal, not a replacement for owner approval or device testing.
+Passing these checks does not replace owner approval or device testing.

@@ -3,69 +3,6 @@ package com.wildlife.feasibility
 import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.game.GameContent
 
-data class INaturalistUser(
-    val id: Long,
-    val login: String,
-)
-
-data class PublicINaturalistProfile(
-    val id: Long,
-    val login: String,
-    val description: String?,
-)
-
-data class PendingAccountLink(
-    val userId: Long,
-    val login: String,
-    val code: String,
-    val createdAtMs: Long,
-)
-
-data class VerifiedAccount(
-    val userId: Long,
-    val login: String,
-    val verifiedAtMs: Long,
-)
-
-data class SyncedObservation(
-    val id: Long,
-    val uuid: String,
-    val taxonId: Long?,
-    val taxonRank: String?,
-    val collectionTaxonId: Long?,
-    val collectionTaxonRank: String?,
-    val label: String,
-    val observedAtMs: Long,
-    val latitude: Double?,
-    val longitude: Double?,
-    val obscured: Boolean,
-    val createdAtMs: Long?,
-    val qualityGrade: String,
-    val photoUrl: String?,
-    val confirmed: Boolean,
-)
-
-data class CollectionSummary(
-    val confirmedCount: Int = 0,
-    val totalXp: Int = 0,
-    val lastSyncedAtMs: Long? = null,
-)
-
-data class ObservationSyncResult(
-    val observations: List<SyncedObservation>,
-    val summary: CollectionSummary,
-    val cached: Boolean,
-    val qualityTransitions: List<ObservationQualityTransition> = emptyList(),
-)
-
-data class ObservationQualityTransition(
-    val observationUuid: String,
-    val label: String,
-    val fromQualityGrade: String,
-    val toQualityGrade: String,
-    val detectedAtMs: Long,
-)
-
 /**
  * Maps a Linnaean class to the app's normalized, filterable group key.
  *
@@ -98,7 +35,7 @@ data class NearbySpecies(
     /**
      * The taxon's default photo, straight off the species_counts response.
      *
-     * Carried unfiltered; [CataloguePhotoPolicy.cardUrl] decides whether it may actually be
+     * Carried unfiltered; [CataloguePhotoPolicy.creditedUrl] decides whether it may actually be
      * shown. The licence and attribution travel with it because that decision cannot be made
      * without them, and a URL that arrives without its licence must never be rendered.
      */
@@ -111,10 +48,6 @@ data class NearbySpecies(
     val silhouetteUrl: String? = null,
     val silhouetteMatchRank: String? = null,
 ) {
-    /** The photo if its licence permits uncredited card use, otherwise null. CC0 only. */
-    fun cardPhotoUrl(): String? =
-        CataloguePhotoPolicy.cardUrl(photoUrl, photoAttribution, photoLicenseCode)
-
     /**
      * The photo for a surface that shows a credit line, which is the wider set.
      *
@@ -130,49 +63,6 @@ data class NearbySpecies(
         return CataloguePhotoPolicy.compactCredit(photoAttribution, photoLicenseCode)
     }
 }
-
-data class ObservationConfirmationResult(
-    val xpAwarded: Int,
-    val summary: CollectionSummary,
-)
-
-data class TaxonDetails(
-    val taxonId: Long,
-    val scientificName: String,
-    val commonName: String?,
-    val taxonGroup: String?,
-    val familyName: String?,
-    val wikipediaSummary: String?,
-    val wikipediaUrl: String?,
-    val conservationStatus: String?,
-    val conservationAuthority: String?,
-    val conservationUrl: String?,
-    val photoUrl: String?,
-    val photoAttribution: String?,
-    val photoLicenseCode: String?,
-    val silhouetteUrl: String?,
-    val silhouetteSourceUrl: String?,
-    val silhouetteAttribution: String?,
-    val silhouetteLicenseCode: String?,
-    val silhouetteLicenseUrl: String?,
-    val silhouetteTaxonName: String?,
-    val silhouetteMatchRank: String?,
-    val updatedAtMs: Long?,
-    val photoSourceUrl: String? = null,
-    val photoRecoveryStatus: String? = null,
-    val mediaPipelineVersion: Int? = null,
-    val photoLocalUri: String? = null,
-    val silhouetteLocalUri: String? = null,
-    val photoPipelineVersion: Int? = null,
-    val silhouetteResolverVersion: Int? = null,
-    val silhouetteFallbackUrl: String? = null,
-    val silhouetteFallbackSourceUrl: String? = null,
-    val silhouetteFallbackAttribution: String? = null,
-    val silhouetteFallbackLicenseCode: String? = null,
-    val silhouetteFallbackLicenseUrl: String? = null,
-    val silhouetteFallbackTaxonName: String? = null,
-    val silhouetteFallbackMatchRank: String? = null,
-)
 
 data class CollectionSpecies(
     val key: String,

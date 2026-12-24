@@ -14,7 +14,7 @@ data class CurrentRegionContext(
  * Keeps physical location context separate from the guide being browsed.
  *
  * The current region can only be written from a boundary-assigned device location. Explore may
- * remember a browsed region, but that choice never changes regional progress or background work.
+ * remember a browsed region, but that choice never changes regional progress.
  */
 class RegionContextStore(context: Context) {
     private val appContext = context.applicationContext
@@ -72,15 +72,9 @@ class RegionContextStore(context: Context) {
         isCurrentFix: Boolean,
         installedRegionKeys: Set<String>,
     ): CurrentRegionContext {
-        val assignment = RegionalBoundaryAssetLoader.load(appContext).assign(
-            observationUuid = CURRENT_LOCATION_ID,
-            latitude = latitude,
-            longitude = longitude,
-            obscured = false,
-        )
-        val regionKey = assignment.regionKey?.takeIf {
-            assignment.earnsRegionalProgress && it in installedRegionKeys
-        }
+        val regionKey = RegionalBoundaryAssetLoader.load(appContext)
+            .regionAt(latitude, longitude)
+            ?.takeIf { it in installedRegionKeys }
         val source = when {
             regionKey == null -> CurrentRegionSource.UNAVAILABLE
             isCurrentFix -> CurrentRegionSource.CURRENT_FIX
@@ -107,6 +101,5 @@ class RegionContextStore(context: Context) {
         private const val KEY_CURRENT_SOURCE = "current_region_source"
         private const val KEY_LOCATED_AT = "current_region_located_at_ms"
         private const val KEY_BROWSED_REGION = "browsed_region_key"
-        private const val CURRENT_LOCATION_ID = "device-current-region"
     }
 }
