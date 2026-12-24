@@ -24,19 +24,6 @@ data class VerifiedAccount(
     val verifiedAtMs: Long,
 )
 
-data class PublicObservation(
-    val id: Long,
-    val uuid: String,
-    val label: String,
-    val observedOn: String,
-    val qualityGrade: String,
-)
-
-data class PublicObservationPage(
-    val totalResults: Int,
-    val observations: List<PublicObservation>,
-)
-
 data class SyncedObservation(
     val id: Long,
     val uuid: String,
@@ -205,6 +192,8 @@ data class CollectionSpecies(
     val encounterRarity: EncounterRarity? = null,
     /** Normalized taxonomic group key: mammals, birds, reptiles, amphibians, fish; null if unknown. */
     val taxonGroup: String? = null,
+    /** Regional/versioned contexts where this confirmed species is outside the frozen guide. */
+    val extraDiscoveryContexts: List<ExtraDiscoveryContext> = emptyList(),
 )
 
 object CollectionProjection {

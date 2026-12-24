@@ -17,19 +17,6 @@ class INaturalistClient(
             ?: error("No exact iNaturalist username match was found.")
     }
 
-    fun publicObservations(
-        userId: Long,
-        idAbove: Long? = null,
-        perPage: Int = 100,
-    ): PublicObservationPage {
-        val cursor = idAbove?.let { "&id_above=$it" }.orEmpty()
-        val endpoint = URL(
-            "https://api.inaturalist.org/v1/observations" +
-                "?user_id=$userId&order_by=id&order=asc&per_page=$perPage$cursor",
-        )
-        return parsePublicObservationPage(getJson(endpoint))
-    }
-
     fun nearbySpecies(
         latitude: Double,
         longitude: Double,
@@ -184,36 +171,6 @@ class INaturalistClient(
             }
         }
         return null
-    }
-
-    internal fun parsePublicObservationPage(root: JSONObject): PublicObservationPage {
-        val results = root.optJSONArray("results")
-        val observations = buildList {
-            if (results != null) {
-                for (index in 0 until results.length()) {
-                    val observation = results.optJSONObject(index) ?: continue
-                    val id = observation.optLong("id", -1L)
-                    val uuid = observation.optString("uuid")
-                    if (id <= 0L || uuid.isBlank()) continue
-                    val taxon = observation.optJSONObject("taxon")
-                    val label = observation.optString("species_guess").takeIf(String::isNotBlank)
-                        ?: taxon?.optString("preferred_common_name")?.takeIf(String::isNotBlank)
-                        ?: taxon?.optString("name")?.takeIf(String::isNotBlank)
-                        ?: "Unidentified"
-                    add(
-                        PublicObservation(
-                            id = id,
-                            uuid = uuid,
-                            label = label,
-                            observedOn = observation.optString("observed_on_string")
-                                .ifBlank { observation.optString("observed_on") },
-                            qualityGrade = observation.optString("quality_grade").ifBlank { "unknown" },
-                        ),
-                    )
-                }
-            }
-        }
-        return PublicObservationPage(root.optInt("total_results", observations.size), observations)
     }
 
     internal fun parseExactUser(root: JSONObject, username: String): INaturalistUser? {

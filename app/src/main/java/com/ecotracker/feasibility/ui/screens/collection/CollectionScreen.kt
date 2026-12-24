@@ -75,7 +75,7 @@ import com.wildlife.feasibility.CurrentRegionSource
 import com.wildlife.feasibility.ProgressionLevel
 import com.wildlife.feasibility.ProgressionProjection
 import com.wildlife.feasibility.ProgressionState
-import com.wildlife.feasibility.ui.components.CollectionSearchBar
+import com.wildlife.feasibility.ui.components.SpeciesSearchFilterRow
 import com.wildlife.feasibility.ui.components.regionVisual
 import com.wildlife.feasibility.ui.components.SpeciesCardModel
 import com.wildlife.feasibility.ui.components.SpeciesCardPhotoKind
@@ -86,8 +86,8 @@ import com.wildlife.feasibility.ui.components.MediaPrefetchStatus
 import com.wildlife.feasibility.ui.components.WildlifeDropdown
 import com.wildlife.feasibility.ui.components.WildlifeScaffold
 import com.wildlife.feasibility.ui.components.WildlifeLoadingState
-import com.wildlife.feasibility.ui.components.RangerHeader
-import com.wildlife.feasibility.ui.components.RangerStat
+import com.wildlife.feasibility.ui.components.RecordHead
+import com.wildlife.feasibility.ui.components.RecordTally
 import com.wildlife.feasibility.ui.components.SectionRule
 import com.wildlife.feasibility.ui.components.FieldGuidePage
 import com.wildlife.feasibility.ui.components.bleedHorizontally
@@ -219,13 +219,19 @@ fun CollectionScreen(
                                 researchGradeCount = personalEntries.count {
                                     it.bestQualityGrade == "research"
                                 },
+                                awaitingCount = personalEntries.count {
+                                    it.awaitingSpeciesIdentification
+                                },
+                                groupsRecorded = presentGroups.size,
+                                groupsTotal = SpeciesGroup.entries.size,
                             )
                             if (!state.linked) {
                                 UnlinkedCollectionBanner(onLinkAccount = onLinkAccount)
                             }
-                            SearchRow(
+                            SpeciesSearchFilterRow(
                                 query = query,
                                 onQueryChange = { query = it },
+                                placeholder = "Search your collection",
                                 activeCount = filters.activeCount,
                                 onOpenFilters = { filtersOpen = true },
                                 onClearFilters = { onFilters(CollectionFilters.None) },
@@ -266,28 +272,70 @@ fun CollectionScreen(
 
 // region — Header
 
+/**
+ * The Species chapter's record head.
+ *
+ * Collection has no denominator — it is every region the user has ever recorded in, not a
+ * checklist — so the head states what the record *holds* rather than how complete it is,
+ * and carries no completion bar or percentage. The species count leads because that is the
+ * collection; the readouts under it annotate the same record.
+ *
+ * Three things are deliberately absent. Regional standing and encounter rarity need a
+ * selected region and stay on Explore's guide. Lifetime XP and the rank ladder are Home's,
+ * where a rank counting a lifetime cannot be mistaken for a measure of this screen.
+ *
+ * No "My collection" heading either: the destination's own title says it once already, and
+ * the chapter rail directly above says which of its views this is.
+ */
 @Composable
 private fun PersonalCollectionHeader(
     speciesCount: Int,
     observationCount: Int,
     researchGradeCount: Int,
+    awaitingCount: Int,
+    groupsRecorded: Int,
+    groupsTotal: Int,
 ) {
-    Column(
-        verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Micro),
-    ) {
-        // No "My collection" heading: the destination's own title says it once already,
-        // and the strip directly above says which of its views this is.
-        Text(
-            text = "$speciesCount species · $observationCount observations",
-            style = MaterialTheme.typography.bodyLarge,
-            color = WildlifeTheme.colors.parchment,
-        )
-        Text(
-            text = "$researchGradeCount species with a Research Grade observation",
-            style = MaterialTheme.typography.labelMedium,
-            color = WildlifeTheme.colors.mutedText,
-        )
-    }
+    val colors = WildlifeTheme.colors
+    RecordHead(
+        eyebrow = "Your record",
+        headlineValue = speciesCount.toString(),
+        // "Species" is its own plural, so the line reads correctly at one as well as none.
+        headlineLabel = "species recorded",
+        // Ordered as size, then breadth, then how settled the record is. Copper and brass
+        // are kept apart in the row: side by side the two warm accents read as one.
+        tallies = listOf(
+            RecordTally.of(observationCount, "Observations", colors.parchment),
+            // Breadth rather than completeness. The denominator is the taxonomic filter
+            // axis, which is the one axis this all-regions projection legitimately owns —
+            // not a count of what lives in any region.
+            RecordTally(
+                value = "$groupsRecorded/$groupsTotal",
+                label = "Groups",
+                tint = colors.axisGroup,
+                emphasised = groupsRecorded > 0,
+                description = "$groupsRecorded of $groupsTotal taxonomic groups recorded",
+            ),
+            RecordTally.of(
+                researchGradeCount,
+                "Confirmed",
+                colors.confirmed,
+                description = "$researchGradeCount species with a Research Grade observation",
+            ),
+            // Brass, as on the Observations chapter: the only readout here that means
+            // something is still unsettled.
+            RecordTally.of(
+                awaitingCount,
+                "Awaiting ID",
+                colors.gold,
+                description = "$awaitingCount species awaiting a species identification",
+            ),
+        ),
+        // A legend entry, not a sentence: "confirmed" is the one word on the head that
+        // means something specific, and it fits one stamped line when glossed rather than
+        // explained.
+        note = "Confirmed: a Research Grade observation",
+    )
 }
 
 @Composable
@@ -297,38 +345,6 @@ private fun EmptyCollectionNote() {
         style = MaterialTheme.typography.bodyMedium,
         color = MaterialTheme.colorScheme.onSurfaceVariant,
     )
-}
-
-/**
- * The search field with the filter sheet's entry point beside it.
- *
- * Filters sits here rather than in the selector row below because the two together are
- * "narrow what you are looking at": typing a name and setting an axis are the same
- * intent, and the pairing leaves the selector row to carry only the axes it shows.
- */
-@Composable
-private fun SearchRow(
-    query: String,
-    onQueryChange: (String) -> Unit,
-    activeCount: Int,
-    onOpenFilters: () -> Unit,
-    onClearFilters: () -> Unit,
-) {
-    Row(
-        modifier = Modifier.fillMaxWidth(),
-        horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        CollectionSearchBar(
-            query = query,
-            onQueryChange = onQueryChange,
-            modifier = Modifier.weight(1f),
-        )
-        FiltersButton(activeCount = activeCount, onClick = onOpenFilters)
-        if (activeCount > 0) {
-            ClearFiltersButton(onClear = onClearFilters)
-        }
-    }
 }
 
 /**
@@ -383,79 +399,6 @@ private fun FilterBar(
             style = MaterialTheme.typography.labelMedium,
             color = colors.mutedText,
         )
-    }
-}
-
-/**
- * Undo every axis at once, immediately beside the Filters button.
- *
- * Clearing used to live only inside the sheet, which meant getting back to the full guide
- * took opening a sheet to press a button and dismissing it again — three actions to undo
- * one. It sits next to Filters rather than under the grid controls because it belongs to
- * the same idea, and because a row of its own would push the grid down whenever a filter
- * was set.
- *
- * It renders only when something is active: a clear control with nothing to clear
- * advertises an action that does nothing.
- */
-@Composable
-private fun ClearFiltersButton(onClear: () -> Unit) {
-    val colors = WildlifeTheme.colors
-    Box(
-        modifier = Modifier
-            .size(44.dp)
-            .clip(CircleShape)
-            .border(1.dp, colors.parchmentDim.copy(alpha = 0.40f), CircleShape)
-            .clickable(onClick = onClear)
-            .semantics { contentDescription = "Clear all filters" },
-        contentAlignment = Alignment.Center,
-    ) {
-        ClearGlyph(colors.parchmentDim, Modifier.size(14.dp))
-    }
-}
-
-/**
- * The sheet entry point: glyph and count only.
- *
- * It carries no label so that the search field beside it keeps a usable width. The count
- * is what carries the state — a filter set on a dismissed sheet is otherwise invisible —
- * so the badge is the one part that must never be dropped for space.
- */
-@Composable
-private fun FiltersButton(activeCount: Int, onClick: () -> Unit) {
-    val colors = WildlifeTheme.colors
-    val active = activeCount > 0
-    // parchmentDim rather than parchmentFaint when inactive: faint put the button close
-    // enough to the background that it read as disabled rather than as merely quiet.
-    val chrome = if (active) colors.parchment else colors.parchmentDim
-    Row(
-        modifier = Modifier
-            .heightIn(min = 44.dp)
-            .clip(CircleShape)
-            .background(if (active) chrome.copy(alpha = 0.12f) else Color.Transparent)
-            .border(
-                width = if (active) 1.5.dp else 1.dp,
-                color = chrome.copy(alpha = if (active) 0.75f else 0.50f),
-                shape = CircleShape,
-            )
-            .clickable(onClick = onClick)
-            .semantics {
-                contentDescription = if (active) "Filters, $activeCount active" else "Filters"
-            }
-            .padding(horizontal = WildlifeSpacing.Card),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(6.dp),
-    ) {
-        FilterGlyph(Icons.Filled.Tune, chrome)
-        if (active) {
-            Text(
-                text = activeCount.toString(),
-                fontFamily = DisplayFontFamily,
-                fontWeight = FontWeight.Bold,
-                fontSize = 13.sp,
-                color = colors.parchment,
-            )
-        }
     }
 }
 
@@ -558,6 +501,15 @@ private fun CollectionSpecies.toCardModel() = SpeciesCardModel(
         SpeciesCardStatus.NONE
     },
     rarity = encounterRarity?.toCardRarity(),
+    extraDiscoveryLabel = when (extraDiscoveryContexts.size) {
+        0 -> null
+        1 -> "Extra · ${extraDiscoveryContexts.single().regionName}"
+        else -> "Extra · ${extraDiscoveryContexts.size} regions"
+    },
+    extraDiscoveryDescription = extraDiscoveryContexts.takeIf { it.isNotEmpty() }
+        ?.joinToString(prefix = "Extra discovery in ", separator = "; ") {
+            "${it.regionName}, catalogue ${it.catalogueVersion}"
+        },
 )
 
 private fun EncounterRarity.toCardRarity() = when (this) {

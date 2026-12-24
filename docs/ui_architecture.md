@@ -117,12 +117,13 @@ Build only components that recur or carry core identity:
 | `WildlifeScaffold` | Background, safe system insets, top/bottom structure and snackbar host |
 | `WildlifeTopBar` | Serif screen title with restrained Material actions |
 | `WildlifeBottomBar` | Home, Collection, Capture, Explore and Profile; labelled 48dp targets. The four navigating destinations are tabs; Capture is a larger unfilled camera mark that launches an Activity and therefore carries a button role, never an unselectable tab role |
+| `JournalChapterRail` | Shared full-width numbered section selector for Collection and Explore: natural-width chapters arranged space-between, flat page rule, mono chapter numbers, non-colour active marker, 48dp tab targets and large-text ellipsis without horizontal scrolling or swipe ownership |
 | `CollectionProgress` | Regional-guide observed/total value and thin olive progress; only after a curated denominator exists |
 | `RegionSelector` | Browsed-guide selection in Explore only. Collection may later filter personal history by region, but never uses this control. It never changes the location-derived current region, regional progress or full-region prefetch. `RegionPill` is the read-only current-region counterpart |
 | `SpeciesGrid` | Shared responsive grid used by Collection, Explore/Near Me and achievement checklists; its optional viewport callback reports only visible entries and owns no repository or scheduling policy |
-| `CollectionSearchBar` | Primary collection discovery control with compact inline collection/XP stats below it |
+| `CollectionSearchBar` | Primary collection discovery control, sitting under the Species chapter's `RecordHead` |
 | `TaxonFilterRow` | Horizontally scrolling index-tab filter chips |
-| `SpeciesCard` | One stable layout for observed, confirmed, pending and silhouette states |
+| `SpeciesCard` | One stable layout for observed, confirmed, pending and silhouette states. Its optional Extra discovery context is a separate labelled axis and must never reuse rarity, standing or verification presentation |
 | `SpeciesGrid` | Three columns normally; two on compact/large-text layouts; one at very large text or very narrow widths |
 | `ObservationStateBadge` | Verification state only; never rarity |
 | `EncounterRarityIndicator` | Common/Uncommon/Rare/Very Rare only; independent from regional standing and verification |
@@ -131,6 +132,10 @@ Build only components that recur or carry core identity:
 | `SpeciesHero` | Licensed hero image, scrim and navigation actions |
 | `SpeciesFactsGrid` | Compact reusable facts panel; hides unavailable facts rather than inventing them |
 | `ObservationTile` | Image and date for the horizontal personal-history strip |
+| `ObservationRecordLine` | Shared ledger line for one sighting: photograph, identity, stamped metadata, an optional record-state pill and regional context, opening the public record when tapped. It takes a record-state pill, never a rubber stamp, because the stamp's ring cannot hold a word at row size |
+| `RecordHead` | The head of a personal record, shared by Collection's Species and Observations chapters and by Profile: an optional eyebrow and display headline measure, a row of `RecordTally` readouts and a stamped note, boxed in hairlines. Tallies wrap rather than scroll or clip at large type, and a tally of zero drops to faint ink instead of colouring the zero. It carries no completion bar or percentage — Collection is an all-regions record with no denominator. Collection's readouts carry no XP or rank ladder, which are the ranger's; Profile's headline *is* lifetime XP. Observations hides it entirely when the ledger is empty rather than printing three zeroes |
+| `JournalButton` | The journal's action: a stamped word in a pill, outlined or filled for the one primary action on a page. Its optional `accent` exists for a destructive action only — the one control that leaves the olive family — and never as decoration |
+| `FieldStamp` | A struck rubber stamp, for a state the *record* has reached (Research Grade, a linked identity), never for rarity or standing. The ring is sized to clear its word and therefore grows with the type scale, clamped at 1.5× |
 | `SectionHeader` | Consistent title and optional trailing action |
 | `WildlifeLoadingState` | Shared accessible initial-loading treatment; later refreshes retain existing screen content where available |
 | `CaptureButton` | Olive circular primary capture action with parchment icon |
@@ -144,6 +149,8 @@ Prefer parameters and slots over visually similar duplicate components.
 Collection owns the user's personal wildlife history through three explicit sections:
 
 - **Species** projects unique recorded collection taxa across every stored region. It never pads the personal collection with missing regional-guide entries. Region-specific rarity and standing do not decorate this all-regions projection.
+- Confirmed species-level taxa absent from their assigned region's frozen catalogue remain first-class Collection entries. Their projection carries a typed **Extra discovery** state derived from observation region plus catalogue version; this is not rarity, standing or verification. Genus-or-higher records remain awaiting identification until a species-level collection taxon exists.
+- The Species chapter opens on a `RecordHead`: recorded species as the headline measure, then observations, taxonomic-group breadth, Research Grade confirmations and species awaiting an identification as readouts, glossed by what "confirmed" means. It states what the record holds, never how complete it is — no completion percentage exists for an all-regions projection.
 - **Observations** owns the individual public-observation ledger, sync retry and public-record links.
 - **Map** owns the privacy-safe personal observation cells and the independently toggleable regional-progress layer.
 - The screen uses one shared section selector and keeps Collection selected in the bottom index strip across all three sections.
@@ -162,6 +169,7 @@ A future region control in Collection is a personal-history scope filter (defaul
 - Works unlinked and offline after the first snapshot is stored.
 - Provides two explicit sections: the stored Species guide first and one-shot Near me discovery second. The guide opens by default because it works offline and without a permission prompt.
 - The Species guide owns the regional identity/completion header, observed and missing plates, encounter rarity, Essentials and Icons. Its region selector changes only the guide being browsed.
+- The guide includes the selected region's **Extra discoveries** in the same species grid as frozen catalogue entries. These are confirmed personal discoveries absent from that frozen catalogue version. The header presents the guide size additively (for example, `800 + 3 extra`) while completion percentage and the catalogue denominator remain catalogue-only. Extras never inherit catalogue rarity or standing, and a Guide entries axis in the shared filter sheet can show all species, catalogue entries, or Extras.
 - Home carries a preview of Near me: the same one-shot request and a short ranked extract, with a
   "See all" entry that opens Explore's Near me section. Near me is always scoped and decorated from
   the location-derived current catalogue, even while Explore is browsing another guide. The preview
@@ -173,19 +181,23 @@ A future region control in Collection is a personal-history scope filter (defaul
   - It reads a **single last-known fix**, never a location stream, and never wakes the GPS with `getCurrentLocation`. With no recent fix the cache is judged on age and month alone.
   - It runs **only when a cached answer already exists**, i.e. only after the user has explicitly asked for a nearby search at least once.
 - Staleness lives in `NearbyCachePolicy`, not in the ViewModel, so the thresholds are unit-tested: re-search past **5 km** of movement (a fifth of the 25 km radius), on a **calendar-month change** (the month is part of the query), on a **radius change**, or after **7 days**. A failed or stale re-check leaves the previous answer on screen rather than replacing it with an error.
-- Home renders the extract as a **carousel** of plates and Explore keeps the full ranked table.
+- Home renders the extract as a **carousel** of plates and Explore keeps the full ranked grid.
   They share the reporting-frequency caveat, but intentionally not their top artwork source:
   Home's compact carousel is the only discovery shelf allowed to present a licence-compatible
   catalogue/provider reference photo directly, with creator and licence printed on the plate.
   The validated local catalogue asset takes precedence over the nearby API's taxon default, whose
   licence is often incompatible with distribution. Explore's
-  full Near me rows retain the collection-style personal-photo/silhouette treatment.
+  full Near me grid provides a session-only artwork chooser: silhouettes by default or
+  licence-compatible reference photos with a compact creator-and-licence credit, with a silhouette
+  fallback.
 - Nearby results use reporting counts and identity from `species_counts`, but their artwork follows
   two explicit surface contracts. Home uses a validated local catalogue photo, an eligible
   attributed provider default, a user observation assigned to the browsed region, the most
   specific validated local catalogue silhouette, its validated family assignment, then the bundled
   group mark. Explore Near me starts at the user observation and never renders either reference
-  source. Reference photography does not become collection artwork.
+  source when silhouette artwork is selected. The explicit reference-photo option uses only
+  `CataloguePhotoPolicy.creditedUrl` plus its compact attribution, and does not become collection
+  artwork.
   `iconic_taxon_name` is normalized to a group key (`taxonGroupForClass`) at parse time so the
   final offline fallback cannot silently render empty.
 - Map is Collection's third section rather than an Explore section or separate bottom route. Home links to it by selecting that Collection section. It is a regional-progress and personal-history surface. It renders all bundled local regional boundaries and exposes installed-catalogue completion plus Essentials/Icons states with an accessible textual legend. Personal history remains a separately toggleable 0.1°-cell layer; it never renders exact pins and retains hidden/unavailable-location disclosure and separate Research Grade meaning.
@@ -231,6 +243,7 @@ A future region control in Collection is a personal-history scope filter (defaul
 - Common name is the primary serif identity; scientific name is italic and secondary.
 - Only sourced facts appear. Missing facts are omitted or explicitly unavailable.
 - Personal observations and verification status are derived from the linked account cache.
+- Species Detail is addressable by every species-level taxon in the observation cache, regardless of catalogue membership. An off-catalogue record opens immediately from its stored observation identity and personal media, then builds and persists its richer read-only taxon record from iNaturalist on first open when no remote cache exists. Catalogue and regional context are optional decoration, never a routing or rendering prerequisite.
 - Image attribution remains reachable from the detail screen.
 - Adds regional encounter rarity, catalogue/achievement membership, seasonality when sourced and the observation's valid regional unlock state.
 - May show a cached public iNaturalist distribution/observation panel as an online enhancement; the local identity, collection state and personal observation strip remain available offline.
@@ -245,7 +258,15 @@ A future region control in Collection is a personal-history scope filter (defaul
 - `CelebrationDialog` belongs to the app shell, so it appears over any main destination. It has three forms: the summary of existing history (once), one sighting, or a list of several. It renders `Celebration`, which `WildlifeRepository` derives from unseen news; closing the dialog marks exactly the news it showed as seen.
 - States: new, Research Grade, captive (no XP), not yet identified, no photo and large text.
 
-### Account, settings and diagnostics
+### Profile
+
+- The ranger's credential page, and the only screen that prints the **whole rank ladder**: every rank in the scheme, which are earned, which title is worn, and the recent XP rewards behind them. Home's masthead keeps the *next rung*; neither Collection nor Explore carries either measure.
+- Choosing an earned title happens on the ladder rung itself, as a `Role.RadioButton` selectable in a `selectableGroup` with the chapter rail's non-colour active marker. There is no title dialog.
+- The header carries the worn title, the handle, the immutable public user number and a struck `LINKED` stamp; it carries no progress bar, which would duplicate the ladder's measure.
+- The ladder is state, not a rule the composable derives: `ShellUiState.rankLadder` supplies it.
+- Local data and diagnostics are ruled `RecordLine` form lines in a `JournalSurface`, one measurement per line, over the privacy-safe copy action and the single destructive control. Deletion still confirms in a themed Material dialog and still removes only Wildlife's local data.
+
+### Account linking, settings and other utility screens
 
 Use standard Material 3 forms, dialogs and lists within the theme. These screens do not need custom field-guide compositions.
 
@@ -401,9 +422,9 @@ Each step must leave a usable, testable app. Do not block data work on convertin
 - **Field validation accepted for Gate 1:** real-world testing is sufficient for the product go decision. This does not replace the larger closed-beta reliability sample or permit ambiguous matches to auto-confirm.
 - **Complete:** Account linking migrated from programmatic Views to standard themed Material 3 Compose. The Activity coordinates the existing public bio-code verification and immutable user-ID store while the reusable screen covers username entry, pending instructions, selectable/copyable code, external profile actions, loading/status feedback, expiry, verified and unlink-confirmation states. Start, pending and verified previews plus projection tests cover the state contract.
 - **Complete:** Placeholder progression v0.1 centralizes enabled XP values and level thresholds, migrates existing ledger events without rewriting points, projects lifetime XP into a level, and adds a Profile surface with progress, recent reward sources and selectable earned titles. Rarity, badges and streaks remain disabled. Research Grade XP is enabled only through the idempotent lifecycle transition described below.
-- **Complete:** Foreground observation lifecycle synchronization persists public quality changes, distinguishes Wildlife match confirmation from iNaturalist quality, exposes last checked/stale/syncing/error/retry state, recomputes durable pending handoffs after restart and repairs confirmed ledger writes. A previously known observation that first transitions to Research Grade records one `research_grade:<UUID>` event. The future background policy is per observation: new/Needs ID records remain eligible, Research Grade leaves routine refresh after one confirmation pass, manual and rare reconciliation remain available, and due records are batched rather than fetched one by one. Gate 1 now permits implementing conservative WorkManager batching after the observation-management slice.
+- **Complete:** Foreground observation lifecycle synchronization persists public quality changes, exposes last checked/stale/syncing/error/retry state. A previously known observation that first transitions to Research Grade records one `research_grade:<UUID>` event. The future background policy is per observation: new/Needs ID records remain eligible, Research Grade leaves routine refresh after one confirmation pass, manual and rare reconciliation remain available, and due records are batched rather than fetched one by one. Gate 1 now permits implementing conservative WorkManager batching after the observation-management slice.
 - **Complete:** Explore discovery/map foundation adds an explicit one-shot Near me query. My Map is a field atlas with 24 dissolved display regions, restrained completion fills, owner-supplied Essential/Icon marks, selectable regional status and an accessible legend. The regional-progress and privacy-safe coarse observation layers toggle independently. The local atlas works without external map tiles; accurate assignment continues to use the separate full-resolution versioned boundary asset. Linked, empty/unavailable-location, area-list and content states are represented. A local map-visibility override is stored separately from the replaceable iNaturalist cache, so users can exclude or restore individual observations without changing iNaturalist; obscured, unavailable and user-hidden states remain distinct in the projection and UI.
-- **Complete — destination ownership revision, 26 August 2026:** Collection now owns the user's all-regions recorded Species, the Observations ledger and My Map. The former regional Collection header/checklist moved to Explore's Species guide, which retains the independent browsed-guide selector, missing silhouettes, completion, rarity and standing. Explore now contains only Species guide and Near me. Home's map and general-observation links select the corresponding Collection section; focused species/post-handoff observation entry remains available. Collection keeps regional rarity/standing off its all-regions species projection because those claims require a selected regional context.
+- **Complete — destination ownership revision, 26 August 2026:** Collection now owns the user's all-regions recorded Species, the Observations ledger and My Map. The former regional Collection header/checklist moved to Explore's Species guide, which retains the independent browsed-guide selector, missing silhouettes, completion, rarity and standing. Explore now contains only Species guide and Near me. Home's map and general-observation links select the corresponding Collection section; focused species observation entry remains available. Collection keeps regional rarity/standing off its all-regions species projection because those claims require a selected regional context.
 - **Complete:** Profile exposes a retained-data inventory and privacy-safe test report using aggregate counts only. The report contract excludes login/user ID, coordinates, species labels, URLs and local paths. Confirmed local deletion clears Wildlife’s account preferences, handoff state/private capture files, observation/progression/map databases, catalogue/reference media and temporary cache, then reloads all shell projections. It does not call an iNaturalist write or deletion path. Structured user-data export remains a later privacy deliverable.
 
 ## 11. UI definition of done

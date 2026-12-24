@@ -1,30 +1,19 @@
 package com.wildlife.feasibility.ui.screens.explore
 
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.lazy.itemsIndexed
-import androidx.compose.foundation.lazy.grid.GridCells
-import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.lazy.grid.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Refresh
+import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.material3.Button
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.Icon
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -36,42 +25,36 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.platform.LocalDensity
-import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.NearbySpecies
-import com.wildlife.feasibility.ui.components.CollectionSearchBar
-import com.wildlife.feasibility.ui.components.NearbySpeciesRow
-import com.wildlife.feasibility.ui.components.RowRule
 import com.wildlife.feasibility.ui.components.RegionSelector
 import com.wildlife.feasibility.ui.components.MediaPrefetchStatus
 import com.wildlife.feasibility.CurrentRegionSource
 import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.ui.components.RegionalGuideHeader
-import com.wildlife.feasibility.ui.components.SpeciesCard
 import com.wildlife.feasibility.ui.components.SpeciesGrid
 import com.wildlife.feasibility.ui.components.SpeciesCardModel
+import com.wildlife.feasibility.ui.components.SpeciesCardPhotoKind
 import com.wildlife.feasibility.ui.components.SpeciesCardStatus
-import com.wildlife.feasibility.ui.components.TaxonFilterRow
-import com.wildlife.feasibility.ui.components.JournalTabStrip
+import com.wildlife.feasibility.ui.components.SpeciesSearchFilterRow
+import com.wildlife.feasibility.ui.components.JournalChapterRail
+import com.wildlife.feasibility.ui.components.JournalTab
 import com.wildlife.feasibility.ui.components.WildlifeScaffold
 import com.wildlife.feasibility.ui.components.WildlifeLoadingState
-import com.wildlife.feasibility.ui.components.responsiveSpeciesGridColumns
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 import com.wildlife.feasibility.ui.theme.WildlifeTheme
-
-enum class ExploreFilter(val label: String, val taxonGroup: String? = null) {
-    ALL("All"),
-    OBSERVED("Observed"),
-    MISSING("Not observed"),
-    MAMMALS("Mammals", "mammals"),
-    BIRDS("Birds", "birds"),
-    REPTILES("Reptiles", "reptiles"),
-    AMPHIBIANS("Amphibians", "amphibians"),
-    FISH("Fish", "fish"),
-}
+import com.wildlife.feasibility.ui.screens.collection.CollectionFilterSheet
+import com.wildlife.feasibility.ui.screens.collection.CollectionFilters
+import com.wildlife.feasibility.ui.screens.collection.DiscoverySourceFilter
+import com.wildlife.feasibility.ui.screens.collection.RarityFilter
+import com.wildlife.feasibility.ui.screens.collection.SpeciesGroup
+import com.wildlife.feasibility.ui.screens.collection.StandingFilter
+import com.wildlife.feasibility.ui.screens.collection.StatusFilter
 
 enum class ExploreSection(val label: String) {
     GUIDE("Species guide"),
@@ -91,18 +74,28 @@ fun ExploreScreen(
     selectedSection: ExploreSection,
     onSectionChange: (ExploreSection) -> Unit,
 ) {
-    var selectedFilter by rememberSaveable { mutableStateOf(ExploreFilter.ALL) }
+    var status by rememberSaveable { mutableStateOf(StatusFilter.ANY) }
+    var standing by rememberSaveable { mutableStateOf(StandingFilter.ANY) }
+    var rarity by rememberSaveable { mutableStateOf(RarityFilter.ANY) }
+    var group by rememberSaveable { mutableStateOf<SpeciesGroup?>(null) }
     var query by rememberSaveable { mutableStateOf("") }
-    val availableFilters = ExploreFilter.entries.filter { filter ->
-        filter.taxonGroup == null || state.entries.any { it.taxonGroup == filter.taxonGroup }
+    var filtersOpen by rememberSaveable { mutableStateOf(false) }
+    var discoverySource by rememberSaveable { mutableStateOf(DiscoverySourceFilter.ANY) }
+    val guideEntries = state.entries + state.extraDiscoveries
+    val presentGroups = remember(guideEntries) {
+        SpeciesGroup.entries.filter { group -> guideEntries.any { it.taxonGroup == group.key } }
     }
-    val filtered = state.entries.filter { entry ->
-        when (selectedFilter) {
-            ExploreFilter.ALL -> true
-            ExploreFilter.OBSERVED -> entry.observed
-            ExploreFilter.MISSING -> !entry.observed
-            else -> entry.taxonGroup == selectedFilter.taxonGroup
-        }
+    if (group != null && group !in presentGroups) group = null
+    val filters = CollectionFilters(status, standing, rarity, group, discoverySource)
+    val onFilters: (CollectionFilters) -> Unit = {
+        status = it.status
+        standing = it.standing
+        rarity = it.rarity
+        group = it.group
+        discoverySource = it.discoverySource
+    }
+    val filtered = guideEntries.filter { entry ->
+        filters.matches(entry)
     }.filter { entry ->
         query.isBlank() || entry.commonName?.contains(query, ignoreCase = true) == true ||
             entry.scientificName.contains(query, ignoreCase = true)
@@ -177,27 +170,31 @@ fun ExploreScreen(
                             currentRegionSource = CurrentRegionSource.CURRENT_FIX,
                             achievements = state.achievements,
                             observedTaxa = state.observedRegionalTaxa,
-                        )
-                        ExploreIntro(
-                            catalogue = state.browsedCatalogue,
-                            errorMessage = state.errorMessage,
+                            extraDiscoveryCount = state.extraDiscoveries.size,
                         )
                         MediaPrefetchStatus(state.mediaPrefetch)
-                        CollectionSearchBar(
+                        SpeciesSearchFilterRow(
                             query = query,
                             onQueryChange = { query = it },
                             placeholder = "Search this regional guide",
+                            activeCount = filters.activeCount,
+                            onOpenFilters = { filtersOpen = true },
+                            onClearFilters = { onFilters(CollectionFilters.None) },
                         )
-                        TaxonFilterRow(
-                            options = availableFilters,
-                            selected = selectedFilter,
-                            label = ExploreFilter::label,
-                            onSelected = { selectedFilter = it },
-                            modifier = Modifier.padding(bottom = WildlifeSpacing.Small),
-                        )
+                        state.errorMessage?.let { message ->
+                            Text(
+                                text = message,
+                                style = MaterialTheme.typography.labelSmall,
+                                color = MaterialTheme.colorScheme.error,
+                            )
+                        }
                         if (filtered.isEmpty()) {
                             Text(
-                                text = "No species match this search and filter.",
+                                text = if (filters.isActive) {
+                                    "Nothing matches ${filters.activeLabels().joinToString(" · ")} yet."
+                                } else {
+                                    "No species match your search yet."
+                                },
                                 style = MaterialTheme.typography.bodyLarge,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 textAlign = TextAlign.Center,
@@ -219,17 +216,33 @@ fun ExploreScreen(
 
             }
         }
+        if (filtersOpen && selectedSection == ExploreSection.GUIDE) {
+            CollectionFilterSheet(
+                filters = filters,
+                onFilters = onFilters,
+                presentGroups = presentGroups,
+                matchCount = filtered.size,
+                statusOptions = listOf(
+                    StatusFilter.ANY,
+                    StatusFilter.MISSING,
+                    StatusFilter.RECORDED,
+                    StatusFilter.CONFIRMED,
+                ),
+                showDiscoverySource = true,
+                onDismiss = { filtersOpen = false },
+            )
+        }
     }
 }
 
-/** Explore's index strip, in the same printed tabs Collection uses for its sections. */
+/** Explore's chapter rail, shared with Collection's destination sections. */
 @Composable
 private fun ExploreSectionSelector(
     selected: ExploreSection,
     onSelected: (ExploreSection) -> Unit,
 ) {
     val labels = remember { ExploreSection.entries.map { it.label } }
-    JournalTabStrip(
+    JournalChapterRail(
         labels = labels,
         selectedIndex = selected.ordinal,
         onSelected = { onSelected(ExploreSection.entries[it]) },
@@ -243,114 +256,145 @@ private fun NearbyDiscoveryContent(
     onOpenTaxon: (Long) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    LazyColumn(
+    var artwork by rememberSaveable { mutableStateOf(NearbyArtwork.SILHOUETTES) }
+    SpeciesGrid(
+        entries = state.species,
+        key = NearbySpecies::taxonId,
+        model = { it.nearbyCard(artwork) },
+        onClick = { onOpenTaxon(it.taxonId) },
         modifier = modifier.fillMaxSize(),
-        contentPadding = PaddingValues(
-            start = WildlifeSpacing.Screen,
-            end = WildlifeSpacing.Screen,
-            bottom = WildlifeSpacing.Section,
-        ),
-        verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small),
-    ) {
-        item {
-            Text(
-                text = "What has been seen nearby?",
-                style = MaterialTheme.typography.titleLarge,
-                color = WildlifeTheme.colors.parchment,
-            )
-            Text(
-                text = "Wildlife samples your location once when you ask, then finds species in your selected regional guide reported within ${state.radiusKm} km during this calendar month across available years.",
-                style = MaterialTheme.typography.bodyMedium,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-                modifier = Modifier.padding(top = WildlifeSpacing.Micro),
-            )
-            Text(
-                text = "Your location is sent directly to iNaturalist for this request. Wildlife does not track it continuously or store this search.",
-                style = MaterialTheme.typography.labelMedium,
-                color = WildlifeTheme.colors.mutedText,
-                modifier = Modifier.padding(top = WildlifeSpacing.Small),
-            )
-            Button(
-                onClick = onDiscover,
-                enabled = !state.loading,
-                modifier = Modifier.padding(top = WildlifeSpacing.Small),
-            ) {
-                Text(if (state.loading) "Checking nearby…" else "Check near me")
-            }
-        }
-        if (state.loading) {
-            item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
-        }
-        state.errorMessage?.let { message ->
-            item {
-                Text(
-                    text = message,
-                    style = MaterialTheme.typography.bodyMedium,
-                    color = MaterialTheme.colorScheme.error,
-                )
-            }
-        }
-        if (state.requested && !state.loading && state.errorMessage == null) {
-            if (state.species.isEmpty()) {
-                item {
+        header = {
+            Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
+                NearbyDiscoveryHeader(state = state, onDiscover = onDiscover)
+                NearbyArtworkSelector(selected = artwork, onSelected = { artwork = it })
+                if (state.loading) {
+                    LinearProgressIndicator(Modifier.fillMaxWidth())
+                }
+                state.errorMessage?.let { message ->
                     Text(
-                        text = "No species from the selected regional guide appeared in the returned research-grade reports for this area and calendar month.",
+                        text = message,
                         style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        color = MaterialTheme.colorScheme.error,
                     )
                 }
-            } else {
-                item {
+                if (state.requested && !state.loading && state.errorMessage == null) {
+                    if (state.species.isEmpty()) {
+                        Text(
+                            text = "No species from the selected regional guide appeared in the returned research-grade reports for this area and calendar month.",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    } else {
+                        Text(
+                            text = "${state.species.size} reported species",
+                            style = MaterialTheme.typography.titleMedium,
+                            color = WildlifeTheme.colors.parchment,
+                        )
+                        Text(
+                            text = "Ordered by iNaturalist reporting frequency. This is not rarity or a prediction that a species will be present.",
+                            style = MaterialTheme.typography.labelMedium,
+                            color = WildlifeTheme.colors.mutedText,
+                        )
+                    }
+                }
+            }
+        },
+    )
+}
+
+@Composable
+private fun NearbyDiscoveryHeader(
+    state: NearbyDiscoveryState,
+    onDiscover: () -> Unit,
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        shape = MaterialTheme.shapes.medium,
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        elevation = CardDefaults.cardElevation(defaultElevation = 0.dp),
+    ) {
+        Column(
+            modifier = Modifier.padding(WildlifeSpacing.Small),
+            verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Micro),
+        ) {
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = "${state.species.size} reported species",
-                        style = MaterialTheme.typography.titleMedium,
+                        text = "What has been seen nearby?",
+                        style = MaterialTheme.typography.titleSmall,
                         color = WildlifeTheme.colors.parchment,
-                        modifier = Modifier.padding(top = WildlifeSpacing.Small),
                     )
                     Text(
-                        text = "Ordered by iNaturalist reporting frequency. This is not rarity or a prediction that a species will be present.",
+                        text = "${state.radiusKm} km this month · location used once, never tracked.",
                         style = MaterialTheme.typography.labelMedium,
                         color = WildlifeTheme.colors.mutedText,
                     )
                 }
-                // Ruled, like the Home extract: the row is a printed table line now, and
-                // an unruled run of them loses the ranking the ordering exists to show.
-                itemsIndexed(state.species, key = { _, s -> s.taxonId }) { index, species ->
-                    Column {
-                        if (index > 0) RowRule()
-                        NearbySpeciesRow(species, onOpenTaxon)
-                    }
+                Button(
+                    onClick = onDiscover,
+                    enabled = !state.loading,
+                    modifier = Modifier.padding(start = WildlifeSpacing.Small),
+                ) {
+                    Text(if (state.loading) "Checking…" else "Check")
                 }
             }
         }
     }
 }
 
+private enum class NearbyArtwork {
+    SILHOUETTES,
+    REFERENCE_PHOTOS,
+}
+
 @Composable
-private fun ExploreIntro(
-    catalogue: RegionalExploreCatalogue,
-    errorMessage: String?,
-    modifier: Modifier = Modifier,
+private fun NearbyArtworkSelector(
+    selected: NearbyArtwork,
+    onSelected: (NearbyArtwork) -> Unit,
 ) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-            text = "${catalogue.speciesCount} species · catalogue ${catalogue.version}",
-            style = MaterialTheme.typography.labelMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
-        Text(
-            text = "A frozen regional catalogue. Encounter rarity is calculated for this region.",
-            style = MaterialTheme.typography.labelSmall,
-            color = WildlifeTheme.colors.mutedText,
-        )
-        if (errorMessage != null) {
-            Text(
-                text = errorMessage,
-                style = MaterialTheme.typography.labelSmall,
-                color = MaterialTheme.colorScheme.error,
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .selectableGroup()
+            .semantics { contentDescription = "Nearby artwork" },
+        horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small),
+    ) {
+        NearbyArtwork.entries.forEach { artwork ->
+            JournalTab(
+                label = when (artwork) {
+                    NearbyArtwork.SILHOUETTES -> "Silhouettes"
+                    NearbyArtwork.REFERENCE_PHOTOS -> "Reference photos"
+                },
+                selected = artwork == selected,
+                modifier = Modifier
+                    .weight(1f)
+                    .heightIn(min = 48.dp)
+                    .selectable(
+                        selected = artwork == selected,
+                        onClick = { onSelected(artwork) },
+                        role = Role.RadioButton,
+                    ),
             )
         }
     }
+}
+
+/** Reference photos use the wider credited-image policy, with the compact credit on the plate. */
+private fun NearbySpecies.nearbyCard(artwork: NearbyArtwork): SpeciesCardModel {
+    val referencePhoto = if (artwork == NearbyArtwork.REFERENCE_PHOTOS) tilePhotoUrl() else null
+    return SpeciesCardModel(
+        key = "nearby:$taxonId",
+        label = commonName ?: scientificName,
+        supportingText = scientificName,
+        photoUrl = referencePhoto,
+        photoKind = referencePhoto?.let { SpeciesCardPhotoKind.REFERENCE },
+        photoAttribution = if (referencePhoto != null) tileAttribution() else null,
+        silhouetteUrl = silhouetteUrl,
+        silhouetteMatchRank = silhouetteMatchRank,
+        fallbackSilhouetteGroup = taxonGroup,
+        supportingTextItalic = true,
+    )
 }
 
 @Composable
@@ -436,6 +480,11 @@ private fun ExplorePreview() {
                     previewEntry(1, "European robin", "Erithacus rubecula", "Aves", true),
                     previewEntry(2, "Iberian lynx", "Lynx pardinus", "Mammalia", false),
                 ),
+                extraDiscoveries = listOf(
+                    previewEntry(3, "Little owl", "Athene noctua", "Aves", true).let { entry ->
+                        entry.copy(card = entry.card.copy(extraDiscoveryLabel = "Extra discovery"))
+                    },
+                ),
             ),
             onBack = {},
             onRefresh = {},
@@ -486,3 +535,19 @@ private fun previewEntry(
         status = if (observed) SpeciesCardStatus.RESEARCH_GRADE else SpeciesCardStatus.NONE,
     ),
 )
+
+/** Applies Collection's filter axes to the regional guide without treating it as personal data. */
+internal fun CollectionFilters.matches(entry: ExploreSpecies): Boolean =
+    when (status) {
+        StatusFilter.ANY -> true
+        StatusFilter.MISSING -> !entry.observed
+        StatusFilter.RECORDED -> entry.observed
+        StatusFilter.CONFIRMED -> entry.observed && entry.card.status == SpeciesCardStatus.RESEARCH_GRADE
+        StatusFilter.AWAITING -> false
+    } && when (standing) {
+        StandingFilter.ANY -> true
+        StandingFilter.ESSENTIALS -> entry.card.regionalEssential
+        StandingFilter.ICONS -> entry.card.regionalIcon
+    } && (rarity.rarity == null || entry.encounterRarity == rarity.rarity) &&
+        (group == null || entry.taxonGroup == group.key) &&
+        discoverySource.matches(entry.card.extraDiscoveryLabel != null)

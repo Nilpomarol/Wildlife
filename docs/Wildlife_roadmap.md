@@ -48,6 +48,7 @@ pilot curation and representative-device release checks continue independently.
 - Local regional boundary assignment, location-derived current-region progress and independent Explore browsing.
 - Regional Home progress, Explore guide/Near Me filtering and Species Detail context.
 - Focused Observations route with sync retry and links to iNaturalist.
+- Extra discovery vertical slice: species outside an assigned frozen regional catalogue remain normal Collection entries, retain typed region/version context, receive the global first-species reward, and join the Explore guide grid with an additive count and source filter without changing catalogue completion, rarity or standing progress.
 
 ### Implemented but provisional
 

@@ -1,8 +1,5 @@
 package com.wildlife.feasibility.ui.components
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
@@ -10,6 +7,9 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
+import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
@@ -30,15 +30,14 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import com.wildlife.feasibility.R
-import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.Stroke
-import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -57,11 +56,11 @@ import com.wildlife.feasibility.ui.art.StatMark
 import com.wildlife.feasibility.ui.art.Vignette
 import com.wildlife.feasibility.ui.theme.DisplayFontFamily
 import com.wildlife.feasibility.ui.theme.FieldLabelStyle
+import com.wildlife.feasibility.ui.theme.FieldStampStyle
 import com.wildlife.feasibility.ui.theme.levelAccent
 import com.wildlife.feasibility.ui.theme.WildlifeBackground
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 import com.wildlife.feasibility.ui.theme.WildlifeSurface
-import com.wildlife.feasibility.ui.theme.WildlifeSurfaceElevated
 import com.wildlife.feasibility.ui.theme.WildlifeSurfaceWarm
 import com.wildlife.feasibility.ui.theme.WildlifeOutline
 import com.wildlife.feasibility.ui.theme.WildlifeOutlineSubtle
@@ -168,6 +167,159 @@ fun headerScrim(bottomAlpha: Float = 0.94f): Brush = Brush.verticalGradient(
 @Composable
 fun HeaderHairline(modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().height(1.dp).background(WildlifeOutlineSubtle))
+}
+
+// ---------------------------------------------------------------- the record head
+
+/**
+ * One tally in a [RecordHead]: a value over the noun it counts.
+ *
+ * The value is a string rather than a count because not every measure is a plain number —
+ * a breadth measure reads as "3/5" — and a readout that had to be reassembled from parts
+ * at each call site would drift between them.
+ */
+data class RecordTally(
+    val value: String,
+    val label: String,
+    val tint: Color,
+    /**
+     * Whether the value earns its accent. A tally of nothing is stated, not announced, so
+     * it falls back to the faint ink rather than colouring a zero.
+     */
+    val emphasised: Boolean = true,
+    /** Spoken instead of "value label" where the short label under-describes the measure. */
+    val description: String? = null,
+) {
+    companion object {
+        /** A counted tally, which loses its accent at zero. */
+        fun of(count: Int, label: String, tint: Color, description: String? = null) =
+            RecordTally(count.toString(), label, tint, emphasised = count > 0, description = description)
+    }
+}
+
+/**
+ * The head of a personal record: an optional headline measure, a row of tallies and a
+ * stamped note, boxed in hairlines.
+ *
+ * This is the *ledger* voice, not the header voice — Collection measures a personal
+ * record with no denominator, so it gets a form's summary box rather than the full-bleed
+ * regional ground and completion bar that [RangerHeader] carries. Lifetime XP and the rank
+ * ladder are Home's and appear nowhere here.
+ *
+ * The tallies wrap rather than scroll or clip: at large font scales a row of four readouts
+ * cannot fit a phone, and a count pushed off the edge is a count the user never reads.
+ */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+fun RecordHead(
+    tallies: List<RecordTally>,
+    modifier: Modifier = Modifier,
+    eyebrow: String? = null,
+    /** The one measure that leads, set in the display face because it is the achievement. */
+    headlineValue: String? = null,
+    headlineLabel: String? = null,
+    note: String? = null,
+) {
+    val colors = WildlifeTheme.colors
+    Column(
+        modifier
+            .fillMaxWidth()
+            .clip(RoundedCornerShape(10.dp))
+            .background(WildlifeSurface.copy(alpha = 0.80f))
+            .border(1.dp, WildlifeOutlineSubtle, RoundedCornerShape(10.dp))
+            .padding(vertical = WildlifeSpacing.Card, horizontal = WildlifeSpacing.Card),
+        verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small),
+    ) {
+        if (eyebrow != null || headlineValue != null) {
+            // The eyebrow and the measure it names are one block, set tight against each
+            // other: separated by the outer spacing they read as two unrelated lines.
+            Column(verticalArrangement = Arrangement.spacedBy(3.dp)) {
+                if (eyebrow != null) {
+                    Text(eyebrow.uppercase(), style = FieldLabelStyle, color = colors.oliveStrong)
+                }
+                if (headlineValue != null) {
+                    Row(
+                        modifier = Modifier.semantics(mergeDescendants = true) {
+                            contentDescription =
+                                listOfNotNull(headlineValue, headlineLabel).joinToString(" ")
+                        },
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                    ) {
+                        // Aligned on the baseline rather than the box: a display numeral
+                        // and a sans label have very different line boxes, and bottom
+                        // alignment drops the label a third of its height below the number.
+                        Text(
+                            headlineValue,
+                            fontFamily = DisplayFontFamily,
+                            fontWeight = FontWeight.SemiBold,
+                            fontSize = 32.sp,
+                            lineHeight = 34.sp,
+                            color = colors.parchment,
+                            modifier = Modifier.alignByBaseline(),
+                        )
+                        if (headlineLabel != null) {
+                            Text(
+                                headlineLabel,
+                                fontWeight = FontWeight.Medium,
+                                fontSize = 16.sp,
+                                lineHeight = 20.sp,
+                                color = colors.parchmentDim,
+                                maxLines = 2,
+                                overflow = TextOverflow.Ellipsis,
+                                modifier = Modifier.alignByBaseline(),
+                            )
+                        }
+                    }
+                }
+            }
+        }
+        if (tallies.isNotEmpty()) {
+            if (eyebrow != null || headlineValue != null) HeaderHairline()
+            FlowRow(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalArrangement = Arrangement.SpaceEvenly,
+                verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Card),
+            ) {
+                tallies.forEach { tally -> RecordTallyReadout(tally) }
+            }
+        }
+        if (note != null) {
+            HeaderHairline()
+            Text(note.uppercase(), style = FieldStampStyle, color = colors.parchmentFaint)
+        }
+    }
+}
+
+/**
+ * A single tally: the numeral over its stamped noun.
+ *
+ * Reads as a form's summary box rather than a dashboard tile — no disc, no icon, just the
+ * value and what it counts.
+ */
+@Composable
+fun RecordTallyReadout(tally: RecordTally, modifier: Modifier = Modifier) {
+    val colors = WildlifeTheme.colors
+    Column(
+        modifier.semantics(mergeDescendants = true) {
+            contentDescription = tally.description ?: "${tally.value} ${tally.label}"
+        },
+        horizontalAlignment = Alignment.CenterHorizontally,
+        verticalArrangement = Arrangement.spacedBy(1.dp),
+    ) {
+        Text(
+            tally.value,
+            fontFamily = DisplayFontFamily,
+            fontWeight = FontWeight.SemiBold,
+            fontSize = 22.sp,
+            color = if (tally.emphasised) tally.tint else colors.parchmentFaint,
+        )
+        Text(
+            tally.label.uppercase(),
+            style = FieldLabelStyle,
+            color = colors.parchmentFaint,
+            maxLines = 1,
+        )
+    }
 }
 
 /**
@@ -433,157 +585,138 @@ fun SectionRule(
 }
 
 /**
- * The journal's index strip: the thumb-cut tabs at the head of a destination.
+ * The journal's numbered chapter rail.
  *
- * A destination holding several views needs one control to move between them, and the stock
- * Material tab row is not it — an opaque band with an accent underline is the one shape in
- * Android that says "this is a Material app", and it stamped itself over the page painting
- * wherever it appeared.
+ * Collection and Explore each hold several views of one destination. The selector stays
+ * flat on the page: a quiet rule, mono chapter numbers and small-caps names separated by
+ * hairlines. The active chapter gains a physical marker as well as brighter ink, so the
+ * state is not communicated by colour alone.
  *
- * What replaces it is printed. The page's rule runs the full width of the margin, and the
- * open view's tab is a cut of stock that **breaks that rule** and opens into the page below
- * it. Nothing is tinted, underlined or filled with an accent: the selected tab is simply
- * continuous with the content, the way a thumb index is continuous with the page it opens.
- *
- * The tabs are sized to their words rather than splitting the width evenly, which is what
- * keeps them reading as an index rather than as a segmented control, and leaves the rule
- * visible to the right of the last one.
- *
- * It is deliberately not the bottom bar's cream-block inversion. That block is the app's one
- * light object and says where you are in the *app*; this says which view of one destination
- * is open, and has to sit a step below it.
+ * Chapters span the full rail with space between their natural-width targets: the first
+ * chapter sits at the left content edge and the last at the right. The treatment remains
+ * flat page furniture rather than a segmented control because the chapters carry no shared
+ * container, fill or rounded outline. Labels ellipsize when constrained, and every chapter
+ * retains a 48dp-high target.
  */
 @Composable
-fun JournalTabStrip(
+fun JournalChapterRail(
     labels: List<String>,
     selectedIndex: Int,
     onSelected: (Int) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val rule = WildlifeOutline
-    Box(
+    Column(
         modifier
             .fillMaxWidth()
-            .height(TabStripHeight)
             .padding(horizontal = WildlifeSpacing.Screen),
     ) {
-        // One line across the whole margin, drawn behind the tabs. The open tab's stock is
-        // opaque and covers its own segment, so the break needs no measuring of where that
-        // tab happens to fall.
-        Canvas(Modifier.fillMaxSize()) {
-            val hairline = 1.dp.toPx()
-            drawLine(
-                color = rule,
-                start = Offset(0f, size.height - hairline / 2f),
-                end = Offset(size.width, size.height - hairline / 2f),
-                strokeWidth = hairline,
-            )
-        }
+        Box(Modifier.fillMaxWidth().height(1.dp).background(WildlifeOutline))
         Row(
             Modifier
-                .fillMaxSize()
+                .fillMaxWidth()
+                .height(ChapterRailHeight)
                 .selectableGroup(),
-            horizontalArrangement = Arrangement.spacedBy(TabGap),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically,
         ) {
             labels.forEachIndexed { index, label ->
-                JournalIndexTab(
+                if (index > 0) {
+                    Box(
+                        Modifier
+                            .size(width = 1.dp, height = 20.dp)
+                            .background(WildlifeOutlineSubtle),
+                    )
+                }
+                JournalChapter(
+                    number = index + 1,
                     label = label,
                     selected = index == selectedIndex,
                     onClick = { onSelected(index) },
-                    // An unfilled weight caps a tab at its equal share without padding it
-                    // out to one: at the default text size every word fits and the tabs
-                    // keep their natural widths, and at large text the longest one gives
-                    // up characters rather than pushing the last tab off the screen.
-                    modifier = Modifier.weight(1f, fill = false),
                 )
             }
         }
     }
 }
 
-private val TabStripHeight = 42.dp
-private val TabCorner = 8.dp
-private val TabGap = 4.dp
+private val ChapterRailHeight = 48.dp
 
-/**
- * One cut tab: stock, edge and ink cross-fading on a single fraction, so moving between
- * views slides the cut rather than blinking it.
- */
 @Composable
-private fun JournalIndexTab(
+private fun JournalChapter(
+    number: Int,
     label: String,
     selected: Boolean,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val colors = WildlifeTheme.colors
-    val presence by animateFloatAsState(
-        targetValue = if (selected) 1f else 0f,
-        animationSpec = tween(durationMillis = 200),
-        label = "tab-presence",
-    )
-    val edge = colors.oliveStrong
-    Box(
+    Row(
         modifier
             .fillMaxHeight()
             .selectable(
                 selected = selected,
                 onClick = onClick,
                 role = Role.Tab,
-            ),
-        contentAlignment = Alignment.Center,
+            )
+            .defaultMinSize(minWidth = 48.dp),
+        horizontalArrangement = Arrangement.Center,
+        verticalAlignment = Alignment.CenterVertically,
     ) {
-        if (presence > 0.004f) {
-            // matchParentSize, not fillMaxSize: the tab is sized by its word, and a canvas
-            // that fills the max constraints would stretch it across the whole strip.
-            Canvas(Modifier.matchParentSize()) {
-                val corner = TabCorner.toPx()
-                val hairline = 1.dp.toPx()
-                val inset = hairline / 2f
-                // An "n": up the left edge, over the top, down the right. It has no bottom,
-                // because the bottom is where the tab opens into the page.
-                val cut = Path().apply {
-                    moveTo(inset, size.height)
-                    lineTo(inset, corner)
-                    quadraticTo(inset, inset, corner, inset)
-                    lineTo(size.width - corner, inset)
-                    quadraticTo(size.width - inset, inset, size.width - inset, corner)
-                    lineTo(size.width - inset, size.height)
-                }
-                // Lit from the top, like every other raised surface in the journal, so the
-                // cut reads as stock lying on the page rather than as a hole in it.
-                drawPath(
-                    path = cut,
-                    brush = Brush.verticalGradient(
-                        listOf(WildlifeSurfaceElevated, WildlifeSurface),
-                        endY = size.height,
-                    ),
-                    alpha = presence,
-                )
-                drawPath(
-                    path = cut,
-                    color = edge.copy(alpha = 0.60f * presence),
-                    style = Stroke(width = hairline),
-                )
-            }
-        }
+        Box(
+            Modifier
+                .size(width = 3.dp, height = 16.dp)
+                .background(if (selected) colors.oliveStrong else Color.Transparent),
+        )
+        Spacer(Modifier.size(WildlifeSpacing.Micro))
+        Text(
+            text = number.toString().padStart(2, '0'),
+            style = FieldStampStyle,
+            color = if (selected) colors.oliveStrong else colors.parchmentFaint,
+            maxLines = 1,
+        )
+        Spacer(Modifier.size(WildlifeSpacing.Micro))
         Text(
             text = label.uppercase(),
-            style = TabLabelStyle,
-            color = lerp(colors.parchmentDim, colors.parchment, presence),
+            style = ChapterLabelStyle.copy(
+                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
+            ),
+            color = if (selected) colors.parchment else colors.parchmentDim,
             maxLines = 1,
             softWrap = false,
             overflow = TextOverflow.Ellipsis,
-            modifier = Modifier.padding(horizontal = 14.dp),
         )
     }
 }
 
 /**
- * The strip's ink: the field label a step up in size, tracked in so a long view name still
- * fits beside its peers on a phone at the default text size.
+ * Chapter names are a step larger and less widely tracked than metadata labels so the
+ * longest destination name remains legible in Collection's three-chapter rail.
  */
-private val TabLabelStyle = FieldLabelStyle.copy(fontSize = 11.sp, letterSpacing = 0.7.sp)
+private val ChapterLabelStyle = FieldLabelStyle.copy(fontSize = 11.sp, letterSpacing = 0.7.sp)
+
+@Preview(showBackground = true, backgroundColor = 0xFF0E1209, widthDp = 411)
+@Preview(
+    name = "Chapter rail large text",
+    showBackground = true,
+    backgroundColor = 0xFF0E1209,
+    widthDp = 411,
+    fontScale = 2f,
+)
+@Composable
+private fun JournalChapterRailPreview() {
+    com.wildlife.feasibility.ui.theme.WildlifeTheme {
+        Column(
+            Modifier
+                .background(WildlifeBackground)
+                .padding(vertical = WildlifeSpacing.Screen),
+        ) {
+            JournalChapterRail(
+                labels = listOf("Species", "Observations", "Map"),
+                selectedIndex = 0,
+                onSelected = {},
+            )
+        }
+    }
+}
 
 /** A filter tab in the journal's tab row. */
 @Composable
@@ -637,7 +770,13 @@ fun FieldMarkPill(
                 FieldMark(markName, tint, Modifier.size(15.dp))
                 Spacer(Modifier.size(5.dp))
             }
-            Text(label.uppercase(), style = FieldLabelStyle, color = tint)
+            Text(
+                text = label.uppercase(),
+                style = FieldLabelStyle,
+                color = tint,
+                maxLines = 1,
+                overflow = TextOverflow.Ellipsis,
+            )
         }
     }
 }
