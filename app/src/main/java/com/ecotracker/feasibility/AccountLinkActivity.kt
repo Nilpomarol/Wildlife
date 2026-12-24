@@ -1,7 +1,6 @@
 package com.wildlife.feasibility
 
-import android.content.ClipData
-import android.content.ClipboardManager
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.graphics.Color
 import android.net.Uri
@@ -13,15 +12,18 @@ import androidx.activity.enableEdgeToEdge
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.lifecycle.lifecycleScope
+import com.wildlife.feasibility.data.WildlifeRepository
 import com.wildlife.feasibility.ui.screens.account.AccountLinkScreen
 import com.wildlife.feasibility.ui.screens.account.AccountLinkUiState
 import com.wildlife.feasibility.ui.theme.WildlifeTheme
-import kotlin.concurrent.thread
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.launch
 
+/** Chooses which public iNaturalist account to follow. The main screen then downloads it. */
 class AccountLinkActivity : ComponentActivity() {
-    private lateinit var accountStore: AccountStore
-    private var loading = false
-    private var uiState by mutableStateOf(AccountLinkUiState())
+    private val repository by lazy { WildlifeRepository.get(this) }
+    private var state by mutableStateOf(AccountLinkUiState(isLoading = true))
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -29,29 +31,17 @@ class AccountLinkActivity : ComponentActivity() {
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(Color.rgb(8, 11, 9)),
         )
-        accountStore = AccountStore(this)
-        refreshState(
-            username = savedInstanceState?.getString(STATE_USERNAME)
-                ?: intent.getStringExtra(EXTRA_USERNAME).orEmpty(),
-        )
+        state = state.copy(username = savedInstanceState?.getString(KEY_USERNAME).orEmpty())
+        lifecycleScope.launch {
+            repository.account.collect { state = state.copy(account = it, isLoading = false) }
+        }
         setContent {
             WildlifeTheme {
                 AccountLinkScreen(
-                    state = uiState,
+                    state = state,
                     onBack = ::finish,
-                    onUsernameChange = { username ->
-                        uiState = uiState.copy(username = username, message = null)
-                    },
-                    onBeginVerification = ::beginVerification,
-                    onCopyCode = ::copyCode,
-                    onOpenProfileSettings = {
-                        openUrl("https://www.inaturalist.org/users/edit")
-                    },
-                    onCheckVerification = ::checkVerification,
-                    onStartAgain = {
-                        accountStore.clearPending()
-                        refreshState(message = "Enter the exact username you want to verify.")
-                    },
+                    onUsernameChange = { state = state.copy(username = it, message = null) },
+                    onLink = ::link,
                     onDone = ::finish,
                     onOpenPublicProfile = { login ->
                         openUrl("https://www.inaturalist.org/people/$login")
@@ -63,138 +53,50 @@ class AccountLinkActivity : ComponentActivity() {
     }
 
     override fun onSaveInstanceState(outState: Bundle) {
-        outState.putString(STATE_USERNAME, uiState.username)
         super.onSaveInstanceState(outState)
+        outState.putString(KEY_USERNAME, state.username)
     }
 
-    private fun refreshState(
-        username: String = uiState.username,
-        message: String? = uiState.message,
-    ) {
-        val verified = accountStore.verified()
-        val pending = if (verified == null) accountStore.pending() else null
-        uiState = AccountLinkUiState(
-            username = when {
-                username.isNotBlank() -> username
-                pending != null -> pending.login
-                verified != null -> verified.login
-                else -> ""
-            },
-            pending = pending,
-            verified = verified,
-            loading = loading,
-            message = message,
-        )
-    }
-
-    private fun beginVerification(username: String) {
-        val exactUsername = username.trim()
-        if (exactUsername.isBlank()) {
-            refreshState(message = "Enter your exact iNaturalist username.")
+    private fun link() {
+        if (state.linking) return
+        val username = state.username.trim()
+        if (username.isEmpty()) {
+            state = state.copy(message = "Enter your iNaturalist username.")
             return
         }
-        if (loading) return
-
-        loading = true
-        refreshState(
-            username = exactUsername,
-            message = "Resolving the exact public iNaturalist username…",
-        )
-        thread(name = "inat-account-resolve") {
-            runCatching {
-                val user = INaturalistClient().resolveExactUser(exactUsername)
-                PendingAccountLink(
-                    userId = user.id,
-                    login = user.login,
-                    code = AccountVerification.newCode(),
-                    createdAtMs = System.currentTimeMillis(),
-                )
-            }.onSuccess { pending ->
-                accountStore.savePending(pending)
-                runOnUiThread {
-                    loading = false
-                    refreshState(
-                        username = pending.login,
-                        message = "Account found. Complete the two steps below.",
-                    )
+        state = state.copy(linking = true, message = null)
+        lifecycleScope.launch {
+            val message = try {
+                val account = repository.linkAccount(username)
+                if (account == null) {
+                    "iNaturalist has no user called “$username”. Check the spelling and try again."
+                } else {
+                    null
                 }
-            }.onFailure { error ->
-                runOnUiThread {
-                    loading = false
-                    refreshState(
-                        username = exactUsername,
-                        message = "Could not start verification: ${error.message}",
-                    )
-                }
+            } catch (error: CancellationException) {
+                throw error
+            } catch (_: Exception) {
+                "iNaturalist could not be reached. Check your connection and try again."
             }
+            state = state.copy(linking = false, message = message)
         }
-    }
-
-    private fun checkVerification() {
-        val pending = accountStore.pending() ?: return
-        if (loading) return
-        if (AccountVerification.isExpired(pending, System.currentTimeMillis())) {
-            accountStore.clearPending()
-            refreshState(
-                username = pending.login,
-                message = "The verification code expired. Generate a new one.",
-            )
-            return
-        }
-
-        loading = true
-        refreshState(message = "Checking the public iNaturalist profile…")
-        thread(name = "inat-account-check") {
-            runCatching { INaturalistClient().publicUserProfile(pending.userId) }
-                .onSuccess { profile ->
-                    runOnUiThread {
-                        loading = false
-                        if (AccountVerification.profileContainsCode(profile, pending)) {
-                            accountStore.markVerified(pending, System.currentTimeMillis())
-                            setResult(RESULT_OK)
-                            refreshState(
-                                username = pending.login,
-                                message = "Verified successfully.",
-                            )
-                        } else {
-                            refreshState(
-                                message = "Code not found yet. Save it in your iNaturalist profile description, wait briefly, then check again.",
-                            )
-                        }
-                    }
-                }
-                .onFailure { error ->
-                    runOnUiThread {
-                        loading = false
-                        refreshState(message = "Verification check failed: ${error.message}")
-                    }
-                }
-        }
-    }
-
-    private fun copyCode(code: String) {
-        val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
-        clipboard.setPrimaryClip(ClipData.newPlainText("Wildlife verification code", code))
-        refreshState(message = "Code copied. Paste it into your iNaturalist profile description.")
     }
 
     private fun unlink() {
-        accountStore.unlink()
-        ObservationSyncScheduler.cancel(this)
-        setResult(RESULT_OK)
-        refreshState(username = "", message = "Account unlinked. No iNaturalist data was changed.")
-    }
-
-    private fun openUrl(url: String) {
-        runCatching {
-            startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
-        }.onFailure {
-            refreshState(message = "No browser is available to open that iNaturalist page.")
+        lifecycleScope.launch {
+            repository.unlinkAccount()
+            ObservationSyncScheduler.cancel(this@AccountLinkActivity)
+            state = state.copy(username = "", message = "Account unlinked. Nothing changed on iNaturalist.")
         }
     }
 
-    companion object {
-        const val EXTRA_USERNAME = "username"
-        private const val STATE_USERNAME = "account_username"
+    private fun openUrl(url: String) = try {
+        startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
+    } catch (_: ActivityNotFoundException) {
+        state = state.copy(message = "This phone has no web browser.")
+    }
+
+    private companion object {
+        const val KEY_USERNAME = "account_username"
     }
 }

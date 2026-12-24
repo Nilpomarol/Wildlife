@@ -1,4 +1,4 @@
-# Wildlife Progression Rules — Regional runtime v0.2
+# Wildlife Progression Rules — Regional runtime v0.3
 
 **Status:** Implemented for internal development; XP values remain deliberately experimental
 **Date:** 21 August 2026
@@ -6,28 +6,30 @@
 
 **Catalan review copy:** [`progression_rules_ca.md`](progression_rules_ca.md)
 
-**Implementation:** `ProgressionRules.kt` implements `progression-0.2-regional-experimental`. It adds regional events without rewriting existing ledger entries. The regional catalogue, rarity and achievement contracts are defined in [`regional_catalogues.md`](regional_catalogues.md).
+**Implementation:** `GeneratedProgressionConfig.kt` holds `progression-0.3-regional-experimental`. It adds regional events without rewriting existing ledger entries. The regional catalogue, rarity and achievement contracts are defined in [`regional_catalogues.md`](regional_catalogues.md).
 
 ## 1. How to revise this proposal
 
 All tunable decisions are collected in the tables in Sections 3–6. A reviewer should change the values in those tables and record the decision in Section 10. Narrative sections define safety and data behavior and should change only when the underlying product contract changes.
 
-Rules use stable keys such as `confirmed_observation` and `field_ranger`; UI copy may be translated or renamed without changing stored events. Implementation must keep the rules version separate from the XP ledger so thresholds can change without rewriting earned XP.
+Rules use stable keys such as `confirmed_observation` and `field_ranger`; UI copy may be translated or renamed freely. XP is recalculated with the current rules.
 
 ## 2. Non-negotiable rules
 
-- Only the verified immutable iNaturalist user ID can earn progression.
+Revised 24 December 2026 for the backend rebuild. `game/Progress.kt` implements these rules for every screen.
+
+- XP, level and regional progress are always recalculated from the user's public iNaturalist observations. Nothing is stored as a separate ledger, so a new phone gives the same result.
+- XP and level can go down when an identification is corrected or an observation is deleted.
+- All public observations count, including those made before using Wildlife and those not shared through it. No confirmation step is needed.
+- Observations that iNaturalist marks captive or cultivated count towards nothing.
 - Wildlife remains read-only; no progression mechanic may require an undocumented iNaturalist write path.
-- XP events are append-only and idempotent. A retry must never award the same event twice.
-- XP is never subtracted after identification or taxonomy changes.
-- Collection projections may change, but ledgered XP remains historical fact.
-- Levels and rewards are cosmetic. They never change observation visibility, scientific status, matching confidence or access to biological information.
-- Rarity, verification and observed state remain separate concepts.
-- Encounter rarity, regional standing, conservation status and verification are four separate concepts.
-- A species may unlock only the regional catalogue containing the observation. A taxon seen elsewhere never counts toward that region.
-- An uncertain regional assignment awards no regional XP until it can be resolved safely.
-- Historical observations imported during initial account sync unlock the collection but do not earn retroactive XP in this placeholder version.
-- An ambiguous handoff earns nothing until the user explicitly confirms the matching public observation.
+- Levels and rewards are cosmetic. They never change observation visibility, scientific status or access to biological information.
+- Encounter rarity, regional standing, conservation status, verification and observed state are separate concepts.
+- A species counts only for the guide of the region where it was observed. Regions come from the public country, as defined in [`regional_catalogues.md`](regional_catalogues.md).
+- Species outside the guides, and observations outside the guide regions, earn the standard XP only.
+- A guide entry is matched by exact taxon first and then by species, so subspecies count as their species unless the guide lists the subspecies itself.
+
+Where later sections mention confirmation, ledger events, event keys or a preserved highest level, these rules take precedence.
 
 ## 3. XP event configuration
 
@@ -36,7 +38,7 @@ These keys and values are the editable source for the current internal implement
 | Event key | Trigger | XP | Enabled | Notes |
 |---|---|---:|---|---|
 | `confirmed_observation` | A matched public observation is explicitly confirmed in Wildlife | 10 | Yes | Matches the current ledger |
-| `first_species` | The user's first confirmed species-level collection taxon globally | 500 | Yes | Existing stable event; remains global and keeps its current value |
+| `first_species` | The user's first confirmed species-level collection taxon globally | 100 | Yes | Global. Lowered from 500 so that regional guides matter |
 | `research_grade` | A previously known public observation first reaches Research Grade | 50 | Yes | Enabled after durable quality-transition detection and idempotency were implemented in lifecycle schema v5 |
 | `regional_discovery` | First confirmed unlock of a taxon in the region containing the observation | 100 | Yes | Keyed by region, frozen catalogue version and taxon |
 | `regional_rarity_bonus` | Additive encounter-rarity bonus on the first regional discovery | 0–300 | Yes | Never a multiplier; fixed by the catalogue version at award time |
@@ -82,26 +84,26 @@ Illustrative first-discovery totals, before Research Grade:
 
 | Example | Base observation | Global first species | Regional discovery | Rarity | Icon | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| Common ordinary species, first ever sighting | 10 | 500 | 100 | 0 | 0 | 610 |
-| Common Regional Icon, first ever sighting | 10 | 500 | 100 | 0 | 1,000 | 1,610 |
+| Common ordinary species, first ever sighting | 10 | 100 | 100 | 0 | 0 | 210 |
+| Common Regional Icon, first ever sighting | 10 | 100 | 100 | 0 | 1,000 | 1,210 |
 | Common Regional Icon already seen in another region | 10 | 0 | 100 | 0 | 1,000 | 1,110 |
-| Very Rare ordinary species, first ever sighting | 10 | 500 | 100 | 300 | 0 | 910 |
+| Very Rare ordinary species, first ever sighting | 10 | 100 | 100 | 300 | 0 | 510 |
 
 These values express game significance without falsely labelling an iconic animal as biologically rare. They remain subject to account simulation before closed beta.
 
 ## 4. Level configuration
 
-Level is a projection of lifetime ledgered XP: the user's level is the highest threshold less than or equal to total XP.
+The user's level is the highest threshold less than or equal to total XP.
 
 | Level key | Display name | Lifetime XP threshold | Approximate first-species milestones | Cosmetic reward |
 |---|---|---:|---:|---|
 | `tourist` | Tourist | 0 | 0 | Default profile title |
-| `explorer` | Explorer | 500 | 1 | Selectable “Explorer” title |
-| `naturalist` | Naturalist | 2,500 | 5 | Selectable “Naturalist” title |
-| `tracker` | Tracker | 7,500 | 15 | Selectable “Tracker” title |
-| `field_ranger` | Field Ranger | 20,000 | 40 | Selectable “Field Ranger” title |
-| `master_ranger` | Master Ranger | 50,000 | 99 | Selectable “Master Ranger” title |
-| `legendary_ranger` | Legendary Ranger | 100,000 | 197 | Selectable “Legendary Ranger” title |
+| `explorer` | Explorer | 500 | 5 | Selectable “Explorer” title |
+| `naturalist` | Naturalist | 2,500 | 23 | Selectable “Naturalist” title |
+| `tracker` | Tracker | 10,000 | 91 | Selectable “Tracker” title |
+| `field_ranger` | Field Ranger | 30,000 | 273 | Selectable “Field Ranger” title |
+| `master_ranger` | Master Ranger | 75,000 | 682 | Selectable “Master Ranger” title |
+| `legendary_ranger` | Legendary Ranger | 200,000 | 1,819 | Selectable “Legendary Ranger” title |
 
 The milestone column is explanatory only. Levels are calculated from XP, not species count.
 
@@ -121,39 +123,43 @@ Illustrative runtime events, before any later Research Grade reward:
 
 | Scenario | XP awarded | Resulting level from a new account |
 |---|---:|---|
-| First Common regional species | 610 | Explorer |
-| First Very Rare regional species | 910 | Explorer |
-| First Common Regional Icon | 1,610 | Explorer |
+| First Common regional species | 210 | Tourist |
+| First Very Rare regional species | 510 | Explorer |
+| First Common Regional Icon | 1,210 | Explorer |
 | Complete Essentials after their final first-regional discovery | +1,500 | Depends on prior discoveries |
 | Complete Icons after their final first-regional discovery | +3,000 | Depends on prior discoveries |
 
 These examples no longer predict runtime pacing because regional discoveries, rarity, Icon discovery and versioned checklist completion are active. Before any release, simulate realistic regional field histories and revise thresholds if users progress too slowly or too quickly. Existing ledger events remain unchanged when values or thresholds are revised.
 
-### 4.3 Preliminary pilot-pack simulation — 22 August 2026
+### 4.3 Simulation — 24 December 2026
 
-The first deterministic simulation reads the current three generated pilot catalogue sources. It
-assumes one explicitly confirmed observation for each distinct regional taxon, no Research Grade
-transition, one global first-species award, all regional first-discovery/rarity/Icon awards,
-and both checklist completion awards. It does not treat the catalogue order as a likely field
-history.
+`calculateProgress` was run on 24 public accounts, mostly active in Spain and nearby. With the
+previous values everyone with 300 or more observations was already at the highest level, and new
+species gave about 90% of all XP. With the current values:
 
-| Scenario | XP | Projected level |
+| Public observations | Level |
+|---:|---|
+| 13–21 | Explorer |
+| 35–98 | Naturalist |
+| 112–231 | Tracker |
+| 306–667 | Field Ranger (one Master Ranger) |
+| 1,119–1,374 | Master Ranger |
+| 1,510 or more | Legendary Ranger |
+
+One observation of each species in a guide, before Research Grade, gives:
+
+| Scenario | XP | Level |
 |---|---:|---|
-| 10 Common regional first discoveries | 1,600 | Explorer |
-| 50 Common regional first discoveries | 6,000 | Naturalist |
-| 200 Common regional first discoveries | 22,500 | Field Ranger |
-| Complete Mediterranean Europe (800 taxa) | 129,050 | Legendary Ranger |
-| Complete East Africa (931 taxa) | 148,960 | Legendary Ranger |
-| Complete Caribbean (813 taxa) | 131,830 | Legendary Ranger |
-
-The complete-pack totals include the current generated rarity distribution and the
-10-Essentials/5-Icons awards. These results are a useful boundary check, not a beta freeze:
-the pilot rarity field and checklists remain editorially provisional, and realistic user histories must
-still be sampled before the product owner approves a release rules version.
+| 10 Common guide species | 2,100 | Explorer |
+| 50 Common guide species | 10,500 | Tracker |
+| 200 Common guide species | 42,000 | Field Ranger |
+| Complete Caribbean (813 taxa) | 207,780 | Legendary Ranger |
+| Complete Mediterranean Europe (800 taxa) | 208,550 | Legendary Ranger |
+| Complete East Africa (931 taxa) | 241,260 | Legendary Ranger |
 
 ## 5. Rewards and unlocks
 
-The runtime grants profile titles only. A user may display any title at or below the highest level they have reached.
+The runtime grants profile titles only. A user may display any title at or below their current level.
 
 | Reward type | Runtime rule |
 |---|---|
@@ -164,11 +170,7 @@ The runtime grants profile titles only. A user may display any title at or below
 | Competitive advantage | Prohibited |
 | Physical or monetary reward | Out of scope |
 
-If thresholds change after beta begins, an account must not lose an already reached title. Wildlife
-stores `highest_level_achieved` locally the first time a title is reached; a later threshold rise
-can lower the projected current level but cannot remove that cosmetic title entitlement. Workbook
-imports also preserve every existing level key, so a historic entitlement always has a current
-title definition.
+A level can go down, and its title goes with it. No highest level is stored.
 
 ## 6. Badge and streak configuration
 
@@ -228,7 +230,7 @@ It must not show disabled badges, rarity multipliers, streaks or “coming soon�
 
 | Field | Current value |
 |---|---|
-| Current runtime rules | `progression-0.2-regional-experimental` |
+| Current runtime rules | `progression-0.3-regional-experimental` |
 | Planned rules | Freeze a reviewed release version before beta |
 | Intended audience | Internal development and pre-beta device testing |
 | Threshold stability guarantee | None before closed beta |
@@ -245,4 +247,5 @@ Implementation should centralize enabled events, XP values and thresholds in one
 | 13 August 2026 | `progression-0.1-placeholder` | Codex proposal | Initial editable placeholder; awaiting product review |
 | 21 August 2026 | `progression-0.2-regional` | Product owner direction | Keep Legendary as regional prestige, separate from encounter rarity; add region-bound discovery and checklist rewards without rewriting existing XP |
 | 21 August 2026 | `progression-0.2-regional-experimental` | Internal implementation | Enabled regional discovery, rarity, Legendary and checklist rewards with higher internal-test values; values remain adjustable before release |
+| 24 December 2026 | `progression-0.3-regional-experimental` | Product owner direction | Recalculate XP from all public observations, let XP and level drop, exclude captive organisms, and use the public country for regions. Lower a new species from 500 to 100 XP and set new level thresholds, based on 24 real accounts |
 | 23 August 2026 | `progression-0.2-regional-experimental` | Product owner direction | Remove the Legendary prestige tier: it named exactly the region's five Icons, so its 1,000 XP reward moved onto Icon discovery as `regional_icon_discovery`. Existing `regional_legend:` ledger keys are rewritten in place by lifecycle schema v8, so earned XP and its history survive and no species is rewarded twice |

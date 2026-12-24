@@ -5,18 +5,13 @@ import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.border
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.outlined.Biotech
-import androidx.compose.material.icons.outlined.Check
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -39,14 +34,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.wildlife.feasibility.WildlifeNetworkIdentity
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.height
 import androidx.compose.ui.unit.sp
@@ -246,10 +239,6 @@ fun SpeciesCard(
                             model = ImageRequest.Builder(context)
                                 .data(activePhoto?.url)
                                 .crossfade(true)
-                                .setHeader(
-                                    "User-Agent",
-                                    WildlifeNetworkIdentity.REFERENCE_MEDIA_USER_AGENT,
-                                )
                                 .build(),
                             contentDescription = null,
                             contentScale = ContentScale.Crop,
@@ -562,10 +551,6 @@ private fun NoPhotoState(
                 model = ImageRequest.Builder(context)
                     .data(activeSilhouetteUrl)
                     .crossfade(true)
-                    .setHeader(
-                        "User-Agent",
-                        WildlifeNetworkIdentity.REFERENCE_MEDIA_USER_AGENT,
-                    )
                     .build(),
                 contentDescription = null,
                 contentScale = ContentScale.Fit,

@@ -8,7 +8,7 @@ import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.NearbySpecies
 import com.wildlife.feasibility.EncounterRarity
-import com.wildlife.feasibility.VerifiedAccount
+import com.wildlife.feasibility.data.Account
 import com.wildlife.feasibility.ui.screens.explore.NearbyDiscoveryState
 import com.wildlife.feasibility.ui.screens.shell.HomeHighlight
 import com.wildlife.feasibility.ui.screens.shell.HomeScreen
@@ -58,6 +58,7 @@ class HomeScreenshotTest {
                     mappedObservationCount = scenario.mapped,
                     nearby = scenario.nearby,
                     onDiscoverNearby = {}, onSeeAllNearby = {}, onLinkAccount = {},
+                    onOpenINaturalist = {}, onDismissShared = {},
                     bottomBar = {},
                     nowMs = FIXED_NOW_MS,
                 )
@@ -123,22 +124,20 @@ private object HomeScenarios {
         HomeScenario(
             key = "2-first-entry",
             state = ShellUiState(
-                account = VerifiedAccount(1, "newranger", 0),
+                account = Account(1, "newranger"),
                 regionalProgress = region,
             ),
             nearby = NearbyDiscoveryState(),
             mapped = 0,
         ),
-        // 3 — the working state: a mounted record, a ranked table, a shallow pile.
+        // 3 — the working state: a mounted record, a ranked table and the desk.
         HomeScenario(
             key = "3-recorded",
             state = ShellUiState(
-                account = VerifiedAccount(1, "naturalist", 0),
+                account = Account(1, "naturalist"),
                 totalXp = 510,
                 observations = 89,
                 regionalProgress = region,
-                draftObservations = 2,
-                pendingHandoffs = 1,
                 latestDiscovery = HomeHighlight(
                     taxonId = 42,
                     label = "European robin",
@@ -155,18 +154,15 @@ private object HomeScenarios {
             nearby = reported,
             mapped = 72,
         ),
-        // 4 — a deep backlog with something to confirm: the pile at full depth and the
-        // one gold number on the page.
+        // 4 — photos were shared and the new observation has not appeared yet.
         HomeScenario(
-            key = "4-backlog",
+            key = "4-shared",
             state = ShellUiState(
-                account = VerifiedAccount(1, "naturalist", 0),
+                account = Account(1, "naturalist"),
                 totalXp = 4_200,
                 observations = 310,
                 regionalProgress = region,
-                draftObservations = 3,
-                pendingHandoffs = 2,
-                pendingMatchesReady = 4,
+                awaitingShared = true,
                 latestDiscovery = HomeHighlight(
                     taxonId = 77,
                     label = "Iberian lynx",

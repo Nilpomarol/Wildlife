@@ -54,7 +54,6 @@ class ExtraDiscoveryScreenshotTest {
                     onOpenTaxon = {},
                     onDiscoverNearby = {},
                     onSelectRegion = {},
-                    onVisibleTaxaChanged = {},
                     selectedSection = ExploreSection.GUIDE,
                     onSectionChange = {},
                 )

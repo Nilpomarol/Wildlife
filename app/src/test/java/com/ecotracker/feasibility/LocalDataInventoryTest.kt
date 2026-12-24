@@ -12,13 +12,12 @@ class LocalDataInventoryTest {
             cachedObservations = 17,
             hiddenMapObservations = 2,
             catalogueSpecies = 580,
-            pendingHandoffs = 1,
-            privateCaptureFiles = 3,
-            privateCaptureBytes = 2_048,
+            imageCacheBytes = 2_048,
         ).privacySafeTestReport(observationSyncErrorPresent = true)
 
         assertTrue(report.contains("Cached observations: 17"))
         assertTrue(report.contains("Map-hidden observations: 2"))
+        assertTrue(report.contains("Stored images: 2 KiB"))
         assertTrue(report.contains("Observation sync error present: yes"))
         assertFalse(report.contains("username", ignoreCase = true))
         assertFalse(report.contains("user id", ignoreCase = true))

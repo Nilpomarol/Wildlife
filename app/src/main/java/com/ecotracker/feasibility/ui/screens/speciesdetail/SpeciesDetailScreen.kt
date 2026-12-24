@@ -43,6 +43,7 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
@@ -52,7 +53,6 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
 import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontStyle
@@ -62,8 +62,7 @@ import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import coil.compose.AsyncImage
-import coil.request.ImageRequest
-import com.wildlife.feasibility.WildlifeNetworkIdentity
+import com.wildlife.feasibility.data.SpeciesImage
 import com.wildlife.feasibility.ui.components.EncounterTrace
 import com.wildlife.feasibility.ui.components.FieldGuidePage
 import com.wildlife.feasibility.ui.components.FieldMarkPill
@@ -92,15 +91,14 @@ fun SpeciesDetailScreen(
     onOpenObservation: (String) -> Unit,
     onSeeAllObservations: () -> Unit,
     onOpenUrl: (String) -> Unit,
-    onRetryMedia: () -> Unit,
-    onRequestAlternativeImage: () -> Unit,
+    onRetry: () -> Unit,
     onRetryObservationDensity: () -> Unit,
 ) {
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
         contentWindowInsets = WindowInsets.safeDrawing,
     ) { innerPadding ->
-        if (state.isLoading && state.scientificName == null && state.observations.isEmpty()) {
+        if (state.isLoading) {
             WildlifeLoadingState(
                 label = "Opening the species record…",
                 modifier = Modifier.padding(innerPadding),
@@ -109,7 +107,7 @@ fun SpeciesDetailScreen(
             DetailError(
                 message = state.errorMessage,
                 onBack = onBack,
-                onRetry = onRetryMedia,
+                onRetry = onRetry,
                 modifier = Modifier.padding(innerPadding),
             )
         } else {
@@ -121,7 +119,7 @@ fun SpeciesDetailScreen(
                     // page compact and let the components that need a larger break provide it.
                     verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small),
                 ) {
-                if (state.enriching) {
+                if (state.updating) {
                     item { LinearProgressIndicator(Modifier.fillMaxWidth()) }
                 }
                 item {
@@ -129,10 +127,9 @@ fun SpeciesDetailScreen(
                         state = state,
                         onBack = onBack,
                         onOpenReferenceSource = {
-                            state.referencePhotoSourceUrl?.let(onOpenUrl)
+                            state.referencePhoto?.sourceUrl?.let(onOpenUrl)
                                 ?: onOpenTaxon(state.taxonId)
                         },
-                        onRetryMedia = onRetryMedia,
                     )
                 }
                     item {
@@ -177,10 +174,10 @@ fun SpeciesDetailScreen(
                         )
                     }
                 }
-                if (state.silhouetteSourceUrl != null || state.silhouetteFallbackSourceUrl != null) {
+                if (state.silhouettes.any { it.sourceUrl != null }) {
                     item {
                         SilhouetteAttributionSection(
-                            state = state,
+                            silhouettes = state.silhouettes.filter { it.sourceUrl != null },
                             onOpenUrl = onOpenUrl,
                             modifier = Modifier.padding(
                                 horizontal = WildlifeSpacing.Screen,
@@ -189,17 +186,17 @@ fun SpeciesDetailScreen(
                         )
                     }
                 }
-                if (!state.enriching && state.mediaMessage != null) {
+                if (!state.updating && state.referencePhoto == null && state.personalPhotoUrl == null) {
                     item {
                         Text(
-                            text = state.mediaMessage,
+                            text = "No reusable reference photo is available.",
                             style = MaterialTheme.typography.labelSmall,
                             color = WildlifeTheme.colors.mutedText,
                             modifier = Modifier.padding(horizontal = WildlifeSpacing.Screen),
                         )
                     }
                 }
-                if (state.enrichmentMessage != null) {
+                if (state.updateMessage != null) {
                     item {
                         Row(
                             modifier = Modifier
@@ -208,33 +205,12 @@ fun SpeciesDetailScreen(
                             verticalAlignment = Alignment.CenterVertically,
                         ) {
                             Text(
-                                text = state.enrichmentMessage,
+                                text = state.updateMessage,
                                 style = MaterialTheme.typography.labelSmall,
                                 color = WildlifeTheme.colors.mutedText,
                                 modifier = Modifier.weight(1f),
                             )
-                            TextButton(onClick = onRetryMedia) { Text("Try again") }
-                        }
-                    }
-                }
-                if (state.alternativeImageAvailable) {
-                    item {
-                        OutlinedButton(
-                            onClick = onRequestAlternativeImage,
-                            enabled = !state.enriching,
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(
-                                    start = WildlifeSpacing.Screen,
-                                    end = WildlifeSpacing.Screen,
-                                    top = WildlifeSpacing.Section,
-                                ),
-                        ) {
-                            Icon(Icons.Outlined.Refresh, contentDescription = null)
-                            Text(
-                                text = "Find another reference image",
-                                modifier = Modifier.padding(start = WildlifeSpacing.Small),
-                            )
+                            TextButton(onClick = onRetry) { Text("Try again") }
                         }
                     }
                 }
@@ -329,37 +305,13 @@ private fun SpeciesHero(
     state: SpeciesDetailUiState,
     onBack: () -> Unit,
     onOpenReferenceSource: () -> Unit,
-    onRetryMedia: () -> Unit,
 ) {
-    val context = LocalContext.current
-    var activePhotoUrl by remember(
-        state.heroPhotoUrl,
-        state.heroPhotoFallbackUrl,
-        state.mediaAttempt,
-    ) {
-        mutableStateOf(state.heroPhotoUrl)
-    }
-    var imageFailed by remember(
-        state.heroPhotoUrl,
-        state.heroPhotoFallbackUrl,
-        state.mediaAttempt,
-    ) {
-        mutableStateOf(state.heroPhotoUrl == null)
-    }
-    var activeSilhouetteUrl by remember(
-        state.silhouetteUrl,
-        state.silhouetteFallbackUrl,
-        state.mediaAttempt,
-    ) {
-        mutableStateOf(state.silhouetteUrl)
-    }
-    var silhouetteFailed by remember(
-        state.silhouetteUrl,
-        state.silhouetteFallbackUrl,
-        state.mediaAttempt,
-    ) {
-        mutableStateOf(state.silhouetteUrl == null)
-    }
+    // Each image that cannot be loaded gives way to the next one; "Try again" starts over.
+    var attempt by remember { mutableIntStateOf(0) }
+    var failedUrls by remember(attempt) { mutableStateOf(emptySet<String>()) }
+    val referencePhoto = state.referencePhoto?.takeIf { it.url !in failedUrls }
+    val photoUrl = referencePhoto?.url ?: state.personalPhotoUrl?.takeIf { it !in failedUrls }
+    val silhouette = state.silhouettes.firstOrNull { it.url !in failedUrls }
     Box(
         modifier = Modifier
             .fillMaxWidth()
@@ -367,7 +319,7 @@ private fun SpeciesHero(
             .background(MaterialTheme.colorScheme.surfaceVariant),
     ) {
         // The local broad-group mark is the permanent bottom layer. Keeping it mounted while
-        // Coil decodes a photo or a recovered PhyloPic file prevents an empty hero at every
+        // Coil loads a photo or a closer silhouette prevents an empty hero at every
         // loading transition and still lets the more specific media replace it naturally.
         if (state.fallbackSilhouetteGroup != null) {
             TaxonSilhouette(
@@ -377,7 +329,7 @@ private fun SpeciesHero(
                     .fillMaxSize()
                     .padding(56.dp)
                     .then(
-                        if (imageFailed && silhouetteFailed) {
+                        if (photoUrl == null && silhouette == null) {
                             Modifier.semantics {
                                 contentDescription = "Representative ${state.taxonGroup ?: "animal"} silhouette for ${state.commonName}"
                             }
@@ -386,7 +338,7 @@ private fun SpeciesHero(
                         },
                     ),
             )
-        } else if (imageFailed && silhouetteFailed) {
+        } else if (photoUrl == null && silhouette == null) {
             Text(
                 text = state.commonName.firstOrNull()?.uppercase() ?: "?",
                 style = MaterialTheme.typography.displayLarge,
@@ -394,80 +346,34 @@ private fun SpeciesHero(
                 modifier = Modifier.align(Alignment.Center),
             )
         }
-        if (!silhouetteFailed) {
+        if (silhouette != null) {
             AsyncImage(
-                model = ImageRequest.Builder(context)
-                    .data(activeSilhouetteUrl)
-                    .setHeader(
-                        "User-Agent",
-                        WildlifeNetworkIdentity.REFERENCE_MEDIA_USER_AGENT,
-                    )
-                    .build(),
-                contentDescription = if (!imageFailed) null else {
-                    val activeRank = if (activeSilhouetteUrl == state.silhouetteFallbackUrl) {
-                        state.silhouetteFallbackMatchRank
-                    } else {
-                        state.silhouetteMatchRank
-                    }
-                    if (activeRank == "species") {
-                        "Silhouette for ${state.commonName}"
-                    } else {
-                        "Representative silhouette for ${state.commonName}"
-                    }
+                model = silhouette.url,
+                contentDescription = when {
+                    photoUrl != null -> null
+                    silhouette.shownRank == "species" -> "Silhouette for ${state.commonName}"
+                    else -> "Representative silhouette for ${state.commonName}"
                 },
                 contentScale = ContentScale.Fit,
                 colorFilter = ColorFilter.tint(WildlifeTheme.colors.silhouette),
                 modifier = Modifier
                     .fillMaxSize()
                     .padding(56.dp),
-                onError = {
-                    if (activeSilhouetteUrl != state.silhouetteFallbackUrl &&
-                        state.silhouetteFallbackUrl != null
-                    ) {
-                        activeSilhouetteUrl = state.silhouetteFallbackUrl
-                    } else {
-                        silhouetteFailed = true
-                    }
-                },
+                onError = { failedUrls = failedUrls + silhouette.url },
             )
         }
-        if (!imageFailed) {
+        if (photoUrl != null) {
             AsyncImage(
-                model = ImageRequest.Builder(context)
-                    .data(activePhotoUrl)
-                    .setHeader(
-                        "User-Agent",
-                        WildlifeNetworkIdentity.REFERENCE_MEDIA_USER_AGENT,
-                    )
-                    .build(),
-                contentDescription = if (state.heroFromCatalogue) {
+                model = photoUrl,
+                contentDescription = if (referencePhoto != null) {
                     "${state.commonName}, attributed reference photo"
                 } else {
                     "${state.commonName}, your observation photo"
                 },
                 contentScale = ContentScale.Crop,
                 modifier = Modifier.fillMaxSize(),
-                onError = {
-                    if (activePhotoUrl != state.heroPhotoFallbackUrl &&
-                        state.heroPhotoFallbackUrl != null
-                    ) {
-                        activePhotoUrl = state.heroPhotoFallbackUrl
-                    } else {
-                        imageFailed = true
-                    }
-                },
+                onError = { failedUrls = failedUrls + photoUrl },
             )
-        }
-        if (imageFailed && state.mediaRetryAvailable && !state.enriching) {
-            OutlinedButton(
-                onClick = onRetryMedia,
-                modifier = Modifier
-                    .align(Alignment.Center)
-                    .padding(top = 160.dp),
-            ) {
-                Icon(Icons.Outlined.Refresh, contentDescription = null)
-                Text("Try again", modifier = Modifier.padding(start = WildlifeSpacing.Small))
-            }
         }
         Box(
             modifier = Modifier
@@ -480,6 +386,17 @@ private fun SpeciesHero(
                     ),
                 ),
         )
+        if (photoUrl == null && failedUrls.isNotEmpty()) {
+            OutlinedButton(
+                onClick = { attempt++ },
+                modifier = Modifier
+                    .align(Alignment.Center)
+                    .padding(top = 160.dp),
+            ) {
+                Icon(Icons.Outlined.Refresh, contentDescription = null)
+                Text("Try again", modifier = Modifier.padding(start = WildlifeSpacing.Small))
+            }
+        }
         Surface(
             shape = CircleShape,
             color = MaterialTheme.colorScheme.surface.copy(alpha = 0.78f),
@@ -495,8 +412,8 @@ private fun SpeciesHero(
                 )
             }
         }
-        if (!imageFailed) {
-            if (state.heroFromCatalogue && state.heroAttribution != null) {
+        if (photoUrl != null) {
+            if (referencePhoto != null) {
                 Surface(
                     onClick = onOpenReferenceSource,
                     shape = MaterialTheme.shapes.small,
@@ -521,7 +438,7 @@ private fun SpeciesHero(
                                 color = MaterialTheme.colorScheme.onBackground,
                             )
                             Text(
-                                text = state.heroAttribution,
+                                text = state.referencePhotoCredit.orEmpty(),
                                 style = MaterialTheme.typography.labelSmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                                 maxLines = 2,
@@ -530,7 +447,7 @@ private fun SpeciesHero(
                         }
                         Icon(
                             Icons.AutoMirrored.Outlined.OpenInNew,
-                            contentDescription = state.referencePhotoSourceLabel,
+                            contentDescription = "View image source",
                             tint = MaterialTheme.colorScheme.onBackground,
                             modifier = Modifier.size(18.dp),
                         )
@@ -564,7 +481,7 @@ private fun SpeciesIdentity(state: SpeciesDetailUiState, modifier: Modifier = Mo
             color = MaterialTheme.colorScheme.onBackground,
         )
         Text(
-            text = state.scientificName ?: "Scientific name unavailable offline",
+            text = state.scientificName ?: "Scientific name unavailable",
             style = MaterialTheme.typography.bodyMedium,
             fontStyle = FontStyle.Italic,
             color = MaterialTheme.colorScheme.onSurfaceVariant,
@@ -602,14 +519,15 @@ private fun DiscoveryPanel(state: SpeciesDetailUiState, modifier: Modifier = Mod
                 modifier = Modifier.padding(6.dp),
             )
         }
-        Text("COLLECTION", style = FieldLabelStyle, color = WildlifeTheme.colors.parchmentFaint)
-        Text(
-            title,
-            style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.SemiBold,
-            color = WildlifeTheme.colors.parchment,
-            modifier = Modifier.weight(1f),
-        )
+        Column(modifier = Modifier.weight(1f)) {
+            Text("COLLECTION", style = FieldLabelStyle, color = WildlifeTheme.colors.parchmentFaint)
+            Text(
+                title,
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.SemiBold,
+                color = WildlifeTheme.colors.parchment,
+            )
+        }
         if (state.observed) {
             Text(
                 text = state.observations.size.toString(),
@@ -700,40 +618,27 @@ private fun AboutSection(
 
 @Composable
 private fun SilhouetteAttributionSection(
-    state: SpeciesDetailUiState,
+    silhouettes: List<SpeciesImage>,
     onOpenUrl: (String) -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    val credits = listOfNotNull(
-        state.silhouetteSourceUrl?.let {
-            SilhouetteCredit(
-                it, state.silhouetteAttribution, state.silhouetteLicenseCode,
-                state.silhouetteTaxonName, state.silhouetteMatchRank,
-            )
-        },
-        state.silhouetteFallbackSourceUrl?.let {
-            SilhouetteCredit(
-                it, state.silhouetteFallbackAttribution, state.silhouetteFallbackLicenseCode,
-                state.silhouetteFallbackTaxonName, state.silhouetteFallbackMatchRank,
-            )
-        },
-    ).distinctBy(SilhouetteCredit::sourceUrl)
+    val credits = silhouettes.distinctBy(SpeciesImage::sourceUrl)
     Column(modifier, verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
         HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant)
         Text(if (credits.size == 1) "Silhouette" else "Silhouette hierarchy", style = MaterialTheme.typography.titleMedium)
         credits.forEach { credit ->
-            val licence = credit.licenceCode?.uppercase()?.replace('-', ' ')
+            val licence = credit.licence.uppercase().replace('-', ' ')
             Text(
                 text = buildString {
-                    append(credit.attribution ?: "PhyloPic contributor")
-                    if (licence != null) append(" / $licence")
-                    append(" / ${silhouetteLabel(credit.matchRank, credit.taxonName).lowercase()}")
+                    append(credit.author ?: "PhyloPic contributor")
+                    append(" / $licence")
+                    append(" / ${silhouetteLabel(credit.shownRank, credit.shownTaxon).lowercase()}")
                 },
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
             TextButton(
-                onClick = { onOpenUrl(credit.sourceUrl) },
+                onClick = { credit.sourceUrl?.let(onOpenUrl) },
                 contentPadding = PaddingValues(0.dp),
             ) { Text("View silhouette source on PhyloPic") }
         }
@@ -781,10 +686,6 @@ private fun ObservationDensitySection(
     }
 }
 
-private fun silhouetteLabel(state: SpeciesDetailUiState): String {
-    return silhouetteLabel(state.silhouetteMatchRank, state.silhouetteTaxonName)
-}
-
 private fun silhouetteLabel(matchRank: String?, value: String?): String {
     val taxonName = value?.takeIf(String::isNotBlank)
     return when (matchRank) {
@@ -795,14 +696,6 @@ private fun silhouetteLabel(matchRank: String?, value: String?): String {
         else -> "Broad ${taxonName ?: "group"} silhouette"
     }
 }
-
-private data class SilhouetteCredit(
-    val sourceUrl: String,
-    val attribution: String?,
-    val licenceCode: String?,
-    val taxonName: String?,
-    val matchRank: String?,
-)
 
 @Composable
 private fun Fact(label: String, value: String, modifier: Modifier = Modifier) {
@@ -856,6 +749,8 @@ private fun ObservationSection(
 
 @Composable
 private fun ObservationTile(observation: SpeciesDetailObservation, onClick: () -> Unit) {
+    val date = observation.observedAtMs
+        ?.let { DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(it)) } ?: "Date unknown"
     Card(
         onClick = onClick,
         modifier = Modifier.width(116.dp),
@@ -873,10 +768,7 @@ private fun ObservationTile(observation: SpeciesDetailObservation, onClick: () -
                 if (observation.photoUrl != null) {
                     AsyncImage(
                         model = observation.photoUrl,
-                        contentDescription = "Your observation photo from ${
-                            DateFormat.getDateInstance(DateFormat.MEDIUM)
-                                .format(Date(observation.observedAtMs))
-                        }",
+                        contentDescription = "Your observation photo, $date",
                         contentScale = ContentScale.Crop,
                         modifier = Modifier.fillMaxSize(),
                     )
@@ -906,8 +798,7 @@ private fun ObservationTile(observation: SpeciesDetailObservation, onClick: () -
                 }
             }
             Text(
-                text = DateFormat.getDateInstance(DateFormat.MEDIUM)
-                    .format(Date(observation.observedAtMs)),
+                text = date,
                 style = MaterialTheme.typography.labelSmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
                 maxLines = 1,
@@ -968,23 +859,7 @@ private fun SpeciesDetailPreview() {
                 taxonGroup = "Birds",
                 familyName = "Muscicapidae",
                 aboutSummary = "A familiar small bird found across Europe.",
-                wikipediaUrl = null,
                 conservationStatus = "lc",
-                conservationAuthority = "IUCN Red List",
-                conservationUrl = null,
-                observed = true,
-                researchGrade = true,
-                bestQualityLabel = "Research grade",
-                heroPhotoUrl = null,
-                heroFromCatalogue = false,
-                heroAttribution = null,
-                silhouetteUrl = null,
-                silhouetteSourceUrl = null,
-                silhouetteAttribution = null,
-                silhouetteLicenseCode = null,
-                silhouetteTaxonName = null,
-                silhouetteMatchRank = null,
-                catalogueVersion = "preview",
                 observations = listOf(
                     SpeciesDetailObservation("preview", 0, "research", null),
                 ),
@@ -996,8 +871,7 @@ private fun SpeciesDetailPreview() {
             onOpenObservation = {},
             onSeeAllObservations = {},
             onOpenUrl = {},
-            onRetryMedia = {},
-            onRequestAlternativeImage = {},
+            onRetry = {},
             onRetryObservationDensity = {},
         )
     }

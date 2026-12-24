@@ -20,6 +20,7 @@ import androidx.activity.enableEdgeToEdge
 import androidx.activity.viewModels
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
@@ -28,10 +29,15 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.core.content.ContextCompat
+import com.wildlife.feasibility.data.Catalogue
+import com.wildlife.feasibility.data.WildlifeRepository
 import com.wildlife.feasibility.ui.navigation.WildlifeBottomBar
 import com.wildlife.feasibility.ui.navigation.WildlifeDestination
+import com.wildlife.feasibility.ui.screens.celebration.CelebrationDialog
 import com.wildlife.feasibility.ui.screens.collection.CollectionScreen
 import com.wildlife.feasibility.ui.screens.collection.CollectionMapScreen
 import com.wildlife.feasibility.ui.screens.collection.CollectionSection
@@ -46,9 +52,11 @@ import com.wildlife.feasibility.ui.screens.shell.HomeScreen
 import com.wildlife.feasibility.ui.screens.shell.ProfileScreen
 import com.wildlife.feasibility.ui.screens.shell.ShellViewModel
 import com.wildlife.feasibility.ui.theme.WildlifeTheme
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
-import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     private val shellViewModel by viewModels<ShellViewModel>()
@@ -59,10 +67,9 @@ class MainActivity : ComponentActivity() {
     private var exploreSection by mutableStateOf(ExploreSection.GUIDE)
     private var collectionSection by mutableStateOf(CollectionSection.SPECIES)
     private var observationsRequest by mutableStateOf<ObservationsRequest?>(null)
-    private var resumeRevision by mutableStateOf(0)
     private var activeRoute = WildlifeDestination.HOME.route
-    private var observationSyncInFlight = false
-    private val resumeProjectionGate = ResumeProjectionRefreshGate()
+    private var syncJob: Job? = null
+    private val repository by lazy { WildlifeRepository.get(this) }
     private val locationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
     ) { grants ->
@@ -82,17 +89,6 @@ class MainActivity : ComponentActivity() {
             // Every fresh app launch starts all regional surfaces from the current region.
             RegionContextStore(this).followCurrentRegion()
         }
-        lifecycleScope.launch(Dispatchers.IO) {
-            runCatching {
-                val content = PublishedContentRepositories.application(this@MainActivity)
-                content.migrateLegacyCacheIfNeeded()
-                LocalMediaStore(this@MainActivity).reconcileGeneration(
-                    content.generation().generationId,
-                    content.mediaAssetIds(),
-                )
-                MediaPrefetchScheduler.scheduleCurrentRegion(this@MainActivity)
-            }
-        }
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
             navigationBarStyle = SystemBarStyle.dark(Color.rgb(8, 11, 9)),
@@ -103,6 +99,9 @@ class MainActivity : ComponentActivity() {
             WildlifeTheme {
                 WildlifeShell(requestedDestination)
             }
+        }
+        lifecycleScope.launch {
+            repeatOnLifecycle(Lifecycle.State.RESUMED) { syncWhileVisible() }
         }
     }
 
@@ -117,9 +116,8 @@ class MainActivity : ComponentActivity() {
         super.onResume()
         lifecycleScope.launch(Dispatchers.IO) {
             ObservationSyncScheduler.schedule(this@MainActivity)
+            LocalDataManager(this@MainActivity).deleteOlderVersionsStorage()
         }
-        if (resumeProjectionGate.consumeShouldRefresh()) resumeRevision++
-        syncObservationsOnDevice()
         refreshLocationContext()
     }
 
@@ -127,13 +125,7 @@ class MainActivity : ComponentActivity() {
     @Suppress("MissingPermission")
     private fun refreshLocationContext() {
         if (!hasLocationPermission()) {
-            refreshLastKnownLabel()
-            // No coordinate available, so an existing cache is judged on age and month only.
-            if (activeRoute == WildlifeDestination.HOME.route ||
-                activeRoute == WildlifeDestination.EXPLORE.route
-            ) {
-                exploreViewModel.refreshNearbyIfStale(latitude = null, longitude = null)
-            }
+            RegionContextStore(this).markCurrentAsLastKnown()
             return
         }
         val manager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
@@ -142,7 +134,7 @@ class MainActivity : ComponentActivity() {
             .filter { runCatching { manager.isProviderEnabled(it) }.getOrDefault(false) }
             .mapNotNull { runCatching { manager.getLastKnownLocation(it) }.getOrNull() }
             .maxByOrNull { it.time }
-        if (location == null) refreshLastKnownLabel()
+        if (location == null) RegionContextStore(this).markCurrentAsLastKnown()
         else updateCurrentRegion(location.latitude, location.longitude, location.time, isCurrentFix = false)
         if (activeRoute == WildlifeDestination.HOME.route ||
             activeRoute == WildlifeDestination.EXPLORE.route
@@ -180,28 +172,30 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+        val celebration by repository.celebration.collectAsState(initial = null)
+        celebration?.let { shown ->
+            val dismiss: () -> Unit = {
+                lifecycleScope.launch { repository.celebrationSeen(shown) }
+            }
+            CelebrationDialog(
+                celebration = shown,
+                onDismiss = dismiss,
+                onOpenCollection = {
+                    dismiss()
+                    collectionSection = CollectionSection.SPECIES
+                    navController.openDestination(WildlifeDestination.COLLECTION)
+                },
+            )
+        }
+
         LaunchedEffect(requestedDestination) {
             if (requestedDestination != WildlifeDestination.HOME) {
                 navController.openDestination(requestedDestination)
             }
         }
 
-        LaunchedEffect(currentRoute, resumeRevision) {
+        LaunchedEffect(currentRoute) {
             activeRoute = currentRoute ?: WildlifeDestination.HOME.route
-            when (activeRoute) {
-                WildlifeDestination.HOME.route -> {
-                    shellViewModel.refresh()
-                    exploreViewModel.refreshLocal()
-                }
-                WildlifeDestination.COLLECTION.route -> {
-                    collectionViewModel.refresh()
-                    observationsViewModel.refresh()
-                    exploreViewModel.refreshLocal()
-                }
-                WildlifeDestination.EXPLORE.route -> exploreViewModel.refreshLocal()
-                WildlifeDestination.PROFILE.route -> shellViewModel.refresh()
-                OBSERVATIONS_ROUTE -> observationsViewModel.refresh()
-            }
         }
 
         LaunchedEffect(observationsRequest) {
@@ -228,12 +222,16 @@ class MainActivity : ComponentActivity() {
                     },
                     onObservations = { openObservations(navController) },
                     onOpenSpecies = { taxonId ->
-                        openSpeciesDetail(
+                        // The latest discovery may come from any region; Near me is about this one.
+                        val latest = shellViewModel.uiState.latestDiscovery
+                            ?.takeIf { it.taxonId == taxonId }
+                        startActivity(
                             SpeciesDetailActivity.intent(
                                 this@MainActivity,
                                 taxonId,
-                                shellViewModel.uiState.latestDiscovery?.label,
-                                shellViewModel.uiState.regionalProgress?.regionKey,
+                                latest?.label,
+                                shellViewModel.uiState.regionalProgress?.regionKey
+                                    .takeIf { latest == null },
                             ),
                         )
                     },
@@ -245,6 +243,8 @@ class MainActivity : ComponentActivity() {
                         navController.openDestination(WildlifeDestination.EXPLORE)
                     },
                     onLinkAccount = ::openAccountManagement,
+                    onOpenINaturalist = ::openINaturalist,
+                    onDismissShared = shellViewModel::dismissSharedReminder,
                     bottomBar = bottomBar,
                 )
             }
@@ -255,7 +255,7 @@ class MainActivity : ComponentActivity() {
                         onBack = null,
                         onOpenSpecies = { species ->
                             species.taxonId?.let { taxonId ->
-                                openSpeciesDetail(
+                                startActivity(
                                     SpeciesDetailActivity.intent(
                                         this@MainActivity, taxonId, species.label, null,
                                     ),
@@ -265,7 +265,7 @@ class MainActivity : ComponentActivity() {
                             )
                         },
                         onLinkAccount = ::openAccountManagement,
-                        onRetry = collectionViewModel::refresh,
+                        onRetry = collectionViewModel::load,
                         selectedSection = collectionSection,
                         onSectionChange = { collectionSection = it },
                         bottomBar = bottomBar,
@@ -274,17 +274,9 @@ class MainActivity : ComponentActivity() {
                         state = observationsViewModel.uiState,
                         onBack = null,
                         onSync = observationsViewModel::sync,
-                        onSubmitted = observationsViewModel::markSubmitted,
-                        onNotSubmitted = observationsViewModel::markNotSubmitted,
-                        onConfirm = observationsViewModel::confirm,
-                        onRejectMatch = observationsViewModel::rejectMatch,
-                        onKeepAutomatic = observationsViewModel::keepAutomaticMatch,
-                        onUndoAutomatic = observationsViewModel::undoAutomaticMatch,
                         onOpenObservation = { uuid ->
                             openExternal("https://www.inaturalist.org/observations/$uuid")
                         },
-                        onOpenINaturalist = { openExternal("https://www.inaturalist.org") },
-                        onDeleteLocal = observationsViewModel::deleteLocalGroup,
                         title = "Collection",
                         header = {
                             CollectionSectionSelector(
@@ -312,7 +304,7 @@ class MainActivity : ComponentActivity() {
                 ExploreScreen(
                     state = exploreViewModel.uiState,
                     onBack = null,
-                    onRefresh = exploreViewModel::refreshLocal,
+                    onRefresh = exploreViewModel::load,
                     onOpenTaxon = { taxonId ->
                         val species = (
                             exploreViewModel.uiState.entries +
@@ -320,7 +312,7 @@ class MainActivity : ComponentActivity() {
                             ).firstOrNull {
                             it.taxonId == taxonId
                         }
-                        openSpeciesDetail(
+                        startActivity(
                             SpeciesDetailActivity.intent(
                                 this@MainActivity,
                                 taxonId,
@@ -330,8 +322,7 @@ class MainActivity : ComponentActivity() {
                         )
                     },
                     onDiscoverNearby = ::beginNearbyDiscovery,
-                    onSelectRegion = ::selectRegion,
-                    onVisibleTaxaChanged = exploreViewModel::prioritizeVisibleTaxa,
+                    onSelectRegion = exploreViewModel::selectRegion,
                     bottomBar = bottomBar,
                     selectedSection = exploreSection,
                     onSectionChange = { exploreSection = it },
@@ -342,17 +333,9 @@ class MainActivity : ComponentActivity() {
                     state = observationsViewModel.uiState,
                     onBack = { navController.popBackStack() },
                     onSync = observationsViewModel::sync,
-                    onSubmitted = observationsViewModel::markSubmitted,
-                    onNotSubmitted = observationsViewModel::markNotSubmitted,
-                    onConfirm = observationsViewModel::confirm,
-                    onRejectMatch = observationsViewModel::rejectMatch,
-                    onKeepAutomatic = observationsViewModel::keepAutomaticMatch,
-                    onUndoAutomatic = observationsViewModel::undoAutomaticMatch,
                     onOpenObservation = { uuid ->
                         openExternal("https://www.inaturalist.org/observations/$uuid")
                     },
-                    onOpenINaturalist = { openExternal("https://www.inaturalist.org") },
-                    onDeleteLocal = observationsViewModel::deleteLocalGroup,
                     bottomBar = bottomBar,
                 )
             }
@@ -388,70 +371,40 @@ class MainActivity : ComponentActivity() {
         navController.openDestination(WildlifeDestination.COLLECTION)
     }
 
-    /** Explore changes only the guide being browsed. */
-    private fun selectRegion(regionKey: String) {
-        exploreViewModel.selectRegion(regionKey)
-    }
-
     private fun openAccountManagement() {
-        startActivity(
-            Intent(this, AccountLinkActivity::class.java).apply {
-                shellViewModel.uiState.account?.login?.let {
-                    putExtra(AccountLinkActivity.EXTRA_USERNAME, it)
-                }
-            },
-        )
+        startActivity(Intent(this, AccountLinkActivity::class.java))
     }
 
-    /** Species Detail cannot mutate catalogue, collection or account state. */
-    private fun openSpeciesDetail(intent: Intent) {
-        resumeProjectionGate.suppressNextRefresh()
-        startActivity(intent)
-    }
-
-    private fun syncObservationsOnDevice(force: Boolean = false) {
-        val account = AccountStore(this).verified() ?: return
-        if (observationSyncInFlight) return
-        observationSyncInFlight = true
-        shellViewModel.observationSyncStarted()
-        lifecycleScope.launch {
-            runCatching {
-                withContext(Dispatchers.IO) {
-                    OnDeviceWildlifeRepository(this@MainActivity).use { repository ->
-                        val result = repository.syncObservations(account, force = force)
-                        val confirmedMarkerUuids = MarkerStore(this@MainActivity).load()
-                            .asSequence()
-                            .filter { it.state == MarkerState.CONFIRMED }
-                            .mapNotNull { it.matchedObservationUuid }
-                            .distinct()
-                            .toSet()
-                        val shouldRefresh = ForegroundProjectionRefreshPolicy.shouldRefresh(
-                            result,
-                            confirmedMarkerUuids,
-                        )
-                        confirmedMarkerUuids.forEach { uuid ->
-                            repository.confirmObservation(account, uuid)
-                        }
-                        ForegroundSyncOutcome(shouldRefresh)
-                    }
-                }
-            }.onSuccess { outcome ->
-                shellViewModel.observationSyncSucceeded()
-                if (outcome.shouldRefreshProjection) {
-                    when (activeRoute) {
-                        WildlifeDestination.HOME.route -> exploreViewModel.refreshLocal()
-                        WildlifeDestination.COLLECTION.route -> collectionViewModel.refresh()
-                        WildlifeDestination.EXPLORE.route -> exploreViewModel.refreshLocal()
-                        OBSERVATIONS_ROUTE -> observationsViewModel.refresh()
-                    }
-                }
-            }.onFailure { error ->
-                shellViewModel.observationSyncFailed(
-                    error.message ?: "Could not update public iNaturalist observations.",
-                )
-            }
-            observationSyncInFlight = false
+    /** Syncs on opening the app, and keeps looking for a while after photos were shared. */
+    private suspend fun syncWhileVisible() {
+        startSync().join()
+        while (ShareStore(this).isWaiting(ShareStore.WATCH_MS)) {
+            delay(SHARED_CHECK_INTERVAL_MS)
+            startSync().join()
         }
+    }
+
+    /** Leaving the screen does not interrupt a sync, and only one runs at a time. */
+    private fun startSync(): Job = syncJob?.takeIf(Job::isActive)
+        ?: lifecycleScope.launch { syncObservations() }.also { syncJob = it }
+
+    private suspend fun syncObservations() {
+        shellViewModel.observationSyncStarted()
+        try {
+            ObservationSync.run(this)
+            shellViewModel.observationSyncSucceeded()
+        } catch (error: CancellationException) {
+            throw error
+        } catch (error: Exception) {
+            shellViewModel.observationSyncFailed(
+                error.message ?: "Could not update public iNaturalist observations.",
+            )
+        }
+    }
+
+    private fun openINaturalist() {
+        INaturalistApp.launchIntent(this)?.let(::startActivity)
+            ?: openExternal(INaturalistApp.WEB_URL)
     }
 
     private fun openExternal(url: String) {
@@ -465,18 +418,13 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun deleteLocalData() {
-        if (observationSyncInFlight) {
+        if (syncJob?.isActive == true) {
             Toast.makeText(this, "Wait for the current update to finish, then try again.", Toast.LENGTH_LONG).show()
             return
         }
         lifecycleScope.launch {
-            ObservationSyncScheduler.cancel(this@MainActivity)
-            val result = withContext(Dispatchers.IO) {
-                runCatching { LocalDataManager(this@MainActivity).clearAllLocalData() }
-            }
-            shellViewModel.refresh()
-            collectionViewModel.refresh()
-            exploreViewModel.refreshLocal()
+            val result = runCatching { LocalDataManager(this@MainActivity).clearAllLocalData() }
+            exploreViewModel.forgetNearby()
             val message = if (result.isSuccess) {
                 "Wildlife local data deleted. iNaturalist was not changed."
             } else {
@@ -551,35 +499,15 @@ class MainActivity : ComponentActivity() {
         locatedAtMs: Long,
         isCurrentFix: Boolean,
     ) {
-        lifecycleScope.launch {
-            withContext(Dispatchers.IO) {
-                val content = PublishedContentRepositories.application(this@MainActivity)
-                RegionContextStore(this@MainActivity).recordLocation(
-                    latitude = latitude,
-                    longitude = longitude,
-                    locatedAtMs = locatedAtMs,
-                    isCurrentFix = isCurrentFix,
-                    installedRegionKeys = content.catalogues()
-                        .mapTo(mutableSetOf()) { it.regionKey },
-                )
-                MediaPrefetchScheduler.scheduleCurrentRegion(this@MainActivity)
-            }
-            shellViewModel.refresh()
-            when (activeRoute) {
-                WildlifeDestination.COLLECTION.route -> collectionViewModel.refresh()
-                WildlifeDestination.HOME.route,
-                WildlifeDestination.EXPLORE.route -> exploreViewModel.refreshLocal()
-            }
-        }
-    }
-
-    private fun refreshLastKnownLabel() {
-        if (!RegionContextStore(this).markCurrentAsLastKnown()) return
-        shellViewModel.refresh()
-        when (activeRoute) {
-            WildlifeDestination.HOME.route,
-            WildlifeDestination.EXPLORE.route -> exploreViewModel.refreshLocal()
-            WildlifeDestination.COLLECTION.route -> collectionViewModel.refresh()
+        lifecycleScope.launch(Dispatchers.IO) {
+            RegionContextStore(this@MainActivity).recordLocation(
+                latitude = latitude,
+                longitude = longitude,
+                locatedAtMs = locatedAtMs,
+                isCurrentFix = isCurrentFix,
+                installedRegionKeys = Catalogue.get(this@MainActivity).guides
+                    .mapTo(mutableSetOf()) { it.regionKey },
+            )
         }
     }
 
@@ -598,12 +526,11 @@ class MainActivity : ComponentActivity() {
     /** A pending request to open the observations route, optionally filtered to one species. */
     private data class ObservationsRequest(val taxonId: Long?)
 
-    private data class ForegroundSyncOutcome(val shouldRefreshProjection: Boolean)
-
     companion object {
         private const val EXTRA_DESTINATION = "wildlife_destination"
         private const val EXTRA_TAXON_ID = "wildlife_observations_taxon_id"
         private const val NO_TAXON = Long.MIN_VALUE
+        private const val SHARED_CHECK_INTERVAL_MS = 20_000L
         const val OBSERVATIONS_ROUTE = "observations"
 
         fun intent(context: Context, destination: WildlifeDestination) =
@@ -619,28 +546,5 @@ class MainActivity : ComponentActivity() {
                 taxonId?.let { putExtra(EXTRA_TAXON_ID, it) }
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             }
-    }
-}
-
-internal class ResumeProjectionRefreshGate {
-    private var suppressNext = false
-
-    fun suppressNextRefresh() {
-        suppressNext = true
-    }
-
-    fun consumeShouldRefresh(): Boolean {
-        val shouldRefresh = !suppressNext
-        suppressNext = false
-        return shouldRefresh
-    }
-}
-
-internal object ForegroundProjectionRefreshPolicy {
-    fun shouldRefresh(
-        result: ObservationSyncResult,
-        confirmedMarkerUuids: Set<String>,
-    ): Boolean = !result.cached || result.observations.any { observation ->
-        !observation.confirmed && observation.uuid in confirmedMarkerUuids
     }
 }

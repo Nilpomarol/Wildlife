@@ -1,7 +1,7 @@
 package com.wildlife.feasibility
 
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Test
 
 class RegionalBoundaryAssignerTest {
@@ -12,34 +12,20 @@ class RegionalBoundaryAssignerTest {
         ),
     )
 
-    @Test fun `single land polygon assigns its region`() {
-        val result = assigner(RegionalBoundaryFeature("east_africa", null, listOf(square)))
-            .assign("one", 1.0, 1.0, false)
-        assertEquals("east_africa", result.regionKey)
-        assertEquals(ObservationRegionAssignment.LAND_POLYGON, result.assignment)
+    @Test fun `a position inside one region belongs to it`() {
+        assertEquals("east_africa", assigner("east_africa").regionAt(1.0, 1.0))
     }
 
-    @Test fun `obscured coordinate remains uncertain`() {
-        val result = assigner(RegionalBoundaryFeature("east_africa", null, listOf(square)))
-            .assign("one", 1.0, 1.0, true)
-        assertEquals(ObservationRegionAssignment.REGION_UNCERTAIN, result.assignment)
-        assertFalse(result.earnsRegionalProgress)
+    @Test fun `overlapping regions give no answer`() {
+        assertNull(assigner("east_africa", "southern_africa").regionAt(1.0, 1.0))
     }
 
-    @Test fun `overlapping polygons remain uncertain`() {
-        val result = assigner(
-            RegionalBoundaryFeature("east_africa", null, listOf(square)),
-            RegionalBoundaryFeature("southern_africa", null, listOf(square)),
-        ).assign("one", 1.0, 1.0, false)
-        assertEquals(ObservationRegionAssignment.REGION_UNCERTAIN, result.assignment)
+    @Test fun `sea, undefined land and impossible positions have no region`() {
+        assertNull(assigner("east_africa").regionAt(20.0, 20.0))
+        assertNull(assigner(null).regionAt(1.0, 1.0))
+        assertNull(assigner("east_africa").regionAt(Double.NaN, 1.0))
     }
 
-    @Test fun `unmatched coordinate is marine worldwide`() {
-        val result = assigner(RegionalBoundaryFeature("east_africa", null, listOf(square)))
-            .assign("one", 20.0, 20.0, false)
-        assertEquals(ObservationRegionAssignment.MARINE_WORLDWIDE, result.assignment)
-    }
-
-    private fun assigner(vararg features: RegionalBoundaryFeature) =
-        RegionalBoundaryAssigner("regional-boundaries-v1", features.toList())
+    private fun assigner(vararg regionKeys: String?) =
+        RegionalBoundaryAssigner(regionKeys.map { RegionalBoundaryFeature(it, listOf(square)) })
 }

@@ -3,13 +3,16 @@ package com.wildlife.feasibility
 import android.content.Context
 import androidx.work.BackoffPolicy
 import androidx.work.Constraints
+import androidx.work.CoroutineWorker
 import androidx.work.ExistingPeriodicWorkPolicy
 import androidx.work.NetworkType
 import androidx.work.PeriodicWorkRequestBuilder
 import androidx.work.WorkManager
-import androidx.work.Worker
 import androidx.work.WorkerParameters
+import com.wildlife.feasibility.data.WildlifeRepository
 import java.util.concurrent.TimeUnit
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.flow.first
 
 /**
  * Performs one conservative, read-only observation refresh. WorkManager persists the schedule
@@ -18,24 +21,14 @@ import java.util.concurrent.TimeUnit
 class ObservationSyncWorker(
     appContext: Context,
     parameters: WorkerParameters,
-) : Worker(appContext, parameters) {
-    override fun doWork(): Result {
-        val account = AccountStore(applicationContext).verified() ?: return Result.success()
-        return runCatching {
-            OnDeviceWildlifeRepository(applicationContext).use { repository ->
-                repository.syncObservations(account)
-                MarkerStore(applicationContext).load()
-                    .asSequence()
-                    .filter { it.state == MarkerState.CONFIRMED }
-                    .mapNotNull { it.matchedObservationUuid }
-                    .distinct()
-                    .forEach { uuid -> repository.confirmObservation(account, uuid) }
-            }
-        }.fold(
-            onSuccess = { Result.success() },
-            // Confirmation is idempotent, so a repeated snapshot is safe after partial failure.
-            onFailure = { Result.retry() },
-        )
+) : CoroutineWorker(appContext, parameters) {
+    override suspend fun doWork(): Result = try {
+        ObservationSync.run(applicationContext)
+        Result.success()
+    } catch (error: CancellationException) {
+        throw error
+    } catch (_: Exception) {
+        Result.retry()
     }
 }
 
@@ -45,8 +38,8 @@ object ObservationSyncScheduler {
     private const val INTERVAL_HOURS = 12L
     private const val BACKOFF_MINUTES = 30L
 
-    fun schedule(context: Context) {
-        if (AccountStore(context).verified() == null) {
+    suspend fun schedule(context: Context) {
+        if (WildlifeRepository.get(context).account.first() == null) {
             cancel(context)
             return
         }

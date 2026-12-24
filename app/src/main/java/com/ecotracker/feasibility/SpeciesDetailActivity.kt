@@ -41,17 +41,11 @@ class SpeciesDetailActivity : ComponentActivity() {
                         startActivity(MainActivity.observationsIntent(this, viewModel.uiState.taxonId))
                     },
                     onOpenUrl = ::open,
-                    onRetryMedia = viewModel::retryMedia,
-                    onRequestAlternativeImage = viewModel::requestAlternativeImage,
+                    onRetry = viewModel::retry,
                     onRetryObservationDensity = viewModel::retryObservationDensity,
                 )
             }
         }
-    }
-
-    override fun onResume() {
-        super.onResume()
-        viewModel.refresh()
     }
 
     private fun open(url: String) {

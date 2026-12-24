@@ -25,14 +25,14 @@
   ],
   "conservation_records": 356,
   "conservation_waivers": 0,
-  "database_sha256": "ae4d0cabac975ac9fc8f828acf7eecebf3d7bad5b018cae714eba372a15be1c4",
+  "database_sha256": "33dc0df2697107fb39150c4450d64adc421fb355aa46caf669899ff620979b6d",
   "description_waivers": 0,
   "descriptions": 2196,
-  "generated_at": "2026-08-27T08:58:13Z",
-  "generation_id": "catalogue-v24-20260827T085813Z",
-  "generation_sequence": 24,
+  "generated_at": "2026-12-24T13:59:44Z",
+  "generation_id": "catalogue-v25-20261224T135944Z",
+  "generation_sequence": 25,
   "global_taxa": 3639,
-  "logical_database_digest": "f57b49a2526522036790bbe5af3a097ab24cd2a94d2c0adf858397bf7aede587",
+  "logical_database_digest": "ff1a708fbdae8f593bcafc75ca408a994dfd42dfde1aacf76fc398ca955e8033",
   "media_direct_taxa": 2260,
   "media_records": 5884,
   "media_rejections": 0,
@@ -49,5 +49,5 @@
   "published_taxa_without_common_names": 0,
   "release_status": "draft",
   "schema_version": 4,
-  "source_digest": "bcaaea64cfff2a7be3bd3ea03bd1b768a9d7005b393b4e3930c89beba6801317"
+  "source_digest": "0cee9012bfda431fe6225577c97982393c1a790992e95ebff7b7c12cc8c132d6"
 }

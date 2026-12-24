@@ -1,50 +1,31 @@
 package com.wildlife.feasibility.ui.screens.collection
 
-import androidx.compose.animation.core.animateFloatAsState
-import androidx.compose.animation.core.tween
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
-import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Category
 import androidx.compose.material.icons.filled.Egg
 import androidx.compose.material.icons.filled.FlutterDash
-import androidx.compose.material.icons.filled.Forest
-import androidx.compose.material.icons.filled.Landscape
-import androidx.compose.material.icons.filled.MilitaryTech
-import androidx.compose.material.icons.filled.Park
 import androidx.compose.material.icons.filled.Pets
-import androidx.compose.material.icons.filled.Public
 import androidx.compose.material.icons.filled.Schedule
 import androidx.compose.material.icons.filled.SetMeal
 import androidx.compose.material.icons.filled.SortByAlpha
-import androidx.compose.material.icons.filled.Spa
-import androidx.compose.material.icons.filled.Tune
-import androidx.compose.material.icons.filled.Visibility
 import androidx.compose.material.icons.filled.Water
-import androidx.compose.material.icons.filled.Waves
-import androidx.compose.material.icons.filled.WorkspacePremium
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -54,35 +35,20 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.StrokeCap
-import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.CollectionSpecies
 import com.wildlife.feasibility.EncounterRarity
-import com.wildlife.feasibility.InstalledRegionalAchievement
-import com.wildlife.feasibility.InstalledRegionalCatalogue
-import com.wildlife.feasibility.CurrentRegionSource
-import com.wildlife.feasibility.ProgressionLevel
-import com.wildlife.feasibility.ProgressionProjection
-import com.wildlife.feasibility.ProgressionState
 import com.wildlife.feasibility.ui.components.SpeciesSearchFilterRow
-import com.wildlife.feasibility.ui.components.regionVisual
 import com.wildlife.feasibility.ui.components.SpeciesCardModel
 import com.wildlife.feasibility.ui.components.SpeciesCardPhotoKind
 import com.wildlife.feasibility.ui.components.SpeciesCardRarity
 import com.wildlife.feasibility.ui.components.SpeciesCardStatus
 import com.wildlife.feasibility.ui.components.SpeciesGrid
-import com.wildlife.feasibility.ui.components.MediaPrefetchStatus
 import com.wildlife.feasibility.ui.components.WildlifeDropdown
 import com.wildlife.feasibility.ui.components.WildlifeScaffold
 import com.wildlife.feasibility.ui.components.WildlifeLoadingState
@@ -90,19 +56,8 @@ import com.wildlife.feasibility.ui.components.RecordHead
 import com.wildlife.feasibility.ui.components.RecordTally
 import com.wildlife.feasibility.ui.components.SectionRule
 import com.wildlife.feasibility.ui.components.FieldGuidePage
-import com.wildlife.feasibility.ui.components.bleedHorizontally
-import com.wildlife.feasibility.ui.art.ClearGlyph
 import com.wildlife.feasibility.ui.art.FieldMark
-import com.wildlife.feasibility.ui.art.StatMark
-import com.wildlife.feasibility.ui.theme.WildlifeGold
-import com.wildlife.feasibility.ui.theme.WildlifeOliveStrong
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
-import com.wildlife.feasibility.ui.theme.DisplayFontFamily
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.ui.unit.sp
-import com.wildlife.feasibility.ui.components.RegionalStandingChip
-import com.wildlife.feasibility.ui.components.JournalProgressBar
-import com.wildlife.feasibility.ui.theme.FieldLabelStyle
 import com.wildlife.feasibility.ui.theme.WildlifeTheme
 
 /** A playful teal reserved for the island catalogue; adds a splash of game colour to the dark base. */
@@ -522,10 +477,7 @@ private fun EncounterRarity.toCardRarity() = when (this) {
 
 // endregion
 
-/**
- * Shown instead of replacing the whole screen: an unlinked user can still browse the regional
- * guide as silhouettes, they just have nothing collected yet.
- */
+/** Shown above the empty collection of someone who has not linked an account. */
 @Composable
 private fun UnlinkedCollectionBanner(onLinkAccount: () -> Unit) {
     Card(
@@ -540,8 +492,8 @@ private fun UnlinkedCollectionBanner(onLinkAccount: () -> Unit) {
         ) {
             Text("Nothing collected yet", style = MaterialTheme.typography.titleMedium)
             Text(
-                text = "This is the regional guide. Link iNaturalist and your confirmed sightings " +
-                    "will fill these cards in.",
+                text = "Link iNaturalist and every species in your public observations appears " +
+                    "here. The regional guide in Explore works without an account.",
                 style = MaterialTheme.typography.bodySmall,
                 color = MaterialTheme.colorScheme.onSurfaceVariant,
             )
@@ -603,13 +555,6 @@ private fun CollectionScreenPreview() {
                     previewSpecies("Fire salamander", "salamander", "research", rarity = EncounterRarity.RARE, group = "amphibians"),
                 ),
                 observationCount = 12,
-                totalXp = 1_240,
-                selectedCatalogue = InstalledRegionalCatalogue("mediterranean_europe", "Mediterranean Europe", "2025.1"),
-                installedCatalogues = listOf(
-                    InstalledRegionalCatalogue("mediterranean_europe", "Mediterranean Europe", "2025.1"),
-                    InstalledRegionalCatalogue("east_africa", "East Africa", "2025.1"),
-                    InstalledRegionalCatalogue("caribbean", "Caribbean", "2025.1"),
-                ),
             ),
             onBack = {},
             onOpenSpecies = {},
@@ -632,7 +577,6 @@ private fun previewSpecies(
     taxonId = null,
     label = label,
     observationCount = 1,
-    rewardedObservationCount = 0,
     latestObservationUuid = key,
     latestObservedAtMs = 0,
     bestQualityGrade = quality,

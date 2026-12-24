@@ -8,9 +8,8 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.LocalDataInventory
-import com.wildlife.feasibility.ObservationQualityTransition
 import com.wildlife.feasibility.ProgressionProjection
-import com.wildlife.feasibility.VerifiedAccount
+import com.wildlife.feasibility.data.Account
 import com.wildlife.feasibility.XpEventRecord
 import com.wildlife.feasibility.XpEventType
 import com.wildlife.feasibility.ui.screens.shell.ProfileScreen
@@ -103,20 +102,9 @@ private object ProfileScenarios {
         accountLinked = true,
         cachedObservations = 89,
         catalogueSpecies = 568,
-        draftCaptures = 2,
-        pendingHandoffs = 1,
-        readyToReview = 1,
         hiddenMapObservations = 3,
-        privateCaptureFiles = 12,
-        privateCaptureBytes = 42_000_000,
-        referenceMediaFiles = 430,
-        referenceMediaBytes = 180_000_000,
-        referenceMediaCapacityBytes = 512_000_000,
-        referenceMediaPinnedFiles = 24,
-        mediaPrefetchQueued = 6,
-        mediaPrefetchRunning = 1,
-        mediaPrefetchFailed = 2,
-        mediaDetailQueued = 1,
+        imageCacheBytes = 180_000_000,
+        imageCacheCapacityBytes = 262_144_000,
     )
 
     private val events = listOf(
@@ -162,24 +150,14 @@ private object ProfileScenarios {
         ProfileScenario(
             key = "2-linked",
             state = ShellUiState(
-                account = VerifiedAccount(42, "naturalist", 1),
+                account = Account(42, "naturalist"),
                 collectionEntries = 57,
                 observations = 89,
                 totalXp = 510,
                 progression = ProgressionProjection.project(510, events),
                 lastObservationSyncAtMs = FIXED_EVENT_MS,
                 observationDataStale = false,
-                pendingMatchesReady = 1,
                 localData = inventory,
-                recentQualityTransitions = listOf(
-                    ObservationQualityTransition(
-                        observationUuid = "robin",
-                        label = "European robin",
-                        fromQualityGrade = "needs_id",
-                        toQualityGrade = "research",
-                        detectedAtMs = FIXED_EVENT_MS,
-                    ),
-                ),
             ),
         ),
         // 3 — several ranks earned with a lower title worn: the ladder as a control, and
@@ -193,7 +171,7 @@ private object ProfileScenarios {
         ProfileScenario(
             key = "4-sync-error",
             state = ShellUiState(
-                account = VerifiedAccount(42, "naturalist", 1),
+                account = Account(42, "naturalist"),
                 collectionEntries = 57,
                 observations = 89,
                 totalXp = 510,
@@ -207,7 +185,7 @@ private object ProfileScenarios {
 
     private object ProfileTitled {
         val state = ShellUiState(
-            account = VerifiedAccount(42, "trackerofthings", 1),
+            account = Account(42, "trackerofthings"),
             collectionEntries = 210,
             observations = 640,
             totalXp = 9_400,

@@ -12,7 +12,6 @@ import androidx.core.graphics.drawable.toBitmap
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -747,19 +746,18 @@ private fun regionalOutlineWidthExpression(progress: List<RegionalMapProgress>):
     return Expression.match(Expression.get("region"), Expression.literal(1.05), *stops)
 }
 
+/** Matches one region, or none when [regionKey] is null. */
 private fun regionFilter(regionKey: String?): Expression =
     Expression.eq(Expression.get("region"), Expression.literal(regionKey ?: "__none__"))
 
-private fun completedRegionFilter(
+internal fun completedRegionFilter(
     progress: List<RegionalMapProgress>,
     mark: RegionalCollectionMark,
 ): Expression {
     val stops = progress.filter { item ->
         if (mark == RegionalCollectionMark.ESSENTIAL) item.essentialsComplete else item.iconsComplete
     }.map { Expression.stop(it.regionKey, true) }.toTypedArray()
-    if (stops.isEmpty()) {
-        return Expression.eq(Expression.literal(1), Expression.literal(0))
-    }
+    if (stops.isEmpty()) return regionFilter(null)
     return Expression.match(Expression.get("region"), Expression.literal(false), *stops)
 }
 
@@ -928,23 +926,6 @@ private fun PersonalMapCellRow(
                 modifier = Modifier.padding(start = WildlifeSpacing.Small),
             )
         }
-    }
-}
-
-@Composable
-private fun MapMessage(message: String, modifier: Modifier = Modifier) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(WildlifeSpacing.Section),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center,
-    ) {
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-        )
     }
 }
 

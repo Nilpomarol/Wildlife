@@ -16,8 +16,8 @@
 | Decision | Choice |
 |---|---|
 | API access | **Unauthenticated read only.** OAuth is not part of the product plan |
-| Capture | **Handoff only** — photo taken in Wildlife, submitted through the official iNaturalist app |
-| Account linking | **Username + bio-code verification.** No password, no OAuth |
+| Capture | **Handoff only** — photo taken with the phone's own camera, chosen in Wildlife, submitted through the official iNaturalist app |
+| Account linking | **Username only.** No password, no OAuth, no verification code |
 | Geographic scope | 24 owner-defined world regions with staged catalogue rollout; architecture must support later additions/splits |
 | Initial catalogue rollout | Three contrasting pilot regions, beginning with Mediterranean Europe as the migration path from Catalonia |
 | Taxonomic scope | Photographable mammals, birds, reptiles, amphibians, conspicuous fish and a restrained selection of distinctive invertebrates |
@@ -41,7 +41,7 @@ Turn nature observation into a collection game, using iNaturalist as the biologi
 2. **Read-only API posture.** Every endpoint used is public and unauthenticated. No iNaturalist tokens are stored. Wildlife still processes personal data and must provide normal privacy, retention and deletion controls.
 3. **Core traffic is direct from the device.** The on-device adapter uses a custom User-Agent, conservative request pacing and durable caches. It never writes to iNaturalist.
 4. **Regional data is built and versioned before release.** Catalogue membership, boundaries, rarity, achievement definitions, names, sourced summaries, conservation snapshots and media manifests are local and refreshed only through explicit versioned content updates. Direct thumbnail/detail URLs and provenance are resolved during content authoring; ordinary browsing never performs media discovery.
-5. **Derived state is recomputed, rewards are ledgered.** Collection state, badges and percentages recalculate on sync. XP is recorded once in an idempotent event ledger and is never duplicated or removed.
+5. **Everything is recomputed.** Collection state, percentages, XP and level are recalculated from the user's public iNaturalist observations. XP and level can go down when iNaturalist data is corrected.
 6. **Offline browsing, online sync.** Capture no longer needs offline support — the iNaturalist app owns that — but the catalogue and collection must be fully browsable without coverage.
 7. **Global taxa, regional membership.** Taxon identity/media are deduplicated globally; catalogue membership, encounter rarity, standing and completion are regional.
 
@@ -51,64 +51,51 @@ Turn nature observation into a collection game, using iNaturalist as the biologi
 
 No password is ever requested, and no OAuth screen is shown.
 
-1. User enters their iNaturalist username.
-2. Wildlife generates a short code (e.g. `WILDLIFE-7F3A2B`).
-3. User pastes it into their iNaturalist profile bio.
-4. Wildlife reads the public profile and matches the code.
-5. Wildlife stores the immutable iNaturalist user ID; the username is display metadata and may change.
-6. Verified. The user removes the code; the link persists.
+1. The user enters their iNaturalist username.
+2. Wildlife finds that public account and stores its permanent user ID. The username is display text and may change.
+3. The first sync downloads every public observation. All of them count.
 
-**Validated read-only contract:** resolve the exact username through v1, then read only `id`, `login` and `description` from `GET /v2/users/{id}`. The v1 user response does not expose the profile description. Verification codes use the `WILDLIFE-XXXXXX` format, expire after 24 hours and are cleared once verified.
+Anyone can enter any username, because Wildlife only shows what is already public and keeps the result on the phone. Leaderboards would need a proof of identity first; that belongs to a later social feature.
 
-The verified link is stored locally. Unlinking deletes the local association; a new device must repeat verification. If social or cross-device features are added later, Wildlife authentication belongs to that optional service and remains separate from iNaturalist.
-
-This is required before any XP is awarded, because leaderboards without identity verification are trivially gamed — anyone could claim any username.
+Unlinking deletes the account and its observations from the phone. A new phone reaches the same result by linking again.
 
 **Onboarding for users without an iNaturalist account:** the regional catalogue and "what can I see here" are browsable immediately, unlinked. Signing up happens on iNaturalist's own site, then linking as above. Present this as a two-minute step, not a barrier.
 
 ---
 
-## 4. Capture — handoff
+## 4. Capture — sharing a sighting
 
-Wildlife still owns the moment of capture; it just does not own the submission.
+Wildlife does not take, keep or upload photos. It connects the phone's gallery to iNaturalist, and celebrates the result.
 
 **Flow:**
-1. Create exactly **one Wildlife observation draft** and attach one or more photos from the same sighting.
-2. Store the original observed time and coordinates in Wildlife independently of iNaturalist, and preserve them in EXIF where possible. Imported photos use their original EXIF; missing values require user confirmation and are never replaced by the current upload time/location.
-3. Android share intent to the official app:
-```kotlin
-Intent(Intent.ACTION_SEND).apply {
-    type = "image/*"
-    putExtra(Intent.EXTRA_STREAM, photoUri)
-    addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
-    setPackage("org.inaturalist.android")
-}
-```
-4. iNaturalist opens one new-observation form with the selected photo(s). The user gets **iNaturalist's AI suggestion**, which Wildlife cannot offer directly.
-5. On return, Wildlife asks whether the user submitted it. "No" returns it to draft; "Yes" changes `handed_off` to `pending_public_confirmation`.
-6. Wildlife retries the public API with backoff, fetching only observations owned by the linked immutable iNaturalist user ID. It compares original observed time/location and requires the candidate to have been created after the handoff.
-7. Ambiguous matches require user confirmation. Only a confirmed public observation updates the collection or awards XP.
+1. The user photographs with the phone's own camera, then taps the camera mark in Wildlife and chooses photos of one sighting. The system file picker is used because Android's newer photo picker removes the location from photos.
+2. Wildlife shows whether each photo carries a date and a location, and says so when both or either must be added in iNaturalist. It never invents or repairs them.
+3. The original files go to the official iNaturalist app (`org.inaturalist.android`, or iNaturalist Next) through Android's share intent, with temporary read permission. iNaturalist reads the date and location itself and gives **its AI suggestion**, which Wildlife cannot offer.
+4. When the user returns, Wildlife checks for the new public observation, then every 20 seconds for up to 10 minutes while the app is open. Home explains what is being waited for and offers to reopen iNaturalist.
+5. The observation counts and is celebrated once it is public. Nothing has to be confirmed or matched in Wildlife.
 
-**Fallbacks:** check `packageManager` for the app; if absent, offer the web new-observation page or a Play Store link.
+**Celebrations:**
+- Two moments: *your observation is now public* and *the community confirmed it* (Research Grade).
+- They apply to every new public observation, however it was created.
+- What was observed before linking is one summary, never a series of celebrations.
+- News found by a background sync waits until the app is next opened. Several pieces of news share one dialog.
+
+**Fallbacks:** without the iNaturalist app, offer the Play Store or the website, where photos must be chosen again.
 
 **Constraints to design around:**
-- There is no documented observation-creation deep-link contract or returned observation ID. Preserve EXIF date/location where possible, but do not depend on undocumented intent extras.
-- Use a `content://` URI from `FileProvider` or `MediaStore`, temporary read permission, `ActivityNotFoundException` handling and Android package-visibility declarations where required.
-- The user leaves the app. Accept this and make the return worthwhile: on next open, show the new sighting animating into the collection with its XP. The reward lives in Wildlife even though the work happened elsewhere.
-- One handoff always represents one observation. Multiple selected images are allowed only for the same sighting; photos far apart in time or location are rejected and must become separate drafts.
+- iNaturalist returns no result, so Wildlife cannot know whether the form was submitted and never claims that it was.
+- Wildlife cannot make iNaturalist upload in the background.
+- One handoff represents one sighting. Photos of different sightings are for the user to separate.
 
 **What this version gains:** iNaturalist's computer vision identification, which is unavailable to third parties through the API. The v2 in-app path had no AI at all. This is a genuine product improvement, not only a compliance workaround.
 
 ### 4.1 Observation management
 
-Capture creates exactly one new observation draft and does not act as the long-term observation-management destination.
+Capture only shares photos. The **Observations** screen lists the user's public observations.
 
-- One draft is presented as one container with a horizontal photo strip and an explicit “1 observation · N photos” label.
-- Drafts, submitted/pending handoffs, ambiguous candidates, synced observations and lifecycle status live in a focused **Observations** screen.
-- Home exposes recent/pending observations and a “See all” route. Species Detail opens the same screen filtered to that taxon.
-- The Observations screen may retry Wildlife sync, confirm a candidate, hide/restore an observation on Wildlife's map, delete Wildlife-owned local state and open the official public record.
+- Home exposes recent observations and a “See all” route. Species Detail opens the same screen filtered to that taxon.
+- The Observations screen may retry Wildlife sync and open the official public record.
 - It never edits or deletes an iNaturalist observation.
-- Wildlife cannot force the official app to upload in the background. If a submitted handoff is still unavailable publicly, Wildlife explains that the user may need to reopen iNaturalist and provides an explicit action to do so.
 
 ---
 
@@ -126,7 +113,7 @@ GET public identification activity, only if the validated API contract supports 
 |---|---|
 | App opened | Immediate sync for the linked user |
 | Background (future WorkManager slice) | Refresh only observations whose individual check time is due, for recently active users |
-| Returning from handoff | Sync attempt after a short delay, then retry |
+| Returning from sharing photos | Immediate sync, then every 20 seconds for up to 10 minutes while the app is open |
 
 **Incremental cursor.** Sync a fixed update-time window, paginate it idempotently, retain an overlap window for concurrent edits and advance the watermark only after every page succeeds. Observation ID is a pagination key, not the update watermark.
 
@@ -138,8 +125,8 @@ GET public identification activity, only if the validated API contract supports 
 
 **Identification drift.** A species identified today may be reclassified later, or demoted to genus. iNaturalist also performs periodic taxon splits and swaps.
 - Key observations on `inat_uuid`. Also store the current taxon ID and taxon-change mappings; an observation UUID and a taxon ID represent different entities.
-- Recalculate collection state and badges on every sync.
-- **Never subtract XP.** Present changes as information ("The community reclassified your sighting"), never as a penalty.
+- Recalculate the collection, XP and level on every sync. All of them may go down.
+- Never present a changed identification as a penalty.
 
 **Known read-only limitations:**
 | Limitation | Impact | Handling |
@@ -153,16 +140,16 @@ GET public identification activity, only if the validated API contract supports 
 ## 6. Collection and regional guide
 
 - **Collection is the user's history.** It has three explicit views: unique recorded Species across all stored regions, individual Observations and the personal/regional Map. Missing species never appear in Collection.
-- **Every confirmed species-level observation counts as a personal discovery, whether or not the species belongs to a regional catalogue.** An off-catalogue species enters Collection normally, uses the user's photograph when available, earns the same global first-species reward and is labelled as an **Extra discovery** for its assigned region. Wildlife must never make a valid sighting feel worthless because editorial catalogue membership is narrower than nature.
+- **Every public observation identified to species counts, whether or not the species belongs to a regional guide.** A species outside the guides enters Collection normally, uses the user's photograph when available and earns the standard XP. It is labelled an **Extra discovery** when its region has a guide. Captive or cultivated sightings stay out of Collection and earn nothing; Observations lists them with the reason.
 - The Collection species view uses the user's own photo when available and remains browsable by taxonomic group and observation state. Region may be added as a scope filter, but it must not masquerade as the location-derived current-region control.
 - **Explore owns the regional guide.** Unobserved guide species appear as grey silhouettes; observed species unlock in full colour using the user's own photo as the card image. The guide carries its region header, completion, rarity, Essentials and Icons.
 - A regional guide includes **Extra discoveries** in the catalogue grid and reports their count additively alongside the frozen catalogue size (for example, `800 + 3 extra`). Extras may be isolated from the filter sheet, but never increase the catalogue denominator, completion percentage, rarity progress, Essentials or Icons.
-- The current region comes only from a one-shot device location assigned through the bundled boundaries. It is not manually editable. Every fresh app launch opens Explore on that current guide. Explore may browse a different guide for the remainder of the app session, but that never changes Home Near me, regional progress or current-region cache priority. Without a usable fix, show unavailable/last-known state rather than silently choosing a region.
+- The current region comes only from a one-shot device location assigned through the bundled boundaries. It is not manually editable. Every fresh app launch opens Explore on that current guide. Explore may browse a different guide for the remainder of the app session, but that never changes Home Near me, or regional progress. Without a usable fix, show unavailable/last-known state rather than silently choosing a region.
 - A species observed in another region remains in the user's Collection but does not unlock this region's Explore guide entry. Region assignment is persisted against the observation UUID and boundary version.
 - **Taxon-counting rule:** collection entries are keyed by the species-level ancestor taxon ID, not the observation's lowest exact taxon ID. Subspecies and varieties unlock and appear under their parent species; their exact identification remains visible in species detail. Genus-only or higher identifications remain as separate "awaiting species identification" entries. Show the overall number as **collection entries**, with identified-species and awaiting-identification subtotals, because iNaturalist's `species_counts` result can include coarser taxa.
 - Cache the observation's exact taxon ID and rank plus its collection taxon ID and rank. Recompute this projection whenever iNaturalist changes an identification so Wildlife follows the semantics of iNaturalist's `species_counts` endpoint.
 - **Verification state is part of the Collection UI:** an entry enters as *unverified* and becomes *confirmed* when iNaturalist reaches research grade. Half of all iNat observations are identified within two days, average around 18 days — a naturally paced delayed reward.
-- Species detail: scientific data, conservation status, Wikipedia summary, global distribution map versus the user's own points. Every species-level observation can open a detail page even when its taxon belongs to no installed catalogue; the page uses stored observation data immediately and may build its cached read-only taxon record on first open.
+- Species detail: scientific data, conservation status, Wikipedia summary, global distribution map versus the user's own points. Every species-level observation can open a detail page even when its taxon belongs to no installed catalogue; the basic page shows the user's own observations at once, and adds the family, description, conservation status and licensed photo from iNaturalist when they can be downloaded.
 
 ### 6.1 Catalogue asset curation (hidden work — plan for it)
 
@@ -172,11 +159,11 @@ Names and taxonomy come from a versioned iNaturalist export. Photo reuse is deci
 
 The existing Catalonia `place_id=12997` / 580-entry snapshot remains a provisional development input while Mediterranean Europe becomes the first pilot catalogue. Raw regional occurrence pools are never launch denominators. Each release catalogue is curated, frozen and bundled from deterministic source manifests. “Frozen” means an immutable versioned release snapshot, not permanently locked authoring data: Essentials, Icons and membership stay easy to edit, and approved changes publish as a new catalogue version without revoking earned history. Ordinary startup/browsing never regenerates or silently replaces a catalogue from live API frequency.
 
-Build the reference image set from licences compatible with the intended distribution and business model. The networked content-authoring refresh resolves the preferred Wikimedia Commons or iNaturalist asset once, records the stable provider identity, direct thumbnail/detail URLs, source page, creator, licence, dimensions and selection evidence, and freezes those inputs for the offline deterministic Android content build. This manifest remains the primary source. When a published taxon has no photo or taxon-specific silhouette, opening Species Detail may run one targeted background repair through Wikimedia/iNaturalist and PhyloPic. A validated result is persisted as a media-only overlay and its file is cached; negative results are also cached for 30 days. Runtime repair never changes published identity, taxonomy, prose, conservation or regional membership.
+Build the reference image set from licences compatible with the intended distribution and business model. The networked content-authoring refresh resolves the preferred Wikimedia Commons or iNaturalist asset once, records the stable provider identity, direct thumbnail/detail URLs, source page, creator, licence, dimensions and selection evidence, and freezes those inputs for the offline deterministic Android content build. This manifest is the primary source. When a guide species has no photo or description, opening its page asks iNaturalist for them. The answer is stored for 30 days and never changes what the guide says.
 
-Species Detail reads identity, available sourced summary, conservation and media selection locally. Missing description or conservation coverage renders explicitly as unavailable and does not require a waiver. Its bundled broad-group silhouette is always the bottom hero layer, so photo/silhouette decoding and recovery never produce an empty hero. When a manifest variant exists it performs only that direct validated download; when a media stage is absent it runs the targeted repair above. Photo and silhouette stages update independently. Collection and Explore are silhouette-first: only a user's own sighting photo may replace catalogue/grid silhouettes. Explore Near me additionally offers a session-only reference-photo option, limited to licence-compatible images with a compact creator-and-licence credit and a silhouette fallback. Home's Near me carousel may show a validated local catalogue photo, or the nearby response's licence-compatible provider default when no local reference is stored, provided creator and licence are visible on the plate. Incompatible provider defaults remain blocked. Stored attributed reference photos otherwise remain reserved for Species Detail.
+Species Detail reads identity, summary, conservation and media selection locally. What is missing is shown as unavailable. The hero tries the licensed reference photo, then the user's own photo, then the silhouettes, and always has the bundled group drawing underneath. Collection and Explore are silhouette-first: only a user's own sighting photo may replace catalogue/grid silhouettes. Explore Near me additionally offers a session-only reference-photo option, limited to licence-compatible images with a compact creator-and-licence credit and a silhouette fallback. Home's Near me carousel may show a validated local catalogue photo, or the nearby response's licence-compatible provider default when no local reference is stored, provided creator and licence are visible on the plate. Incompatible provider defaults remain blocked. Stored attributed reference photos otherwise remain reserved for Species Detail.
 
-Global taxon/media records are deduplicated across regions. Bundle compact broad-group silhouettes, curate the most specific reusable silhouettes and reference photos available, and report coverage without inventing assets. Download current-region thumbnails through bounded, resumable background work; a different guide being browsed receives only bounded visible-row preparation. Larger photo variants remain targeted to Species Detail. Optional regional media packs are versioned independently from user data. Durable media storage uses atomic validated writes, checksums, storage accounting, pinning and LRU eviction. Missing-stage repair is detail-triggered, background-only, licence-gated and persisted; it never blocks local catalogue content or becomes catalogue-wide provider crawling. The adopted implementation contract is [`species_content_pipeline_plan.md`](species_content_pipeline_plan.md).
+Global taxon/media records are deduplicated across regions. Bundle compact broad-group silhouettes, curate the most specific reusable silhouettes and reference photos available, and report coverage without inventing assets. Images are downloaded only when they appear on screen and kept in one 250 MB image cache, so text always works offline and images already seen usually do. No region is downloaded in advance.
 
 Bird songs require **Xeno-canto** (open API, CC-licensed). Birds only.
 
@@ -189,7 +176,7 @@ Bird songs require **Xeno-canto** (open API, CC-licensed). Birds only.
 | Event | XP |
 |---|---|
 | Confirmed observation repeats in one ISO week | 10, 5, 5, then 0 |
-| First species globally, including an Extra discovery | +500 |
+| First species globally, including an Extra discovery | +100 |
 | First valid unlock in the containing regional catalogue | +100 |
 | Regional encounter rarity on first unlock | Common +0; Uncommon +50; Rare +150; Very Rare +300 |
 | Regional Icon on first regional unlock | +1,000 |
@@ -216,7 +203,7 @@ A separate `Legendary` prestige tier was specified alongside this and shipped in
 
 The editable internal placeholder for level thresholds, event eligibility, cosmetic rewards, disabled mechanics and migration behavior is maintained in [`progression_rules.md`](progression_rules.md). It is not a final product decision and must be reviewed before closed beta.
 
-**Denominator stability.** Regional species lists grow over time, which would silently erode users' completion percentages. Freeze every regional catalogue/checklist version and announce replacements as new content. Completion may be recalculated for the selected catalogue version; ledgered XP and earned versioned achievements are never revoked.
+**Denominator stability.** Regional species lists grow over time, which would silently erode users' completion percentages. Freeze every regional catalogue/checklist version and announce replacements as new content. Completion, XP and achievements are recalculated against the installed catalogue version, so a changed checklist can change them.
 
 ### 7.3 Anti-spam
 
@@ -235,14 +222,14 @@ The strongest fit with the API, and entirely unauthenticated.
 
 | Feature | Source |
 |---|---|
-| 24-region definitions and active catalogue | Local versioned polygons and country/territory membership from the regional catalogue pack |
+| 24-region definitions and active catalogue | Bundled country-to-region list and regional catalogue |
 | Hierarchy below a region | `/v1/places/nearby` where useful, resolved and cached conservatively |
 | "What can I see here?" | `species_counts?lat=&lng=&radius=&month=` |
 | "What am I missing?" | `species_counts?unobserved_by_user_id=&lat=&lng=` — works with a public user ID, no auth needed |
 | Completion and achievements per region | Frozen catalogue/checklists vs. observations assigned to that region |
 | Map | App-owned local Field Atlas rendered by MapLibre Native from a simplified, dissolved Natural Earth-derived display asset; coarse observation overlays remain on device. No external basemap or iNaturalist tiles are used |
 
-Resolve required iNaturalist place IDs during catalogue authoring and store them. Runtime region assignment uses local versioned boundaries rather than live place lookup. Obscured/boundary-uncertain observations do not earn regional progress until safely assignable.
+Resolve required iNaturalist place IDs during catalogue authoring and store them. At runtime the region is that of the country iNaturalist publishes for the observation, which remains available when exact coordinates are obscured. Observations without a public country do not earn regional progress.
 
 ---
 
@@ -262,7 +249,7 @@ Resolve required iNaturalist place IDs during catalogue authoring and store them
 |---|---|
 | Community verification | **Not built.** Surface iNaturalist's verification state and identification thread |
 | Collaborator points | XP for identifications given *on iNaturalist*, read from `/v1/identifications?user_id=` |
-| Weekly leaderboards | Global (Wildlife users) and friends. Requires verified account linking |
+| Weekly leaderboards | Global (Wildlife users) and friends. Requires a proof of identity that does not exist yet |
 | Collaborative raids | Read-only variant: define a challenge by filter (taxon + place + date range) and track aggregate progress by querying `species_counts` / observation counts. **Note:** the v2 design used iNaturalist projects, which requires writes. Not available here |
 
 ---
@@ -273,7 +260,7 @@ Resolve required iNaturalist place IDs during catalogue authoring and store them
 - **Battery** — GPS sampled at capture and at "what can I see here" only, never continuously.
 - **Visual system** — product-facing UI follows the dark-first **Field Guide Classic** contract in `style.md` and `ui_architecture.md`: wildlife imagery first, serif identity typography, compact information density, restrained olive/parchment/gold semantics and progressive Compose migration.
 - **Dark mode** — native and the primary visual mode, essential for dusk and night observation. A future light theme must preserve semantic tokens rather than introduce a second screen-specific style.
-- **Precomputed local content** — region definitions, boundaries, catalogue membership, names, taxonomy, rarity, achievements, attribution and thumbnails are generated before release and available locally. Taxon/media records shared across regions are deduplicated. Optional regional media packs may be downloaded and then remain local.
+- **Precomputed local content** — region definitions, boundaries, catalogue membership, names, taxonomy, rarity, achievements, attribution and thumbnails are generated before release and available locally. Taxon/media records shared across regions are deduplicated. Images need a connection the first time they are seen.
 - **Localisation** — Catalan first; Spanish and English at launch.
 - **Custom User-Agent** on every direct upstream request, identifying the app.
 - **Privacy controls** — clear consent and disclosure, data minimisation, retention limits, export, unlink and deletion.
@@ -306,10 +293,10 @@ Resolve required iNaturalist place IDs during catalogue authoring and store them
 |---|---|---|
 | **Handoff friction kills the core loop** | **Critical** | The main risk of this version. Keep each handoff to one observation, make the return to Wildlife rewarding and measure completion in beta |
 | Public API limits or policy changes | High | Pace requests per device, cache catalogue/taxon data for long periods, avoid background polling until measured, and keep the adapter replaceable |
-| Handoff cannot be matched confidently | Critical | Validation spike, candidate ranking, manual confirmation and no false completion claims |
-| Username claiming / leaderboard gaming | Medium | Bio-code verification, mandatory before XP |
+| Photos were shared but no observation appears | Medium | Home explains what is awaited and links to iNaturalist; Wildlife never claims a submission |
+| Username claiming / leaderboard gaming | Medium | Progress is private to the phone. Add a proof of identity before any leaderboard |
 | Community backlash over gamification | Medium | Quality-weighted XP; collaborator rewards |
-| Identification drift confusing users | Medium | Never subtract XP; frame as information |
+| Identification drift confusing users | Medium | Recalculate everything from the current identifications; frame changes as information |
 | Catalogue image licensing or curation underestimated | High | Explicit licence metadata, attribution manifest, representative sample and scheduled owner |
 | Public data treated as non-personal | High | Privacy design, retention/deletion controls and location minimisation before beta |
 
@@ -337,10 +324,10 @@ Resolve required iNaturalist place IDs during catalogue authoring and store them
 
 The product and data model must not depend on future OAuth approval. Wildlife will not create, edit or delete iNaturalist observations, access private coordinates, consume authenticated deletion feeds or create iNaturalist projects.
 
-If handoff matching remains unreliable after single-observation handoff and manual confirmation, reposition Wildlife as a discovery and collection companion. Do not create an unofficial write path or weaken privacy controls to preserve the capture claim.
+If sharing through iNaturalist proves too cumbersome, reposition Wildlife as a discovery and collection companion. Do not create an unofficial write path or weaken privacy controls to preserve the capture claim.
 
 ---
 
 ## 16. Current action item
 
-The **Extra discovery** vertical slice is implemented: confirmed off-catalogue species project into Collection with typed observation-region/catalogue-version context, receive the existing idempotent global first-species XP, and join the regional guide grid with an additive count and source filter without changing catalogue completion. Continue catalogue/media curation, representative-device release checks and shared UI consolidation.
+Every screen now reads the rebuilt data layer. Next: delete the old one, fix the Windows build check and make a release build work.

@@ -5,6 +5,8 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
@@ -17,6 +19,7 @@ import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.TextButton
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -30,7 +33,7 @@ import com.wildlife.feasibility.NearbySpecies
 import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.ProgressionProjection
 import com.wildlife.feasibility.ProgressionState
-import com.wildlife.feasibility.VerifiedAccount
+import com.wildlife.feasibility.data.Account
 import com.wildlife.feasibility.ui.components.FieldGuidePage
 import com.wildlife.feasibility.ui.components.JournalButton
 import com.wildlife.feasibility.ui.components.JournalProgressBar
@@ -70,7 +73,8 @@ import java.util.Locale
  * - **Current-region progress** — a prominent summary that opens the full regional guide.
  * - **Today's record** — the most recent confirmed sighting, mounted as a photograph.
  * - **What is about** — the nearby extract, ruled as a table so the ranking is legible.
- * - **The desk** — outstanding drafts and handoffs, as a pile of slips.
+ * - **On its way** — photos were shared, and the new observation has not appeared yet.
+ * - **The desk** — what has been filed: observations and the map.
  *
  * Collection is the reference section of the guide; this is the loose dated page at the
  * front of it. See `ui/components/JournalEntry.kt` for the surfaces that carry that voice.
@@ -89,6 +93,8 @@ fun HomeScreen(
     onDiscoverNearby: () -> Unit,
     onSeeAllNearby: () -> Unit,
     onLinkAccount: () -> Unit,
+    onOpenINaturalist: () -> Unit,
+    onDismissShared: () -> Unit,
     bottomBar: @Composable () -> Unit,
     /** Overridden by screenshot tests so the dateline does not change under them. */
     nowMs: Long = System.currentTimeMillis(),
@@ -120,6 +126,16 @@ fun HomeScreen(
                         nowMs = nowMs,
                         modifier = Modifier.bleedHorizontally(WildlifeSpacing.Screen),
                     )
+                }
+
+                if (state.awaitingShared && state.account != null) {
+                    item("shared") {
+                        SharedSlip(
+                            checking = state.observationSyncing,
+                            onOpenINaturalist = onOpenINaturalist,
+                            onDismiss = onDismissShared,
+                        )
+                    }
                 }
 
                 state.regionalProgress?.let { progress ->
@@ -385,8 +401,9 @@ private fun dateline(nowMs: Long): String {
 }
 
 private fun discoveryCaption(highlight: HomeHighlight): String {
-    val date = SimpleDateFormat("d MMM yyyy", Locale.getDefault())
-        .format(Date(highlight.observedAtMs))
+    val date = highlight.observedAtMs
+        ?.let { SimpleDateFormat("d MMM yyyy", Locale.getDefault()).format(Date(it)) }
+        ?: "Date unknown"
     val observations = if (highlight.observationCount == 1) {
         "1 observation"
     } else {
@@ -546,21 +563,38 @@ private fun checkedAgo(fetchedAtMs: Long?, nowMs: Long): String? {
 
 /** Whether the desk has anything on it worth printing a section for. */
 private fun ShellUiState.hasDeskContents(mapped: Int): Boolean =
-    account != null || draftObservations > 0 || pendingHandoffs > 0 ||
-        pendingMatchesReady > 0 || mapped > 0
+    account != null || mapped > 0
 
 /**
- * The ranger's desk: what is outstanding, and what has been filed.
- *
- * Presented as the top of a pile of slips, and the pile's depth is felt before any number
- * is read — which is the point: a draft is a thing you have to come back to, and a flat
- * card said that far too politely. Only *outstanding* items add depth; a mapped observation
- * is filed, so it is listed but does not deepen the pile.
- *
- * The section is called the desk rather than "Unfiled" because it carries both. A mapped
- * observation is the opposite of unfiled, and listing it under that heading was the one
- * line on the page that contradicted its own label.
+ * Shown after sharing photos, until the observation appears. Wildlife cannot know whether the
+ * form was submitted, so this explains what happens next rather than claiming it was.
  */
+@OptIn(ExperimentalLayoutApi::class)
+@Composable
+private fun SharedSlip(checking: Boolean, onOpenINaturalist: () -> Unit, onDismiss: () -> Unit) {
+    Column {
+        SectionRule("On its way")
+        Spacer(Modifier.height(WildlifeSpacing.Card))
+        SlipStack(depth = 2) {
+            Column(Modifier.padding(WildlifeSpacing.Card)) {
+                PrintedNote(
+                    if (checking) {
+                        "Looking for your new observation on iNaturalist…"
+                    } else {
+                        "Once you submit your observation and iNaturalist uploads it, it is " +
+                            "celebrated here."
+                    },
+                )
+                FlowRow(horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
+                    TextButton(onClick = onOpenINaturalist) { Text("Open iNaturalist") }
+                    TextButton(onClick = onDismiss) { Text("Hide") }
+                }
+            }
+        }
+    }
+}
+
+/** The ranger's desk: what has been filed. */
 @Composable
 private fun DeskSlips(
     state: ShellUiState,
@@ -568,34 +602,16 @@ private fun DeskSlips(
     onReview: () -> Unit,
     onMyMap: () -> Unit,
 ) {
-    val colors = WildlifeTheme.colors
-    // One slip per kind of outstanding thing, so the pile grows with the actual backlog.
-    val outstanding = listOf(
-        state.draftObservations,
-        state.pendingHandoffs,
-        state.pendingMatchesReady,
-    ).count { it > 0 }
-    SlipStack(depth = outstanding.coerceAtLeast(1)) {
+    SlipStack(depth = 1) {
         Column(
             Modifier.padding(WildlifeSpacing.Card),
             verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small),
         ) {
-            RecordLine("Drafts", state.draftObservations.toString())
-            RecordLine("Awaiting iNaturalist", state.pendingHandoffs.toString())
-            RecordLine(
-                label = "Ready to confirm",
-                value = state.pendingMatchesReady.toString(),
-                // The one actionable number in the pile, so it is the one that takes colour.
-                valueTint = if (state.pendingMatchesReady > 0) colors.gold else null,
-            )
+            RecordLine("Observations", state.observations.toString())
             RecordLine("Mapped", mappedObservationCount.toString())
             Spacer(Modifier.height(WildlifeSpacing.Micro))
             Row(horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
-                JournalButton(
-                    label = "Open observations",
-                    onClick = onReview,
-                    primary = state.pendingMatchesReady > 0,
-                )
+                JournalButton("Open observations", onReview)
                 if (state.account != null) {
                     JournalButton("My map", onMyMap)
                 }
@@ -610,10 +626,10 @@ private fun FirstEntryNote(onCapture: () -> Unit) {
     Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Card)) {
         SectionRule("Latest record")
         PrintedNote(
-            "This page fills in from the top. Record a sighting and it is mounted here once " +
-                "iNaturalist confirms it.",
+            "This page fills in from the top. Share photos of a sighting and it is mounted here " +
+                "once it is public on iNaturalist.",
         )
-        JournalButton("Record a sighting", onCapture, primary = true)
+        JournalButton("Share a sighting", onCapture, primary = true)
     }
 }
 
@@ -671,10 +687,8 @@ private fun HomePreview() {
                 observations = 89,
                 totalXp = 510,
                 catalogueSpecies = 568,
-                pendingHandoffs = 1,
-                draftObservations = 2,
-                pendingMatchesReady = 1,
-                account = VerifiedAccount(1, "naturalist", 0),
+                awaitingShared = true,
+                account = Account(1, "naturalist"),
                 regionalProgress = RegionalHomeProgress(
                     displayName = "Mediterranean Europe",
                     observedSpecies = 57,
@@ -708,7 +722,7 @@ private fun HomePreview() {
                     NearbySpecies(4, "Fire salamander", "Salamandra salamandra", "amphibians", 12),
                 ),
             ),
-            onDiscoverNearby = {}, onSeeAllNearby = {}, onLinkAccount = {},
+            onDiscoverNearby = {}, onSeeAllNearby = {}, onLinkAccount = {}, onOpenINaturalist = {}, onDismissShared = {},
             bottomBar = {},
             nowMs = PREVIEW_NOW_MS,
         )
@@ -724,7 +738,7 @@ private fun HomeUnlinkedPreview() {
             onCapture = {}, onCollection = {}, onExplore = {}, onMyMap = {}, onObservations = {},
             onOpenSpecies = {}, mappedObservationCount = 0,
             nearby = NearbyDiscoveryState(),
-            onDiscoverNearby = {}, onSeeAllNearby = {}, onLinkAccount = {},
+            onDiscoverNearby = {}, onSeeAllNearby = {}, onLinkAccount = {}, onOpenINaturalist = {}, onDismissShared = {},
             bottomBar = {},
             nowMs = PREVIEW_NOW_MS,
         )

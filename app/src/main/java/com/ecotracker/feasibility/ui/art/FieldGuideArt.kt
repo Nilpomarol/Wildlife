@@ -488,48 +488,6 @@ internal fun DrawScope.drawFourPointStar(color: Color, center: Offset, outer: Fl
 // ---------------------------------------------------------------- the dated entry
 
 /**
- * Photo corners, as a print is mounted into an album page.
- *
- * Four filled triangles with their hypotenuse facing inward, drawn *over* the artwork so
- * the photograph reads as held onto the page rather than printed into it. This is the one
- * ornament that says "someone put this here", which is the whole premise of Home.
- *
- * [inset] keeps them clear of a rounded frame; [leg] is the length of each right-angle
- * side, so the corners stay a constant size whatever the plate measures.
- *
- * [edge] strokes the hypotenuse. Without it a mount is only visible where the photograph
- * behind it is lighter than the mount — against a dark specimen, or against the contoured
- * placeholder used when there is no photograph at all, the triangles disappear entirely.
- * The lit edge is also what a real paper corner has, so this is not just a legibility patch.
- */
-fun DrawScope.drawCornerMounts(color: Color, inset: Float, leg: Float, edge: Color) {
-    val l = inset
-    val t = inset
-    val r = size.width - inset
-    val b = size.height - inset
-    // x/y sign per corner: which way the two legs run from the corner point.
-    listOf(
-        Triple(Offset(l, t), 1f, 1f),
-        Triple(Offset(r, t), -1f, 1f),
-        Triple(Offset(r, b), -1f, -1f),
-        Triple(Offset(l, b), 1f, -1f),
-    ).forEach { (corner, sx, sy) ->
-        val path = Path()
-        path.moveTo(corner.x, corner.y)
-        path.lineTo(corner.x + sx * leg, corner.y)
-        path.lineTo(corner.x, corner.y + sy * leg)
-        path.close()
-        drawPath(path, color)
-        drawLine(
-            edge,
-            Offset(corner.x + sx * leg, corner.y),
-            Offset(corner.x, corner.y + sy * leg),
-            strokeWidth = 1f,
-        )
-    }
-}
-
-/**
  * A rubber stamp's double ring: struck slightly off-square, as a hand stamp lands.
  *
  * The rotation is the point. A perfectly upright ring reads as a UI badge; a few degrees

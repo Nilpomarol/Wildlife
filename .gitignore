@@ -1,13 +1,13 @@
 .gradle/
 .idea/
 local.properties
+keystore.properties
+*.jks
+*.keystore
 build/
 app/build/
 *.iml
-backend/*.db
-backend/*.db-shm
-backend/*.db-wal
-backend/__pycache__/
+backend/
 **/__pycache__/
 *.py[cod]
 .kotlin/

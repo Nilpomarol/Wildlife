@@ -2,7 +2,6 @@ package com.wildlife.feasibility.ui.screenshot
 
 import com.wildlife.feasibility.CollectionSpecies
 import com.wildlife.feasibility.EncounterRarity
-import com.wildlife.feasibility.InstalledRegionalCatalogue
 import com.wildlife.feasibility.ui.screens.collection.CollectionUiState
 
 /**
@@ -26,7 +25,6 @@ object SampleCollection {
         taxonId = null,
         label = label,
         observationCount = observations,
-        rewardedObservationCount = 0,
         latestObservationUuid = key,
         latestObservedAtMs = 0,
         bestQualityGrade = quality,
@@ -59,19 +57,9 @@ object SampleCollection {
         species("Griffon vulture", "vulture", observations = 0, rarity = EncounterRarity.RARE, icon = true, group = "birds"),
     )
 
-    private val mediterranean =
-        InstalledRegionalCatalogue("mediterranean_europe", "Mediterranean Europe", "2025.1")
-
     val state = CollectionUiState(
         linked = true,
         entries = entries,
         observationCount = 12,
-        totalXp = 1_240,
-        selectedCatalogue = mediterranean,
-        installedCatalogues = listOf(
-            mediterranean,
-            InstalledRegionalCatalogue("east_africa", "East Africa", "2025.1"),
-            InstalledRegionalCatalogue("caribbean", "Caribbean", "2025.1"),
-        ),
     )
 }

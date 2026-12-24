@@ -21,25 +21,24 @@ The project has also changed scope:
 
 The adopted region definitions and content/data contract are in [`regional_catalogues.md`](regional_catalogues.md). The owner-supplied workbook's animal suggestions are not approved inputs and are ignored.
 
-**Current priority change — 24 August 2026:** a post-cutover audit reopened the content gate after
-device lag exposed runtime paths omitted by the original synthetic benchmark. The shared content
-repository, asynchronous projections, media storage/worker orchestration, schema/publication
-integrity and production-path 25-region gate are now corrected. Broad UI work may resume while
-pilot curation and representative-device release checks continue independently.
+**Backend rebuild — December 2026:** the data layer was rewritten small and the old one deleted.
+Observations, regions, XP and guides now have one implementation each, and progress is always
+recalculated. The sections from “Critical path” on are the August 2026 plan, kept as history where
+they mention media queues, content packs, exports, audits or the XP ledger.
 
 ## 2. Current implementation snapshot
 
 ### Complete
 
 - Permanent read-only iNaturalist posture with official-app handoff.
-- Public bio-code account linking to immutable iNaturalist user ID.
-- On-device observation sync, SQLite caches and idempotent XP ledger.
+- Username-only linking to the permanent iNaturalist user ID.
+- On-device observation sync, SQLite storage, and progress always recalculated from it.
 - Field Guide Classic Compose shell: Home, Collection, Capture, Explore and Profile.
 - Compose Collection, Explore/Near Me, Species Detail, Capture/reward and account flow.
-- One observation draft can contain multiple same-sighting photos.
-- EXIF inspection/repair, candidate matching, explicit confirmation and delayed retry.
+- Sharing gallery photos of one sighting with iNaturalist, keeping their date and location.
+- Celebration of observations that become public or reach Research Grade.
 - Immutable schema-v3 regional content generation with global taxon/media deduplication and monotonic sequence-based publication.
-- Validated direct thumbnail/detail URLs, a bounded 192 MiB media cache with transactional SQLite metadata, and due-time-driven persistent current-region prefetch.
+- Images downloaded when shown and kept in one 250 MB cache; text always works offline.
 - Foreground observation lifecycle sync including Research Grade transition rewards.
 - Coarse personal observation map with local visibility overrides.
 - Retained-data inventory, privacy-safe test report and deletion of Wildlife-owned local data.
@@ -47,23 +46,17 @@ pilot curation and representative-device release checks continue independently.
 - Generated and bundled pilot catalogues for Mediterranean Europe, East Africa and the Caribbean, each with 10 Essentials and 5 Icons.
 - Local regional boundary assignment, location-derived current-region progress and independent Explore browsing.
 - Regional Home progress, Explore guide/Near Me filtering and Species Detail context.
-- Focused Observations route with grouped multi-photo handoffs, candidate review, retry and iNaturalist recovery guidance.
-- Extra discovery vertical slice: confirmed species outside an assigned frozen regional catalogue remain normal Collection entries, retain typed region/version context, receive the idempotent global first-species reward, and join the Explore guide grid with an additive count and source filter without changing catalogue completion, rarity or standing progress.
+- Focused Observations route with sync retry and links to iNaturalist.
+- Extra discovery vertical slice: species outside an assigned frozen regional catalogue remain normal Collection entries, retain typed region/version context, receive the global first-species reward, and join the Explore guide grid with an additive count and source filter without changing catalogue completion, rarity or standing progress.
 
 ### Implemented but provisional
 
-- Off-catalogue taxa alone use an isolated stale-while-revalidate cache; published browsing cannot enter it.
 - Pilot encounter rarity is generated from iNaturalist occurrence evidence and is explicitly draft/editorially revisable before release.
 - Level thresholds and global first-species XP are placeholder v0.1 rules.
 - Field Atlas completion effects and broad device/accessibility validation remain provisional.
 - XP values and level thresholds are experimental internal-test tuning, not a release balance commitment.
-- Regional content packs can be generated with a deterministic checksum manifest and atomically
-  installed locally; remote delivery and publisher signing are intentionally not implemented yet.
-- A non-mutating pilot release audit reports each content, evidence, media and generated-pack
-  blocker before a pilot may be frozen; owner curation and Gate 2 device checks remain required.
-- The engineering cutover passes automated preservation/rollback tests and one connected-device
-  cold-start smoke check. Multi-device offline, storage-pressure, decode/memory and accessibility
-  checks remain release gates.
+- The release build is small and installable, but signed with a debug key until the owner creates a
+  publishing key. Multi-device, offline and accessibility checks remain release gates.
 
 ### Open product/engineering work
 

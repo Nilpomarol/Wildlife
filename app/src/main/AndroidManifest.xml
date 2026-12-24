@@ -7,9 +7,7 @@
 
     <queries>
         <package android:name="org.inaturalist.android" />
-        <intent>
-            <action android:name="android.media.action.IMAGE_CAPTURE" />
-        </intent>
+        <package android:name="org.inaturalist.iNaturalistMobile" />
         <intent>
             <action android:name="android.intent.action.SEND" />
             <data android:mimeType="image/*" />
@@ -17,22 +15,13 @@
     </queries>
 
     <application
+        android:name=".WildlifeApplication"
         android:allowBackup="false"
         android:icon="@mipmap/ic_launcher"
         android:label="Wildlife Feasibility"
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/AppTheme">
-
-        <provider
-            android:name="androidx.core.content.FileProvider"
-            android:authorities="${applicationId}.files"
-            android:exported="false"
-            android:grantUriPermissions="true">
-            <meta-data
-                android:name="android.support.FILE_PROVIDER_PATHS"
-                android:resource="@xml/file_paths" />
-        </provider>
 
         <activity
             android:name=".SpeciesDetailActivity"

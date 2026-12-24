@@ -13,7 +13,6 @@ import json
 import re
 import shutil
 import sqlite3
-import zipfile
 from datetime import datetime
 from pathlib import Path
 
@@ -110,7 +109,7 @@ def calculate_source_digest(paths: list[Path]) -> str:
     for path in sorted(set(paths), key=lambda item: item.as_posix()):
         digest.update(path.relative_to(ROOT).as_posix().encode())
         digest.update(b"\0")
-        digest.update(path.read_bytes())
+        digest.update(path.read_bytes().replace(b"\r\n", b"\n"))
         digest.update(b"\0")
     return digest.hexdigest()
 
@@ -492,7 +491,7 @@ def validate_publication_revision(
     release: bool,
     output_directory: Path | None = None,
 ) -> None:
-    """Prevent generating a pack the runtime must reject as an ambiguous revision."""
+    """Refuse to publish different content under the same revision."""
     report_path = (output_directory or OUTPUT) / "catalogue-report.json"
     if not report_path.is_file():
         return
@@ -642,42 +641,6 @@ def write_outputs(
         android_assets.mkdir(parents=True, exist_ok=True)
         shutil.copy2(database_path, android_assets / "catalogue.sqlite")
         shutil.copy2(report_path, android_assets / "catalogue-report.json")
-    write_content_pack(database_path, report_path, report, output_directory)
-
-
-def write_content_pack(
-    database_path: Path,
-    report_path: Path,
-    report: dict,
-    output_directory: Path = OUTPUT,
-) -> Path:
-    """Package deterministic content with corruption checks; publisher signing remains separate."""
-    files = {"catalogue.sqlite": database_path, "catalogue-report.json": report_path}
-    manifest = {
-        "schema_version": 2,
-        "content_schema_version": CONTENT_SCHEMA_VERSION,
-        "generation_id": report["generation_id"],
-        "generation_sequence": report["generation_sequence"],
-        "generated_at": report["generated_at"],
-        "minimum_app_version": report["minimum_app_version"],
-        "release_status": report["release_status"],
-        "source_digest": report["source_digest"],
-        "files": {
-            name: hashlib.sha256(path.read_bytes()).hexdigest() for name, path in files.items()
-        },
-    }
-    pack_path = output_directory / "wildlife-content-pack.zip"
-    with zipfile.ZipFile(
-        pack_path, "w", compression=zipfile.ZIP_DEFLATED, compresslevel=9
-    ) as archive:
-        for name, path in files.items():
-            info = zipfile.ZipInfo(name, date_time=(1980, 1, 1, 0, 0, 0))
-            info.compress_type = zipfile.ZIP_DEFLATED
-            archive.writestr(info, path.read_bytes())
-        info = zipfile.ZipInfo("manifest.json", date_time=(1980, 1, 1, 0, 0, 0))
-        info.compress_type = zipfile.ZIP_DEFLATED
-        archive.writestr(info, json.dumps(manifest, indent=2, sort_keys=True) + "\n")
-    return pack_path
 
 
 def main() -> None:

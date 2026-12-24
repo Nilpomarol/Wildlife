@@ -2,6 +2,9 @@
 
 **Status:** Gate 1 passed by product-owner decision after one week of field testing, 21 August 2026
 
+> **Historical record.** In December 2026 the app's own camera, drafts and match confirmation described
+> below were removed. Section 4 of `Wildlife_prd.md` describes the current flow.
+
 ## Current app state
 
 The original feasibility prototype has been retained and developed into the current Android app. Capture and the post-handoff return/reward flow now use Field Guide Classic Compose. The implementation supports camera and gallery drafts, private camera media, EXIF inspection and repair, same-sighting validation, official-app handoff, explicit submitted/not-submitted return state, public-API retries, candidate inspection, explicit confirmation, local-only deletion, no-app fallback and a reward moment gated by a confirmed public observation.

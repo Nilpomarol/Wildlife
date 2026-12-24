@@ -2,9 +2,6 @@ package com.wildlife.feasibility.ui.screenshot
 
 import com.wildlife.feasibility.CollectionSpecies
 import com.wildlife.feasibility.EncounterRarity
-import com.wildlife.feasibility.InstalledRegionalAchievement
-import com.wildlife.feasibility.InstalledRegionalCatalogue
-import com.wildlife.feasibility.ProgressionProjection
 import com.wildlife.feasibility.ui.screens.collection.CollectionUiState
 
 /**
@@ -47,9 +44,6 @@ object CollectionScenarios {
         Seed("Bearded vulture", EncounterRarity.VERY_RARE, "birds"),
     )
 
-    private val catalogue =
-        InstalledRegionalCatalogue("mediterranean_europe", "Mediterranean Europe", "2025.1")
-
     /**
      * Builds a state where the first [collected] species of the pool have been recorded.
      * Taking a prefix keeps each scenario a superset of the one before it, so the set
@@ -57,7 +51,6 @@ object CollectionScenarios {
      */
     private fun state(
         collected: Int,
-        totalXp: Int,
         confirmedOf: Int = collected,
         awaitingLast: Boolean = false,
     ): CollectionUiState {
@@ -69,7 +62,6 @@ object CollectionScenarios {
                 taxonId = 1000L + index,
                 label = seed.name,
                 observationCount = count,
-                rewardedObservationCount = if (isCollected) 1 else 0,
                 latestObservationUuid = "uuid-$index",
                 latestObservedAtMs = if (isCollected) 1_700_000_000_000L + index * 86_400_000L else 0,
                 bestQualityGrade = if (isCollected && index < confirmedOf) "research" else "",
@@ -82,26 +74,10 @@ object CollectionScenarios {
                 taxonGroup = seed.group,
             )
         }
-        val observed = entries.filter { it.observationCount > 0 }.mapNotNull { it.taxonId }.toSet()
         return CollectionUiState(
             linked = true,
             entries = entries,
             observationCount = entries.sumOf { it.observationCount },
-            totalXp = totalXp,
-            selectedCatalogue = catalogue,
-            installedCatalogues = listOf(catalogue),
-            achievements = listOf(
-                InstalledRegionalAchievement(
-                    label = "essentials",
-                    taxonIds = entries.filter { it.regionalEssential }.mapNotNull { it.taxonId }.toSet(),
-                ),
-                InstalledRegionalAchievement(
-                    label = "icons",
-                    taxonIds = entries.filter { it.regionalIcon }.mapNotNull { it.taxonId }.toSet(),
-                ),
-            ),
-            observedRegionalTaxa = observed,
-            progression = ProgressionProjection.project(totalXp),
         )
     }
 
@@ -113,39 +89,39 @@ object CollectionScenarios {
         Scenario(
             key = "01-tourist-empty",
             title = "Tourist · nothing recorded yet",
-            state = state(collected = 0, totalXp = 0),
+            state = state(collected = 0),
         ),
         Scenario(
             key = "02-explorer-first-finds",
             title = "Explorer · first finds, one awaiting ID",
-            state = state(collected = 2, totalXp = 700, confirmedOf = 1, awaitingLast = true),
+            state = state(collected = 2, confirmedOf = 1, awaitingLast = true),
         ),
         Scenario(
             key = "03-naturalist-essentials-done",
             title = "Naturalist · essentials complete",
-            state = state(collected = 5, totalXp = 3_100),
+            state = state(collected = 5),
         ),
         Scenario(
             key = "04-tracker-halfway",
             title = "Tracker · halfway, first rare finds",
-            state = state(collected = 7, totalXp = 9_400, confirmedOf = 5),
+            state = state(collected = 7, confirmedOf = 5),
         ),
         Scenario(
             // The last icon is the Iberian lynx, the twelfth seed, so icons cannot
             // complete before scenario 06. Named for what this state actually shows.
             key = "05-field-ranger-rares",
             title = "Field Ranger · rares recorded, one icon short",
-            state = state(collected = 10, totalXp = 24_000, confirmedOf = 8),
+            state = state(collected = 10, confirmedOf = 8),
         ),
         Scenario(
             key = "06-master-ranger-icons-complete",
             title = "Master Ranger · last icon recorded, icons complete",
-            state = state(collected = 11, totalXp = 62_000, confirmedOf = 10),
+            state = state(collected = 11, confirmedOf = 10),
         ),
         Scenario(
             key = "07-legendary-complete",
             title = "Legendary Ranger · region complete",
-            state = state(collected = 12, totalXp = 120_000),
+            state = state(collected = 12),
         ),
     )
 }

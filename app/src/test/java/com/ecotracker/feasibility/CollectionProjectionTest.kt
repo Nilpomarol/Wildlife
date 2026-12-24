@@ -1,60 +1,55 @@
 package com.wildlife.feasibility
 
+import com.wildlife.feasibility.data.testObservation
+import com.wildlife.feasibility.game.GameContent
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
+import org.junit.Assert.assertTrue
 import org.junit.Test
 
 class CollectionProjectionTest {
+    private val content = GameContent(emptyList(), emptyMap(), renamedTaxa = mapOf(77L to 42L))
+
     @Test
-    fun groupsSubspeciesUnderParentAndKeepsGenusAsPendingEntry() {
-        val observations = listOf(
-            observation("one", taxonId = 42, collectionTaxonId = 42, collectionRank = "species", confirmed = false, observedAt = 100),
-            observation("two", taxonId = 43, collectionTaxonId = 42, collectionRank = "species", confirmed = true, observedAt = 200),
-            observation("three", taxonId = 99, collectionTaxonId = 99, collectionRank = "genus", confirmed = false, observedAt = 150),
+    fun `subspecies and renamed species join their species`() {
+        val subspecies = testObservation(3).copy(
+            taxonId = 43, taxonRank = "subspecies", commonName = "Iberian robin",
+            photoUrl = "newest.jpg", qualityGrade = "needs_id",
         )
+        val robin = testObservation(2).copy(commonName = "European robin", photoUrl = "older.jpg")
+        val renamed = testObservation(1, speciesId = 77)
 
-        val species = CollectionProjection.species(observations)
+        val entry = CollectionProjection.species(listOf(subspecies, robin, renamed), content).single()
 
-        assertEquals(2, species.size)
-        val robin = species.single { it.taxonId == 42L }
-        assertEquals(2, robin.observationCount)
-        assertEquals(1, robin.rewardedObservationCount)
-        assertEquals("two", robin.latestObservationUuid)
-        assertEquals(false, robin.awaitingSpeciesIdentification)
-        assertEquals(true, species.single { it.taxonId == 99L }.awaitingSpeciesIdentification)
+        assertEquals(42L, entry.taxonId)
+        assertEquals("European robin", entry.label)
+        assertEquals(3, entry.observationCount)
+        assertEquals("uuid-3", entry.latestObservationUuid)
+        assertEquals("newest.jpg", entry.photoUrl)
+        assertEquals("research", entry.bestQualityGrade)
+        assertFalse(entry.awaitingSpeciesIdentification)
     }
 
     @Test
-    fun unidentifiedObservationsRemainSeparateCollectionEntries() {
-        val observations = listOf(
-            observation("one", taxonId = null, collectionTaxonId = null, collectionRank = null, confirmed = false, observedAt = 100),
-            observation("two", taxonId = null, collectionTaxonId = null, collectionRank = null, confirmed = false, observedAt = 200),
-        )
+    fun `sightings without a species wait for one`() {
+        val beetle = testObservation(1, speciesId = null)
+            .copy(taxonId = 99, taxonRank = "genus", scientificName = "Carabus", observedOn = null)
+        val unknown = testObservation(2, speciesId = null).copy(scientificName = null)
+        val alsoUnknown = testObservation(3, speciesId = null).copy(scientificName = null)
 
-        assertEquals(2, CollectionProjection.species(observations).size)
+        val entries = CollectionProjection.species(listOf(beetle, unknown, alsoUnknown), content)
+
+        assertEquals(listOf("Carabus", "Unidentified", "Unidentified"), entries.map { it.label })
+        assertTrue(entries.all { it.awaitingSpeciesIdentification })
+        assertNull(entries.first().latestObservedAtMs)
     }
 
-    private fun observation(
-        uuid: String,
-        taxonId: Long?,
-        collectionTaxonId: Long?,
-        collectionRank: String?,
-        confirmed: Boolean,
-        observedAt: Long,
-    ) = SyncedObservation(
-        id = observedAt,
-        uuid = uuid,
-        taxonId = taxonId,
-        taxonRank = if (taxonId == collectionTaxonId) collectionRank else "subspecies",
-        collectionTaxonId = collectionTaxonId,
-        collectionTaxonRank = collectionRank,
-        label = if (taxonId == 42L) "European robin" else "Other",
-        observedAtMs = observedAt,
-        latitude = null,
-        longitude = null,
-        obscured = false,
-        createdAtMs = observedAt,
-        qualityGrade = "needs_id",
-        photoUrl = null,
-        confirmed = confirmed,
-    )
+    @Test
+    fun `captive and cultivated organisms are not collected`() {
+        assertEquals(
+            emptyList<CollectionSpecies>(),
+            CollectionProjection.species(listOf(testObservation(1).copy(captive = true)), content),
+        )
+    }
 }

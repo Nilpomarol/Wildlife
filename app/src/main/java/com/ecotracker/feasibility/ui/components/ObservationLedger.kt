@@ -7,13 +7,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.ColumnScope
-import androidx.compose.foundation.layout.RowScope
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.RoundedCornerShape
@@ -28,7 +22,6 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.tooling.preview.Preview
@@ -37,26 +30,13 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
-import com.wildlife.feasibility.WildlifeNetworkIdentity
 import com.wildlife.feasibility.ui.theme.DisplayFontFamily
-import com.wildlife.feasibility.ui.theme.FieldLabelStyle
 import com.wildlife.feasibility.ui.theme.FieldStampStyle
 import com.wildlife.feasibility.ui.theme.WildlifeOutlineSubtle
 import com.wildlife.feasibility.ui.theme.WildlifePlate
 import com.wildlife.feasibility.ui.theme.WildlifeSurface
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 import com.wildlife.feasibility.ui.theme.WildlifeTheme
-
-/**
- * The ledger surfaces: one typed line of the observation record, and the plate used to
- * decide whether a public record is the same sighting as a capture.
- *
- * Both live here rather than inside Observations because two screens already draw them.
- * Capture shows the same proposals immediately after a handoff, and the record line is the
- * shape any list of sightings takes. They take plain values rather than a screen's state
- * type: presentation and its accessibility contract belong to the component, while which
- * record is in which pile belongs to the projection that fed it.
- */
 
 /** Photograph size in a record line. Large enough to recognise a species, not a hero. */
 private val RecordThumbnail = 54.dp
@@ -66,12 +46,7 @@ private val RecordThumbnail = 54.dp
  *
  * [titleIsSpecies] switches the identity between the display serif — a named species, the
  * top of the visual hierarchy — and the body sans used for a record that has no species
- * yet. A draft is not a species, and setting "Draft sighting" in the identity face makes
- * the page claim it is one.
- *
- * [footer] extends the line downward inside the same border, for a record that asks the
- * reader something. A question drawn beneath the card rather than within it reads as a
- * remark about the list, not about the record immediately above it.
+ * yet, so the page never claims an identification that does not exist.
  */
 @Composable
 fun ObservationRecordLine(
@@ -92,8 +67,6 @@ fun ObservationRecordLine(
     contextLabel: String? = null,
     contextTint: Color? = null,
     onClick: (() -> Unit)? = null,
-    trailing: @Composable RowScope.() -> Unit = {},
-    footer: (@Composable ColumnScope.() -> Unit)? = null,
 ) {
     val colors = WildlifeTheme.colors
     Column(
@@ -163,151 +136,6 @@ fun ObservationRecordLine(
                     }
                 }
             }
-            trailing()
-        }
-        footer?.invoke(this)
-    }
-}
-
-/**
- * The two photographs of a proposed match, side by side, with the evidence beneath them.
- *
- * Comparing the images is how a person actually answers "is this mine?" — the distance and
- * the minutes are how they check an answer they have already formed by looking. So the
- * photographs get the width and the numbers get a stamped line underneath, rather than the
- * other way round.
- *
- * [confidence] is drawn as a meter as well as named, because the score is a judgement
- * about *how much* rather than a category, and a bar carries that where a word cannot. It
- * is omitted for a match that has already been made: once a record is filed there is no
- * live score to report, and redrawing the one that filed it would imply the question is
- * still open when what remains is only whether to undo it.
- */
-@Composable
-fun MatchComparisonPlate(
-    capturePhoto: String?,
-    recordPhoto: String?,
-    recordLabel: String?,
-    headline: String,
-    evidence: String,
-    accent: Color,
-    modifier: Modifier = Modifier,
-    confidence: Float? = null,
-    confidenceLabel: String? = null,
-    /** Rendered under the evidence, typically a pair of [JournalButton]s. */
-    actions: @Composable () -> Unit = {},
-) {
-    val colors = WildlifeTheme.colors
-    Column(
-        modifier
-            .fillMaxWidth()
-            .clip(RoundedCornerShape(10.dp))
-            .background(WildlifeSurface.copy(alpha = 0.94f))
-            .border(1.dp, accent.copy(alpha = 0.35f), RoundedCornerShape(10.dp))
-            .padding(WildlifeSpacing.Card),
-        verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small),
-    ) {
-        Text(headline.uppercase(), style = FieldLabelStyle, color = accent)
-
-        Row(horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
-            ComparisonPane(
-                caption = "Your capture",
-                photoModel = capturePhoto,
-                description = "The photograph you recorded in Wildlife",
-                modifier = Modifier.weight(1f),
-            )
-            ComparisonPane(
-                caption = "On iNaturalist",
-                photoModel = recordPhoto,
-                description = recordLabel?.let { "$it, the public iNaturalist photograph" }
-                    ?: "The public iNaturalist photograph",
-                modifier = Modifier.weight(1f),
-            )
-        }
-
-        if (recordLabel != null) {
-            Text(
-                recordLabel,
-                fontFamily = DisplayFontFamily,
-                fontWeight = FontWeight.SemiBold,
-                fontSize = 19.sp,
-                color = colors.parchment,
-                maxLines = 1,
-                overflow = TextOverflow.Ellipsis,
-            )
-        }
-
-        if (confidence != null && confidenceLabel != null) {
-            ConfidenceMeter(confidence, confidenceLabel, accent)
-        }
-
-        Text(
-            evidence.uppercase(),
-            style = FieldStampStyle,
-            color = colors.parchmentFaint,
-        )
-        actions()
-    }
-}
-
-/**
- * The matcher's confidence as a filled measure with its band named beside it.
- *
- * The percentage is deliberately absent. It would read as a precision the score does not
- * have — it is an ordering of explanations, not a probability — so the bar shows the
- * magnitude and the word carries what to do about it.
- */
-@Composable
-fun ConfidenceMeter(
-    confidence: Float,
-    label: String,
-    tint: Color,
-    modifier: Modifier = Modifier,
-) {
-    Row(
-        modifier
-            .fillMaxWidth()
-            .semantics { contentDescription = "Match confidence: $label" },
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small),
-    ) {
-        JournalProgressBar(
-            fraction = confidence,
-            modifier = Modifier.weight(1f),
-            height = 7.dp,
-            accent = tint,
-        )
-        Text(
-            label.uppercase(),
-            style = FieldStampStyle,
-            color = tint,
-            maxLines = 1,
-        )
-    }
-}
-
-/** One captioned photograph in a [MatchComparisonPlate]. */
-@Composable
-private fun ComparisonPane(
-    caption: String,
-    photoModel: String?,
-    description: String,
-    modifier: Modifier = Modifier,
-) {
-    Column(modifier, verticalArrangement = Arrangement.spacedBy(4.dp)) {
-        Text(
-            caption.uppercase(),
-            style = FieldLabelStyle,
-            color = WildlifeTheme.colors.parchmentFaint,
-        )
-        Box(Modifier.fillMaxWidth().aspectRatio(1f)) {
-            RecordPhoto(
-                model = photoModel,
-                fallbackInitial = "?",
-                size = null,
-                description = description,
-                corner = 5.dp,
-            )
         }
     }
 }
@@ -323,13 +151,13 @@ private fun ComparisonPane(
 private fun RecordPhoto(
     model: String?,
     fallbackInitial: String,
-    size: Dp?,
+    size: Dp,
     description: String?,
     corner: Dp = 6.dp,
 ) {
     val context = LocalContext.current
     val shape = RoundedCornerShape(corner)
-    val base = (if (size != null) Modifier.size(size) else Modifier.fillMaxSize())
+    val base = Modifier.size(size)
         .clip(shape)
         .background(WildlifePlate)
         .border(1.dp, WildlifeOutlineSubtle, shape)
@@ -345,7 +173,7 @@ private fun RecordPhoto(
                 fallbackInitial,
                 fontFamily = DisplayFontFamily,
                 fontWeight = FontWeight.SemiBold,
-                fontSize = if (size != null) 22.sp else 34.sp,
+                fontSize = 22.sp,
                 color = WildlifeTheme.colors.silhouette,
             )
         }
@@ -355,7 +183,6 @@ private fun RecordPhoto(
         model = ImageRequest.Builder(context)
             .data(model)
             .crossfade(true)
-            .setHeader("User-Agent", WildlifeNetworkIdentity.REFERENCE_MEDIA_USER_AGENT)
             .build(),
         contentDescription = description,
         contentScale = ContentScale.Crop,
@@ -373,27 +200,10 @@ private fun ObservationLedgerPreview() = WildlifeTheme {
     ) {
         RecordHead(
             tallies = listOf(
-                RecordTally.of(2, "To answer", colors.gold),
-                RecordTally.of(1, "Awaiting", colors.parchmentDim),
-                RecordTally.of(14, "Filed", colors.confirmed),
+                RecordTally.of(14, "Research Grade", colors.confirmed),
+                RecordTally.of(3, "Needs ID", colors.parchmentDim),
             ),
             note = "Wildlife never edits or deletes an iNaturalist record",
-        )
-        MatchComparisonPlate(
-            capturePhoto = null,
-            recordPhoto = null,
-            recordLabel = "Common kingfisher",
-            headline = "Filed automatically",
-            evidence = "2 min apart · 40 m away · Delta de l'Ebre",
-            accent = colors.confirmed,
-            confidence = 0.94f,
-            confidenceLabel = "Certain",
-            actions = {
-                Row(horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
-                    JournalButton("Undo", onClick = {}, modifier = Modifier.weight(1f))
-                    JournalButton("Keep", onClick = {}, modifier = Modifier.weight(1f), primary = true)
-                }
-            },
         )
         ObservationRecordLine(
             photoModel = null,
@@ -405,12 +215,11 @@ private fun ObservationLedgerPreview() = WildlifeTheme {
             contextLabel = "Region · Mediterranean Europe",
             contextTint = colors.oliveStrong,
         )
-        Spacer(Modifier.height(WildlifeSpacing.Micro))
         ObservationRecordLine(
             photoModel = null,
-            title = "Draft sighting",
+            title = "Not identified yet",
             titleIsSpecies = false,
-            meta = "13 Aug 2026 · Montseny · 1 photo · In Capture",
+            meta = "13 Aug 2026 · Montseny",
         )
     }
 }

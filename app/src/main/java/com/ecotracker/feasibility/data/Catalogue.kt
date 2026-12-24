@@ -1,0 +1,188 @@
+package com.wildlife.feasibility.data
+
+import android.content.Context
+import android.database.Cursor
+import android.database.sqlite.SQLiteDatabase
+import com.wildlife.feasibility.EncounterRarity
+import com.wildlife.feasibility.InstalledRegionalAchievement
+import com.wildlife.feasibility.InstalledRegionalCatalogue
+import com.wildlife.feasibility.InstalledRegionalTaxon
+import com.wildlife.feasibility.game.GameContent
+import com.wildlife.feasibility.game.RegionGuide
+import java.io.File
+import org.json.JSONObject
+
+/**
+ * The read-only species guides shipped inside the app.
+ *
+ * Everything is read once and kept, so call it away from the main thread the first time. The app
+ * shares one instance, from [get].
+ */
+class Catalogue internal constructor(private val context: Context) {
+    private val database: SQLiteDatabase by lazy {
+        SQLiteDatabase.openDatabase(installedFile().path, null, SQLiteDatabase.OPEN_READONLY)
+    }
+
+    /** The regions that have a guide, in display order. */
+    val guides: List<InstalledRegionalCatalogue> by lazy {
+        rows(
+            "SELECT region_key, catalogue_version FROM catalogue_version " +
+                "JOIN region USING (region_key) ORDER BY display_order",
+        ) { it.getString(0) to it.getString(1) }
+            .map { (key, version) ->
+                InstalledRegionalCatalogue(key, regionNames.getValue(key), version)
+            }
+    }
+
+    /** English names of all 24 regions, including those without a guide. */
+    val regionNames: Map<String, String> by lazy {
+        rows("SELECT region_key, names_json FROM region") {
+            it.getString(0) to JSONObject(it.getString(1)).getString("en")
+        }.toMap()
+    }
+
+    private val taxaByRegion: Map<String, List<InstalledRegionalTaxon>> by lazy {
+        rows(
+            "SELECT region_key, taxon_id, common_name, scientific_name, encounter_rarity, taxonomy_json " +
+                "FROM regional_taxon JOIN taxon USING (taxon_id) " +
+                "LEFT JOIN (SELECT taxon_id, common_name FROM taxon_name WHERE locale = 'en') USING (taxon_id) " +
+                "ORDER BY region_key, sort_order",
+        ) {
+            it.getString(0) to InstalledRegionalTaxon(
+                taxonId = it.getLong(1),
+                commonName = it.getString(2) ?: it.getString(3),
+                scientificName = it.getString(3),
+                rarity = EncounterRarity.valueOf(it.getString(4).uppercase()),
+                taxonClass = JSONObject(it.getString(5)).optString("class"),
+            )
+        }.groupBy({ it.first }, { it.second })
+    }
+
+    private val checklists: Map<String, List<InstalledRegionalAchievement>> by lazy {
+        rows(
+            "SELECT region_key, achievement_key, taxon_id FROM regional_achievement_taxon ORDER BY sort_order",
+        ) { Triple(it.getString(0), it.getString(1), it.getLong(2)) }
+            .groupBy({ it.first }, { it.second to it.third })
+            .mapValues { (_, entries) ->
+                entries.groupBy({ it.first }, { it.second })
+                    .map { (key, taxa) -> InstalledRegionalAchievement(key, taxa.toSet()) }
+            }
+    }
+
+    /** Images of every species in the catalogue. */
+    val images: Map<Long, SpeciesImages> by lazy {
+        rows(
+            "SELECT a.taxon_id, a.media_type, a.match_rank, a.matched_taxon_name, a.creator, " +
+                "a.licence_code, a.source_url, large.direct_url, small.direct_url " +
+                "FROM media_asset a " +
+                "JOIN media_variant large ON large.asset_id = a.asset_id AND large.variant = 'detail' " +
+                "JOIN media_variant small ON small.asset_id = a.asset_id AND small.variant = 'thumbnail' " +
+                "ORDER BY a.asset_id",
+        ) {
+            Triple(
+                it.getLong(0),
+                it.getString(1),
+                SpeciesImage(
+                    url = it.getString(7),
+                    thumbnailUrl = it.getString(8),
+                    author = it.getString(4),
+                    licence = it.getString(5),
+                    sourceUrl = it.getString(6),
+                    shownTaxon = it.getString(3),
+                    shownRank = it.getString(2),
+                ),
+            )
+        }.groupBy { it.first }.mapValues { (_, images) ->
+            SpeciesImages(
+                photo = images.firstOrNull { it.second == "photo" }?.third,
+                silhouettes = images.filter { it.second == "silhouette" }
+                    .map { it.third }
+                    .sortedBy { SILHOUETTE_RANKS.indexOf(it.shownRank) },
+            )
+        }
+    }
+
+    val speciesCount: Int by lazy { taxaByRegion.values.flatten().distinctBy { it.taxonId }.size }
+
+    fun taxa(regionKey: String): List<InstalledRegionalTaxon> = taxaByRegion[regionKey].orEmpty()
+
+    fun achievements(regionKey: String): List<InstalledRegionalAchievement> =
+        checklists[regionKey].orEmpty()
+
+    /** Everything the catalogue knows about one species, or null if it does not describe it. */
+    fun species(taxonId: Long): SpeciesInfo? = rows(
+        "SELECT t.scientific_name, n.common_name, t.taxonomy_json, d.summary, d.source_url, c.status " +
+            "FROM taxon t " +
+            "LEFT JOIN taxon_name n ON n.taxon_id = t.taxon_id AND n.locale = 'en' " +
+            "LEFT JOIN taxon_description d ON d.taxon_id = t.taxon_id AND d.locale = 'en' " +
+            "LEFT JOIN taxon_conservation c ON c.taxon_id = t.taxon_id " +
+            "WHERE t.taxon_id = $taxonId",
+    ) {
+        val taxonomy = JSONObject(it.getString(2))
+        SpeciesInfo(
+            taxonId = taxonId,
+            scientificName = it.getString(0),
+            commonName = it.getString(1),
+            taxonClass = taxonomy.optString("class").ifEmpty { null },
+            family = taxonomy.optString("family").ifEmpty { null },
+            summary = it.getString(3),
+            wikipediaUrl = it.getString(4),
+            conservationStatus = it.getString(5),
+            images = images[taxonId] ?: SpeciesImages(),
+        )
+    }.firstOrNull()
+
+    fun gameContent(): GameContent {
+        val ids = JSONObject(
+            context.assets.open("catalogues/inaturalist-ids.json").bufferedReader().use { it.readText() },
+        )
+        return GameContent(
+            guides = guides.map { guide ->
+                val lists = achievements(guide.regionKey).associate { it.label to it.taxonIds }
+                RegionGuide(
+                    regionKey = guide.regionKey,
+                    rarity = taxa(guide.regionKey).associate { it.taxonId to it.rarity },
+                    essentials = lists["essentials"].orEmpty(),
+                    icons = lists["icons"].orEmpty(),
+                )
+            },
+            placeRegions = ids.getJSONObject("place_regions").byId { getString(it) },
+            renamedTaxa = ids.getJSONObject("renamed_taxa").byId { getLong(it) },
+        )
+    }
+
+    private fun <T> rows(sql: String, read: (Cursor) -> T): List<T> =
+        database.rawQuery(sql, null).use { cursor ->
+            List(cursor.count) { cursor.moveToNext(); read(cursor) }
+        }
+
+    private fun <T> JSONObject.byId(value: JSONObject.(String) -> T): Map<Long, T> =
+        keys().asSequence().associate { it.toLong() to value(it) }
+
+    /** SQLite cannot read inside the APK, so each installed app version unpacks one copy. */
+    private fun installedFile(): File = synchronized(Catalogue::class.java) {
+        val installed = context.packageManager.getPackageInfo(context.packageName, 0).lastUpdateTime
+        val folder = File(context.noBackupFilesDir, "catalogue")
+        val file = File(folder, "$installed.sqlite")
+        if (!file.exists()) {
+            folder.deleteRecursively()
+            folder.mkdirs()
+            val partial = File(folder, "partial")
+            context.assets.open("catalogues/catalogue.sqlite").use { source ->
+                partial.outputStream().use(source::copyTo)
+            }
+            check(partial.renameTo(file)) { "The species guides could not be unpacked." }
+        }
+        file
+    }
+
+    companion object {
+        private val SILHOUETTE_RANKS = listOf("species", "genus", "family", "order")
+
+        @Volatile private var instance: Catalogue? = null
+
+        fun get(context: Context): Catalogue = instance ?: synchronized(this) {
+            instance ?: Catalogue(context.applicationContext).also { instance = it }
+        }
+    }
+}

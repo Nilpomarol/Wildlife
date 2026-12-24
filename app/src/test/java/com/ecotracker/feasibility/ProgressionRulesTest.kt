@@ -10,7 +10,10 @@ class ProgressionRulesTest {
         assertEquals("tourist", ProgressionProjection.project(499).currentLevel.key)
         assertEquals("explorer", ProgressionProjection.project(500).currentLevel.key)
         assertEquals("naturalist", ProgressionProjection.project(2_500).currentLevel.key)
-        assertEquals("legendary_ranger", ProgressionProjection.project(100_000).currentLevel.key)
+        assertEquals("tracker", ProgressionProjection.project(10_000).currentLevel.key)
+        assertEquals("field_ranger", ProgressionProjection.project(30_000).currentLevel.key)
+        assertEquals("master_ranger", ProgressionProjection.project(75_000).currentLevel.key)
+        assertEquals("legendary_ranger", ProgressionProjection.project(200_000).currentLevel.key)
     }
 
     @Test
@@ -25,7 +28,7 @@ class ProgressionRulesTest {
 
     @Test
     fun highestLevelHasNoFabricatedNextTarget() {
-        val state = ProgressionProjection.project(150_000)
+        val state = ProgressionProjection.project(250_000)
 
         assertEquals("legendary_ranger", state.currentLevel.key)
         assertNull(state.nextLevel)
@@ -40,40 +43,6 @@ class ProgressionRulesTest {
 
         assertEquals("explorer", selected.selectedTitle.key)
         assertEquals("explorer", unavailable.selectedTitle.key)
-    }
-
-    @Test
-    fun previouslyEarnedTitleRemainsAvailableAfterThresholdsRise() {
-        val state = ProgressionProjection.project(
-            totalXp = 500,
-            selectedLevelKey = "naturalist",
-            highestLevelKey = "naturalist",
-        )
-
-        assertEquals("explorer", state.currentLevel.key)
-        assertEquals("naturalist", state.selectedTitle.key)
-        assertEquals(listOf("tourist", "explorer", "naturalist"), state.earnedLevels.map(ProgressionLevel::key))
-    }
-
-    @Test
-    fun highestLevelNeverMovesBackwards() {
-        assertEquals(
-            "naturalist",
-            HighestLevelProjection.highestLevelKey(
-                currentLevelKey = "explorer",
-                previouslyReachedKey = "naturalist",
-                levels = ProgressionRules.levels,
-            ),
-        )
-    }
-
-    @Test
-    fun repeatObservationScheduleStopsAfterThreeRewards() {
-        assertEquals(10, ProgressionRules.confirmedObservationXp(0))
-        assertEquals(5, ProgressionRules.confirmedObservationXp(1))
-        assertEquals(5, ProgressionRules.confirmedObservationXp(2))
-        assertEquals(0, ProgressionRules.confirmedObservationXp(3))
-        assertEquals(0, ProgressionRules.confirmedObservationXp(20))
     }
 
     @Test
