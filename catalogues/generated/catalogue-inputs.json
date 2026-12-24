@@ -17,7 +17,7 @@
     "catalogues/media_manifest.yaml": "9cff76f28d96c88ccbafeedeac2095e71fd67fbb3cfbea78dcff6740ee223f9f",
     "catalogues/media_rejections.yaml": "dbcc22d975edb89df2e6851d8ab0ade5c47fd6b6ebae85b72e05977ad3768242",
     "catalogues/pipeline.json": "92da55f410994a5bd861fb9d2597193ccc7cf365e6ff6eadde7bd78ea61f0125",
-    "catalogues/progression.yaml": "85d1b78a1dc048b869d821884b45415ddf3508c44b5ef9efe32e8134385d8e15",
+    "catalogues/progression.yaml": "cc572c24e87cf9e259e4995569494a85f7567747712843c9373dec2319c8636a",
     "catalogues/region_assignment_policy.yaml": "8f549e71db4c8c5d0e4ad19a6a59e7d61934f99a379c135a38c275511ba8ef6a",
     "catalogues/regions.yaml": "36ead4ca71710429ef3819c3385e6801ccf325772b1d25bc8474ce38db7fb94e",
     "catalogues/regions/caribbean/catalogue.yaml": "2d7f7fbf0db514814cae09e1c1b8d28fc21a7a76ee08937c6dd382aaee450d2a",
@@ -45,6 +45,6 @@
   },
   "generation_id": "catalogue-v23-20260826T131752Z",
   "generation_sequence": 23,
-  "input_fingerprint": "c221ff5d25c326028d39f2af339e2e59c7235c662110024ff869200f9384d75c",
+  "input_fingerprint": "75e1e9854a27a3487cd9cd65e51d1eddb3728699b7ce73a4046486b18cf202bf",
   "schema_version": 1
 }

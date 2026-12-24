@@ -2,9 +2,9 @@
 package com.wildlife.feasibility
 
 internal object GeneratedProgressionConfig {
-    const val VERSION = "progression-0.2-regional-experimental"
+    const val VERSION = "progression-0.3-regional-experimental"
     val confirmedObservationXp = 10
-    val firstSpeciesXp = 500
+    val firstSpeciesXp = 100
     val researchGradeXp = 50
     val researchGradeEnabled = true
     val regionalDiscoveryXp = 100
@@ -27,9 +27,9 @@ internal object GeneratedProgressionConfig {
         ProgressionLevel("tourist", "Tourist", 0),
         ProgressionLevel("explorer", "Explorer", 500),
         ProgressionLevel("naturalist", "Naturalist", 2500),
-        ProgressionLevel("tracker", "Tracker", 7500),
-        ProgressionLevel("field_ranger", "Field Ranger", 20000),
-        ProgressionLevel("master_ranger", "Master Ranger", 50000),
-        ProgressionLevel("legendary_ranger", "Legendary Ranger", 100000),
+        ProgressionLevel("tracker", "Tracker", 10000),
+        ProgressionLevel("field_ranger", "Field Ranger", 30000),
+        ProgressionLevel("master_ranger", "Master Ranger", 75000),
+        ProgressionLevel("legendary_ranger", "Legendary Ranger", 200000),
     )
 }

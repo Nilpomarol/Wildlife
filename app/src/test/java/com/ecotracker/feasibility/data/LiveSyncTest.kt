@@ -25,7 +25,8 @@ class LiveSyncTest {
             WildlifeDatabase::class.java,
         ).build()
         val api = ObservationApi(userAgent = "Android-sync-test/1.0")
-        val repository = WildlifeRepository(database.dao(), api)
+        val catalogue = Catalogue(ApplicationProvider.getApplicationContext())
+        val repository = WildlifeRepository(database.dao(), api, catalogue::gameContent)
         val userId = repository.linkAccount(username!!)!!.userId
 
         val first = timed("first sync") { repository.sync() }
@@ -36,6 +37,12 @@ class LiveSyncTest {
             "observations=${downloaded.size} species=${downloaded.mapNotNull { it.speciesId }.distinct().size} " +
                 "located=${downloaded.count { it.latitude != null }} obscured=${downloaded.count { it.obscured }} " +
                 "withPlaces=${downloaded.count { it.placeIds.isNotEmpty() }} undated=${downloaded.count { it.observedOn == null }}",
+        )
+
+        val progress = timed("progress") { repository.progress.first() }
+        println(
+            "xp=${progress.xp} level=${progress.level.displayName} species=${progress.speciesCount} " +
+                progress.regions.joinToString { "${it.guide.regionKey}=${it.found.size}" },
         )
 
         assertEquals(SyncResult(0, 0), timed("nothing new") { repository.sync() })
@@ -54,6 +61,6 @@ class LiveSyncTest {
 
     private inline fun <T> timed(label: String, block: () -> T): T {
         val start = System.nanoTime()
-        return block().also { println("$label: ${(System.nanoTime() - start) / 1_000_000} ms, $it") }
+        return block().also { println("$label: ${(System.nanoTime() - start) / 1_000_000} ms, ${it.toString().take(80)}") }
     }
 }

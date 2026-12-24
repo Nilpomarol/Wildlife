@@ -1,8 +1,13 @@
 package com.wildlife.feasibility.data
 
 import android.content.Context
+import com.wildlife.feasibility.game.GameContent
+import com.wildlife.feasibility.game.Progress
+import com.wildlife.feasibility.game.calculateProgress
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.sync.Mutex
 import kotlinx.coroutines.sync.withLock
 import kotlinx.coroutines.withContext
@@ -13,20 +18,31 @@ data class SyncResult(val added: Int, val removed: Int)
 /**
  * The single entry point to the user's iNaturalist data.
  *
- * Screens watch [account] and [observations]; [sync] is the only thing that changes them from
- * the network. Create one instance per process.
+ * Screens watch [account], [observations] and [progress]; [sync] is the only thing that changes
+ * them from the network. Create one instance per process.
  */
 class WildlifeRepository internal constructor(
     private val dao: WildlifeDao,
     private val api: ObservationApi,
+    loadGameContent: () -> GameContent,
     private val clock: () -> Long = System::currentTimeMillis,
 ) {
-    constructor(context: Context) : this(WildlifeDatabase.open(context).dao(), ObservationApi())
+    constructor(context: Context) : this(
+        WildlifeDatabase.open(context).dao(),
+        ObservationApi(),
+        Catalogue(context.applicationContext)::gameContent,
+    )
 
     private val syncLock = Mutex()
+    private val gameContent by lazy(loadGameContent)
 
     val account: Flow<Account?> = dao.observeAccount()
     val observations: Flow<List<Observation>> = dao.observeObservations()
+
+    /** XP, level and regional progress, recalculated whenever the observations change. */
+    val progress: Flow<Progress> = observations
+        .map { calculateProgress(it, gameContent) }
+        .flowOn(Dispatchers.Default)
 
     /**
      * Follows a public iNaturalist account. Returns null if the username does not exist.

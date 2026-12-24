@@ -1,4 +1,6 @@
-# Regles de progressió de Wildlife — Execució regional v0.2
+# Regles de progressió de Wildlife — Execució regional v0.3
+
+> **Nota (24 de desembre de 2026):** la secció 2 de la versió anglesa s'ha revisat. L'XP i el nivell es recalculen sempre a partir de totes les observacions públiques i poden baixar. Quan hi hagi diferències, preval la versió anglesa.
 
 **Estat:** Implementades per al desenvolupament intern; els valors d’XP continuen sent experimentals
 **Data:** 21 d’agost de 2026
@@ -7,7 +9,7 @@
 
 > Aquesta versió està preparada per a la revisió en català. Les claus tècniques i els valors numèrics coincideixen amb el document original perquè els comentaris es puguin traslladar sense ambigüitats.
 
-**Implementació:** `ProgressionRules.kt` implementa `progression-0.2-regional-experimental`. Afegeix esdeveniments regionals sense reescriure els existents. El contracte regional és a [`regional_catalogues.md`](regional_catalogues.md).
+**Implementació:** `GeneratedProgressionConfig.kt` conté `progression-0.3-regional-experimental`. Afegeix esdeveniments regionals sense reescriure els existents. El contracte regional és a [`regional_catalogues.md`](regional_catalogues.md).
 
 ## 1. Com revisar aquesta proposta
 
@@ -37,7 +39,7 @@ Aquestes claus i aquests valors són la font editable de la implementació inter
 | Clau de l’esdeveniment | Activador | XP | Actiu | Notes |
 |---|---|---:|---|---|
 | `confirmed_observation` | Una observació pública coincident es confirma explícitament a Wildlife | 10 | Sí | Coincideix amb el registre actual |
-| `first_species` | Primer tàxon confirmat a nivell d’espècie globalment | 500 | Sí | Esdeveniment existent i estable; conserva el valor actual |
+| `first_species` | Primer tàxon confirmat a nivell d’espècie globalment | 100 | Sí | Global. Abans 500; s’ha reduït perquè les guies regionals tinguin més pes |
 | `research_grade` | Una observació pública ja coneguda arriba per primera vegada a Grau de recerca | 50 | Sí | Activat després d’implementar la detecció duradora i idempotent de transicions de qualitat a l’esquema de cicle de vida v5 |
 | `regional_discovery` | Primer desbloqueig confirmat d’un tàxon a la regió de l’observació | 100 | Sí | Clau per regió, versió congelada i tàxon |
 | `regional_rarity_bonus` | Bonificació additiva de raresa d’encontre en el primer desbloqueig regional | 0–300 | Sí | Mai és un multiplicador |
@@ -81,10 +83,10 @@ Abans aquesta recompensa era una categoria de prestigi `legendary` separada. Aqu
 
 | Exemple | Observació | Primera espècie global | Descoberta regional | Raresa | Icon | Total |
 |---|---:|---:|---:|---:|---:|---:|
-| Espècie comuna ordinària, primera observació | 10 | 500 | 100 | 0 | 0 | 610 |
-| Icon regional comuna, primera observació | 10 | 500 | 100 | 0 | 1.000 | 1.610 |
+| Espècie comuna ordinària, primera observació | 10 | 100 | 100 | 0 | 0 | 210 |
+| Icon regional comuna, primera observació | 10 | 100 | 100 | 0 | 1.000 | 1.210 |
 | Icon regional comuna ja vista en una altra regió | 10 | 0 | 100 | 0 | 1.000 | 1.110 |
-| Espècie molt rara ordinària, primera observació | 10 | 500 | 100 | 300 | 0 | 910 |
+| Espècie molt rara ordinària, primera observació | 10 | 100 | 100 | 300 | 0 | 510 |
 
 ## 4. Configuració dels nivells
 
@@ -93,12 +95,12 @@ El nivell és una projecció de l’XP total registrada durant tota la vida del 
 | Clau del nivell | Nom visible proposat | Llindar d’XP total | Fites aproximades de primeres espècies | Recompensa cosmètica |
 |---|---|---:|---:|---|
 | `tourist` | Turista | 0 | 0 | Títol de perfil predeterminat |
-| `explorer` | Explorador/a | 500 | 1 | Títol «Explorador/a» seleccionable |
-| `naturalist` | Naturalista | 2.500 | 5 | Títol «Naturalista» seleccionable |
-| `tracker` | Rastrejador/a | 7.500 | 15 | Títol «Rastrejador/a» seleccionable |
-| `field_ranger` | Guarda de camp | 20.000 | 40 | Títol «Guarda de camp» seleccionable |
-| `master_ranger` | Guarda expert/a | 50.000 | 99 | Títol «Guarda expert/a» seleccionable |
-| `legendary_ranger` | Guarda llegendari/ària | 100.000 | 197 | Títol «Guarda llegendari/ària» seleccionable |
+| `explorer` | Explorador/a | 500 | 5 | Títol «Explorador/a» seleccionable |
+| `naturalist` | Naturalista | 2.500 | 23 | Títol «Naturalista» seleccionable |
+| `tracker` | Rastrejador/a | 10.000 | 91 | Títol «Rastrejador/a» seleccionable |
+| `field_ranger` | Guarda de camp | 30.000 | 273 | Títol «Guarda de camp» seleccionable |
+| `master_ranger` | Guarda expert/a | 75.000 | 682 | Títol «Guarda expert/a» seleccionable |
+| `legendary_ranger` | Guarda llegendari/ària | 200.000 | 1.819 | Títol «Guarda llegendari/ària» seleccionable |
 
 La columna de fites només és explicativa. Els nivells es calculen a partir de l’XP, no del nombre d’espècies. Els noms catalans també són provisionals i s’han de revisar lingüísticament.
 
@@ -118,9 +120,9 @@ Exemples d’esdeveniments de l’execució actual, abans d’una possible recom
 
 | Escenari | XP concedida | Nivell d’un compte nou |
 |---|---:|---|
-| Primera espècie regional comuna | 610 | Explorador/a |
-| Primera espècie regional molt rara | 910 | Explorador/a |
-| Primera Icon regional comuna | 1.610 | Explorador/a |
+| Primera espècie regional comuna | 210 | Turista |
+| Primera espècie regional molt rara | 510 | Explorador/a |
+| Primera Icon regional comuna | 1.210 | Explorador/a |
 | Completar Essentials després de l’últim primer desbloqueig regional | +1.500 | Depèn de les descobertes anteriors |
 | Completar Icons després de l’últim primer desbloqueig regional | +3.000 | Depèn de les descobertes anteriors |
 
@@ -199,7 +201,7 @@ No pot mostrar medalles, multiplicadors de raresa, ratxes ni recompenses «prope
 
 | Camp | Valor actual |
 |---|---|
-| Regles actuals d’execució | `progression-0.2-regional-experimental` |
+| Regles actuals d’execució | `progression-0.3-regional-experimental` |
 | Regles planificades | Congelar una versió revisada per al llançament abans de la beta |
 | Públic previst | Desenvolupament intern i proves en dispositiu abans de la beta |
 | Garantia d’estabilitat dels llindars | Cap abans de la beta tancada |

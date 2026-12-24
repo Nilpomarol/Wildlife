@@ -67,21 +67,23 @@ do not have an ISO code. The 11 non-progressing entries are deliberately represe
 the 24 land regions. This establishes the region decision, but it does not by itself substitute
 the required local, versioned geometry for runtime point-in-polygon assignment.
 
-The application never assigns a region using a nearest-country guess. If a public obscured coordinate or boundary case is not sufficient for a safe assignment, the observation is labelled `region_uncertain` and does not unlock regional completion or XP.
+### Region of an observation — revised 24 December 2026
+
+The region is that of the country iNaturalist publishes for the observation. This replaces the local
+polygons, offshore buffers and `region_uncertain` result, because iNaturalist hides the exact
+position of threatened species but still publishes their country. Under the previous rule most Icons
+could never be recorded. Existing screens keep the previous behaviour until rebuild step 4.
+
+`tools/generate_inaturalist_ids.py` joins iNaturalist's country IDs to the approved territory index
+above and writes `inaturalist-ids.json`. It also lists guide species that iNaturalist has renamed.
+Run it again when the territory index or the guide species change.
 
 ### Approved marine and uncovered-location policy — 21 August 2026
 
-Marine observations are retained rather than discarded. Wildlife first assigns a point to land
-through its local versioned polygons. A non-land point may count toward a land region only when
-it falls inside exactly one explicitly reviewed offshore buffer for that region. These buffers
-are versioned local polygon assets with recorded source, licence and version; they are never
-derived from the user's presumed departure country or nearest coast. An overlapping/ambiguous
-buffer result is `region_uncertain` and earns no regional progress.
-
-An unmatched marine point uses the `marine_worldwide` context. It is not a twenty-fifth land
-region and has no regional completion, achievement or XP contract until its own curated marine
-catalogue is approved. It remains visible in personal history. Antarctica and other uncovered
-land likewise remain in personal history but are unsupported for regional progression in v1.
+Marine observations are retained rather than discarded. One counts toward a land region when
+iNaturalist places it in a country, which includes many coastal waters. Otherwise it has no region:
+it stays in the collection and earns standard XP, but no regional progress. The same applies to
+Antarctica, other uncovered land and observations whose location is private.
 
 For v1's single-country transcontinental policy, Turkey belongs to Middle East and Arabia,
 Russia to Siberia and Boreal Asia, Egypt to Maghreb and Sahara, and Kazakhstan to Central Asia.

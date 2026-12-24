@@ -41,7 +41,7 @@ Turn nature observation into a collection game, using iNaturalist as the biologi
 2. **Read-only API posture.** Every endpoint used is public and unauthenticated. No iNaturalist tokens are stored. Wildlife still processes personal data and must provide normal privacy, retention and deletion controls.
 3. **Core traffic is direct from the device.** The on-device adapter uses a custom User-Agent, conservative request pacing and durable caches. It never writes to iNaturalist.
 4. **Regional data is built and versioned before release.** Catalogue membership, boundaries, rarity, achievement definitions, names, sourced summaries, conservation snapshots and media manifests are local and refreshed only through explicit versioned content updates. Direct thumbnail/detail URLs and provenance are resolved during content authoring; ordinary browsing never performs media discovery.
-5. **Derived state is recomputed, rewards are ledgered.** Collection state, badges and percentages recalculate on sync. XP is recorded once in an idempotent event ledger and is never duplicated or removed.
+5. **Everything is recomputed.** Collection state, percentages, XP and level are recalculated from the user's public iNaturalist observations. XP and level can go down when iNaturalist data is corrected.
 6. **Offline browsing, online sync.** Capture no longer needs offline support — the iNaturalist app owns that — but the catalogue and collection must be fully browsable without coverage.
 7. **Global taxa, regional membership.** Taxon identity/media are deduplicated globally; catalogue membership, encounter rarity, standing and completion are regional.
 
@@ -187,7 +187,7 @@ Bird songs require **Xeno-canto** (open API, CC-licensed). Birds only.
 | Event | XP |
 |---|---|
 | Confirmed observation repeats in one ISO week | 10, 5, 5, then 0 |
-| First species globally | +500 |
+| First species globally | +100 |
 | First valid unlock in the containing regional catalogue | +100 |
 | Regional encounter rarity on first unlock | Common +0; Uncommon +50; Rare +150; Very Rare +300 |
 | Regional Icon on first regional unlock | +1,000 |
@@ -214,7 +214,7 @@ A separate `Legendary` prestige tier was specified alongside this and shipped in
 
 The editable internal placeholder for level thresholds, event eligibility, cosmetic rewards, disabled mechanics and migration behavior is maintained in [`progression_rules.md`](progression_rules.md). It is not a final product decision and must be reviewed before closed beta.
 
-**Denominator stability.** Regional species lists grow over time, which would silently erode users' completion percentages. Freeze every regional catalogue/checklist version and announce replacements as new content. Completion may be recalculated for the selected catalogue version; ledgered XP and earned versioned achievements are never revoked.
+**Denominator stability.** Regional species lists grow over time, which would silently erode users' completion percentages. Freeze every regional catalogue/checklist version and announce replacements as new content. Completion, XP and achievements are recalculated against the installed catalogue version, so a changed checklist can change them.
 
 ### 7.3 Anti-spam
 
@@ -233,14 +233,14 @@ The strongest fit with the API, and entirely unauthenticated.
 
 | Feature | Source |
 |---|---|
-| 24-region definitions and active catalogue | Local versioned polygons and country/territory membership from the regional catalogue pack |
+| 24-region definitions and active catalogue | Bundled country-to-region list and regional catalogue |
 | Hierarchy below a region | `/v1/places/nearby` where useful, resolved and cached conservatively |
 | "What can I see here?" | `species_counts?lat=&lng=&radius=&month=` |
 | "What am I missing?" | `species_counts?unobserved_by_user_id=&lat=&lng=` — works with a public user ID, no auth needed |
 | Completion and achievements per region | Frozen catalogue/checklists vs. observations assigned to that region |
 | Map | App-owned local Field Atlas rendered by MapLibre Native from a simplified, dissolved Natural Earth-derived display asset; coarse observation overlays remain on device. No external basemap or iNaturalist tiles are used |
 
-Resolve required iNaturalist place IDs during catalogue authoring and store them. Runtime region assignment uses local versioned boundaries rather than live place lookup. Obscured/boundary-uncertain observations do not earn regional progress until safely assignable.
+Resolve required iNaturalist place IDs during catalogue authoring and store them. At runtime the region is that of the country iNaturalist publishes for the observation, which remains available when exact coordinates are obscured. Observations without a public country do not earn regional progress.
 
 ---
 

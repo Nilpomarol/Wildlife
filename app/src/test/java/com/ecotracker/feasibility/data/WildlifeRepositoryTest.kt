@@ -3,7 +3,10 @@ package com.wildlife.feasibility.data
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.RemoteDataException
+import com.wildlife.feasibility.game.GameContent
+import com.wildlife.feasibility.game.RegionGuide
 import java.io.IOException
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
@@ -25,7 +28,15 @@ class WildlifeRepositoryTest {
     ).build()
     private val server = FakeINaturalist()
     private var now = 100 * DAY
-    private val repository = WildlifeRepository(database.dao(), server.api, clock = { now })
+    private val content = GameContent(
+        guides = listOf(
+            RegionGuide("spain", mapOf(10L to EncounterRarity.COMMON), essentials = setOf(10L), icons = emptySet()),
+        ),
+        placeRegions = mapOf(6774L to "spain"),
+        renamedTaxa = emptyMap(),
+    )
+    private val repository =
+        WildlifeRepository(database.dao(), server.api, { content }, clock = { now })
 
     @After
     fun close() = database.close()
@@ -206,6 +217,27 @@ class WildlifeRepositoryTest {
         assertNull(repository.sync())
         assertTrue(ids().isEmpty())
         assertEquals("wren", repository.account.first()?.login)
+    }
+
+    @Test
+    fun `progress follows a late identification and a deletion`() = runBlocking {
+        server.put(1, updatedAtMs = DAY) { put("place_ids", JSONArray(listOf(6774))) }
+        linkAndSync()
+        val unidentified = repository.progress.first()
+        assertEquals(0, unidentified.regions.single().essentialsFound)
+
+        server.put(1, updatedAtMs = 2 * DAY) {
+            put("place_ids", JSONArray(listOf(6774)))
+            put("taxon", taxon(10, "Lynx pardinus", "species", 10))
+        }
+        repository.sync()
+        val identified = repository.progress.first()
+        assertEquals(1, identified.regions.single().essentialsFound)
+        assertTrue(identified.xp > unidentified.xp)
+
+        server.observations.clear()
+        repository.sync()
+        assertEquals(0, repository.progress.first().xp)
     }
 
     @Test
