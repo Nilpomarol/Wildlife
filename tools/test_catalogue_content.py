@@ -37,7 +37,7 @@ class PublishedContentValidationTest(unittest.TestCase):
     def test_generated_database_uses_the_canonical_runtime_media_contract(self) -> None:
         database_path = TOOLS.parent / "app" / "src" / "main" / "assets" / "catalogues" / "catalogue.sqlite"
         with sqlite3.connect(database_path) as database:
-            self.assertEqual(4, database.execute("PRAGMA user_version").fetchone()[0])
+            self.assertEqual(5, database.execute("PRAGMA user_version").fetchone()[0])
             photos = database.execute(
                 "SELECT licence_code, creator, matched_taxon_name FROM media_asset WHERE media_type='photo'"
             ).fetchall()
@@ -51,7 +51,7 @@ class PublishedContentValidationTest(unittest.TestCase):
         second = validate(strict=False)
 
         self.assertEqual(first["source_digest"], second["source_digest"])
-        self.assertEqual(2_419, len(first["published_taxon_ids"]))
+        self.assertEqual(2_405, len(first["published_taxon_ids"]))
         self.assertGreater(len(first["missing_descriptions"]), 0)
         self.assertLess(len(first["missing_descriptions"]), len(first["published_taxon_ids"]))
         self.assertGreater(len(first["missing_conservation"]), 0)
@@ -334,6 +334,7 @@ class PublishedContentScaleTest(unittest.TestCase):
             "INSERT INTO taxon_name VALUES (?, ?, ?, ?)",
             ((taxon_id, "en", f"Synthetic species {taxon_id}", 1) for taxon_id in taxon_ids),
         )
+        database.execute("INSERT INTO series VALUES (?, ?, ?, ?)", ("birds", 1, "birds", "{}"))
         region_ids = range(self.REGIONS, 0, -1) if reverse else range(1, self.REGIONS + 1)
         for region_number in region_ids:
             region_key = f"synthetic_{region_number:02d}"
@@ -349,7 +350,7 @@ class PublishedContentScaleTest(unittest.TestCase):
                 1, self.MEMBERSHIPS_PER_REGION + 1
             )
             database.executemany(
-                "INSERT INTO regional_taxon VALUES (?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO regional_taxon VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     (
                         region_key,
@@ -359,6 +360,8 @@ class PublishedContentScaleTest(unittest.TestCase):
                         '{"en":"year-round"}',
                         position,
                         "synthetic scale fixture",
+                        "birds",
+                        position,
                     )
                     for position in entries
                 ),

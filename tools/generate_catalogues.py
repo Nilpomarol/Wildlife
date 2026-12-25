@@ -22,6 +22,11 @@ except ImportError:
     from reference_media_rejections import read_rejections, rejected_media_assignments
 
 try:
+    from .album import check_numbers, read_numbers, series_of, validate_series
+except ImportError:
+    from album import check_numbers, read_numbers, series_of, validate_series
+
+try:
     from .catalogue_content import (
         CONTENT_SCHEMA_VERSION,
         create_schema,
@@ -125,7 +130,9 @@ def validate(strict: bool) -> dict:
         CATALOGUES / "media_manifest.yaml",
         CATALOGUES / "media_rejections.yaml",
         CATALOGUES / "achievements.yaml",
+        CATALOGUES / "series.yaml",
         CATALOGUES / "country_territory_assignments.yaml",
+        ROOT / "tools" / "album.py",
         ROOT / "tools" / "catalogue_content.py",
         ROOT / "tools" / "generate_catalogues.py",
         ROOT / "tools" / "reference_media_rejections.py",
@@ -177,6 +184,13 @@ def validate(strict: bool) -> dict:
     require_schema(achievements_document, "achievements")
     achievements = achievements_document.get("achievements", [])
 
+    series = validate_series(read_json_yaml(CATALOGUES / "series.yaml"))
+    exclusions = read_json_yaml(CATALOGUES / "candidate_exclusions.yaml")
+    changes = {row["previous_taxon_id"]: row["accepted_taxon_id"] for row in taxon_changes}
+    published_path = OUTPUT / "album-numbers.json"
+    published_numbers = read_json_yaml(published_path) if published_path.is_file() else {}
+    album_numbers: dict[str, dict[int, int]] = {}
+
     catalogue_rows: list[dict] = []
     catalogue_sources = sorted((CATALOGUES / "regions").glob("*/catalogue.yaml"))
     if not catalogue_sources:
@@ -184,7 +198,8 @@ def validate(strict: bool) -> dict:
     for source in catalogue_sources:
         region = source.parent.name
         override = source.with_name("overrides.yaml")
-        source_paths += [source, override]
+        numbers_path = source.with_name("album_numbers.yaml")
+        source_paths += [source, override, numbers_path]
         catalogue = read_json_yaml(source)
         require_schema(catalogue, f"{region} catalogue")
         if catalogue.get("region") != region or region not in known_regions:
@@ -215,6 +230,16 @@ def validate(strict: bool) -> dict:
                 fail(f"{region}/{taxon_id} requires an encounter rarity")
             if not entry.get("inclusion_provenance"):
                 fail(f"{region}/{taxon_id} requires inclusion provenance")
+        numbers = read_numbers(read_json_yaml(numbers_path), region)
+        check_numbers(
+            region,
+            numbers,
+            seen,
+            {int(taxon_id) for taxon_id in exclusions.get(region, {})},
+            {int(key): number for key, number in published_numbers.get(region, {}).items()},
+            changes,
+        )
+        album_numbers[region] = numbers
         catalogue_rows.append(
             {
                 "region": region,
@@ -311,6 +336,8 @@ def validate(strict: bool) -> dict:
         "media_waivers": media_waivers,
         "media_rejections": media_rejections,
         "catalogues": catalogue_rows,
+        "series": series,
+        "album_numbers": album_numbers,
         "published_taxon_ids": published_ids,
         "achievement_taxa": achievement_taxa,
         "missing_descriptions": missing_descriptions,
@@ -403,6 +430,17 @@ def insert_content(database: sqlite3.Connection, content: dict, release: bool) -
                 json.dumps(region["names"], ensure_ascii=False, sort_keys=True),
             ),
         )
+    for position, row in enumerate(content["series"], start=1):
+        database.execute(
+            "INSERT INTO series VALUES (?, ?, ?, ?)",
+            (
+                row["key"],
+                position,
+                row["group"],
+                json.dumps(row["names"], ensure_ascii=False, sort_keys=True),
+            ),
+        )
+    taxonomy = {taxon["taxon_id"]: taxon["taxonomy"] for taxon in content["taxa"]}
     for catalogue in sorted(content["catalogues"], key=lambda row: row["region"]):
         database.execute(
             "INSERT INTO catalogue_version VALUES (?, ?, ?, ?)",
@@ -415,7 +453,7 @@ def insert_content(database: sqlite3.Connection, content: dict, release: bool) -
         )
         for index, entry in enumerate(catalogue["taxa"], start=1):
             database.execute(
-                "INSERT INTO regional_taxon VALUES (?, ?, ?, ?, ?, ?, ?)",
+                "INSERT INTO regional_taxon VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
                 (
                     catalogue["region"],
                     catalogue["version"],
@@ -424,6 +462,8 @@ def insert_content(database: sqlite3.Connection, content: dict, release: bool) -
                     json.dumps(entry.get("seasonality", {}), ensure_ascii=False, sort_keys=True),
                     index,
                     entry["inclusion_provenance"],
+                    series_of(taxonomy[entry["taxon_id"]], content["series"]),
+                    content["album_numbers"][catalogue["region"]][entry["taxon_id"]],
                 ),
             )
         achievement = catalogue["achievements"]
@@ -617,6 +657,12 @@ def write_outputs(
     report_path = output_directory / "catalogue-report.json"
     report_path.write_text(
         json.dumps(report, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
+    # The next build compares its numbers with these, including the retired ones.
+    (output_directory / "album-numbers.json").write_text(
+        json.dumps(content["album_numbers"], indent=1, sort_keys=True) + "\n",
+        encoding="utf-8",
+        newline="\n",
     )
     (output_directory / "catalogue-diff.md").write_text(
         "# Catalogue source report\n\n"

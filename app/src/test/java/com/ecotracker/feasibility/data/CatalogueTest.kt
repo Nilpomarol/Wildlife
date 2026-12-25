@@ -24,11 +24,10 @@ class CatalogueTest {
     @Test
     fun `every guide has complete checklists made of its own species`() {
         assertEquals(
-            listOf("mediterranean_europe", "east_africa", "caribbean").sorted(),
-            content.guides.map { it.regionKey }.sorted(),
+            mapOf("mediterranean_europe" to 798, "east_africa" to 925, "caribbean" to 800),
+            content.guides.associate { it.regionKey to it.rarity.size },
         )
         content.guides.forEach { guide ->
-            assertTrue(guide.rarity.size >= 800)
             assertEquals(10, guide.essentials.size)
             assertEquals(5, guide.icons.size)
             assertTrue(guide.rarity.keys.containsAll(guide.essentials + guide.icons))

@@ -18,6 +18,31 @@
     "58612": "Domestic Goldfish; excluded from the representative wildlife guide.",
     "65979": "Introduced American Bullfrog; excluded from the representative wildlife guide.",
     "992054": "Introduced African Green Toad; excluded from the representative wildlife guide.",
-    "25457": "Introduced African Clawed Frog; excluded from the representative wildlife guide."
+    "25457": "Introduced African Clawed Frog; excluded from the representative wildlife guide.",
+    "1204": "Domestic Indian peafowl; not a wildlife collection entry.",
+    "81925": "Domestic water buffalo; not a wildlife collection entry."
+  },
+  "east_africa": {
+    "47144": "Domestic dog; not a wildlife collection entry.",
+    "118552": "Domestic cat; not a wildlife collection entry.",
+    "74113": "Domestic cattle; not a wildlife collection entry.",
+    "123070": "Domestic goat; not a wildlife collection entry.",
+    "148030": "Domestic donkey; not a wildlife collection entry.",
+    "81542": "Domestic dromedary; not a wildlife collection entry."
+  },
+  "caribbean": {
+    "47144": "Domestic dog; not a wildlife collection entry.",
+    "118552": "Domestic cat; not a wildlife collection entry.",
+    "74113": "Domestic cattle; not a wildlife collection entry.",
+    "123070": "Domestic goat; not a wildlife collection entry.",
+    "148030": "Domestic donkey; not a wildlife collection entry.",
+    "209233": "Domestic horse; not a wildlife collection entry.",
+    "121578": "Domestic sheep; not a wildlife collection entry.",
+    "81925": "Domestic water buffalo; not a wildlife collection entry.",
+    "882": "Domestic chicken; not a wildlife collection entry.",
+    "7120": "Domestic Muscovy duck; not a wildlife collection entry.",
+    "1204": "Domestic Indian peafowl; not a wildlife collection entry.",
+    "446641": "Extinct Caribbean monk seal; it can no longer be found.",
+    "43789": "Extinct Puerto Rican hutia; it can no longer be found."
   }
 }

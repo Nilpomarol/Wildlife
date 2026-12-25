@@ -147,7 +147,7 @@ The app has no place name from iNaturalist. `PlaceLabeler` asks the phone for on
 
 ### 6.2 Series and album numbers
 
-The catalogue has order and family, but no series. The 36 series, their Catalan and English names and the order or family that belongs to each are in [`design-exploration/source/series.py`](design-exploration/source/series.py). Move them into the catalogue pipeline as reviewed content; do not copy them into a screen.
+**In the catalogue since 25 December 2026.** The 36 series, their Catalan and English names and the orders and families of each are in `catalogues/series.yaml`. The numbers are in `catalogues/regions/<region>/album_numbers.yaml`. The app database has both in `series` and `regional_taxon`; no screen reads them yet.
 
 The album number is the position in the region's catalogue, in series order. If it were calculated each time, a new catalogue version would shift the numbers: the prototype follows the number of reports inside each series, and refreshing that order with the reports of 25 December 2026 moves 306 of 800 numbers in the Mediterranean, 501 of 931 in East Africa and 434 of 813 in the Caribbean.
 
@@ -158,7 +158,7 @@ The album number is the position in the region's catalogue, in series order. If 
 - A new species takes the next free number and appears at the end of its series. No other number changes.
 - The number of a species that leaves is never used again. If the user had found it, the sighting and photo stay and it moves to "Outside the catalogue".
 - A species renamed by iNaturalist keeps its number. If one species is split in two, the one that keeps the catalogue entry keeps the number and the other takes the next free one.
-- Species leave only when someone puts them in `candidate_exclusions.yaml`. Today the tool chooses the species again at each refresh and protects only Essentials and Icons, so others could disappear by themselves.
+- Species leave only when someone puts them in `candidate_exclusions.yaml`, and enter only when someone adds them to the region's `catalogue.yaml`. A refresh changes neither; it chooses species only for a region that has none.
 - The catalogue check fails if a number is repeated, missing, changed or reused.
 
 Because of retired numbers, the highest number can be greater than the number of species. The app never writes "195 of 798" beside a number.
@@ -229,7 +229,7 @@ Fewer than 10 people means no level. "Widespread" is the number of squares that 
 
 **Bonus amounts agreed on 25 December 2026:** half of today's: uncommon 25, rare 75, very rare 150. They enter the configuration together with the new levels, never before.
 
-**Leaving the catalogue, agreed on 25 December 2026:** 21 entries for domestic and extinct animals, as the Mediterranean list already does for dogs, cats and livestock. Mediterranean: Indian peafowl, water buffalo. East Africa: dog, cat, cattle, goat, donkey, dromedary. Caribbean: dog, cat, cattle, goat, donkey, horse, sheep, water buffalo, chicken, Muscovy duck, Indian peafowl, Caribbean monk seal and Puerto Rican hutia (both extinct). Add them to `catalogues/candidate_exclusions.yaml` when the catalogue is next generated. The regions then have 798, 925 and 800 species.
+**Leaving the catalogue, agreed on 25 December 2026:** 21 entries for domestic and extinct animals, as the Mediterranean list already does for dogs, cats and livestock. Mediterranean: Indian peafowl, water buffalo. East Africa: dog, cat, cattle, goat, donkey, dromedary. Caribbean: dog, cat, cattle, goat, donkey, horse, sheep, water buffalo, chicken, Muscovy duck, Indian peafowl, Caribbean monk seal and Puerto Rican hutia (both extinct). They left the catalogue the same day, so the regions have 798, 925 and 800 species.
 
 **The amounts.** The new levels make many more species rare, so today's amounts (50, 150, 300) would more than double the most a player can earn in the Mediterranean and the Caribbean:
 

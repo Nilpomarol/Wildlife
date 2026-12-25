@@ -11,6 +11,7 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 from tools import generate_catalogues
+from tools.album import assign_numbers, read_numbers, validate_series
 from tools.content_refresh import (
     CachedHttpClient,
     INaturalistMediaResolver,
@@ -90,6 +91,22 @@ def select_usable_candidates(rows: list[dict], usable: set[int], locked: set[int
         ]
         selected.update(eligible[:target])
     return selected
+
+
+def refreshed_selection(
+    rows: list[dict],
+    usable: set[int],
+    locked: set[int],
+    current: set[int],
+    excluded: set[int],
+) -> set[int]:
+    """Keep an existing catalogue as people left it; only a new one is chosen from the evidence.
+
+    Species leave through candidate_exclusions.yaml and enter through catalogue.yaml.
+    """
+    if current:
+        return (current | locked) - excluded
+    return select_usable_candidates(rows, usable, locked) - excluded
 
 
 class CataloguePipeline:
@@ -307,8 +324,10 @@ class CataloguePipeline:
 
     def apply_selection(self, candidates: dict[str, list[dict]]) -> set[int]:
         achievements = self._achievement_ids()
+        current = {region: self.published_taxa(region) for region in candidates}
+        exclusions = self.read("catalogues/candidate_exclusions.yaml")
         candidate_ids = {
-            region: {row["taxon_id"] for row in rows} | achievements.get(region, set())
+            region: {row["taxon_id"] for row in rows} | achievements.get(region, set()) | current[region]
             for region, rows in candidates.items()
         }
         all_selected = set().union(*candidate_ids.values()) if candidate_ids else set()
@@ -353,10 +372,12 @@ class CataloguePipeline:
         achievements_document = self.read("catalogues/achievements.yaml")
         achievement_rows = {row["region"]: row for row in achievements_document["achievements"]}
         for region, rows in candidates.items():
-            selected = select_usable_candidates(
+            selected = refreshed_selection(
                 rows,
                 usable,
                 set(achievements.get(region, set())),
+                current[region],
+                {int(value) for value in exclusions.get(region, {})},
             )
             by_group: dict[str, list[dict]] = defaultdict(list)
             for row in rows:
@@ -389,7 +410,9 @@ class CataloguePipeline:
                 previous = prior_entries.get(taxon_id, {})
                 entries.append({
                     "taxon_id": taxon_id,
-                    "encounter_rarity": assignments.get(taxon_id, "unknown"),
+                    "encounter_rarity": assignments.get(
+                        taxon_id, previous.get("encounter_rarity", "unknown")
+                    ),
                     "seasonality": previous.get("seasonality", {}),
                     "inclusion_provenance": (
                         f"Selected by {self.config['policy_version']} from read-only iNaturalist "
@@ -612,9 +635,11 @@ class CataloguePipeline:
         ]
         paths.extend((self.paths.catalogues / "regions").glob("*/catalogue.yaml"))
         paths.extend((self.paths.catalogues / "regions").glob("*/overrides.yaml"))
+        paths.extend((self.paths.catalogues / "regions").glob("*/album_numbers.yaml"))
         paths.extend((self.paths.root / "tools" / "catalogue").glob("*.py"))
         paths.extend((self.paths.root / "app" / "src" / "main" / "assets" / "taxon-glyphs").glob("*.svg"))
         paths.extend([
+            self.paths.root / "tools" / "album.py",
             self.paths.root / "tools" / "generate_catalogues.py",
             self.paths.root / "tools" / "catalogue_content.py",
             self.paths.root / "tools" / "content_refresh.py",
@@ -650,7 +675,24 @@ class CataloguePipeline:
         })
         atomic_json(manifest_path, manifest)
 
+    def number_new_species(self) -> None:
+        taxa = {row["taxon_id"]: row for row in self.read("catalogues/taxa.yaml")["taxa"]}
+        series = validate_series(self.read("catalogues/series.yaml"))
+        changes = {
+            row["previous_taxon_id"]: row["accepted_taxon_id"]
+            for row in self.read("catalogues/taxon_changes.yaml")["changes"]
+        }
+        for source in sorted((self.paths.catalogues / "regions").glob("*/catalogue.yaml")):
+            region = source.parent.name
+            path = source.with_name("album_numbers.yaml")
+            numbers = read_numbers(json.loads(path.read_text(encoding="utf-8")), region) if path.is_file() else {}
+            species = [row["taxon_id"] for row in json.loads(source.read_text(encoding="utf-8"))["taxa"]]
+            updated = assign_numbers(numbers, species, taxa, series, changes)
+            if updated != numbers:
+                atomic_json(path, {"schema_version": 1, "region": region, "numbers": updated})
+
     def build(self, *, release: bool = False) -> dict:
+        self.number_new_species()
         self._ensure_revision()
         content = generate_catalogues.validate(release)
         stage = self.paths.catalogues / ".generated-stage"

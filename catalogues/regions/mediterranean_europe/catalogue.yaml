@@ -1,5 +1,5 @@
 {
-  "catalogue_version": "mediterranean-europe-auto-ceeaefe294",
+  "catalogue_version": "mediterranean-europe-auto-ceeaefe294-2",
   "content_rules_version": "wildlife-catalogue-v1",
   "rarity_model_version": "wildlife-catalogue-v1",
   "region": "mediterranean_europe",
@@ -2285,14 +2285,6 @@
         "en": "year-round"
       },
       "taxon_id": 117011
-    },
-    {
-      "encounter_rarity": "uncommon",
-      "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
-      "seasonality": {
-        "en": "year-round"
-      },
-      "taxon_id": 1204
     },
     {
       "encounter_rarity": "uncommon",
@@ -5501,14 +5493,6 @@
         "en": "year-round"
       },
       "taxon_id": 43043
-    },
-    {
-      "encounter_rarity": "very_rare",
-      "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
-      "seasonality": {
-        "en": "year-round"
-      },
-      "taxon_id": 81925
     },
     {
       "encounter_rarity": "very_rare",

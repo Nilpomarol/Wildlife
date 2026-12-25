@@ -118,7 +118,10 @@ CatalogueVersion
 
 RegionalTaxon
   region_key, catalogue_version, taxon_id, encounter_rarity,
-  seasonality, sort order, inclusion/override provenance
+  seasonality, sort order, inclusion/override provenance, series, album number
+
+Series
+  series_key, display order, animal group, localised names
 
 RegionalAchievement
   region_key, catalogue_version, achievement_key, type, ordered taxon IDs
@@ -206,6 +209,9 @@ catalogues/
   taxon_changes.yaml
   regions/<region_key>/catalogue.yaml
   regions/<region_key>/overrides.yaml
+  regions/<region_key>/album_numbers.yaml
+  candidate_exclusions.yaml
+  series.yaml
   achievements.yaml
   media_manifest.yaml
 ```
@@ -222,6 +228,8 @@ The networked authoring refresh and offline generator are separate commands. Sou
 - a media URL is temporary, non-HTTPS, on an unapproved host or not a decodable declared image;
 - an Essentials/Icon taxon lacks an approved photo or explicit reviewed waiver;
 - a taxon change is cyclic or points outside the published global taxon set;
+- an album number is repeated, missing, changed or reused;
+- a species leaves a catalogue without being listed in `candidate_exclusions.yaml`;
 - identical frozen inputs produce a different logical output.
 
 The runtime content/cache, prefetch, migration and 25-region scale contract is defined in [`species_content_pipeline_plan.md`](species_content_pipeline_plan.md). A later twenty-fifth region must be addable through content rows and media manifests without an Android schema migration.

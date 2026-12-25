@@ -12,6 +12,7 @@ Essentials, 5 Icons, XP values and level thresholds.
      seasonality and inclusion provenance. A taxon ID must already exist in `taxa.yaml`.
      The sheet's **Prestige** column is no longer read: the Legendary tier it fed always
      named exactly the region's Icons, so Icon membership now carries that meaning alone.
+     A removed species must also be listed in `candidate_exclusions.yaml`.
    - **Checklists** — set exactly 10 `essential` and 5 `icon` rows per region.
    - **XP and levels** — change rewards, enabled events, repeat-observation rewards or level
      thresholds. The pacing rows update as you change values.

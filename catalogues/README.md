@@ -18,11 +18,15 @@ toolchain dependency-free.
    conservation status, and insufficient evidence is always `unknown`.
 4. Curate 10 Essentials and 5 Icons in `achievements.yaml`. Icon membership is the whole of a
    species' standing; there is no separate prestige field to keep in step with it.
-5. Add only licence-verified reusable media to `media_manifest.yaml` with source URL, creator,
+5. To take a species out, delete it from its `catalogue.yaml` and list it with a reason in
+   `candidate_exclusions.yaml`. The build fails if only one of the two is done.
+6. Never edit `regions/<key>/album_numbers.yaml` by hand. The build gives the next free number to a
+   new species and keeps the numbers of those that left. `series.yaml` decides the series.
+7. Add only licence-verified reusable media to `media_manifest.yaml` with source URL, creator,
    licence code and taxon ID.
 
 > **Alpha transition — 24 August 2026:** content schema v4, the authoring refresh and its release
-> validators are in place. All 2,419 taxa carry complete class/order/family/genus ancestry;
+> validators are in place. All 2,405 taxa carry complete class/order/family/genus ancestry;
 > 2,193 have sourced English summaries, 355 have sourced conservation records and 381 have
 > byte-validated direct thumbnail/detail photo variants. Every taxon has the compact bundled group
 > silhouette fallback; specific and family silhouette roles remain incremental curation. Missing coverage renders as
@@ -41,7 +45,8 @@ back to `uv`, including the pinned authoring dependency. A run is resumable and 
 chain without prompts:
 
 1. fetch and freeze read-only regional iNaturalist species-count evidence;
-2. select the configured mammal, bird, reptile, fish and amphibian targets;
+2. keep the species of every existing catalogue, and select the configured mammal, bird, reptile,
+   fish and amphibian targets only for a region that has none;
 3. resolve accepted species identity, common name and class/order/family/genus ancestry;
 4. assign region/group encounter-frequency tiers, leaving low evidence `unknown`;
 5. promote sourced Wikipedia summaries and iNaturalist/IUCN conservation fields;
@@ -119,7 +124,7 @@ columns are deliberately not imported: the taxon ID is the stable identity.
 For the everyday steps, see [`CONTENT_MANAGER_GUIDE.md`](CONTENT_MANAGER_GUIDE.md).
 
 You may add, remove or reorder a regional catalogue row, provided its taxon ID already exists in
-`taxa.yaml`. Every pilot always requires exactly 10 Essentials and 5 Icons.
+`taxa.yaml`. List a removed species in `candidate_exclusions.yaml` too, or the build fails. Every pilot always requires exactly 10 Essentials and 5 Icons.
 
 First validate the workbook without changing sources (needs `python -m pip install openpyxl` once):
 

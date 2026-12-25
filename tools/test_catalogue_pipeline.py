@@ -8,7 +8,12 @@ from pathlib import Path
 from tools.catalogue.commons import CommonsSearchResolver, score_commons_page
 from tools.catalogue.config import PipelineConfig
 from tools.catalogue.io import atomic_json, publish_directory, sha256_file
-from tools.catalogue.pipeline import normalized_candidate_page, rarity_for, select_usable_candidates
+from tools.catalogue.pipeline import (
+    normalized_candidate_page,
+    rarity_for,
+    refreshed_selection,
+    select_usable_candidates,
+)
 from tools.catalogue.progress import ConsoleProgressReporter
 from tools.reference_media_rejections import normalized_source_key
 
@@ -63,6 +68,15 @@ class CataloguePolicyTest(unittest.TestCase):
             {"group": "birds", "target": 2, "taxon_id": 3, "rank": 3},
         ]
         self.assertEqual({2, 3, 99}, select_usable_candidates(rows, {2, 3, 99}, {99}))
+
+    def test_a_refresh_keeps_the_species_of_an_existing_catalogue(self):
+        rows = [
+            {"group": "birds", "target": 1, "taxon_id": 1, "rank": 1},
+            {"group": "birds", "target": 1, "taxon_id": 2, "rank": 2},
+        ]
+        # 2 is no longer among the most reported, 3 has no reports and 4 was excluded by a person.
+        self.assertEqual({2, 3, 99}, refreshed_selection(rows, {1, 2}, {99}, {2, 3, 4}, {4}))
+        self.assertEqual({1}, refreshed_selection(rows, {1, 2}, set(), set(), set()))
 
     def test_commons_policy_accepts_exact_living_landscape(self):
         result = score_commons_page(

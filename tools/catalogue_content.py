@@ -12,7 +12,7 @@ from datetime import date
 from urllib.parse import urlparse
 
 
-CONTENT_SCHEMA_VERSION = 4
+CONTENT_SCHEMA_VERSION = 5
 SOURCE_SCHEMA_VERSION = 1
 COMPATIBLE_LICENCES = {"pdm", "cc0", "cc-by", "cc-by-sa"}
 MEDIA_TYPES = {"photo", "silhouette"}
@@ -454,6 +454,12 @@ def create_schema(database: sqlite3.Connection) -> None:
             UNIQUE(region_key, catalogue_version),
             FOREIGN KEY(region_key) REFERENCES region(region_key)
         );
+        CREATE TABLE series (
+            series_key TEXT PRIMARY KEY,
+            display_order INTEGER NOT NULL UNIQUE,
+            animal_group TEXT NOT NULL,
+            names_json TEXT NOT NULL
+        );
         CREATE TABLE regional_taxon (
             region_key TEXT NOT NULL,
             catalogue_version TEXT NOT NULL,
@@ -462,7 +468,11 @@ def create_schema(database: sqlite3.Connection) -> None:
             seasonality_json TEXT NOT NULL,
             sort_order INTEGER NOT NULL,
             inclusion_provenance TEXT NOT NULL,
+            series_key TEXT NOT NULL,
+            album_number INTEGER NOT NULL CHECK(album_number > 0),
             PRIMARY KEY(region_key, catalogue_version, taxon_id),
+            UNIQUE(region_key, catalogue_version, album_number),
+            FOREIGN KEY(series_key) REFERENCES series(series_key),
             FOREIGN KEY(region_key, catalogue_version)
                 REFERENCES catalogue_version(region_key, catalogue_version),
             FOREIGN KEY(taxon_id) REFERENCES taxon(taxon_id)
