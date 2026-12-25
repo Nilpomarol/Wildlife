@@ -6,21 +6,13 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
-import com.wildlife.feasibility.CollectionProjection
-import com.wildlife.feasibility.CollectionSpecies
 import com.wildlife.feasibility.EncounterRarity
-import com.wildlife.feasibility.ExtraDiscoveryContext
-import com.wildlife.feasibility.ExtraDiscoveryProjection
 import com.wildlife.feasibility.INaturalistClient
 import com.wildlife.feasibility.InstalledRegionalAchievement
-import com.wildlife.feasibility.InstalledRegionalCatalogue
 import com.wildlife.feasibility.InstalledRegionalTaxon
 import com.wildlife.feasibility.NearbyCachePolicy
 import com.wildlife.feasibility.NearbyDiscoveryStore
 import com.wildlife.feasibility.NearbySpecies
-import com.wildlife.feasibility.ProgressionProjection
-import com.wildlife.feasibility.ProgressionState
-import com.wildlife.feasibility.ProgressionStore
 import com.wildlife.feasibility.RegionContextStore
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.Observation
@@ -60,25 +52,8 @@ data class ExploreSpecies(
     val referencePhotoLicenseCode: String? = null,
 )
 
-/** The frozen regional content pack currently used by Explore. */
-data class RegionalExploreCatalogue(
-    val regionKey: String,
-    val displayName: String,
-    val version: String,
-    val speciesCount: Int,
-)
-
 data class ExploreUiState(
     val isLoading: Boolean = false,
-    val browsedCatalogue: RegionalExploreCatalogue? = null,
-    val installedCatalogues: List<InstalledRegionalCatalogue> = emptyList(),
-    val entries: List<ExploreSpecies> = emptyList(),
-    /** Species found outside the browsed guide; excluded from all guide totals. */
-    val extraDiscoveries: List<ExploreSpecies> = emptyList(),
-    val achievements: List<InstalledRegionalAchievement> = emptyList(),
-    val observedRegionalTaxa: Set<Long> = emptySet(),
-    val totalXp: Int = 0,
-    val progression: ProgressionState? = null,
     /** Current-region entries used only to scope and decorate Home/Explore Near me results. */
     val nearbyCatalogueEntries: List<ExploreSpecies> = emptyList(),
     val accountLinked: Boolean = false,
@@ -86,9 +61,7 @@ data class ExploreUiState(
     val regionalMapProgress: List<RegionalMapProgress> = emptyList(),
     val nearby: NearbyDiscoveryState = NearbyDiscoveryState(),
     val errorMessage: String? = null,
-) {
-    val observedCount: Int get() = entries.count(ExploreSpecies::observed)
-}
+)
 
 data class NearbyDiscoveryState(
     val requested: Boolean = false,
@@ -161,48 +134,6 @@ internal object ExploreProjection {
             )
         }
     }
-
-    fun extraEntries(
-        entries: List<CollectionSpecies>,
-        images: Map<Long, SpeciesImages> = emptyMap(),
-        context: ExtraDiscoveryContext,
-    ): List<ExploreSpecies> = entries.mapNotNull { collected ->
-        val taxonId = collected.taxonId ?: return@mapNotNull null
-        val silhouettes = images[taxonId]?.silhouettes.orEmpty()
-        val commonName = collected.label
-        val scientificName = collected.scientificName ?: "Scientific name unavailable"
-        val group = collected.taxonGroup
-        val photo = collected.photoUrl
-        ExploreSpecies(
-            taxonId = taxonId,
-            taxonGroup = group,
-            commonName = commonName,
-            scientificName = scientificName,
-            observed = true,
-            encounterRarity = null,
-            card = SpeciesCardModel(
-                key = "extra:${context.regionKey}:${context.catalogueVersion}:$taxonId",
-                label = commonName,
-                supportingText = scientificName,
-                photoUrl = photo,
-                photoKind = photo?.let { SpeciesCardPhotoKind.PERSONAL },
-                silhouetteUrl = silhouettes.firstOrNull()?.thumbnailUrl,
-                silhouetteFallbackUrl = silhouettes.getOrNull(1)?.thumbnailUrl,
-                silhouetteMatchRank = silhouettes.firstOrNull()?.shownRank,
-                fallbackSilhouetteGroup = group,
-                supportingTextItalic = scientificName != "Scientific name unavailable",
-                collected = true,
-                status = if (collected.bestQualityGrade == "research") {
-                    SpeciesCardStatus.RESEARCH_GRADE
-                } else {
-                    SpeciesCardStatus.OBSERVED
-                },
-                extraDiscoveryLabel = "Extra",
-                extraDiscoveryDescription =
-                    "Extra discovery in ${context.regionName}, catalogue ${context.catalogueVersion}",
-            ),
-        )
-    }.sortedBy { (it.commonName ?: it.scientificName).lowercase() }
 }
 
 internal object NearbyDiscoveryProjection {
@@ -281,36 +212,31 @@ class ExploreViewModel(application: Application) : AndroidViewModel(application)
     fun load() {
         loading?.cancel()
         uiState = uiState.copy(isLoading = true, errorMessage = null)
-        val progression = ProgressionStore(getApplication())
         loading = viewModelScope.launch {
             combine(
                 repository.snapshot,
                 repository.hiddenFromMap,
                 regionStore.changes(),
-                progression.changes(),
-            ) { snapshot, hidden, _, _ ->
+            ) { snapshot, hidden, _ ->
                 val installed = catalogue.guides.map { it.regionKey }
                 exploreState(
                     snapshot = snapshot,
                     catalogue = catalogue,
-                    browsedKey = checkNotNull(regionStore.browsedRegionKey(installed)),
-                    currentKey = regionStore.currentRegionKey(installed.toSet()),
+                    // The very first search starts before its own location has set the region.
+                    nearbyKey = regionStore.currentRegionKey(installed.toSet())
+                        ?: regionStore.openAlbum(installed.toSet())?.regionKey
+                        ?: installed.first(),
                     hiddenFromMap = hidden,
-                    selectedLevelKey = snapshot.account
-                        ?.let { progression.selectedLevelKey(it.userId) },
                 )
             }
                 .catch { emit(ExploreUiState(errorMessage = "The species guides could not be read.")) }
                 .flowOn(Dispatchers.IO)
                 .collect { loaded ->
                     uiState = loaded.copy(nearby = nearby.withImages(loaded))
-                    if (loaded.browsedCatalogue != null) ready.complete(Unit)
+                    if (loaded.errorMessage == null) ready.complete(Unit)
                 }
         }
     }
-
-    /** Browsing another guide never changes the current region, which comes from the location. */
-    fun selectRegion(regionKey: String) = regionStore.selectBrowsedRegion(regionKey)
 
     fun setObservationMapVisible(observationUuid: String, visible: Boolean) {
         viewModelScope.launch { repository.setHiddenFromMap(observationUuid, hidden = !visible) }
@@ -415,58 +341,22 @@ class ExploreViewModel(application: Application) : AndroidViewModel(application)
 internal fun exploreState(
     snapshot: Snapshot,
     catalogue: Catalogue,
-    browsedKey: String,
-    currentKey: String?,
+    nearbyKey: String,
     hiddenFromMap: Set<String> = emptySet(),
-    selectedLevelKey: String? = null,
 ): ExploreUiState {
     val content = snapshot.content
-    fun entriesOf(regionKey: String): List<ExploreSpecies> {
-        val guide = content.guides.first { it.regionKey == regionKey }
-        val found = snapshot.observations
-            .filter { !it.captive && content.regionOf(it) == regionKey }
-            .mapNotNull { observation -> content.guideTaxon(guide, observation)?.let { it to observation } }
-            .groupBy({ it.first }, { it.second })
-        return ExploreProjection.regionalEntries(
-            taxa = catalogue.taxa(regionKey),
+    val guide = content.guides.first { it.regionKey == nearbyKey }
+    val found = snapshot.observations
+        .filter { !it.captive && content.regionOf(it) == nearbyKey }
+        .mapNotNull { observation -> content.guideTaxon(guide, observation)?.let { it to observation } }
+        .groupBy({ it.first }, { it.second })
+    return ExploreUiState(
+        nearbyCatalogueEntries = ExploreProjection.regionalEntries(
+            taxa = catalogue.taxa(nearbyKey),
             found = found,
             images = catalogue.images,
-            achievements = catalogue.achievements(regionKey),
-        )
-    }
-
-    val browsed = catalogue.guides.first { it.regionKey == browsedKey }
-    val entries = entriesOf(browsedKey)
-    val extraContext = ExtraDiscoveryContext(browsed.regionKey, browsed.displayName, browsed.version)
-    val extraTaxa = ExtraDiscoveryProjection
-        .contextsByTaxon(snapshot.observations, content, catalogue.guides)
-        .filterValues { extraContext in it }.keys
-    val inRegion = snapshot.observations.filter { content.regionOf(it) == browsedKey }
-    return ExploreUiState(
-        browsedCatalogue = RegionalExploreCatalogue(
-            regionKey = browsed.regionKey,
-            displayName = browsed.displayName,
-            version = browsed.version,
-            speciesCount = entries.size,
+            achievements = catalogue.achievements(nearbyKey),
         ),
-        installedCatalogues = catalogue.guides,
-        entries = entries,
-        extraDiscoveries = ExploreProjection.extraEntries(
-            entries = CollectionProjection.species(inRegion, content).filter { it.taxonId in extraTaxa },
-            images = catalogue.images,
-            context = extraContext,
-        ),
-        achievements = catalogue.achievements(browsedKey),
-        observedRegionalTaxa = snapshot.progress.regions
-            .firstOrNull { it.guide.regionKey == browsedKey }?.found.orEmpty(),
-        totalXp = snapshot.progress.xp,
-        progression = snapshot.account?.let {
-            ProgressionProjection.project(snapshot.progress.xp, selectedLevelKey = selectedLevelKey)
-        },
-        nearbyCatalogueEntries = when (currentKey) {
-            null, browsedKey -> entries
-            else -> entriesOf(currentKey)
-        },
         accountLinked = snapshot.account != null,
         personalMap = PersonalObservationMapProjection.build(snapshot.observations, hiddenFromMap),
         regionalMapProgress = snapshot.progress.regions.map {

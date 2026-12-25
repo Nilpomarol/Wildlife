@@ -47,4 +47,122 @@
     <string name="award_old_friends">Vells coneguts</string>
     <string name="award_earned">Aconseguida</string>
     <string name="count_of">%1$d de %2$d</string>
+
+    <!-- The language the app is in, for dates and for the texts of the catalogue. -->
+    <string name="language">ca</string>
+
+    <string name="all">Totes</string>
+    <string name="found">Trobades</string>
+    <string name="to_find">per trobar</string>
+    <string name="filter_to_find">Per trobar</string>
+    <string name="back">Enrere</string>
+    <string name="close">Tanca</string>
+    <string name="retry">Torna-ho a provar</string>
+
+    <string name="album_loading">S’està obrint l’àlbum…</string>
+    <string name="album_failed_title">L’àlbum no s’ha pogut obrir</string>
+    <string name="album_failed">Les teves trobades continuen desades.</string>
+    <plurals name="album_found">
+        <item quantity="one">%1$d espècie trobada de %2$d</item>
+        <item quantity="other">%1$d espècies trobades de %2$d</item>
+    </plurals>
+    <plurals name="album_to_find">
+        <item quantity="one">%1$d espècie per trobar</item>
+        <item quantity="other">%1$d espècies per trobar</item>
+    </plurals>
+    <plurals name="album_outside_link">
+        <item quantity="one">I %1$d fora del catàleg</item>
+        <item quantity="other">I %1$d fora del catàleg</item>
+    </plurals>
+    <string name="album_open_region">Obre la regió %1$s</string>
+    <string name="album_change_region">canviar de regió</string>
+    <string name="album_offline">Sense connexió. Les fotos que falten es veuran quan tornis a tenir cobertura.</string>
+    <string name="album_last_region">Sense ubicació. S’ha obert l’última regió on vas ser.</string>
+    <string name="album_last_album">Sense ubicació. S’ha obert l’últim àlbum que vas mirar.</string>
+    <string name="album_none_here">On ets ara encara no hi ha àlbum. S’ha obert l’últim que vas mirar.</string>
+    <string name="album_not_linked">S’omplirà amb les teves fotos d’iNaturalist.</string>
+    <string name="album_link">Enllaça</string>
+    <string name="album_index">Tot el catàleg</string>
+    <string name="album_options">Ordre i columnes</string>
+    <string name="album_options_title">Com vols veure-la?</string>
+    <string name="album_order">Ordre</string>
+    <string name="album_order_series">Per sèries</string>
+    <string name="album_order_newest">Trobades més recents</string>
+    <string name="album_order_most_seen">Les que més has vist</string>
+    <string name="album_order_name">Nom</string>
+    <string name="album_columns">Columnes</string>
+    <string name="album_columns_three">Tres</string>
+    <string name="album_columns_two">Dues</string>
+    <string name="done">Fet</string>
+    <plurals name="sightings">
+        <item quantity="one">%1$d trobada</item>
+        <item quantity="other">%1$d trobades</item>
+    </plurals>
+    <string name="outside_title">Fora del catàleg</string>
+    <string name="outside_text">Les has trobat aquí, però no són a la llista d’aquest àlbum. No tenen número.</string>
+
+    <string name="none_found_title">Encara no n’has trobat cap aquí</string>
+    <plurals name="none_found_text">
+        <item quantity="one">En aquest àlbum n’hi ha %1$d per trobar.</item>
+        <item quantity="other">En aquest àlbum n’hi ha %1$d per trobar.</item>
+    </plurals>
+    <string name="none_found_action">Mostra les que falten</string>
+    <string name="none_missing_title">No te’n falta cap</string>
+    <string name="none_missing_text">Has trobat totes les espècies d’aquest grup.</string>
+    <string name="none_missing_action">Mostra les trobades</string>
+
+    <string name="index_text">Cada quadre és una espècie. Els plens són les que has trobat. Toca una sèrie per anar-hi.</string>
+    <string name="index_series">%1$s, %2$d de %3$d</string>
+
+    <string name="pick_title">Quin àlbum vols obrir?</string>
+    <string name="pick_text">Es pot obrir sol el de la regió on ets. Només es mira la ubicació un cop.</string>
+    <string name="pick_locate">Troba la meva regió</string>
+    <string name="pick_locating">S’està buscant on ets…</string>
+    <string name="pick_denied">Sense permís per veure la ubicació. Tria un àlbum de la llista.</string>
+    <string name="pick_failed">No s’ha pogut saber on ets. Torna-ho a provar o tria un àlbum.</string>
+    <string name="pick_no_album">On ets ara encara no hi ha àlbum. Tria’n un de la llista.</string>
+
+    <string name="regions_title">Regions</string>
+    <string name="regions_text">Cada regió té el seu àlbum i el seu paisatge, que s’omple de color amb les teves trobades.</string>
+    <string name="regions_map">Mapa del món amb les regions que tenen àlbum. També són a la llista de sota.</string>
+    <plurals name="region_line">
+        <item quantity="one">%1$d espècie, %2$d de %3$d imprescindibles</item>
+        <item quantity="other">%1$d espècies, %2$d de %3$d imprescindibles</item>
+    </plurals>
+    <plurals name="region_line_empty">
+        <item quantity="one">%1$d espècie per descobrir</item>
+        <item quantity="other">%1$d espècies per descobrir</item>
+    </plurals>
+    <string name="no_album_title">Sense àlbum, de moment</string>
+    <plurals name="no_album_text">
+        <item quantity="one">Has trobat %1$d espècie en altres regions: %2$s. Compta a la teva història i entrarà a l’àlbum quan la regió s’obri.</item>
+        <item quantity="other">Has trobat %1$d espècies en altres regions: %2$s. Compten a la teva història i entraran a l’àlbum quan la regió s’obri.</item>
+    </plurals>
+
+    <plurals name="region_found_since">
+        <item quantity="one">%1$d espècie trobada. Primer dia: %2$s.</item>
+        <item quantity="other">%1$d espècies trobades. Primer dia: %2$s.</item>
+    </plurals>
+    <plurals name="region_found">
+        <item quantity="one">%1$d espècie trobada.</item>
+        <item quantity="other">%1$d espècies trobades.</item>
+    </plurals>
+    <string name="region_nothing_found">Encara no hi has trobat cap espècie.</string>
+    <string name="region_open_album">Obre l’àlbum</string>
+    <string name="essentials">Imprescindibles</string>
+    <string name="icons">Icones</string>
+    <string name="region_series">Les sèries més avançades</string>
+    <string name="region_map">On les has trobat</string>
+    <string name="region_map_description">Mapa de la regió amb les zones on has trobat animals</string>
+    <string name="region_map_note">Cada punt és una zona d’uns 10 km, no el lloc exacte.</string>
+
+    <string name="search">Cerca una espècie</string>
+    <string name="search_clear">Esborra</string>
+    <string name="search_in_mediterranean_europe">Cerca a l’Europa mediterrània</string>
+    <string name="search_in_east_africa">Cerca a l’Àfrica oriental</string>
+    <string name="search_in_caribbean">Cerca al Carib</string>
+    <string name="search_hint">Escriu el nom en català, en anglès o el científic. No cal posar accents.</string>
+    <string name="search_none">Cap espècie d’aquest àlbum es diu «%1$s».</string>
+    <string name="search_try_less">Prova només una part del nom.</string>
+    <string name="search_other_regions">En altres regions</string>
 </resources>

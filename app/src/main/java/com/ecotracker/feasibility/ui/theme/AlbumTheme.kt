@@ -49,6 +49,11 @@ fun RegionTheme(regionKey: String?, content: @Composable () -> Unit) {
     AlbumPageColors(albumColors(regionKey, dark), dark, content)
 }
 
+/** The colours of another region, for something that shows several, such as the map. */
+@Composable
+@ReadOnlyComposable
+fun regionColors(regionKey: String): AlbumColors = albumColors(regionKey, LocalAlbumPage.current.dark)
+
 /** A finished page of Essentials or Icons. */
 @Composable
 fun CompletedPageTheme(content: @Composable () -> Unit) {

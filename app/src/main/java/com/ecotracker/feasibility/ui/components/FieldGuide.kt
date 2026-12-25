@@ -9,17 +9,13 @@ import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
-import androidx.compose.foundation.layout.defaultMinSize
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.selection.selectable
-import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.runtime.Composable
@@ -31,13 +27,11 @@ import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import com.wildlife.feasibility.R
 import androidx.compose.ui.graphics.Brush
-import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
-import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.layout.layout
 import androidx.compose.ui.unit.Constraints
 import androidx.compose.ui.unit.Dp
@@ -61,7 +55,6 @@ import com.wildlife.feasibility.ui.theme.WildlifeBackground
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 import com.wildlife.feasibility.ui.theme.WildlifeSurface
 import com.wildlife.feasibility.ui.theme.WildlifeSurfaceWarm
-import com.wildlife.feasibility.ui.theme.WildlifeOutline
 import com.wildlife.feasibility.ui.theme.WildlifeOutlineSubtle
 import com.wildlife.feasibility.ui.theme.WildlifeTheme
 
@@ -580,140 +573,6 @@ fun SectionRule(
         Text("  ${label.uppercase()}  ", style = FieldLabelStyle, color = colors.parchment)
         Sprig(sprig, Modifier.size(width = 58.dp, height = 22.dp), mirrored = true)
         Box(Modifier.weight(1f).height(1.dp).background(WildlifeOutlineSubtle))
-    }
-}
-
-/**
- * The journal's numbered chapter rail.
- *
- * Collection and Explore each hold several views of one destination. The selector stays
- * flat on the page: a quiet rule, mono chapter numbers and small-caps names separated by
- * hairlines. The active chapter gains a physical marker as well as brighter ink, so the
- * state is not communicated by colour alone.
- *
- * Chapters span the full rail with space between their natural-width targets: the first
- * chapter sits at the left content edge and the last at the right. The treatment remains
- * flat page furniture rather than a segmented control because the chapters carry no shared
- * container, fill or rounded outline. Labels ellipsize when constrained, and every chapter
- * retains a 48dp-high target.
- */
-@Composable
-fun JournalChapterRail(
-    labels: List<String>,
-    selectedIndex: Int,
-    onSelected: (Int) -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    Column(
-        modifier
-            .fillMaxWidth()
-            .padding(horizontal = WildlifeSpacing.Screen),
-    ) {
-        Box(Modifier.fillMaxWidth().height(1.dp).background(WildlifeOutline))
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .height(ChapterRailHeight)
-                .selectableGroup(),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            labels.forEachIndexed { index, label ->
-                if (index > 0) {
-                    Box(
-                        Modifier
-                            .size(width = 1.dp, height = 20.dp)
-                            .background(WildlifeOutlineSubtle),
-                    )
-                }
-                JournalChapter(
-                    number = index + 1,
-                    label = label,
-                    selected = index == selectedIndex,
-                    onClick = { onSelected(index) },
-                )
-            }
-        }
-    }
-}
-
-private val ChapterRailHeight = 48.dp
-
-@Composable
-private fun JournalChapter(
-    number: Int,
-    label: String,
-    selected: Boolean,
-    onClick: () -> Unit,
-    modifier: Modifier = Modifier,
-) {
-    val colors = WildlifeTheme.colors
-    Row(
-        modifier
-            .fillMaxHeight()
-            .selectable(
-                selected = selected,
-                onClick = onClick,
-                role = Role.Tab,
-            )
-            .defaultMinSize(minWidth = 48.dp),
-        horizontalArrangement = Arrangement.Center,
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Box(
-            Modifier
-                .size(width = 3.dp, height = 16.dp)
-                .background(if (selected) colors.oliveStrong else Color.Transparent),
-        )
-        Spacer(Modifier.size(WildlifeSpacing.Micro))
-        Text(
-            text = number.toString().padStart(2, '0'),
-            style = FieldStampStyle,
-            color = if (selected) colors.oliveStrong else colors.parchmentFaint,
-            maxLines = 1,
-        )
-        Spacer(Modifier.size(WildlifeSpacing.Micro))
-        Text(
-            text = label.uppercase(),
-            style = ChapterLabelStyle.copy(
-                fontWeight = if (selected) FontWeight.Bold else FontWeight.Medium,
-            ),
-            color = if (selected) colors.parchment else colors.parchmentDim,
-            maxLines = 1,
-            softWrap = false,
-            overflow = TextOverflow.Ellipsis,
-        )
-    }
-}
-
-/**
- * Chapter names are a step larger and less widely tracked than metadata labels so the
- * longest destination name remains legible in Collection's three-chapter rail.
- */
-private val ChapterLabelStyle = FieldLabelStyle.copy(fontSize = 11.sp, letterSpacing = 0.7.sp)
-
-@Preview(showBackground = true, backgroundColor = 0xFF0E1209, widthDp = 411)
-@Preview(
-    name = "Chapter rail large text",
-    showBackground = true,
-    backgroundColor = 0xFF0E1209,
-    widthDp = 411,
-    fontScale = 2f,
-)
-@Composable
-private fun JournalChapterRailPreview() {
-    com.wildlife.feasibility.ui.theme.WildlifeTheme {
-        Column(
-            Modifier
-                .background(WildlifeBackground)
-                .padding(vertical = WildlifeSpacing.Screen),
-        ) {
-            JournalChapterRail(
-                labels = listOf("Species", "Observations", "Map"),
-                selectedIndex = 0,
-                onSelected = {},
-            )
-        }
     }
 }
 

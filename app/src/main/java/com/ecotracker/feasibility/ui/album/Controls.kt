@@ -36,6 +36,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.ui.art.TaxonSilhouette
 import com.wildlife.feasibility.ui.theme.AlbumDimens
@@ -125,15 +126,25 @@ private fun Tab(text: String, selected: Boolean, onSelect: () -> Unit, modifier:
 /** @param group the animal group whose mark goes before the text, if any. */
 data class FilterOption(val text: String, val group: String? = null, val count: Int? = null)
 
-/** A row of filters that scrolls sideways. The selected one has an outline. */
+/**
+ * A row of filters that scrolls sideways. The selected one has an outline.
+ *
+ * @param start the space before the first one, smaller when something else goes before the row.
+ */
 @Composable
-fun FilterRow(options: List<FilterOption>, selected: Int, onSelect: (Int) -> Unit, modifier: Modifier = Modifier) {
+fun FilterRow(
+    options: List<FilterOption>,
+    selected: Int,
+    onSelect: (Int) -> Unit,
+    modifier: Modifier = Modifier,
+    start: Dp = WildlifeSpacing.Screen,
+) {
     val colors = AlbumTheme.colors
     Row(
         modifier
             .fillMaxWidth()
             .horizontalScroll(rememberScrollState())
-            .padding(horizontal = WildlifeSpacing.Screen)
+            .padding(start = start, end = WildlifeSpacing.Screen)
             .selectableGroup(),
         horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Micro),
     ) {

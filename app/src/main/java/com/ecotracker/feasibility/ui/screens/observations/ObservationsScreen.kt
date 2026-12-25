@@ -52,16 +52,13 @@ fun ObservationsScreen(
     onBack: (() -> Unit)?,
     onSync: () -> Unit,
     onOpenObservation: (String) -> Unit,
-    title: String = "Observations",
-    /** Pinned under the app bar, above the ledger: Collection's index strip goes here. */
-    header: @Composable () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
 ) {
     // Semantic accents are read in composable scope; the LazyListScope builder below is not.
     val colors = WildlifeTheme.colors
 
     WildlifeScaffold(
-        title = title,
+        title = "Observations",
         onBack = onBack,
         actions = {
             IconButton(onClick = onSync, enabled = state.account != null && !state.syncing) {
@@ -72,10 +69,6 @@ fun ObservationsScreen(
     ) { padding ->
         FieldGuidePage {
             Column(Modifier.fillMaxSize().padding(padding)) {
-                // Outside the list's padding and above its scroll, so the strip keeps the
-                // same full-bleed position it holds in Collection's other sections. Drawn
-                // before the loading branch, so switching section does not blank the strip.
-                header()
                 if (state.isLoading && state.publicObservations.isEmpty()) {
                     WildlifeLoadingState(
                         label = "Opening your observation records…",

@@ -40,6 +40,8 @@ object AlbumDimens {
     val GridFiveRowGap = 7.dp
     val Target = 48.dp
     val ButtonHeight = 52.dp
+    /** The height of a progress bar. */
+    val Bar = 10.dp
 }
 
 internal val AlbumMaterialShapes = Shapes(

@@ -31,22 +31,34 @@ class RegionContextStoreTest {
             installedRegionKeys = installed,
         )
 
-        store.selectBrowsedRegion("east_africa")
+        store.selectAlbum("east_africa")
 
         assertEquals("mediterranean_europe", current.regionKey)
         assertEquals("mediterranean_europe", store.currentRegionKey(installed))
-        assertEquals("east_africa", store.browsedRegionKey(installed.toList()))
+        assertEquals(OpenAlbum("east_africa", OpenAlbumReason.CHOSEN), store.openAlbum(installed))
     }
 
     @Test fun `fresh app launch returns browsing to current region`() {
         val installed = setOf("mediterranean_europe", "east_africa", "caribbean")
         store.recordLocation(41.3874, 2.1686, 100, true, installed)
-        store.selectBrowsedRegion("east_africa")
+        store.selectAlbum("east_africa")
 
         store.followCurrentRegion()
 
-        assertNull(store.explicitBrowsedRegionKey())
-        assertEquals("mediterranean_europe", store.browsedRegionKey(installed.toList()))
+        assertEquals(OpenAlbum("mediterranean_europe", OpenAlbumReason.HERE), store.openAlbum(installed))
+    }
+
+    @Test fun `without a location it opens the last region, or else the last album, and says why`() {
+        val installed = setOf("mediterranean_europe", "east_africa", "caribbean")
+        assertNull("only the user can say it", store.openAlbum(installed))
+
+        store.selectAlbum("caribbean")
+        store.followCurrentRegion()
+        assertEquals(OpenAlbum("caribbean", OpenAlbumReason.LAST_ALBUM), store.openAlbum(installed))
+
+        store.recordLocation(41.3874, 2.1686, 100, true, installed)
+        store.markCurrentAsLastKnown()
+        assertEquals(OpenAlbum("mediterranean_europe", OpenAlbumReason.LAST_REGION), store.openAlbum(installed))
     }
 
     @Test fun `unsupported location does not silently choose the first guide`() {
@@ -61,6 +73,11 @@ class RegionContextStoreTest {
 
         assertEquals(CurrentRegionSource.UNAVAILABLE, current.source)
         assertNull(store.currentRegionKey(installed))
+        assertNull(store.openAlbum(installed))
+
+        store.selectAlbum("caribbean")
+        store.followCurrentRegion()
+        assertEquals(OpenAlbum("caribbean", OpenAlbumReason.NO_ALBUM_HERE), store.openAlbum(installed))
     }
 
     @Test fun `a prior current fix becomes explicitly last known when no fresh fix exists`() {

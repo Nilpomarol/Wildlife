@@ -11,41 +11,50 @@ import android.location.LocationManager
 import android.net.Uri
 import android.os.Build
 import android.os.Bundle
+import android.os.CancellationSignal
 import android.widget.Toast
-import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.core.content.ContextCompat
+import androidx.core.location.LocationManagerCompat
+import androidx.core.view.WindowCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.lifecycleScope
+import androidx.lifecycle.repeatOnLifecycle
 import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.lifecycle.Lifecycle
-import androidx.lifecycle.lifecycleScope
-import androidx.lifecycle.repeatOnLifecycle
-import androidx.core.content.ContextCompat
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.WildlifeRepository
 import com.wildlife.feasibility.ui.navigation.WildlifeBottomBar
 import com.wildlife.feasibility.ui.navigation.WildlifeDestination
+import com.wildlife.feasibility.ui.rememberOffline
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationDialog
+import com.wildlife.feasibility.ui.screens.collection.AlbumIndexScreen
+import com.wildlife.feasibility.ui.screens.collection.CollectionActions
 import com.wildlife.feasibility.ui.screens.collection.CollectionScreen
-import com.wildlife.feasibility.ui.screens.collection.CollectionMapScreen
-import com.wildlife.feasibility.ui.screens.collection.CollectionSection
-import com.wildlife.feasibility.ui.screens.collection.CollectionSectionSelector
 import com.wildlife.feasibility.ui.screens.collection.CollectionViewModel
+import com.wildlife.feasibility.ui.screens.collection.Locating
+import com.wildlife.feasibility.ui.screens.collection.RegionScreen
+import com.wildlife.feasibility.ui.screens.collection.RegionsScreen
+import com.wildlife.feasibility.ui.screens.collection.SearchScreen
 import com.wildlife.feasibility.ui.screens.explore.ExploreScreen
-import com.wildlife.feasibility.ui.screens.explore.ExploreSection
 import com.wildlife.feasibility.ui.screens.explore.ExploreViewModel
+import com.wildlife.feasibility.ui.screens.map.MapScreen
 import com.wildlife.feasibility.ui.screens.observations.ObservationsScreen
 import com.wildlife.feasibility.ui.screens.observations.ObservationsViewModel
 import com.wildlife.feasibility.ui.screens.shell.HomeScreen
@@ -53,8 +62,10 @@ import com.wildlife.feasibility.ui.screens.shell.ProfileScreen
 import com.wildlife.feasibility.ui.screens.shell.ShellViewModel
 import com.wildlife.feasibility.ui.theme.WildlifeTheme
 import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 
@@ -64,8 +75,6 @@ class MainActivity : ComponentActivity() {
     private val exploreViewModel by viewModels<ExploreViewModel>()
     private val observationsViewModel by viewModels<ObservationsViewModel>()
     private var requestedDestination by mutableStateOf(WildlifeDestination.HOME)
-    private var exploreSection by mutableStateOf(ExploreSection.GUIDE)
-    private var collectionSection by mutableStateOf(CollectionSection.SPECIES)
     private var observationsRequest by mutableStateOf<ObservationsRequest?>(null)
     private var activeRoute = WildlifeDestination.HOME.route
     private var syncJob: Job? = null
@@ -73,7 +82,10 @@ class MainActivity : ComponentActivity() {
     private val locationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
     ) { grants ->
-        if (grants.values.any { it }) {
+        val granted = grants.values.any { it }
+        if (collectionViewModel.locating == Locating.SEARCHING) {
+            if (granted) findRegion() else collectionViewModel.locating = Locating.DENIED
+        } else if (granted) {
             requestCurrentLocation()
         } else {
             exploreViewModel.nearbyLocationFailed(
@@ -85,8 +97,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         if (savedInstanceState == null) {
-            // A guide chosen in Explore is a browsing session, not the app's geographic context.
-            // Every fresh app launch starts all regional surfaces from the current region.
+            // Another album stays open only until the app starts again.
             RegionContextStore(this).followCurrentRegion()
         }
         enableEdgeToEdge(
@@ -160,8 +171,7 @@ class MainActivity : ComponentActivity() {
         val navController = rememberNavController()
         val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
         val selected = WildlifeDestination.entries.firstOrNull { it.route == currentRoute }
-            ?: if (currentRoute == OBSERVATIONS_ROUTE) WildlifeDestination.COLLECTION
-            else WildlifeDestination.HOME
+            ?: WildlifeDestination.HOME
         val bottomBar: @Composable () -> Unit = {
             WildlifeBottomBar(selected = selected) { destination ->
                 if (destination == WildlifeDestination.CAPTURE) {
@@ -182,7 +192,6 @@ class MainActivity : ComponentActivity() {
                 onDismiss = dismiss,
                 onOpenCollection = {
                     dismiss()
-                    collectionSection = CollectionSection.SPECIES
                     navController.openDestination(WildlifeDestination.COLLECTION)
                 },
             )
@@ -194,8 +203,14 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        LaunchedEffect(currentRoute) {
+        val lightPage = currentRoute in ALBUM_ROUTES && !isSystemInDarkTheme()
+        LaunchedEffect(currentRoute, lightPage) {
             activeRoute = currentRoute ?: WildlifeDestination.HOME.route
+            WindowCompat.getInsetsController(window, window.decorView).run {
+                isAppearanceLightStatusBars = lightPage
+                // Under Collection there is still the dark bar of the previous look.
+                isAppearanceLightNavigationBars = lightPage && currentRoute != WildlifeDestination.COLLECTION.route
+            }
         }
 
         LaunchedEffect(observationsRequest) {
@@ -206,6 +221,8 @@ class MainActivity : ComponentActivity() {
             }
         }
 
+        val collectionActions = remember(navController) { collectionActions(navController) }
+
         NavHost(
             navController = navController,
             startDestination = WildlifeDestination.HOME.route,
@@ -215,11 +232,8 @@ class MainActivity : ComponentActivity() {
                     state = shellViewModel.uiState,
                     onCapture = { startActivity(Intent(this@MainActivity, CaptureActivity::class.java)) },
                     onCollection = { navController.openDestination(WildlifeDestination.COLLECTION) },
-                    onExplore = { navController.openDestination(WildlifeDestination.EXPLORE) },
-                    onMyMap = {
-                        collectionSection = CollectionSection.MAP
-                        navController.openDestination(WildlifeDestination.COLLECTION)
-                    },
+                    onExplore = { navController.openDestination(WildlifeDestination.COLLECTION) },
+                    onMyMap = { navController.navigate(MAP_ROUTE) },
                     onObservations = { openObservations(navController) },
                     onOpenSpecies = { taxonId ->
                         // The latest discovery may come from any region; Near me is about this one.
@@ -238,10 +252,7 @@ class MainActivity : ComponentActivity() {
                     mappedObservationCount = exploreViewModel.uiState.personalMap.mappedObservationCount,
                     nearby = exploreViewModel.uiState.nearby,
                     onDiscoverNearby = ::beginNearbyDiscovery,
-                    onSeeAllNearby = {
-                        exploreSection = ExploreSection.NEARBY
-                        navController.openDestination(WildlifeDestination.EXPLORE)
-                    },
+                    onSeeAllNearby = { navController.openDestination(WildlifeDestination.EXPLORE) },
                     onLinkAccount = ::openAccountManagement,
                     onOpenINaturalist = ::openINaturalist,
                     onDismissShared = shellViewModel::dismissSharedReminder,
@@ -249,83 +260,53 @@ class MainActivity : ComponentActivity() {
                 )
             }
             composable(WildlifeDestination.COLLECTION.route) {
-                when (collectionSection) {
-                    CollectionSection.SPECIES -> CollectionScreen(
-                        state = collectionViewModel.uiState,
-                        onBack = null,
-                        onOpenSpecies = { species ->
-                            species.taxonId?.let { taxonId ->
-                                startActivity(
-                                    SpeciesDetailActivity.intent(
-                                        this@MainActivity, taxonId, species.label, null,
-                                    ),
-                                )
-                            } ?: openExternal(
-                                "https://www.inaturalist.org/observations/${species.latestObservationUuid}",
-                            )
-                        },
-                        onLinkAccount = ::openAccountManagement,
-                        onRetry = collectionViewModel::load,
-                        selectedSection = collectionSection,
-                        onSectionChange = { collectionSection = it },
-                        bottomBar = bottomBar,
-                    )
-                    CollectionSection.OBSERVATIONS -> ObservationsScreen(
-                        state = observationsViewModel.uiState,
-                        onBack = null,
-                        onSync = observationsViewModel::sync,
-                        onOpenObservation = { uuid ->
-                            openExternal("https://www.inaturalist.org/observations/$uuid")
-                        },
-                        title = "Collection",
-                        header = {
-                            CollectionSectionSelector(
-                                selected = collectionSection,
-                                onSelected = { collectionSection = it },
-                            )
-                        },
-                        bottomBar = bottomBar,
-                    )
-                    CollectionSection.MAP -> CollectionMapScreen(
-                        accountLinked = exploreViewModel.uiState.accountLinked,
-                        map = exploreViewModel.uiState.personalMap,
-                        regionalProgress = exploreViewModel.uiState.regionalMapProgress,
-                        onOpenObservation = { uuid ->
-                            openExternal("https://www.inaturalist.org/observations/$uuid")
-                        },
-                        onMapVisibilityChanged = exploreViewModel::setObservationMapVisible,
-                        selectedSection = collectionSection,
-                        onSectionChange = { collectionSection = it },
-                        bottomBar = bottomBar,
-                    )
-                }
+                CollectionScreen(
+                    state = collectionViewModel.uiState,
+                    actions = collectionActions,
+                    offline = rememberOffline().value,
+                    locating = collectionViewModel.locating,
+                    jump = collectionViewModel.jump,
+                    onJumped = collectionViewModel::jumped,
+                    bottomBar = bottomBar,
+                )
+            }
+            composable(REGIONS_ROUTE) { RegionsScreen(collectionViewModel.uiState, collectionActions) }
+            composable("$REGION_ROUTE/{region}") { entry ->
+                collectionViewModel.uiState.album(entry.arguments?.getString("region"))
+                    ?.let { RegionScreen(it, collectionActions) }
+            }
+            composable(ALBUM_INDEX_ROUTE) {
+                collectionViewModel.uiState.album?.let { AlbumIndexScreen(it, collectionActions) }
+            }
+            composable(SEARCH_ROUTE) {
+                val state = collectionViewModel.uiState
+                state.album?.let { SearchScreen(it, state.albums, collectionActions) }
+            }
+            composable(MAP_ROUTE) {
+                MapScreen(
+                    accountLinked = exploreViewModel.uiState.accountLinked,
+                    map = exploreViewModel.uiState.personalMap,
+                    regionalProgress = exploreViewModel.uiState.regionalMapProgress,
+                    onOpenObservation = { uuid ->
+                        openExternal("https://www.inaturalist.org/observations/$uuid")
+                    },
+                    onMapVisibilityChanged = exploreViewModel::setObservationMapVisible,
+                    onBack = { navController.popBackStack() },
+                )
             }
             composable(WildlifeDestination.EXPLORE.route) {
                 ExploreScreen(
                     state = exploreViewModel.uiState,
-                    onBack = null,
-                    onRefresh = exploreViewModel::load,
                     onOpenTaxon = { taxonId ->
-                        val species = (
-                            exploreViewModel.uiState.entries +
-                                exploreViewModel.uiState.extraDiscoveries
-                            ).firstOrNull {
-                            it.taxonId == taxonId
-                        }
+                        val species = exploreViewModel.uiState.nearby.species.firstOrNull { it.taxonId == taxonId }
                         startActivity(
                             SpeciesDetailActivity.intent(
-                                this@MainActivity,
-                                taxonId,
-                                species?.commonName ?: species?.scientificName,
-                                exploreViewModel.uiState.browsedCatalogue?.regionKey,
+                                this@MainActivity, taxonId, species?.commonName ?: species?.scientificName, null,
                             ),
                         )
                     },
                     onDiscoverNearby = ::beginNearbyDiscovery,
-                    onSelectRegion = exploreViewModel::selectRegion,
                     bottomBar = bottomBar,
-                    selectedSection = exploreSection,
-                    onSectionChange = { exploreSection = it },
                 )
             }
             composable(OBSERVATIONS_ROUTE) {
@@ -356,6 +337,24 @@ class MainActivity : ComponentActivity() {
         }
     }
 
+    private fun collectionActions(navController: NavHostController) = CollectionActions(
+        onSpecies = { species, regionKey ->
+            startActivity(SpeciesDetailActivity.intent(this, species.taxonId, species.card.name, regionKey))
+        },
+        onRegion = { navController.navigate("$REGION_ROUTE/$it") },
+        onRegions = { navController.navigate(REGIONS_ROUTE) },
+        onSearch = { navController.navigate(SEARCH_ROUTE) },
+        onIndex = { navController.navigate(ALBUM_INDEX_ROUTE) },
+        onOpenAlbum = { regionKey, seriesKey ->
+            collectionViewModel.openAlbum(regionKey, seriesKey)
+            navController.popBackStack(WildlifeDestination.COLLECTION.route, inclusive = false)
+        },
+        onLocate = ::beginFindingRegion,
+        onLink = ::openAccountManagement,
+        onRetry = collectionViewModel::load,
+        onBack = { navController.popBackStack() },
+    )
+
     private fun NavHostController.openDestination(destination: WildlifeDestination) {
         navigate(destination.route) {
             popUpTo(WildlifeDestination.HOME.route) { saveState = true }
@@ -364,11 +363,9 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    /** General observation management is one of Collection's personal-history views. */
     private fun openObservations(navController: NavHostController) {
         observationsViewModel.setTaxonFilter(null)
-        collectionSection = CollectionSection.OBSERVATIONS
-        navController.openDestination(WildlifeDestination.COLLECTION)
+        navController.navigate(OBSERVATIONS_ROUTE) { launchSingleTop = true }
     }
 
     private fun openAccountManagement() {
@@ -439,12 +436,40 @@ class MainActivity : ComponentActivity() {
         if (hasLocationPermission()) {
             requestCurrentLocation()
         } else {
-            locationPermissionLauncher.launch(
-                arrayOf(
-                    Manifest.permission.ACCESS_COARSE_LOCATION,
-                    Manifest.permission.ACCESS_FINE_LOCATION,
-                ),
-            )
+            locationPermissionLauncher.launch(LOCATION_PERMISSIONS)
+        }
+    }
+
+    /** The user asked Collection to open the album of the region where the phone is. */
+    private fun beginFindingRegion() {
+        collectionViewModel.locating = Locating.SEARCHING
+        if (hasLocationPermission()) findRegion() else locationPermissionLauncher.launch(LOCATION_PERMISSIONS)
+    }
+
+    /** Reads the location once. When it is in a region with an album, that album opens by itself. */
+    @Suppress("MissingPermission")
+    private fun findRegion() {
+        val manager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
+        val provider = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER)
+            .firstOrNull { runCatching { manager.isProviderEnabled(it) }.getOrDefault(false) }
+        if (provider == null) {
+            collectionViewModel.locating = Locating.FAILED
+            return
+        }
+        LocationManagerCompat.getCurrentLocation(
+            manager, provider, null as CancellationSignal?, ContextCompat.getMainExecutor(this),
+        ) { location ->
+            if (location == null) {
+                collectionViewModel.locating = Locating.FAILED
+            } else {
+                lifecycleScope.launch {
+                    val region = updateCurrentRegion(
+                        location.latitude, location.longitude, location.time, isCurrentFix = true,
+                    ).await()
+                    collectionViewModel.locating =
+                        if (region.regionKey == null) Locating.NO_ALBUM else Locating.IDLE
+                }
+            }
         }
     }
 
@@ -498,17 +523,15 @@ class MainActivity : ComponentActivity() {
         longitude: Double,
         locatedAtMs: Long,
         isCurrentFix: Boolean,
-    ) {
-        lifecycleScope.launch(Dispatchers.IO) {
-            RegionContextStore(this@MainActivity).recordLocation(
-                latitude = latitude,
-                longitude = longitude,
-                locatedAtMs = locatedAtMs,
-                isCurrentFix = isCurrentFix,
-                installedRegionKeys = Catalogue.get(this@MainActivity).guides
-                    .mapTo(mutableSetOf()) { it.regionKey },
-            )
-        }
+    ): Deferred<CurrentRegionContext> = lifecycleScope.async(Dispatchers.IO) {
+        RegionContextStore(this@MainActivity).recordLocation(
+            latitude = latitude,
+            longitude = longitude,
+            locatedAtMs = locatedAtMs,
+            isCurrentFix = isCurrentFix,
+            installedRegionKeys = Catalogue.get(this@MainActivity).guides
+                .mapTo(mutableSetOf()) { it.regionKey },
+        )
     }
 
     private fun observationsRequestFrom(intent: Intent): ObservationsRequest? {
@@ -532,6 +555,21 @@ class MainActivity : ComponentActivity() {
         private const val NO_TAXON = Long.MIN_VALUE
         private const val SHARED_CHECK_INTERVAL_MS = 20_000L
         const val OBSERVATIONS_ROUTE = "observations"
+        private const val MAP_ROUTE = "map"
+        private const val REGIONS_ROUTE = "regions"
+        private const val REGION_ROUTE = "region"
+        private const val ALBUM_INDEX_ROUTE = "album-index"
+        private const val SEARCH_ROUTE = "search"
+
+        /** The pages in the new look, which can be light. */
+        private val ALBUM_ROUTES = setOf(
+            WildlifeDestination.COLLECTION.route, REGIONS_ROUTE, "$REGION_ROUTE/{region}", ALBUM_INDEX_ROUTE, SEARCH_ROUTE,
+        )
+
+        private val LOCATION_PERMISSIONS = arrayOf(
+            Manifest.permission.ACCESS_COARSE_LOCATION,
+            Manifest.permission.ACCESS_FINE_LOCATION,
+        )
 
         fun intent(context: Context, destination: WildlifeDestination) =
             Intent(context, MainActivity::class.java).apply {

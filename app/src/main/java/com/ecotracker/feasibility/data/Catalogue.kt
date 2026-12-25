@@ -3,6 +3,8 @@ package com.wildlife.feasibility.data
 import android.content.Context
 import android.database.Cursor
 import android.database.sqlite.SQLiteDatabase
+import com.wildlife.feasibility.AlbumSeries
+import com.wildlife.feasibility.CatalogueText
 import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.InstalledRegionalAchievement
 import com.wildlife.feasibility.InstalledRegionalCatalogue
@@ -34,25 +36,40 @@ class Catalogue internal constructor(private val context: Context) {
             }
     }
 
-    /** English names of all 24 regions, including those without a guide. */
-    val regionNames: Map<String, String> by lazy {
-        rows("SELECT region_key, names_json FROM region") {
-            it.getString(0) to JSONObject(it.getString(1)).getString("en")
-        }.toMap()
+    /** The names of all 24 regions, including those without a guide. */
+    val regionTexts: Map<String, CatalogueText> by lazy {
+        rows("SELECT region_key, names_json FROM region") { it.getString(0) to it.getString(1).names() }.toMap()
+    }
+
+    /** The same names in English, for the screens that are not translated yet. */
+    val regionNames: Map<String, String> by lazy { regionTexts.mapValues { it.value.english } }
+
+    /** The series of every album, in order. */
+    val series: List<AlbumSeries> by lazy {
+        rows("SELECT series_key, animal_group, names_json FROM series ORDER BY display_order") {
+            AlbumSeries(it.getString(0), it.getString(1), it.getString(2).names())
+        }
     }
 
     private val taxaByRegion: Map<String, List<InstalledRegionalTaxon>> by lazy {
         rows(
-            "SELECT region_key, taxon_id, $COMMON_NAME, scientific_name, encounter_rarity, taxonomy_json " +
+            "SELECT region_key, t.taxon_id, ca.common_name, en.common_name, scientific_name, " +
+                "encounter_rarity, taxonomy_json, series_key, album_number " +
                 "FROM regional_taxon JOIN taxon t USING (taxon_id) " +
+                "LEFT JOIN taxon_name ca ON ca.taxon_id = t.taxon_id AND ca.locale = 'ca' " +
+                "LEFT JOIN taxon_name en ON en.taxon_id = t.taxon_id AND en.locale = 'en' " +
                 "ORDER BY region_key, sort_order",
         ) {
             it.getString(0) to InstalledRegionalTaxon(
                 taxonId = it.getLong(1),
-                commonName = it.getString(2) ?: it.getString(3),
-                scientificName = it.getString(3),
-                rarity = EncounterRarity.valueOf(it.getString(4).uppercase()),
-                taxonClass = JSONObject(it.getString(5)).optString("class"),
+                commonName = it.getString(2) ?: it.getString(3) ?: it.getString(4),
+                scientificName = it.getString(4),
+                rarity = EncounterRarity.valueOf(it.getString(5).uppercase()),
+                taxonClass = JSONObject(it.getString(6)).optString("class"),
+                seriesKey = it.getString(7),
+                albumNumber = it.getInt(8),
+                catalanName = it.getString(2),
+                englishName = it.getString(3),
             )
         }.groupBy({ it.first }, { it.second })
     }
@@ -153,6 +170,8 @@ class Catalogue internal constructor(private val context: Context) {
         database.rawQuery(sql, null).use { cursor ->
             List(cursor.count) { cursor.moveToNext(); read(cursor) }
         }
+
+    private fun String.names() = JSONObject(this).let { CatalogueText(it.getString("ca"), it.getString("en")) }
 
     private fun <T> JSONObject.byId(value: JSONObject.(String) -> T): Map<Long, T> =
         keys().asSequence().associate { it.toLong() to value(it) }

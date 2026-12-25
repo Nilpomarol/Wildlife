@@ -8,7 +8,9 @@ import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.ui.navigation.WildlifeBottomBar
 import com.wildlife.feasibility.ui.navigation.WildlifeDestination
+import com.wildlife.feasibility.ui.screens.collection.CollectionActions
 import com.wildlife.feasibility.ui.screens.collection.CollectionScreen
+import com.wildlife.feasibility.ui.screens.collection.CollectionUiState
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -39,11 +41,8 @@ class NavigationBarScreenshotTest {
         composeRule.setContent {
             StillTheme {
                 CollectionScreen(
-                    state = SampleCollection.state,
-                    onBack = null,
-                    onOpenSpecies = {},
-                    onLinkAccount = {},
-                    onRetry = {},
+                    state = CollectionUiState(),
+                    actions = CollectionActions(),
                     bottomBar = { WildlifeBottomBar(selected = selected) { selected = it } },
                 )
             }

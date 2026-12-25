@@ -1,8 +1,11 @@
 package com.wildlife.feasibility.ui.album
 
 import androidx.compose.foundation.background
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
@@ -53,6 +56,23 @@ fun WildlifeStrip(
             if (action != null && !under) TextLink(action, onAction)
         }
         if (action != null && under) TextLink(action, onAction, Modifier.padding(start = 22.dp))
+    }
+}
+
+/** What is loading, over still shapes where the cards will be. Nothing in it moves. */
+@Composable
+fun WildlifeLoading(text: String, modifier: Modifier = Modifier) {
+    val slot = AlbumTheme.colors.slot
+    Column(
+        modifier.fillMaxWidth().padding(WildlifeSpacing.Screen),
+        verticalArrangement = Arrangement.spacedBy(AlbumDimens.GridRowGap),
+    ) {
+        Text(text, style = AlbumTheme.type.body, color = AlbumTheme.colors.inkSoft)
+        repeat(3) {
+            Row(horizontalArrangement = Arrangement.spacedBy(AlbumDimens.GridColumnGap)) {
+                repeat(3) { Spacer(Modifier.weight(1f).aspectRatio(0.8f).background(slot, AlbumShapes.Card)) }
+            }
+        }
     }
 }
 

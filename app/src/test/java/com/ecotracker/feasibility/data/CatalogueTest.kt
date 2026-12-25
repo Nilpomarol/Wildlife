@@ -4,7 +4,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.wildlife.feasibility.CataloguePhotoPolicy
 import com.wildlife.feasibility.game.calculateProgress
-import com.wildlife.feasibility.ui.screens.collection.collectionState
+import com.wildlife.feasibility.ui.screens.collection.albums
 import com.wildlife.feasibility.ui.screens.explore.exploreState
 import com.wildlife.feasibility.ui.screens.shell.shellState
 import com.wildlife.feasibility.ui.screens.speciesdetail.speciesDetailState
@@ -70,6 +70,21 @@ class CatalogueTest {
         assertNull(catalogue.species(25361)?.commonName)
     }
 
+    @Test
+    fun `every album has its numbers, series and texts in both languages`() {
+        assertEquals(36, catalogue.series.size)
+        assertEquals(24, catalogue.regionTexts.size)
+        assertEquals("Europa mediterrània", catalogue.regionTexts.getValue("mediterranean_europe").catalan)
+        val series = catalogue.series.map { it.key }.toSet()
+        catalogue.guides.forEach { guide ->
+            val taxa = catalogue.taxa(guide.regionKey)
+            assertEquals((1..taxa.size).toList(), taxa.map { it.albumNumber }.sorted())
+            assertTrue(taxa.all { it.seriesKey in series })
+        }
+        val robin = catalogue.taxa("mediterranean_europe").first { it.taxonId == 13094L }
+        assertEquals("Pit-roig" to "European Robin", robin.catalanName to robin.englishName)
+    }
+
     /** One sighting of each kind, shown by every screen, which must all agree. */
     @Test
     fun `all screens tell the same story`() {
@@ -89,24 +104,23 @@ class CatalogueTest {
             taxonId, null, "mediterranean_europe", null, catalogue.species(taxonId), snapshot, catalogue,
         )
 
-        val collection = collectionState(snapshot, catalogue)
-        val explore = exploreState(snapshot, catalogue, "mediterranean_europe", null)
+        val album = albums(snapshot, catalogue).first { it.regionKey == "mediterranean_europe" }
+        val explore = exploreState(snapshot, catalogue, "mediterranean_europe")
         val shell = shellState(snapshot, catalogue, "mediterranean_europe")
 
-        assertEquals(setOf(icon, OUTSIDE_GUIDES), collection.entries.map { it.taxonId }.toSet())
+        assertEquals(listOf(icon), album.entries.filter { it.found }.map { it.taxonId })
+        assertTrue(album.icons.single { it.found }.card.icon)
+        assertEquals("mine.jpg", album.icons.single { it.found }.card.photoUrl)
         assertEquals(2, shell.collectionEntries)
-        assertEquals(1, explore.observedCount)
-        assertEquals(setOf(icon), explore.observedRegionalTaxa)
+        assertEquals(listOf(icon), explore.nearbyCatalogueEntries.filter { it.observed }.map { it.taxonId })
         assertEquals(1, shell.regionalProgress?.observedSpecies)
         assertEquals(1, shell.regionalProgress?.iconsObserved)
-        assertEquals(snapshot.progress.xp, explore.totalXp)
         assertEquals(icon, shell.latestDiscovery?.taxonId)
         assertEquals("Mediterranean Europe", shell.latestDiscovery?.regionSeenIn)
 
-        assertEquals(listOf("Garden snail"), explore.extraDiscoveries.map { it.commonName })
-        val snail = collection.entries.single { it.taxonId == OUTSIDE_GUIDES }
-        assertEquals("Garden snail", snail.label)
-        assertEquals("Mediterranean Europe", snail.extraDiscoveryContexts.single().regionName)
+        assertEquals(listOf("Garden snail"), album.outside.map { it.card.name })
+        assertNull(album.outside.single().card.number)
+        assertEquals(798, album.total)
 
         assertEquals(setOf("icons"), page(icon).regionalContext?.achievementLabels)
         assertTrue(page(icon).observed)

@@ -46,4 +46,121 @@
     <string name="award_old_friends">Old friends</string>
     <string name="award_earned">Earned</string>
     <string name="count_of">%1$d of %2$d</string>
+
+    <string name="language">en-GB</string>
+
+    <string name="all">All</string>
+    <string name="found">Found</string>
+    <string name="to_find">to find</string>
+    <string name="filter_to_find">To find</string>
+    <string name="back">Back</string>
+    <string name="close">Close</string>
+    <string name="retry">Try again</string>
+
+    <string name="album_loading">Opening the album…</string>
+    <string name="album_failed_title">The album could not be opened</string>
+    <string name="album_failed">Your sightings are still saved.</string>
+    <plurals name="album_found">
+        <item quantity="one">%1$d species found of %2$d</item>
+        <item quantity="other">%1$d species found of %2$d</item>
+    </plurals>
+    <plurals name="album_to_find">
+        <item quantity="one">%1$d species to find</item>
+        <item quantity="other">%1$d species to find</item>
+    </plurals>
+    <plurals name="album_outside_link">
+        <item quantity="one">And %1$d outside the catalogue</item>
+        <item quantity="other">And %1$d outside the catalogue</item>
+    </plurals>
+    <string name="album_open_region">Open the region %1$s</string>
+    <string name="album_change_region">change region</string>
+    <string name="album_offline">Offline. The missing photos will appear when you have coverage again.</string>
+    <string name="album_last_region">No location. This is the last region you were in.</string>
+    <string name="album_last_album">No location. This is the last album you looked at.</string>
+    <string name="album_none_here">There is no album yet for where you are. This is the last one you looked at.</string>
+    <string name="album_not_linked">It will fill with your iNaturalist photos.</string>
+    <string name="album_link">Link</string>
+    <string name="album_index">The whole catalogue</string>
+    <string name="album_options">Order and columns</string>
+    <string name="album_options_title">How do you want to see it?</string>
+    <string name="album_order">Order</string>
+    <string name="album_order_series">By series</string>
+    <string name="album_order_newest">Most recently found</string>
+    <string name="album_order_most_seen">Seen most often</string>
+    <string name="album_order_name">Name</string>
+    <string name="album_columns">Columns</string>
+    <string name="album_columns_three">Three</string>
+    <string name="album_columns_two">Two</string>
+    <string name="done">Done</string>
+    <plurals name="sightings">
+        <item quantity="one">%1$d sighting</item>
+        <item quantity="other">%1$d sightings</item>
+    </plurals>
+    <string name="outside_title">Outside the catalogue</string>
+    <string name="outside_text">You found them here, but they are not on the list of this album. They have no number.</string>
+
+    <string name="none_found_title">You have not found any here yet</string>
+    <plurals name="none_found_text">
+        <item quantity="one">There is %1$d to find in this album.</item>
+        <item quantity="other">There are %1$d to find in this album.</item>
+    </plurals>
+    <string name="none_found_action">Show what is missing</string>
+    <string name="none_missing_title">Nothing is missing</string>
+    <string name="none_missing_text">You have found every species in this group.</string>
+    <string name="none_missing_action">Show what you found</string>
+
+    <string name="index_text">Each square is a species. The filled ones are those you found. Tap a series to go there.</string>
+    <string name="index_series">%1$s, %2$d of %3$d</string>
+
+    <string name="pick_title">Which album do you want to open?</string>
+    <string name="pick_text">The one for the region you are in can open by itself. The location is read only once.</string>
+    <string name="pick_locate">Find my region</string>
+    <string name="pick_locating">Finding where you are…</string>
+    <string name="pick_denied">No permission to see the location. Choose an album from the list.</string>
+    <string name="pick_failed">Your location could not be found. Try again or choose an album.</string>
+    <string name="pick_no_album">There is no album yet for where you are. Choose one from the list.</string>
+
+    <string name="regions_title">Regions</string>
+    <string name="regions_text">Each region has its own album and its own landscape, which fills with colour as you find species.</string>
+    <string name="regions_map">World map with the regions that have an album. They are also in the list below.</string>
+    <plurals name="region_line">
+        <item quantity="one">%1$d species, %2$d of %3$d Essentials</item>
+        <item quantity="other">%1$d species, %2$d of %3$d Essentials</item>
+    </plurals>
+    <plurals name="region_line_empty">
+        <item quantity="one">%1$d species to discover</item>
+        <item quantity="other">%1$d species to discover</item>
+    </plurals>
+    <string name="no_album_title">No album yet</string>
+    <plurals name="no_album_text">
+        <item quantity="one">You have found %1$d species in other regions: %2$s. It counts in your history and will go into the album when the region opens.</item>
+        <item quantity="other">You have found %1$d species in other regions: %2$s. They count in your history and will go into the album when the region opens.</item>
+    </plurals>
+
+    <plurals name="region_found_since">
+        <item quantity="one">%1$d species found. First day: %2$s.</item>
+        <item quantity="other">%1$d species found. First day: %2$s.</item>
+    </plurals>
+    <plurals name="region_found">
+        <item quantity="one">%1$d species found.</item>
+        <item quantity="other">%1$d species found.</item>
+    </plurals>
+    <string name="region_nothing_found">You have not found any species here yet.</string>
+    <string name="region_open_album">Open the album</string>
+    <string name="essentials">Essentials</string>
+    <string name="icons">Icons</string>
+    <string name="region_series">Your most advanced series</string>
+    <string name="region_map">Where you found them</string>
+    <string name="region_map_description">Map of the region with the areas where you found animals</string>
+    <string name="region_map_note">Each dot is an area of about 10 km, not the exact place.</string>
+
+    <string name="search">Search for a species</string>
+    <string name="search_clear">Clear</string>
+    <string name="search_in_mediterranean_europe">Search in Mediterranean Europe</string>
+    <string name="search_in_east_africa">Search in East Africa</string>
+    <string name="search_in_caribbean">Search in the Caribbean</string>
+    <string name="search_hint">Type a name in Catalan, English or Latin. Accents are not needed.</string>
+    <string name="search_none">No species in this album is called “%1$s”.</string>
+    <string name="search_try_less">Try only part of the name.</string>
+    <string name="search_other_regions">In other regions</string>
 </resources>

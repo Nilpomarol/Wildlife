@@ -2,7 +2,6 @@ package com.wildlife.feasibility.ui.screenshot
 
 import com.wildlife.feasibility.CollectionSpecies
 import com.wildlife.feasibility.EncounterRarity
-import com.wildlife.feasibility.ui.screens.collection.CollectionUiState
 
 /**
  * Shared sample data for redesign screenshots. Species names are real, but every
@@ -55,11 +54,5 @@ object SampleCollection {
         species("Wild boar", "boar", observations = 0, rarity = EncounterRarity.COMMON, group = "mammals"),
         species("Hoopoe", "hoopoe", observations = 0, rarity = EncounterRarity.UNCOMMON, group = "birds"),
         species("Griffon vulture", "vulture", observations = 0, rarity = EncounterRarity.RARE, icon = true, group = "birds"),
-    )
-
-    val state = CollectionUiState(
-        linked = true,
-        entries = entries,
-        observationCount = 12,
     )
 }

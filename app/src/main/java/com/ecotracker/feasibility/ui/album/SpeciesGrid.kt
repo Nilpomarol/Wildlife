@@ -62,13 +62,19 @@ fun LazyListScope.speciesGrid(
     }
 }
 
-/** One row of the grid. A row that is not full keeps the size of its cards. */
+/**
+ * One row of the grid. A row that is not full keeps the size of its cards.
+ *
+ * @param rest when it is not 0, one more space that stands for that many species still to find.
+ */
 @Composable
 fun SpeciesCardRow(
     species: List<SpeciesCardModel>,
     columns: SpeciesColumns,
     onSpecies: (SpeciesCardModel) -> Unit,
     modifier: Modifier = Modifier,
+    rest: Int = 0,
+    onRest: () -> Unit = {},
 ) {
     val (columnGap, rowGap) = when (columns.size) {
         SpeciesCardSize.Two -> AlbumDimens.GridTwoColumnGap to AlbumDimens.GridTwoRowGap
@@ -85,7 +91,8 @@ fun SpeciesCardRow(
         species.forEach {
             SpeciesCard(it, { onSpecies(it) }, Modifier.weight(1f).fillMaxHeight(), columns.size)
         }
-        repeat(columns.count - species.size) { Spacer(Modifier.weight(1f)) }
+        if (rest > 0) RestCard(rest, onRest, Modifier.weight(1f).fillMaxHeight(), columns.size)
+        repeat(columns.count - species.size - (if (rest > 0) 1 else 0)) { Spacer(Modifier.weight(1f)) }
     }
 }
 

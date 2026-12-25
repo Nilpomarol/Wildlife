@@ -24,6 +24,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.R
@@ -39,7 +40,7 @@ import com.wildlife.feasibility.ui.theme.RegionTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 
 /*
- * Every Àlbum piece on three pages. No screen uses this file: the texts and counts are samples, and
+ * Every Àlbum piece on four pages. No screen uses this file: the texts and counts are samples, and
  * the catalogue's reference photos stand in for the user's own.
  */
 
@@ -49,6 +50,9 @@ import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 @Preview(heightDp = 1900) @Composable private fun CardsDark() = AlbumTheme(dark = true) { CardPieces() }
 @Preview(heightDp = 1500) @Composable private fun ControlsLight() = AlbumTheme(dark = false) { ControlPieces() }
 @Preview(heightDp = 1500) @Composable private fun ControlsDark() = AlbumTheme(dark = true) { ControlPieces() }
+
+@Preview(heightDp = 1200) @Composable private fun ListsLight() = AlbumTheme(dark = false) { ListPieces() }
+@Preview(heightDp = 1200) @Composable private fun ListsDark() = AlbumTheme(dark = true) { ListPieces() }
 
 @Composable
 private fun Page(content: @Composable ColumnScope.() -> Unit) = Column(
@@ -148,6 +152,33 @@ private fun Cards(species: List<SpeciesCardModel>, columns: SpeciesColumns) =
 private fun Five(species: List<SpeciesCardModel>) {
     val columns = rememberSpeciesColumns(5)
     species.chunked(columns.count).forEach { Cards(it, columns) }
+}
+
+/** What Collection, the regions and the search are made of: series, regions, results and the map. */
+@Composable
+internal fun ListPieces() = Page {
+    val species = sampleSpecies()
+    val three = rememberSpeciesColumns(3)
+    SeriesHeader("Ungulats i elefants", found = 2, total = 9)
+    SpeciesCardRow(
+        species.take(three.count - 1), three, {}, Modifier.padding(horizontal = WildlifeSpacing.Screen), rest = 7,
+    )
+    SeriesHeader("Rapinyaires diürnes", found = 12, total = 30)
+    species.take(3).forEach {
+        SpeciesRow(it, AnnotatedString("Europa mediterrània"), {}, match = 0..2)
+    }
+    LandMap(
+        MapWindow.World, "Mapa", Modifier.fillMaxWidth().height(260.dp).padding(vertical = WildlifeSpacing.Card),
+        regions = mapOf(
+            AlbumRegions.MEDITERRANEAN to RegionOnMap.Found, AlbumRegions.CARIBBEAN to RegionOnMap.ToFind,
+        ),
+        points = listOf(GeoPoint(2.2f, 41.4f)),
+    )
+    RegionCard(
+        AlbumRegions.EAST_AFRICA, 60, "60 espècies, 4 de 10 imprescindibles", {},
+        Modifier.padding(horizontal = WildlifeSpacing.Screen),
+    )
+    WildlifeLoading("S’està obrint l’àlbum…")
 }
 
 /** Buttons, tabs, filters, strips and messages, and the two pages with colours of their own. */

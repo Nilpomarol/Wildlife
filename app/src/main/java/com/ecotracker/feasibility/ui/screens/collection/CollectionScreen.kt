@@ -1,588 +1,501 @@
 package com.wildlife.feasibility.ui.screens.collection
 
-import androidx.compose.foundation.BorderStroke
+import android.content.res.Configuration
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.asPaddingValues
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.shape.CircleShape
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Category
-import androidx.compose.material.icons.filled.Egg
-import androidx.compose.material.icons.filled.FlutterDash
-import androidx.compose.material.icons.filled.Pets
-import androidx.compose.material.icons.filled.Schedule
-import androidx.compose.material.icons.filled.SetMeal
-import androidx.compose.material.icons.filled.SortByAlpha
-import androidx.compose.material.icons.filled.Water
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
+import androidx.compose.foundation.layout.statusBars
+import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.LazyListState
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.lazy.rememberLazyListState
+import androidx.compose.foundation.selection.selectable
 import androidx.compose.material3.Icon
-import androidx.compose.material3.OutlinedButton
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberUpdatedState
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.withFrameNanos
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.layout.onSizeChanged
+import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.tooling.preview.Preview
+import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.wildlife.feasibility.CollectionSpecies
-import com.wildlife.feasibility.EncounterRarity
-import com.wildlife.feasibility.ui.components.SpeciesSearchFilterRow
-import com.wildlife.feasibility.ui.components.SpeciesCardModel
-import com.wildlife.feasibility.ui.components.SpeciesCardPhotoKind
-import com.wildlife.feasibility.ui.components.SpeciesCardRarity
-import com.wildlife.feasibility.ui.components.SpeciesCardStatus
-import com.wildlife.feasibility.ui.components.SpeciesGrid
-import com.wildlife.feasibility.ui.components.WildlifeDropdown
-import com.wildlife.feasibility.ui.components.WildlifeScaffold
-import com.wildlife.feasibility.ui.components.WildlifeLoadingState
-import com.wildlife.feasibility.ui.components.RecordHead
-import com.wildlife.feasibility.ui.components.RecordTally
-import com.wildlife.feasibility.ui.components.SectionRule
-import com.wildlife.feasibility.ui.components.FieldGuidePage
-import com.wildlife.feasibility.ui.art.FieldMark
+import com.wildlife.feasibility.OpenAlbumReason
+import com.wildlife.feasibility.R
+import com.wildlife.feasibility.game.posterLayers
+import com.wildlife.feasibility.ui.album.AlbumIcons
+import com.wildlife.feasibility.ui.album.FilterOption
+import com.wildlife.feasibility.ui.album.FilterRow
+import com.wildlife.feasibility.ui.album.IconCircle
+import com.wildlife.feasibility.ui.album.LARGE_TEXT
+import com.wildlife.feasibility.ui.album.RegionPoster
+import com.wildlife.feasibility.ui.album.SegmentedTabs
+import com.wildlife.feasibility.ui.album.SeriesHeader
+import com.wildlife.feasibility.ui.album.SpeciesCardRow
+import com.wildlife.feasibility.ui.album.TextLink
+import com.wildlife.feasibility.ui.album.WildlifeButton
+import com.wildlife.feasibility.ui.album.WildlifeLoading
+import com.wildlife.feasibility.ui.album.WildlifeMessage
+import com.wildlife.feasibility.ui.album.WildlifeSheet
+import com.wildlife.feasibility.ui.album.WildlifeStrip
+import com.wildlife.feasibility.ui.album.regionName
+import com.wildlife.feasibility.ui.album.rememberSpeciesColumns
+import com.wildlife.feasibility.ui.theme.AlbumDimens
+import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
-import com.wildlife.feasibility.ui.theme.WildlifeTheme
 
-/** A playful teal reserved for the island catalogue; adds a splash of game colour to the dark base. */
+/** Where Collection can lead. [onSpecies] gets null as its region for a species without a number. */
+data class CollectionActions(
+    val onSpecies: (AlbumEntry, regionKey: String?) -> Unit = { _, _ -> },
+    val onRegion: (String) -> Unit = {},
+    val onRegions: () -> Unit = {},
+    val onSearch: () -> Unit = {},
+    val onIndex: () -> Unit = {},
+    val onOpenAlbum: (regionKey: String, seriesKey: String?) -> Unit = { _, _ -> },
+    val onLocate: () -> Unit = {},
+    val onLink: () -> Unit = {},
+    val onRetry: () -> Unit = {},
+    val onBack: () -> Unit = {},
+)
 
-enum class CollectionSort(val label: String, val icon: ImageVector) {
-    NAME("A–Z", Icons.Filled.SortByAlpha),
-    RARITY("Rarity", Icons.Filled.Category),
-    RECENT("Recent", Icons.Filled.Schedule),
-}
-
-/** Taxonomic-group filter/silhouette, keyed by [CollectionSpecies.taxonGroup]. */
-enum class SpeciesGroup(val key: String, val label: String, val icon: ImageVector) {
-    MAMMALS("mammals", "Mammals", Icons.Filled.Pets),
-    BIRDS("birds", "Birds", Icons.Filled.FlutterDash),
-    REPTILES("reptiles", "Reptiles", Icons.Filled.Egg),
-    AMPHIBIANS("amphibians", "Amphibians", Icons.Filled.Water),
-    FISH("fish", "Fish", Icons.Filled.SetMeal),
-}
-
-private fun groupFor(key: String?): SpeciesGroup? =
-    SpeciesGroup.entries.firstOrNull { it.key == key }
-
+/**
+ * The album of one region: `docs/style.md` §10.5. The page does not know why it has the state it
+ * has; it only shows it.
+ */
 @Composable
 fun CollectionScreen(
     state: CollectionUiState,
-    onBack: (() -> Unit)?,
-    onOpenSpecies: (CollectionSpecies) -> Unit,
-    onLinkAccount: () -> Unit,
-    onRetry: () -> Unit,
-    selectedSection: CollectionSection = CollectionSection.SPECIES,
-    onSectionChange: (CollectionSection) -> Unit = {},
+    actions: CollectionActions,
+    offline: Boolean = false,
+    locating: Locating = Locating.IDLE,
+    jump: AlbumJump? = null,
+    onJumped: () -> Unit = {},
     bottomBar: @Composable () -> Unit = {},
 ) {
-    // The axes are stored separately rather than as one saveable object, so each survives
-    // process death without a custom Saver for the aggregate.
-    var status by rememberSaveable { mutableStateOf(StatusFilter.ANY) }
-    var standing by rememberSaveable { mutableStateOf(StandingFilter.ANY) }
-    var rarity by rememberSaveable { mutableStateOf(RarityFilter.ANY) }
-    var selectedGroup by rememberSaveable { mutableStateOf<SpeciesGroup?>(null) }
-    var sort by rememberSaveable { mutableStateOf(CollectionSort.NAME) }
-    var query by rememberSaveable { mutableStateOf("") }
-    var filtersOpen by rememberSaveable { mutableStateOf(false) }
-
-    val personalEntries = remember(state.entries) {
-        state.entries.filter { it.observationCount > 0 }
-    }
-    val presentGroups = remember(personalEntries) {
-        SpeciesGroup.entries.filter { group -> personalEntries.any { it.taxonGroup == group.key } }
-    }
-    // A region switch can leave a group selected that the new region lacks; fall back to Any.
-    if (selectedGroup != null && selectedGroup !in presentGroups) selectedGroup = null
-
-    val filters = CollectionFilters(status, standing, rarity, selectedGroup)
-    val onFilters: (CollectionFilters) -> Unit = {
-        status = it.status
-        standing = it.standing
-        rarity = it.rarity
-        selectedGroup = it.group
-    }
-
-    val filtered = personalEntries
-        .filter(filters::matches)
-        .filter { entry -> query.isBlank() || entry.label.contains(query, ignoreCase = true) }
-        .sortedWith(
-            when (sort) {
-                CollectionSort.NAME -> compareBy { it.label.lowercase() }
-                CollectionSort.RARITY -> compareByDescending<CollectionSpecies> { it.rarityWeight() }
-                    .thenBy { it.label.lowercase() }
-                CollectionSort.RECENT -> compareByDescending { it.latestObservedAtMs }
-            },
-        )
-
-    WildlifeScaffold(
-        title = "Collection",
-        onBack = onBack,
-        bottomBar = bottomBar,
-    ) { innerPadding ->
-      FieldGuidePage {
-        // The index strip is pinned above the grid rather than scrolled with its header:
-        // it belongs to the destination, not to this one section's content.
-        Column(
-            modifier = Modifier
-                .fillMaxSize()
-                .padding(innerPadding),
-        ) {
-            CollectionSectionSelector(selectedSection, onSectionChange)
-            when {
-                state.isLoading && state.entries.isEmpty() -> WildlifeLoadingState(
-                    label = "Opening your collection…",
-                    modifier = Modifier.weight(1f),
-                )
-                state.errorMessage != null -> CollectionMessage(
-                    message = state.errorMessage,
-                    actionLabel = "Try again",
-                    onAction = onRetry,
-                    modifier = Modifier.weight(1f),
-                )
-                else -> SpeciesGrid(
-                    entries = filtered,
-                    key = CollectionSpecies::key,
-                    model = CollectionSpecies::toCardModel,
-                    onClick = onOpenSpecies,
-                    modifier = Modifier
-                        .fillMaxWidth()
-                        .weight(1f),
-                    header = {
-                        Column(
-                            modifier = Modifier.padding(top = WildlifeSpacing.Card),
-                            verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Card),
-                        ) {
-                            PersonalCollectionHeader(
-                                speciesCount = personalEntries.size,
-                                observationCount = state.observationCount,
-                                researchGradeCount = personalEntries.count {
-                                    it.bestQualityGrade == "research"
-                                },
-                                awaitingCount = personalEntries.count {
-                                    it.awaitingSpeciesIdentification
-                                },
-                                groupsRecorded = presentGroups.size,
-                                groupsTotal = SpeciesGroup.entries.size,
-                            )
-                            if (!state.linked) {
-                                UnlinkedCollectionBanner(onLinkAccount = onLinkAccount)
-                            }
-                            SpeciesSearchFilterRow(
-                                query = query,
-                                onQueryChange = { query = it },
-                                placeholder = "Search your collection",
-                                activeCount = filters.activeCount,
-                                onOpenFilters = { filtersOpen = true },
-                                onClearFilters = { onFilters(CollectionFilters.None) },
-                            )
-                            FilterBar(
-                                filters = filters,
-                                onFilters = onFilters,
-                                sort = sort,
-                                onSort = { sort = it },
-                                count = filtered.size,
-                            )
-                            SectionRule("Recorded species")
-                            if (filtered.isEmpty()) {
-                                if (personalEntries.isEmpty()) {
-                                    EmptyCollectionNote()
-                                } else {
-                                    EmptyFilterNote(filters.activeLabels())
-                                }
-                            }
-                        }
-                    },
-                )
+    Column(Modifier.fillMaxSize()) {
+        Box(Modifier.weight(1f)) {
+            AlbumTheme(state.open?.regionKey) {
+                val album = state.album
+                when {
+                    album != null -> key(album.regionKey) {
+                        AlbumPage(state, album, actions, offline, jump, onJumped)
+                    }
+                    state.failed -> AlbumBackground {
+                        WildlifeMessage(
+                            stringResource(R.string.album_failed_title), stringResource(R.string.album_failed),
+                            Modifier.statusBarsPadding(), stringResource(R.string.retry), actions.onRetry,
+                        )
+                    }
+                    state.loading -> AlbumBackground {
+                        WildlifeLoading(stringResource(R.string.album_loading), Modifier.statusBarsPadding())
+                    }
+                    else -> PickAlbum(state.albums, locating, actions)
+                }
             }
         }
-        if (filtersOpen) {
-            CollectionFilterSheet(
-                filters = filters,
-                onFilters = onFilters,
-                presentGroups = presentGroups,
-                matchCount = filtered.size,
-                personalOnly = true,
-                onDismiss = { filtersOpen = false },
-            )
-        }
-      }
+        // It keeps the previous look, and so stays out of this page's theme, until step 7.
+        bottomBar()
     }
 }
 
-// region — Header
-
-/**
- * The Species chapter's record head.
- *
- * Collection has no denominator — it is every region the user has ever recorded in, not a
- * checklist — so the head states what the record *holds* rather than how complete it is,
- * and carries no completion bar or percentage. The species count leads because that is the
- * collection; the readouts under it annotate the same record.
- *
- * Three things are deliberately absent. Regional standing and encounter rarity need a
- * selected region and stay on Explore's guide. Lifetime XP and the rank ladder are Home's,
- * where a rank counting a lifetime cannot be mistaken for a measure of this screen.
- *
- * No "My collection" heading either: the destination's own title says it once already, and
- * the chapter rail directly above says which of its views this is.
- */
 @Composable
-private fun PersonalCollectionHeader(
-    speciesCount: Int,
-    observationCount: Int,
-    researchGradeCount: Int,
-    awaitingCount: Int,
-    groupsRecorded: Int,
-    groupsTotal: Int,
+internal fun AlbumBackground(content: @Composable () -> Unit) =
+    Box(Modifier.fillMaxSize().background(AlbumTheme.colors.page)) { content() }
+
+@OptIn(ExperimentalFoundationApi::class)
+@Composable
+private fun AlbumPage(
+    state: CollectionUiState,
+    album: Album,
+    actions: CollectionActions,
+    offline: Boolean,
+    jump: AlbumJump?,
+    onJumped: () -> Unit,
 ) {
-    val colors = WildlifeTheme.colors
-    RecordHead(
-        eyebrow = "Your record",
-        headlineValue = speciesCount.toString(),
-        // "Species" is its own plural, so the line reads correctly at one as well as none.
-        headlineLabel = "species recorded",
-        // Ordered as size, then breadth, then how settled the record is. Copper and brass
-        // are kept apart in the row: side by side the two warm accents read as one.
-        tallies = listOf(
-            RecordTally.of(observationCount, "Observations", colors.parchment),
-            // Breadth rather than completeness. The denominator is the taxonomic filter
-            // axis, which is the one axis this all-regions projection legitimately owns —
-            // not a count of what lives in any region.
-            RecordTally(
-                value = "$groupsRecorded/$groupsTotal",
-                label = "Groups",
-                tint = colors.axisGroup,
-                emphasised = groupsRecorded > 0,
-                description = "$groupsRecorded of $groupsTotal taxonomic groups recorded",
-            ),
-            RecordTally.of(
-                researchGradeCount,
-                "Confirmed",
-                colors.confirmed,
-                description = "$researchGradeCount species with a Research Grade observation",
-            ),
-            // Brass, as on the Observations chapter: the only readout here that means
-            // something is still unsettled.
-            RecordTally.of(
-                awaitingCount,
-                "Awaiting ID",
-                colors.gold,
-                description = "$awaitingCount species awaiting a species identification",
-            ),
-        ),
-        // A legend entry, not a sentence: "confirmed" is the one word on the head that
-        // means something specific, and it fits one stamped line when glossed rather than
-        // explained.
-        note = "Confirmed: a Research Grade observation",
-    )
-}
+    var group by rememberSaveable { mutableStateOf<String?>(null) }
+    var filter by rememberSaveable { mutableStateOf(FoundFilter.ALL) }
+    var order by rememberSaveable { mutableStateOf(AlbumOrder.SERIES) }
+    var chosenColumns by rememberSaveable { mutableIntStateOf(3) }
+    var opened by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
+    var options by rememberSaveable { mutableStateOf(false) }
+    var controlsHeight by remember { mutableIntStateOf(0) }
 
-@Composable
-private fun EmptyCollectionNote() {
-    Text(
-        text = "Your recorded species will appear here after Wildlife finds your public iNaturalist observations.",
-        style = MaterialTheme.typography.bodyMedium,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-    )
-}
+    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    val controlsStay = LocalDensity.current.fontScale < LARGE_TEXT
+    val columns = rememberSpeciesColumns(chosenColumns)
+    val rows = remember(album, group, filter, order, opened, columns.count) {
+        albumRows(album, group, filter, order, opened.toSet(), columns.count)
+    }
+    val currentRows by rememberUpdatedState(rows)
+    val list = rememberLazyListState()
 
-/**
- * The axis selectors and sort.
- *
- * Collection is an all-regions personal projection, so its visible axes are verification
- * status and taxonomic group. Regional standing and encounter rarity stay in Explore.
- *
- * The row does not scroll. A control the user has to drag sideways to find is a control
- * most people never find, so everything here is sized to fit a phone at default text size.
- *
- * Each axis carries its own accent; sort is deliberately achromatic, which is what
- * separates the things that narrow the grid from the things that do not.
- */
-@Composable
-private fun FilterBar(
-    filters: CollectionFilters,
-    onFilters: (CollectionFilters) -> Unit,
-    sort: CollectionSort,
-    onSort: (CollectionSort) -> Unit,
-    count: Int,
-) {
-    val colors = WildlifeTheme.colors
-    Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Micro)) {
-        Row(
-            modifier = Modifier.fillMaxWidth(),
-            horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            WildlifeDropdown(
-                selected = filters.status,
-                options = listOf(StatusFilter.ANY, StatusFilter.CONFIRMED, StatusFilter.AWAITING),
-                label = { it.label },
-                onSelected = { onFilters(filters.copy(status = it)) },
-                accent = colors.axisStatus,
-                leading = { StatusMark(it, colors.axisStatus) },
-                pillLabel = { if (it == StatusFilter.ANY) "Status" else it.label },
-            )
-            WildlifeDropdown(
-                selected = sort,
-                options = CollectionSort.entries.filter { it != CollectionSort.RARITY },
-                label = { it.label },
-                onSelected = onSort,
-                // Achromatic on purpose: sort never narrows the set, and giving it an axis
-                // colour would file it alongside the filters.
-                accent = colors.parchmentDim,
-                leading = { option -> SortMark(option, colors.parchmentDim) },
-            )
+    // A page that opens the album at some place starts from the usual view of it.
+    LaunchedEffect(jump) {
+        if (jump == null || jump.regionKey != album.regionKey) return@LaunchedEffect
+        group = null
+        filter = FoundFilter.ALL
+        order = AlbumOrder.SERIES
+        repeat(2) { withFrameNanos {} }
+        val row = if (jump.seriesKey == null) -1 else currentRows.indexOfFirst {
+            it is AlbumRow.SeriesHeading && it.progress.series.key == jump.seriesKey ||
+                it is AlbumRow.OutsideHeading && jump.seriesKey == AlbumJump.OUTSIDE
         }
-        Text(
-            text = if (count == 1) "1 species" else "$count species",
-            style = MaterialTheme.typography.labelMedium,
-            color = colors.mutedText,
-        )
+        if (row < 0) list.scrollToItem(0)
+        else list.scrollToItem(ROWS_START + row, if (controlsStay) -controlsHeight else 0)
+        onJumped()
     }
-}
 
-/** Sort's leading marks, all at glyph size so no option outweighs its peers. */
-@Composable
-private fun SortMark(option: CollectionSort, tint: Color) {
-    if (option == CollectionSort.RARITY) {
-        FieldMark("rarity_rare", tint, Modifier.size(18.dp))
-    } else {
-        FilterGlyph(option.icon, tint)
+    val posterHeight = when {
+        landscape -> 128.dp
+        LocalConfiguration.current.smallestScreenWidthDp < 400 -> 180.dp
+        else -> 214.dp
     }
-}
-
-@Composable
-private fun FilterGlyph(icon: ImageVector, tint: Color) {
-    Icon(icon, contentDescription = null, tint = tint, modifier = Modifier.size(18.dp))
-}
-
-@Composable
-private fun EmptyFilterNote(activeLabels: List<String>) {
-    Column(
-        modifier = Modifier
-            .fillMaxWidth()
-            .padding(vertical = WildlifeSpacing.Section),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small),
-    ) {
-        Box(
-            modifier = Modifier
-                .size(52.dp)
-                .background(WildlifeTheme.colors.oliveStrong.copy(alpha = 0.14f), CircleShape),
-            contentAlignment = Alignment.Center,
+    val statusBar = WindowInsets.statusBars.asPaddingValues().calculateTopPadding()
+    AlbumBackground {
+        ScrollingPoster(album, list, posterHeight)
+        LazyColumn(
+            Modifier.fillMaxSize().padding(top = statusBar),
+            state = list,
+            contentPadding = PaddingValues(bottom = WildlifeSpacing.Section),
         ) {
-            Icon(
-                Icons.Filled.Pets,
-                contentDescription = null,
-                tint = WildlifeTheme.colors.oliveStrong,
-                modifier = Modifier.size(26.dp),
-            )
+            // The first items are always these, whatever they show, so that ROWS_START is right.
+            item("poster") {
+                val description = stringResource(R.string.album_open_region, regionName(album.regionKey))
+                Spacer(
+                    Modifier
+                        .fillMaxWidth()
+                        .height((posterHeight - statusBar).coerceAtLeast(AlbumDimens.Target))
+                        .clickable(role = Role.Button) { actions.onRegion(album.regionKey) }
+                        .semantics { contentDescription = description },
+                )
+            }
+            item("title") { AlbumTitle(album, actions) }
+            item("strip") { AlbumStrip(state, offline, actions.onLink) }
+            val controls = @Composable {
+                AlbumControls(
+                    album, group, filter, landscape && controlsStay,
+                    onGroup = { group = it },
+                    onFilter = { filter = it },
+                    onSearch = actions.onSearch,
+                    onIndex = actions.onIndex,
+                    onOptions = { options = true },
+                    modifier = Modifier.onSizeChanged { controlsHeight = it.height },
+                )
+            }
+            if (controlsStay) stickyHeader("controls") { controls() } else item("controls") { controls() }
+            if (rows.isEmpty()) {
+                item("empty") {
+                    NothingToShow(album, group, filter, onFilter = { filter = it })
+                }
+            }
+            items(rows, key = AlbumRow::key, contentType = { it::class }) { row ->
+                when (row) {
+                    is AlbumRow.SeriesHeading ->
+                        SeriesHeader(row.progress.series.name.text(), row.progress.found, row.progress.total)
+                    is AlbumRow.OutsideHeading -> OutsideHeading()
+                    is AlbumRow.Cards -> {
+                        val outside = row.section == AlbumJump.OUTSIDE
+                        SpeciesCardRow(
+                            row.entries.map { it.card.copy(line = it.line(order, chosenColumns)) },
+                            columns,
+                            onSpecies = { card ->
+                                val entry = row.entries.first { it.taxonId == card.taxonId }
+                                actions.onSpecies(entry, album.regionKey.takeUnless { outside || entry.card.number == null })
+                            },
+                            modifier = Modifier.padding(horizontal = WildlifeSpacing.Screen),
+                            rest = row.rest,
+                            onRest = { opened = ArrayList(opened + row.section) },
+                        )
+                    }
+                }
+            }
         }
-        // Naming the active axes tells the user what to relax. With filters combining, an
-        // empty grid is usually the result of two axes meeting, and a bare "no matches"
-        // leaves them guessing which one to undo.
-        Text(
-            text = if (activeLabels.isEmpty()) {
-                "No species match your search yet."
-            } else {
-                "Nothing matches " + activeLabels.joinToString(" · ") + " yet."
-            },
-            style = MaterialTheme.typography.bodyMedium,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
-        )
+    }
+    if (options) {
+        AlbumOptions(order, { order = it }, chosenColumns, { chosenColumns = it }, onDismiss = { options = false })
     }
 }
 
-// endregion
+/** The poster, title, strip and controls. */
+private const val ROWS_START = 4
 
-// region — Rank + region metadata
-
-// endregion
-
-// region — Card mapping
-
-private fun CollectionSpecies.rarityWeight(): Int = when {
-    regionalIcon -> 5
-    encounterRarity == EncounterRarity.VERY_RARE -> 4
-    encounterRarity == EncounterRarity.RARE -> 3
-    encounterRarity == EncounterRarity.UNCOMMON -> 2
-    encounterRarity == EncounterRarity.COMMON -> 1
-    else -> 0
-}
-
-private fun CollectionSpecies.toCardModel() = SpeciesCardModel(
-    key = key,
-    label = label,
-    // The caption states your relationship to the species, never its rarity or standing:
-    // the pill under the plate already says the rarity, and the frame says the standing.
-    // Repeating them here read as a stutter ("UNCOMMON" above the word "Uncommon").
-    supportingText = when {
-        observationCount == 0 -> "Not yet recorded"
-        awaitingSpeciesIdentification -> "Awaiting species ID"
-        observationCount == 1 -> "1 observation"
-        else -> "$observationCount observations"
-    },
-    photoUrl = photoUrl,
-    photoKind = photoUrl?.let { SpeciesCardPhotoKind.PERSONAL },
-    silhouetteUrl = silhouetteUrl,
-    silhouetteFallbackUrl = silhouetteFallbackUrl,
-    silhouetteMatchRank = silhouetteMatchRank,
-    fallbackSilhouetteGroup = taxonGroup,
-    regionalEssential = regionalEssential,
-    regionalIcon = regionalIcon,
-    placeholderIcon = groupFor(taxonGroup)?.icon,
-    supportingTextItalic = observationCount == 0 || awaitingSpeciesIdentification,
-    collected = observationCount > 0,
-    status = if (bestQualityGrade == "research") {
-        SpeciesCardStatus.RESEARCH_GRADE
-    } else {
-        SpeciesCardStatus.NONE
-    },
-    rarity = encounterRarity?.toCardRarity(),
-    extraDiscoveryLabel = when (extraDiscoveryContexts.size) {
-        0 -> null
-        1 -> "Extra · ${extraDiscoveryContexts.single().regionName}"
-        else -> "Extra · ${extraDiscoveryContexts.size} regions"
-    },
-    extraDiscoveryDescription = extraDiscoveryContexts.takeIf { it.isNotEmpty() }
-        ?.joinToString(prefix = "Extra discovery in ", separator = "; ") {
-            "${it.regionName}, catalogue ${it.catalogueVersion}"
+/** The landscape goes behind the status bar, and leaves with the first item of the list. */
+@Composable
+private fun ScrollingPoster(album: Album, list: LazyListState, height: Dp) = Box(
+    Modifier
+        .fillMaxWidth()
+        .height(height)
+        .graphicsLayer {
+            translationY = if (list.firstVisibleItemIndex == 0) -list.firstVisibleItemScrollOffset.toFloat() else -size.height
         },
+) { RegionPoster(album.regionKey, posterLayers(album.found), decorative = true) }
+
+@Composable
+private fun AlbumTitle(album: Album, actions: CollectionActions) = Column(Modifier.fillMaxWidth()) {
+    Row(
+        Modifier
+            .heightIn(min = AlbumDimens.Target)
+            .clickable(
+                onClickLabel = stringResource(R.string.album_change_region),
+                role = Role.Button,
+                onClick = actions.onRegions,
+            )
+            .padding(start = WildlifeSpacing.Screen, top = 14.dp, end = WildlifeSpacing.Screen),
+        horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Micro),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            regionName(album.regionKey),
+            Modifier.weight(1f, fill = false).semantics { heading() },
+            style = AlbumTheme.type.pageTitle,
+        )
+        Icon(AlbumIcons.Down, null, Modifier.size(28.dp))
+    }
+    val text = if (album.found > 0) {
+        pluralStringResource(R.plurals.album_found, album.found, album.found, album.total)
+    } else {
+        pluralStringResource(R.plurals.album_to_find, album.total, album.total)
+    }
+    Text(
+        leadingNumber(text, if (album.found > 0) album.found else album.total),
+        Modifier.padding(start = WildlifeSpacing.Screen, top = 4.dp, end = WildlifeSpacing.Screen, bottom = 6.dp),
+        style = AlbumTheme.type.body,
+    )
+    if (album.outside.isNotEmpty()) {
+        TextLink(
+            pluralStringResource(R.plurals.album_outside_link, album.outside.size, album.outside.size),
+            { actions.onOpenAlbum(album.regionKey, AlbumJump.OUTSIDE) },
+            Modifier.padding(start = WildlifeSpacing.Small),
+        )
+    }
+}
+
+/** The number stands out, because it is what the user has. */
+@Composable
+private fun leadingNumber(text: String, number: Int) = buildAnnotatedString {
+    append(text)
+    val at = text.indexOf(number.toString())
+    val style: SpanStyle = AlbumTheme.type.cardNameTwo.toSpanStyle().copy(color = AlbumTheme.colors.number)
+    if (at >= 0) addStyle(style, at, at + number.toString().length)
+}
+
+/** At most one line, about what matters most now. */
+@Composable
+private fun AlbumStrip(state: CollectionUiState, offline: Boolean, onLink: () -> Unit) {
+    val place = Modifier.padding(horizontal = WildlifeSpacing.Screen, vertical = 6.dp)
+    val reason = when (state.open?.reason) {
+        OpenAlbumReason.LAST_REGION -> R.string.album_last_region
+        OpenAlbumReason.LAST_ALBUM -> R.string.album_last_album
+        OpenAlbumReason.NO_ALBUM_HERE -> R.string.album_none_here
+        else -> null
+    }
+    when {
+        offline -> WildlifeStrip(AlbumIcons.Offline, stringResource(R.string.album_offline), place)
+        reason != null -> WildlifeStrip(AlbumIcons.Compass, stringResource(reason), place)
+        !state.linked -> WildlifeStrip(
+            AlbumIcons.Camera, stringResource(R.string.album_not_linked), place,
+            stringResource(R.string.album_link), onLink,
+        )
+        // An item of a list without height would not be measured well.
+        else -> Spacer(Modifier.height(1.dp))
+    }
+}
+
+internal val GROUPS = listOf(
+    "birds" to R.string.group_birds,
+    "mammals" to R.string.group_mammals,
+    "reptiles" to R.string.group_reptiles,
+    "amphibians" to R.string.group_amphibians,
+    "fish" to R.string.group_fish,
 )
 
-private fun EncounterRarity.toCardRarity() = when (this) {
-    EncounterRarity.UNKNOWN -> null
-    EncounterRarity.COMMON -> SpeciesCardRarity.COMMON
-    EncounterRarity.UNCOMMON -> SpeciesCardRarity.UNCOMMON
-    EncounterRarity.RARE -> SpeciesCardRarity.RARE
-    EncounterRarity.VERY_RARE -> SpeciesCardRarity.VERY_RARE
-}
-
-// endregion
-
-/** Shown above the empty collection of someone who has not linked an account. */
 @Composable
-private fun UnlinkedCollectionBanner(onLinkAccount: () -> Unit) {
-    Card(
-        modifier = Modifier.fillMaxWidth(),
-        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant),
-        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
-        elevation = CardDefaults.cardElevation(0.dp),
-    ) {
-        Column(
-            modifier = Modifier.padding(WildlifeSpacing.Card),
-            verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small),
-        ) {
-            Text("Nothing collected yet", style = MaterialTheme.typography.titleMedium)
-            Text(
-                text = "Link iNaturalist and every species in your public observations appears " +
-                    "here. The regional guide in Explore works without an account.",
-                style = MaterialTheme.typography.bodySmall,
-                color = MaterialTheme.colorScheme.onSurfaceVariant,
-            )
-            OutlinedButton(onClick = onLinkAccount) { Text("Link iNaturalist") }
-        }
-    }
-}
-
-@Composable
-private fun CollectionMessage(
-    message: String,
-    actionLabel: String? = null,
-    onAction: (() -> Unit)? = null,
+private fun AlbumControls(
+    album: Album,
+    group: String?,
+    filter: FoundFilter,
+    sideBySide: Boolean,
+    onGroup: (String?) -> Unit,
+    onFilter: (FoundFilter) -> Unit,
+    onSearch: () -> Unit,
+    onIndex: () -> Unit,
+    onOptions: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Column(
-        modifier = modifier
-            .fillMaxSize()
-            .padding(WildlifeSpacing.Section),
-        verticalArrangement = Arrangement.Center,
-        horizontalAlignment = Alignment.CenterHorizontally,
-    ) {
-        Text(
-            text = message,
-            style = MaterialTheme.typography.bodyLarge,
-            color = MaterialTheme.colorScheme.onSurfaceVariant,
-            textAlign = TextAlign.Center,
+    val groups = @Composable { place: Modifier ->
+        Row(place, verticalAlignment = Alignment.CenterVertically) {
+            IconCircle(
+                AlbumIcons.Search, stringResource(R.string.search), onSearch,
+                Modifier.padding(start = WildlifeSpacing.Micro),
+            )
+            FilterRow(
+                listOf(FilterOption(stringResource(R.string.all), count = album.foundIn(null))) +
+                    GROUPS.map { (key, name) -> FilterOption(stringResource(name), key, album.foundIn(key)) },
+                selected = GROUPS.indexOfFirst { it.first == group } + 1,
+                onSelect = { onGroup(GROUPS.getOrNull(it - 1)?.first) },
+                start = WildlifeSpacing.Micro,
+            )
+        }
+    }
+    val tabs = @Composable { place: Modifier ->
+        SegmentedTabs(
+            listOf(R.string.all, R.string.found, R.string.filter_to_find).map { stringResource(it) },
+            filter.ordinal, { onFilter(FoundFilter.entries[it]) }, place,
         )
-        if (actionLabel != null && onAction != null) {
-            androidx.compose.material3.OutlinedButton(
-                onClick = onAction,
-                modifier = Modifier.padding(top = WildlifeSpacing.Screen),
-            ) { Text(actionLabel) }
+    }
+    val buttons = @Composable {
+        IconCircle(AlbumIcons.Index, stringResource(R.string.album_index), onIndex)
+        IconCircle(AlbumIcons.Settings, stringResource(R.string.album_options), onOptions)
+    }
+    val page = modifier.fillMaxWidth().background(AlbumTheme.colors.page).padding(top = 4.dp, bottom = 8.dp)
+    val side = Modifier.padding(start = WildlifeSpacing.Screen, top = 6.dp, end = WildlifeSpacing.Small)
+    when {
+        sideBySide -> Row(page, verticalAlignment = Alignment.CenterVertically) {
+            groups(Modifier.weight(1f).padding(end = WildlifeSpacing.Small))
+            tabs(Modifier.width(270.dp))
+            buttons()
+        }
+        LocalDensity.current.fontScale >= LARGE_TEXT -> Column(page) {
+            groups(Modifier)
+            tabs(side.padding(end = WildlifeSpacing.Small))
+            Row(side) { buttons() }
+        }
+        else -> Column(page) {
+            groups(Modifier)
+            Row(side, verticalAlignment = Alignment.CenterVertically) {
+                tabs(Modifier.weight(1f).padding(end = 2.dp))
+                buttons()
+            }
         }
     }
 }
 
-@Preview(showBackground = true, backgroundColor = 0xFF080B09, widthDp = 390, heightDp = 820)
-@Preview(
-    name = "Collection large text",
-    showBackground = true,
-    backgroundColor = 0xFF080B09,
-    widthDp = 390,
-    heightDp = 820,
-    fontScale = 2f,
-)
 @Composable
-private fun CollectionScreenPreview() {
-    WildlifeTheme {
-        CollectionScreen(
-            state = CollectionUiState(
-                linked = true,
-                entries = listOf(
-                    previewSpecies("European robin", "robin", "research", rarity = EncounterRarity.COMMON, group = "birds"),
-                    previewSpecies("Iberian lynx", "lynx", "research", rarity = EncounterRarity.VERY_RARE, icon = true, group = "mammals"),
-                    previewSpecies("Otter", "otter", "needs_id", rarity = EncounterRarity.UNCOMMON, group = "mammals"),
-                    previewSpecies("Golden eagle", "eagle", "needs_id", rarity = EncounterRarity.RARE, group = "birds"),
-                    previewSpecies("Genus identification", "genus", "needs_id", awaiting = true),
-                    previewSpecies("Fire salamander", "salamander", "research", rarity = EncounterRarity.RARE, group = "amphibians"),
-                ),
-                observationCount = 12,
-            ),
-            onBack = {},
-            onOpenSpecies = {},
-            onLinkAccount = {},
-            onRetry = {},
+private fun OutsideHeading() = Column {
+    Text(
+        stringResource(R.string.outside_title),
+        Modifier
+            .padding(start = WildlifeSpacing.Screen, top = WildlifeSpacing.Large, end = WildlifeSpacing.Screen)
+            .semantics { heading() },
+        style = AlbumTheme.type.series,
+    )
+    Text(
+        stringResource(R.string.outside_text),
+        Modifier.padding(start = WildlifeSpacing.Screen, top = 4.dp, end = WildlifeSpacing.Screen, bottom = 10.dp),
+        style = AlbumTheme.type.small,
+        color = AlbumTheme.colors.inkSoft,
+    )
+}
+
+/** What goes under the name: how often in that order, and the day when there is room or it matters. */
+@Composable
+private fun AlbumEntry.line(order: AlbumOrder, columns: Int): String? = when {
+    !found -> null
+    order == AlbumOrder.MOST_SEEN -> pluralStringResource(R.plurals.sightings, sightings, sightings)
+    order == AlbumOrder.NEWEST || columns == 2 -> foundOn?.shortText(appLocale())
+    else -> null
+}
+
+@Composable
+private fun NothingToShow(album: Album, group: String?, filter: FoundFilter, onFilter: (FoundFilter) -> Unit) {
+    val missing = album.entries.count { !it.found && (group == null || it.card.group == group) }
+    if (filter == FoundFilter.TO_FIND) {
+        WildlifeMessage(
+            stringResource(R.string.none_missing_title), stringResource(R.string.none_missing_text),
+            action = stringResource(R.string.none_missing_action), onAction = { onFilter(FoundFilter.FOUND) },
+        )
+    } else {
+        WildlifeMessage(
+            stringResource(R.string.none_found_title),
+            pluralStringResource(R.plurals.none_found_text, missing, missing),
+            action = stringResource(R.string.none_found_action), onAction = { onFilter(FoundFilter.TO_FIND) },
         )
     }
 }
 
-private fun previewSpecies(
-    label: String,
-    key: String,
-    quality: String,
-    awaiting: Boolean = false,
-    rarity: EncounterRarity? = null,
-    icon: Boolean = false,
-    group: String? = null,
-) = CollectionSpecies(
-    key = key,
-    taxonId = null,
-    label = label,
-    observationCount = 1,
-    latestObservationUuid = key,
-    latestObservedAtMs = 0,
-    bestQualityGrade = quality,
-    awaitingSpeciesIdentification = awaiting,
-    photoUrl = null,
-    encounterRarity = rarity,
-    regionalIcon = icon,
-    taxonGroup = group,
-)
+@Composable
+private fun AlbumOptions(
+    order: AlbumOrder,
+    onOrder: (AlbumOrder) -> Unit,
+    columns: Int,
+    onColumns: (Int) -> Unit,
+    onDismiss: () -> Unit,
+) = WildlifeSheet(stringResource(R.string.album_options_title), onDismiss) {
+    AlbumOptionsContent(order, onOrder, columns, onColumns)
+    WildlifeButton(stringResource(R.string.done), onDismiss, Modifier.padding(top = WildlifeSpacing.Section))
+}
+
+@Composable
+internal fun AlbumOptionsContent(
+    order: AlbumOrder,
+    onOrder: (AlbumOrder) -> Unit,
+    columns: Int,
+    onColumns: (Int) -> Unit,
+) = Column {
+    Text(stringResource(R.string.album_order), style = AlbumTheme.type.label, color = AlbumTheme.colors.inkSoft)
+    listOf(
+        AlbumOrder.SERIES to R.string.album_order_series,
+        AlbumOrder.NEWEST to R.string.album_order_newest,
+        AlbumOrder.MOST_SEEN to R.string.album_order_most_seen,
+        AlbumOrder.NAME to R.string.album_order_name,
+    ).forEach { (option, name) ->
+        Row(
+            Modifier
+                .fillMaxWidth()
+                .heightIn(min = AlbumDimens.Target)
+                .selectable(option == order, role = Role.RadioButton) { onOrder(option) },
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            Text(
+                stringResource(name), Modifier.weight(1f),
+                style = if (option == order) AlbumTheme.type.label else AlbumTheme.type.body,
+            )
+            if (option == order) Icon(AlbumIcons.Check, null)
+        }
+    }
+    Text(
+        stringResource(R.string.album_columns),
+        Modifier.padding(top = WildlifeSpacing.Card, bottom = WildlifeSpacing.Small),
+        style = AlbumTheme.type.label,
+        color = AlbumTheme.colors.inkSoft,
+    )
+    SegmentedTabs(
+        listOf(stringResource(R.string.album_columns_three), stringResource(R.string.album_columns_two)),
+        if (columns == 3) 0 else 1, { onColumns(3 - it) }, onPanel = true,
+    )
+}

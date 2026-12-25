@@ -4,6 +4,20 @@ import android.content.Context
 
 enum class CurrentRegionSource { CURRENT_FIX, LAST_KNOWN_FIX, UNAVAILABLE }
 
+/** Why an album is open, so that the screen can say it when the user did not choose it. */
+enum class OpenAlbumReason {
+    CHOSEN,
+    HERE,
+    /** There is no location now: the region where the phone was last. */
+    LAST_REGION,
+    /** There is no location: the album that was open last. */
+    LAST_ALBUM,
+    /** The phone is in a region that has no album. */
+    NO_ALBUM_HERE,
+}
+
+data class OpenAlbum(val regionKey: String, val reason: OpenAlbumReason)
+
 data class CurrentRegionContext(
     val regionKey: String?,
     val source: CurrentRegionSource,
@@ -13,8 +27,8 @@ data class CurrentRegionContext(
 /**
  * Keeps physical location context separate from the guide being browsed.
  *
- * The current region can only be written from a boundary-assigned device location. Explore may
- * remember a browsed region, but that choice never changes regional progress.
+ * The current region can only be written from a boundary-assigned device location. Collection may
+ * have another album open, but that choice never changes regional progress.
  */
 class RegionContextStore(context: Context) {
     private val appContext = context.applicationContext
@@ -35,27 +49,36 @@ class RegionContextStore(context: Context) {
     fun currentRegionKey(installedRegionKeys: Set<String>): String? =
         currentRegion().regionKey?.takeIf { it in installedRegionKeys }
 
-    /** Null means Explore follows the current region (or the first installed guide as fallback). */
-    fun explicitBrowsedRegionKey(): String? = preferences.getString(KEY_BROWSED_REGION, null)
-
-    fun browsedRegionKey(installedRegionKeys: List<String>): String? {
-        if (installedRegionKeys.isEmpty()) return null
-        return explicitBrowsedRegionKey()?.takeIf { it in installedRegionKeys }
-            ?: currentRegionKey(installedRegionKeys.toSet())
-            ?: installedRegionKeys.first()
+    /** The album to show, or null when only the user can say it. It never picks one silently. */
+    fun openAlbum(installedRegionKeys: Set<String>): OpenAlbum? {
+        fun saved(key: String) = preferences.getString(key, null)?.takeIf { it in installedRegionKeys }
+        val located = !preferences.getBoolean(KEY_LOCATION_MISSING, true)
+        saved(KEY_BROWSED_REGION)?.let { return OpenAlbum(it, OpenAlbumReason.CHOSEN) }
+        currentRegionKey(installedRegionKeys)?.let {
+            return OpenAlbum(it, if (located) OpenAlbumReason.HERE else OpenAlbumReason.LAST_REGION)
+        }
+        return saved(KEY_LAST_ALBUM)?.let {
+            OpenAlbum(it, if (located) OpenAlbumReason.NO_ALBUM_HERE else OpenAlbumReason.LAST_ALBUM)
+        }
     }
 
-    fun selectBrowsedRegion(regionKey: String) {
+    /** Opens another album until the app starts again. */
+    fun selectAlbum(regionKey: String) {
         require(regionKey.isNotBlank()) { "A regional catalogue key is required." }
-        preferences.edit().putString(KEY_BROWSED_REGION, regionKey).apply()
+        preferences.edit()
+            .putString(KEY_BROWSED_REGION, regionKey)
+            .putString(KEY_LAST_ALBUM, regionKey)
+            .apply()
     }
 
-    /** Starts Explore from the location-derived region without changing that region itself. */
+    /** Collection goes back to the region where the phone is. */
     fun followCurrentRegion() {
         preferences.edit().remove(KEY_BROWSED_REGION).apply()
     }
 
+    /** The phone gives no location now. */
     fun markCurrentAsLastKnown(): Boolean {
+        preferences.edit().putBoolean(KEY_LOCATION_MISSING, true).apply()
         val current = currentRegion()
         if (current.regionKey == null || current.source != CurrentRegionSource.CURRENT_FIX) return false
         preferences.edit()
@@ -83,6 +106,7 @@ class RegionContextStore(context: Context) {
         preferences.edit()
             .putString(KEY_CURRENT_SOURCE, source.name)
             .putLong(KEY_LOCATED_AT, locatedAtMs)
+            .putBoolean(KEY_LOCATION_MISSING, false)
             .apply {
                 if (regionKey == null) remove(KEY_CURRENT_REGION)
                 else putString(KEY_CURRENT_REGION, regionKey)
@@ -101,5 +125,7 @@ class RegionContextStore(context: Context) {
         private const val KEY_CURRENT_SOURCE = "current_region_source"
         private const val KEY_LOCATED_AT = "current_region_located_at_ms"
         private const val KEY_BROWSED_REGION = "browsed_region_key"
+        private const val KEY_LAST_ALBUM = "last_album_region_key"
+        private const val KEY_LOCATION_MISSING = "location_missing"
     }
 }

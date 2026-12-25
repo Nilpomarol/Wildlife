@@ -83,9 +83,12 @@ fun regionName(regionKey: String): String = when (regionKey) {
 private fun DrawScope.drawPoster(scene: PosterScene, layers: Int, colors: AlbumColors) {
     val poster = colors.poster
     val scale = maxOf(size.width / ART_WIDTH, size.height / ART_HEIGHT)
+    val hidden = size.height - ART_HEIGHT * scale
+    // Low pictures leave out the sky. In landscape that would leave only ground: the sun goes there.
+    val top = if (size.height < ART_HEIGHT * scale * 0.4f) hidden * 0.4f else hidden
     if (layers >= 1) drawRect(poster.sky)
     withTransform({
-        translate((size.width - ART_WIDTH * scale) / 2, size.height - ART_HEIGHT * scale)
+        translate((size.width - ART_WIDTH * scale) / 2, top)
         scale(scale, scale, pivot = Offset.Zero)
     }) {
         val toCome = Stroke(1.3f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f, 4f)))

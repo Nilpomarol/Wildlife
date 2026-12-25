@@ -92,16 +92,18 @@ Region accents, level accents, rarity colours and axis colours from the old look
 
 Look in `ui/album` before creating anything. A pattern used on two screens is one component with parameters. `ui/components` has the pieces of the old look.
 
-**Built on 25 December 2026:** `SpeciesCard`, `SpeciesSilhouette`, `SpeciesGrid`, `ProgressDots`, `RegionPoster`, `RankEmblem`, `AwardBadge`, the controls, `WildlifeStrip` and `WildlifeMessage`. The others come with the first screen that needs them. `AlbumPreviews.kt` shows every piece, and `AlbumPiecesScreenshotTest` makes the pictures.
+**Built on 25 December 2026:** `SpeciesCard`, `SpeciesSilhouette`, `SpeciesGrid`, `SeriesHeader`, `SpeciesRow`, `ProgressDots`, `RegionPoster`, `RegionCard`, `LandMap`, `RankEmblem`, `AwardBadge`, the controls, `WildlifeStrip`, `WildlifeMessage` and `WildlifeLoading`. The others come with the first screen that needs them. `AlbumPreviews.kt` shows every piece, and `AlbumPiecesScreenshotTest` makes the pictures.
 
 | Component | Contract |
 |---|---|
 | `SpeciesCard` | One component for found, Icon and missing, in the three, two and five-column sizes. Takes a ready model: photo or silhouette, number, name, optional line. No repository, rule or rarity inside |
 | `SpeciesSilhouette` | Draws an exact shape solid and any other pale with an outline. Falls back to the animal group. Never empty |
 | `SpeciesGrid` | Rows for a `LazyColumn`, with stable keys. Three or two columns, or five for Essentials and Icons; fewer with large text, six or four in landscape |
-| `SeriesSection` | Heading, progress and grid for one series, with the "+N to find" tile |
+| `SeriesHeader` | Name, dots and count of a series, of the Essentials and of the Icons. The cards under it are `SpeciesCardRow`, which can end with the "+N to find" tile |
 | `ProgressDots` | 2 to 12 steps; above that, the count alone |
 | `RegionPoster` | `regionKey` and layers reached, 0 to 6. Its shapes are read once and kept |
+| `RegionCard` | A region's poster, name and one line, always in that region's colours |
+| `LandMap` | A still map from the bundled land shapes: regions that can be tapped, or points. It works offline. What can be tapped on it must also be next to it as a normal control |
 | `RankEmblem` | Rank and optional progress ring |
 | `AwardBadge` | Award and progress |
 | `CoverCard` | Photo, title and date for a trip, outing or place, in two sizes |
@@ -115,9 +117,10 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `WildlifeBottomBar` | Three tabs and the camera; a rail on the left in landscape. The camera opens an Activity, so it is announced as a button, not a tab |
 | `WildlifeStrip` | One line on a page with content: icon, sentence and an optional action |
 | `WildlifeMessage` | One block for a page without content: heading, sentence and an optional button |
+| `WildlifeLoading` | Still pale cards and one sentence |
 | `SpeciesRow` | Search result: small card, number, name with the match underlined, second line |
 
-These existing pieces lose their purpose and are deleted with the last screen that uses them: `JournalChapterRail`, `RangerHeader`, `RecordHead`, `SpecimenPlate`, `SlipStack`, `FieldStamp`, `RecordLine`, `JournalButton`, `RegionalGuideHeader`, the encounter-rarity and regional standing marks, everything in `NearbyCarousel.kt`, and the painted background.
+These existing pieces lose their purpose and are deleted with the last screen that uses them: `RangerHeader`, `RecordHead`, `SpecimenPlate`, `SlipStack`, `FieldStamp`, `RecordLine`, `JournalButton`, the encounter-rarity and regional standing marks, everything in `NearbyCarousel.kt`, and the painted background.
 
 ### Lessons from the current code that still apply
 
@@ -269,6 +272,12 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - Captive animals do not count. Sightings without a species are not cards. Both remain visible in their outing and on one shared page, with the reason: see `style.md` §10.16.
 - Search covers the open region and works offline. It compares names without accents and also looks at the other regions.
 - Works without a linked account: every species is still to find.
+- Which album opens (`RegionContextStore.openAlbum`): the one the user chose this session, the region where the phone is, the last known region, the last album opened. If there is none, the page asks. The location permission is asked only when the user taps the button for it.
+- The photo of a card is the user's newest research-grade one, or else the newest.
+- A series shows what was found and fills its last row with missing species. The "+N" tile opens the rest. Ordered by date or by times seen, the page has only found species.
+- The map of a region shows areas of about 10 km, never exact places, and leaves out sightings the user hides from the map.
+- Sightings at sea or without a public region belong to no album. They are for `not-in-album` (step 6).
+- Order and columns are kept while the app is open.
 
 ### Species
 
@@ -405,11 +414,12 @@ One `Scaffold`, Navigation Compose and a bottom bar with **Records, Col·lecció
 | Camera | Opens `CaptureActivity` and returns to where the user was |
 | A prop (`nearby`) | What has been seen around here |
 
-Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `timeline`, `regions`, `region`, `search`, `link`, `data`, `not-in-album`, `not-on-map`, `settings`, `account`, `profile`, `awards`, `stats`, `goals`. They have a back button and no bottom bar. Back returns to the same scroll position.
+Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `timeline`, `regions`, `region`, `album-index`, `search`, `link`, `data`, `not-in-album`, `not-on-map`, `settings`, `account`, `profile`, `awards`, `stats`, `goals`. They have a back button and no bottom bar. Back returns to the same scroll position.
 
 - Tabs keep their position and filters when switching.
 - The rank emblem on the three tabs opens the profile. There is no profile tab.
 - `explore` and `observations` disappear; their content is in Collection, Nearby and the outings.
+- Until step 6, `map` and `observations` are the old map and list, on pages of their own that open from Home. Until step 7, `explore` has only what is nearby, and the rank emblem is not on Collection because Profile still has its tab.
 - A number or control has one owner. Home may show a teaser that links to it.
 
 ## 11. Order of work

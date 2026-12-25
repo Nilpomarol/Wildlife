@@ -243,49 +243,6 @@ fun StatGlyph(mark: StatMark, color: Color, modifier: Modifier = Modifier) {
     }
 }
 
-/** A drawn chevron, so a selector pill carries no Material icon. */
-@Composable
-fun ChevronGlyph(color: Color, modifier: Modifier = Modifier) {
-    Canvas(modifier) {
-        val w = size.width
-        val h = size.height
-        val stroke = minOf(w, h) * 0.16f
-        val left = Offset(w * 0.22f, h * 0.40f)
-        val apex = Offset(w * 0.50f, h * 0.66f)
-        val right = Offset(w * 0.78f, h * 0.40f)
-        drawLine(color, left, apex, strokeWidth = stroke, cap = StrokeCap.Round)
-        drawLine(color, apex, right, strokeWidth = stroke, cap = StrokeCap.Round)
-    }
-}
-
-/**
- * A drawn cross, for clearing an input. Paired with [MagnifierGlyph] so a search field
- * carries no Material glyph at either end.
- */
-@Composable
-fun ClearGlyph(color: Color, modifier: Modifier = Modifier) {
-    Canvas(modifier) {
-        val r = minOf(size.width, size.height) / 2f
-        val c = Offset(size.width / 2f, size.height / 2f)
-        val arm = r * 0.62f
-        val w = r * 0.22f
-        drawLine(
-            color,
-            Offset(c.x - arm, c.y - arm),
-            Offset(c.x + arm, c.y + arm),
-            strokeWidth = w,
-            cap = StrokeCap.Round,
-        )
-        drawLine(
-            color,
-            Offset(c.x + arm, c.y - arm),
-            Offset(c.x - arm, c.y + arm),
-            strokeWidth = w,
-            cap = StrokeCap.Round,
-        )
-    }
-}
-
 /** A drawn magnifier, so search fields carry no Material glyph. */
 @Composable
 fun MagnifierGlyph(color: Color, modifier: Modifier = Modifier) {

@@ -93,26 +93,9 @@ fun SpeciesCard(
     modifier: Modifier = Modifier,
     size: SpeciesCardSize = SpeciesCardSize.Three,
 ) {
-    val colors = AlbumTheme.colors
-    val gold = species.found && species.icon
-    val description = stringResource(
-        when {
-            gold -> R.string.species_card_found_icon
-            species.found -> R.string.species_card_found
-            else -> R.string.species_card_missing
-        },
-        species.name,
-    ) + species.line.takeIf { species.found }?.let { ", $it" }.orEmpty()
-
-    val frame = if (species.found) {
-        Modifier
-            .shadow(AlbumDimens.CardElevation, size.shape)
-            .background(if (gold) colors.iconCard else colors.card, size.shape)
-    } else {
-        Modifier.dashedEdge(colors.dash, size.shape)
-    }
+    val description = speciesDescription(species) + species.line.takeIf { species.found }?.let { ", $it" }.orEmpty()
     val outer = modifier
-        .then(frame)
+        .cardFrame(species, size)
         .clip(size.shape)
         .clickable(role = Role.Button, onClick = onClick)
         .padding(size.border)
@@ -132,6 +115,69 @@ fun SpeciesCard(
             Caption(species, size)
         }
     }
+}
+
+/** What a screen reader says of a species. */
+@Composable
+internal fun speciesDescription(species: SpeciesCardModel): String = stringResource(
+    when {
+        species.found && species.icon -> R.string.species_card_found_icon
+        species.found -> R.string.species_card_found
+        else -> R.string.species_card_missing
+    },
+    species.name,
+)
+
+/** The card without its name, for a row that has it on the side. */
+@Composable
+internal fun SpeciesThumbnail(species: SpeciesCardModel, modifier: Modifier = Modifier) {
+    val size = SpeciesCardSize.Three
+    Box(modifier.cardFrame(species, size).padding(4.dp)) { Picture(species, size, Modifier.fillMaxWidth()) }
+}
+
+/** The last space of a series, which stands for [count] species still to find. */
+@Composable
+internal fun RestCard(count: Int, onClick: () -> Unit, modifier: Modifier = Modifier, size: SpeciesCardSize) {
+    val colors = AlbumTheme.colors
+    val outer = modifier
+        .dashedEdge(colors.dash, size.shape)
+        .clip(size.shape)
+        .clickable(role = Role.Button, onClick = onClick)
+        .padding(size.border)
+    val number: @Composable (Modifier) -> Unit = {
+        Box(it.aspectRatio(1f), contentAlignment = Alignment.Center) {
+            Text("+$count", style = AlbumTheme.type.memoryTitle, color = colors.ink, maxLines = 1)
+        }
+    }
+    val caption = stringResource(R.string.to_find)
+    if (size == SpeciesCardSize.Row) {
+        Row(
+            outer.fillMaxWidth(),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            number(Modifier.width(104.dp))
+            Text(caption, style = AlbumTheme.type.cardName, color = colors.ink)
+        }
+    } else {
+        Column(outer) {
+            number(Modifier.fillMaxWidth())
+            Text(
+                caption,
+                Modifier.padding(start = 3.dp, top = 7.dp, end = 3.dp, bottom = 4.dp),
+                style = if (size == SpeciesCardSize.Two) AlbumTheme.type.cardNameTwo else AlbumTheme.type.cardName,
+                color = colors.ink,
+            )
+        }
+    }
+}
+
+@Composable
+private fun Modifier.cardFrame(species: SpeciesCardModel, size: SpeciesCardSize): Modifier {
+    val colors = AlbumTheme.colors
+    if (!species.found) return dashedEdge(colors.dash, size.shape)
+    return shadow(AlbumDimens.CardElevation, size.shape)
+        .background(if (species.icon) colors.iconCard else colors.card, size.shape)
 }
 
 @Composable

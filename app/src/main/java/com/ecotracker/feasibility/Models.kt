@@ -84,8 +84,6 @@ data class CollectionSpecies(
     val encounterRarity: EncounterRarity? = null,
     /** Normalized taxonomic group key: mammals, birds, reptiles, amphibians, fish; null if unknown. */
     val taxonGroup: String? = null,
-    /** Regions whose guide does not list this species although it was seen there. */
-    val extraDiscoveryContexts: List<ExtraDiscoveryContext> = emptyList(),
 )
 
 object CollectionProjection {
