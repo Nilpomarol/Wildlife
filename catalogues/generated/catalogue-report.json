@@ -6,33 +6,33 @@
       "icons": 5,
       "region": "caribbean",
       "taxa": 800,
-      "version": "caribbean-auto-7ed5999b07-2"
+      "version": "caribbean-auto-7ed5999b07-3"
     },
     {
       "essentials": 10,
       "icons": 5,
       "region": "east_africa",
       "taxa": 925,
-      "version": "east-africa-auto-b9df3159f6-2"
+      "version": "east-africa-auto-b9df3159f6-3"
     },
     {
       "essentials": 10,
       "icons": 5,
       "region": "mediterranean_europe",
       "taxa": 798,
-      "version": "mediterranean-europe-auto-ceeaefe294-2"
+      "version": "mediterranean-europe-auto-ceeaefe294-3"
     }
   ],
   "conservation_records": 356,
   "conservation_waivers": 0,
-  "database_sha256": "6d039c80845696af9579aca2452e6e7c7e1edcaf57fe7477aaa5e8e9629a518d",
+  "database_sha256": "70e6adf56c7dc4b7e19537c8cbd42959d6fc1fb5deb13d0469e25741c329ba9d",
   "description_waivers": 0,
   "descriptions": 2196,
-  "generated_at": "2026-12-25T20:39:33Z",
-  "generation_id": "catalogue-v26-20261225T203933Z",
-  "generation_sequence": 26,
+  "generated_at": "2026-12-25T20:56:15Z",
+  "generation_id": "catalogue-v27-20261225T205615Z",
+  "generation_sequence": 27,
   "global_taxa": 3639,
-  "logical_database_digest": "243fb1dd6fe85dafd92b49372f3dffffab9c4125cb94d275ce9f944c59d757a0",
+  "logical_database_digest": "b9cb93f7869e6b10450249ace7778428d647790def85329e322995c9a49df2ab",
   "media_direct_taxa": 2260,
   "media_records": 5884,
   "media_rejections": 0,
@@ -49,5 +49,5 @@
   "published_taxa_without_common_names": 0,
   "release_status": "draft",
   "schema_version": 5,
-  "source_digest": "0e5db858a9e2023990e166365c8df85ee1e67eeb1919cf582efdc6ac5a653891"
+  "source_digest": "9a9990f015336a94427cf0afd93255da2be5ff0809a1ce10a80fed70e1d183a9"
 }

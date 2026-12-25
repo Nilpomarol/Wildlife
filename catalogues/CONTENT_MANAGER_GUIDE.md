@@ -54,7 +54,7 @@ blocked by publication validation.
 
 ## Refreshing species, texts and photos
 
-`.\catalogue.ps1` does it all in one run: candidates and rarity evidence from iNaturalist,
+`.\catalogue.ps1` does it all in one run: candidate evidence from iNaturalist,
 taxonomy, descriptions, conservation status, photos and silhouettes. It is read-only towards
 iNaturalist. Details are in [`README.md`](README.md).
 

@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "version": "progression-0.3-regional-experimental",
+  "version": "progression-0.4-regional-experimental",
   "events": {
     "confirmed_observation": {
       "xp": 10,
@@ -41,9 +41,9 @@
   },
   "rarity_xp": {
     "common": 0,
-    "uncommon": 50,
-    "rare": 150,
-    "very_rare": 300
+    "uncommon": 25,
+    "rare": 75,
+    "very_rare": 150
   },
   "repeat_observation_xp": [
     10,

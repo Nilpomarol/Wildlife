@@ -13,9 +13,9 @@ toolchain dependency-free.
    ISO code.
 2. Add globally deduplicated taxon identity to `taxa.yaml`.
 3. Add a taxon to a pilot's `regions/<key>/catalogue.yaml`, with encounter rarity and
-   inclusion provenance. The unattended policy derives encounter-frequency tiers within each
-   region and animal group from verifiable iNaturalist observations. It never treats that tier as
-   conservation status, and insufficient evidence is always `unknown`.
+   inclusion provenance. The levels are agreed by people (`docs/ui_architecture.md`, section 6.7)
+   and are never conservation status. No tool calculates them: a new species stays `unknown`, with
+   no bonus, until someone reviews it.
 4. Curate 10 Essentials and 5 Icons in `achievements.yaml`. Icon membership is the whole of a
    species' standing; there is no separate prestige field to keep in step with it.
 5. To take a species out, delete it from its `catalogue.yaml` and list it with a reason in
@@ -48,7 +48,7 @@ chain without prompts:
 2. keep the species of every existing catalogue, and select the configured mammal, bird, reptile,
    fish and amphibian targets only for a region that has none;
 3. resolve accepted species identity, common name and class/order/family/genus ancestry;
-4. assign region/group encounter-frequency tiers, leaving low evidence `unknown`;
+4. keep the agreed encounter rarity of every species, leaving new ones `unknown`;
 5. promote sourced Wikipedia summaries and iNaturalist/IUCN conservation fields;
 6. search Commons for exact-species landscape photos, rejecting indirect evidence, dead animals
    and specimen terms, then use compatible licensed iNaturalist landscape photos as fallback;

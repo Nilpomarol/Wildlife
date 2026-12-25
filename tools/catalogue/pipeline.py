@@ -43,20 +43,6 @@ def utc_now() -> tuple[str, str]:
     return now.strftime("%Y-%m-%dT%H:%M:%SZ"), now.date().isoformat()
 
 
-def rarity_for(index: int, total: int, count: int, config: PipelineConfig) -> str:
-    if count < int(config["minimum_rarity_observations"]):
-        return "unknown"
-    percentile = index / max(1, total)
-    thresholds = config["rarity_percentiles"]
-    if percentile < thresholds["common"]:
-        return "common"
-    if percentile < thresholds["uncommon"]:
-        return "uncommon"
-    if percentile < thresholds["rare"]:
-        return "rare"
-    return "very_rare"
-
-
 def normalized_candidate_page(response: dict) -> dict:
     rows = []
     for result in response.get("results", []):
@@ -379,17 +365,6 @@ class CataloguePipeline:
                 current[region],
                 {int(value) for value in exclusions.get(region, {})},
             )
-            by_group: dict[str, list[dict]] = defaultdict(list)
-            for row in rows:
-                if row["taxon_id"] in selected:
-                    by_group[row["group"]].append(row)
-            assignments: dict[int, str] = {}
-            for group_rows in by_group.values():
-                ranked = sorted(group_rows, key=lambda row: (-row["observation_count"], row["taxon_id"]))
-                for index, row in enumerate(ranked):
-                    assignments[row["taxon_id"]] = rarity_for(
-                        index, len(ranked), row["observation_count"], self.config
-                    )
             path = self.paths.catalogues / "regions" / region / "catalogue.yaml"
             prior = self.read(str(path.relative_to(self.paths.root)).replace("\\", "/"))
             prior_entries = {row["taxon_id"]: row for row in prior.get("taxa", [])}
@@ -410,9 +385,8 @@ class CataloguePipeline:
                 previous = prior_entries.get(taxon_id, {})
                 entries.append({
                     "taxon_id": taxon_id,
-                    "encounter_rarity": assignments.get(
-                        taxon_id, previous.get("encounter_rarity", "unknown")
-                    ),
+                    # People agree the levels; see docs/ui_architecture.md, section 6.7.
+                    "encounter_rarity": previous.get("encounter_rarity", "unknown"),
                     "seasonality": previous.get("seasonality", {}),
                     "inclusion_provenance": (
                         f"Selected by {self.config['policy_version']} from read-only iNaturalist "
@@ -424,7 +398,6 @@ class CataloguePipeline:
                 "catalogue_version": version,
                 "status": "draft",
                 "content_rules_version": self.config["policy_version"],
-                "rarity_model_version": self.config["policy_version"],
                 "taxa": entries,
             })
             atomic_json(path, prior)

@@ -40,17 +40,8 @@ class PipelineConfig:
         if raw.get("schema_version") != 1:
             raise ValueError("catalogues/pipeline.json requires schema_version 1")
         factor = raw.get("candidate_oversample_factor")
-        minimum = raw.get("minimum_rarity_observations")
-        percentiles = raw.get("rarity_percentiles", {})
         if not isinstance(factor, (int, float)) or not 1 <= factor <= 3:
             raise ValueError("candidate_oversample_factor must be between 1 and 3")
-        if not isinstance(minimum, int) or minimum < 1:
-            raise ValueError("minimum_rarity_observations must be positive")
-        thresholds = [percentiles.get(key) for key in ("common", "uncommon", "rare")]
-        if not all(isinstance(value, (int, float)) for value in thresholds):
-            raise ValueError("rarity_percentiles requires common, uncommon and rare")
-        if not 0 < thresholds[0] < thresholds[1] < thresholds[2] < 1:
-            raise ValueError("rarity percentiles must be strictly increasing below one")
         photo = raw.get("photo", {})
         if not isinstance(photo.get("reject_terms"), list) or not photo["reject_terms"]:
             raise ValueError("photo.reject_terms must be a non-empty list")

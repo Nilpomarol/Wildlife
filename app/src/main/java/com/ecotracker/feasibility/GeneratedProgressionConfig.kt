@@ -2,7 +2,7 @@
 package com.wildlife.feasibility
 
 internal object GeneratedProgressionConfig {
-    const val VERSION = "progression-0.3-regional-experimental"
+    const val VERSION = "progression-0.4-regional-experimental"
     val confirmedObservationXp = 10
     val firstSpeciesXp = 100
     val researchGradeXp = 50
@@ -17,9 +17,9 @@ internal object GeneratedProgressionConfig {
     val anomalyConfirmedEnabled = false
     val rarityXp = mapOf(
         EncounterRarity.COMMON to 0,
-        EncounterRarity.UNCOMMON to 50,
-        EncounterRarity.RARE to 150,
-        EncounterRarity.VERY_RARE to 300,
+        EncounterRarity.UNCOMMON to 25,
+        EncounterRarity.RARE to 75,
+        EncounterRarity.VERY_RARE to 150,
         EncounterRarity.UNKNOWN to 0,
     )
     val repeatObservationXp = listOf(10, 5, 5)

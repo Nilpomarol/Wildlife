@@ -1,7 +1,7 @@
 {
-  "catalogue_version": "east-africa-auto-b9df3159f6-2",
+  "catalogue_version": "east-africa-auto-b9df3159f6-3",
   "content_rules_version": "wildlife-catalogue-v1",
-  "rarity_model_version": "wildlife-catalogue-v1",
+  "rarity_model_version": "people-reviewed-2026-12-25",
   "region": "east_africa",
   "schema_version": 1,
   "status": "draft",
@@ -39,7 +39,7 @@
       "taxon_id": 476664
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -55,7 +55,7 @@
       "taxon_id": 23512
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -63,7 +63,7 @@
       "taxon_id": 25383
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -71,7 +71,7 @@
       "taxon_id": 23413
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -79,7 +79,7 @@
       "taxon_id": 23440
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -87,7 +87,7 @@
       "taxon_id": 65061
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -95,7 +95,7 @@
       "taxon_id": 23327
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -103,7 +103,7 @@
       "taxon_id": 26656
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -111,7 +111,7 @@
       "taxon_id": 23385
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -119,7 +119,7 @@
       "taxon_id": 517209
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -127,7 +127,7 @@
       "taxon_id": 134940
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -135,7 +135,7 @@
       "taxon_id": 23455
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -143,7 +143,7 @@
       "taxon_id": 326305
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -151,7 +151,7 @@
       "taxon_id": 25362
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -159,7 +159,7 @@
       "taxon_id": 517052
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -167,7 +167,7 @@
       "taxon_id": 26261
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -175,7 +175,7 @@
       "taxon_id": 24899
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -183,7 +183,7 @@
       "taxon_id": 23342
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -191,7 +191,7 @@
       "taxon_id": 25459
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -199,7 +199,7 @@
       "taxon_id": 64917
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -207,7 +207,7 @@
       "taxon_id": 517057
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -215,7 +215,7 @@
       "taxon_id": 26655
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -223,7 +223,7 @@
       "taxon_id": 23450
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -231,7 +231,7 @@
       "taxon_id": 24462
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -239,7 +239,7 @@
       "taxon_id": 517048
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -247,7 +247,7 @@
       "taxon_id": 23343
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -255,7 +255,7 @@
       "taxon_id": 25451
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -263,7 +263,7 @@
       "taxon_id": 517208
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -271,7 +271,7 @@
       "taxon_id": 23411
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -279,7 +279,7 @@
       "taxon_id": 23423
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -287,7 +287,7 @@
       "taxon_id": 23323
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -295,7 +295,7 @@
       "taxon_id": 24594
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -303,7 +303,7 @@
       "taxon_id": 464519
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -311,7 +311,7 @@
       "taxon_id": 517049
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -319,7 +319,7 @@
       "taxon_id": 23339
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -327,7 +327,7 @@
       "taxon_id": 21851
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -335,7 +335,7 @@
       "taxon_id": 64835
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -343,7 +343,7 @@
       "taxon_id": 23405
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -351,7 +351,7 @@
       "taxon_id": 25369
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -359,7 +359,7 @@
       "taxon_id": 25744
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -367,7 +367,7 @@
       "taxon_id": 1250330
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -375,7 +375,7 @@
       "taxon_id": 23382
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -383,7 +383,7 @@
       "taxon_id": 25164
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -391,7 +391,7 @@
       "taxon_id": 66425
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -399,7 +399,7 @@
       "taxon_id": 23288
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "unknown",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -407,7 +407,7 @@
       "taxon_id": 23366
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "unknown",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -415,7 +415,7 @@
       "taxon_id": 25350
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -423,7 +423,7 @@
       "taxon_id": 26197
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "unknown",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -431,7 +431,7 @@
       "taxon_id": 134831
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -439,7 +439,7 @@
       "taxon_id": 23371
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -447,7 +447,7 @@
       "taxon_id": 25457
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -455,7 +455,7 @@
       "taxon_id": 64834
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -463,7 +463,7 @@
       "taxon_id": 23412
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -471,7 +471,7 @@
       "taxon_id": 23286
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -479,7 +479,7 @@
       "taxon_id": 67273
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -487,7 +487,7 @@
       "taxon_id": 25743
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "unknown",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -495,7 +495,7 @@
       "taxon_id": 23406
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -503,7 +503,7 @@
       "taxon_id": 517454
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -511,7 +511,7 @@
       "taxon_id": 21861
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -519,7 +519,7 @@
       "taxon_id": 23369
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -527,7 +527,7 @@
       "taxon_id": 134941
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -535,7 +535,7 @@
       "taxon_id": 26203
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -543,7 +543,7 @@
       "taxon_id": 66424
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -559,7 +559,7 @@
       "taxon_id": 23505
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -575,7 +575,7 @@
       "taxon_id": 65579
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "unknown",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -591,7 +591,7 @@
       "taxon_id": 476938
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -599,7 +599,7 @@
       "taxon_id": 23301
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "unknown",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -607,7 +607,7 @@
       "taxon_id": 25762
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -623,7 +623,7 @@
       "taxon_id": 27904
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -639,7 +639,7 @@
       "taxon_id": 134926
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "unknown",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2663,7 +2663,7 @@
       "taxon_id": 1289689
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2671,7 +2671,7 @@
       "taxon_id": 1506317
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2679,7 +2679,7 @@
       "taxon_id": 5083
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2687,7 +2687,7 @@
       "taxon_id": 7749
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2695,7 +2695,7 @@
       "taxon_id": 558610
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2703,7 +2703,7 @@
       "taxon_id": 558618
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2711,7 +2711,7 @@
       "taxon_id": 1738
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2719,7 +2719,7 @@
       "taxon_id": 5430
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2727,7 +2727,7 @@
       "taxon_id": 8296
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2735,7 +2735,7 @@
       "taxon_id": 145142
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2743,7 +2743,7 @@
       "taxon_id": 201282
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2751,7 +2751,7 @@
       "taxon_id": 3405
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2759,7 +2759,7 @@
       "taxon_id": 4514
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2767,7 +2767,7 @@
       "taxon_id": 8593
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2775,7 +2775,7 @@
       "taxon_id": 979726
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2783,7 +2783,7 @@
       "taxon_id": 144460
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2791,7 +2791,7 @@
       "taxon_id": 1585429
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2799,7 +2799,7 @@
       "taxon_id": 2346
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2807,7 +2807,7 @@
       "taxon_id": 8046
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2815,7 +2815,7 @@
       "taxon_id": 13825
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2823,7 +2823,7 @@
       "taxon_id": 13834
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2831,7 +2831,7 @@
       "taxon_id": 13999
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2839,7 +2839,7 @@
       "taxon_id": 13770
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2855,7 +2855,7 @@
       "taxon_id": 13821
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2863,7 +2863,7 @@
       "taxon_id": 13836
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2871,7 +2871,7 @@
       "taxon_id": 13962
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2879,7 +2879,7 @@
       "taxon_id": 145162
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2887,7 +2887,7 @@
       "taxon_id": 1572871
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2895,7 +2895,7 @@
       "taxon_id": 13862
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2903,7 +2903,7 @@
       "taxon_id": 13787
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2911,7 +2911,7 @@
       "taxon_id": 7204
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2919,7 +2919,7 @@
       "taxon_id": 19051
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2927,7 +2927,7 @@
       "taxon_id": 1578607
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2935,7 +2935,7 @@
       "taxon_id": 12822
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2943,7 +2943,7 @@
       "taxon_id": 4604
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2951,7 +2951,7 @@
       "taxon_id": 8446
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2967,7 +2967,7 @@
       "taxon_id": 13869
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2983,7 +2983,7 @@
       "taxon_id": 6681
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2991,7 +2991,7 @@
       "taxon_id": 7160
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -2999,7 +2999,7 @@
       "taxon_id": 13861
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3007,7 +3007,7 @@
       "taxon_id": 144498
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3015,7 +3015,7 @@
       "taxon_id": 1903
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3023,7 +3023,7 @@
       "taxon_id": 1730
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3039,7 +3039,7 @@
       "taxon_id": 558602
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3047,7 +3047,7 @@
       "taxon_id": 4981
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3055,7 +3055,7 @@
       "taxon_id": 19882
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3063,7 +3063,7 @@
       "taxon_id": 2191
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3071,7 +3071,7 @@
       "taxon_id": 144468
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3079,7 +3079,7 @@
       "taxon_id": 2223
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3087,7 +3087,7 @@
       "taxon_id": 13704
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3095,7 +3095,7 @@
       "taxon_id": 13811
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3111,7 +3111,7 @@
       "taxon_id": 145175
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3119,7 +3119,7 @@
       "taxon_id": 9202
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3127,7 +3127,7 @@
       "taxon_id": 13366
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3135,7 +3135,7 @@
       "taxon_id": 495992
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3151,7 +3151,7 @@
       "taxon_id": 11945
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3159,7 +3159,7 @@
       "taxon_id": 12839
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3167,7 +3167,7 @@
       "taxon_id": 472766
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3175,7 +3175,7 @@
       "taxon_id": 8313
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3183,7 +3183,7 @@
       "taxon_id": 4864
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3191,7 +3191,7 @@
       "taxon_id": 13835
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3199,7 +3199,7 @@
       "taxon_id": 5484
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3207,7 +3207,7 @@
       "taxon_id": 12795
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3215,7 +3215,7 @@
       "taxon_id": 15253
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3231,7 +3231,7 @@
       "taxon_id": 8371
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3239,7 +3239,7 @@
       "taxon_id": 13965
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3247,7 +3247,7 @@
       "taxon_id": 145348
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3255,7 +3255,7 @@
       "taxon_id": 13966
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3263,7 +3263,7 @@
       "taxon_id": 11909
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3271,7 +3271,7 @@
       "taxon_id": 19965
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3287,7 +3287,7 @@
       "taxon_id": 979654
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3303,7 +3303,7 @@
       "taxon_id": 3901
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3319,7 +3319,7 @@
       "taxon_id": 62148
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3327,7 +3327,7 @@
       "taxon_id": 144659
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3351,7 +3351,7 @@
       "taxon_id": 1435814
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3383,7 +3383,7 @@
       "taxon_id": 144763
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3391,7 +3391,7 @@
       "taxon_id": 793461
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3399,7 +3399,7 @@
       "taxon_id": 495976
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3439,7 +3439,7 @@
       "taxon_id": 558628
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3447,7 +3447,7 @@
       "taxon_id": 204472
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3463,7 +3463,7 @@
       "taxon_id": 339680
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3487,7 +3487,7 @@
       "taxon_id": 4934
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3495,7 +3495,7 @@
       "taxon_id": 5323
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3503,7 +3503,7 @@
       "taxon_id": 204470
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3511,7 +3511,7 @@
       "taxon_id": 4593
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3519,7 +3519,7 @@
       "taxon_id": 5178
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3527,7 +3527,7 @@
       "taxon_id": 117055
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3535,7 +3535,7 @@
       "taxon_id": 4616
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3543,7 +3543,7 @@
       "taxon_id": 12038
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3551,7 +3551,7 @@
       "taxon_id": 1286819
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3559,7 +3559,7 @@
       "taxon_id": 8050
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3567,7 +3567,7 @@
       "taxon_id": 144473
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3575,7 +3575,7 @@
       "taxon_id": 117136
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3583,7 +3583,7 @@
       "taxon_id": 3328
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3591,7 +3591,7 @@
       "taxon_id": 11953
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3599,7 +3599,7 @@
       "taxon_id": 12053
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3607,7 +3607,7 @@
       "taxon_id": 145136
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3615,7 +3615,7 @@
       "taxon_id": 8006
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3623,7 +3623,7 @@
       "taxon_id": 1653
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3631,7 +3631,7 @@
       "taxon_id": 145110
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3639,7 +3639,7 @@
       "taxon_id": 4499
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3647,7 +3647,7 @@
       "taxon_id": 73475
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3655,7 +3655,7 @@
       "taxon_id": 13185
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3663,7 +3663,7 @@
       "taxon_id": 14103
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3671,7 +3671,7 @@
       "taxon_id": 7784
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3679,7 +3679,7 @@
       "taxon_id": 15621
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3687,7 +3687,7 @@
       "taxon_id": 14708
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3695,7 +3695,7 @@
       "taxon_id": 13971
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3703,7 +3703,7 @@
       "taxon_id": 3326
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3711,7 +3711,7 @@
       "taxon_id": 5244
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3719,7 +3719,7 @@
       "taxon_id": 8580
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3727,7 +3727,7 @@
       "taxon_id": 13806
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3735,7 +3735,7 @@
       "taxon_id": 4613
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3743,7 +3743,7 @@
       "taxon_id": 116882
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3751,7 +3751,7 @@
       "taxon_id": 2226
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3759,7 +3759,7 @@
       "taxon_id": 13773
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3767,7 +3767,7 @@
       "taxon_id": 145153
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3775,7 +3775,7 @@
       "taxon_id": 144662
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3783,7 +3783,7 @@
       "taxon_id": 558604
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3791,7 +3791,7 @@
       "taxon_id": 1440669
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3799,7 +3799,7 @@
       "taxon_id": 144765
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3807,7 +3807,7 @@
       "taxon_id": 522887
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3815,7 +3815,7 @@
       "taxon_id": 13272
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3823,7 +3823,7 @@
       "taxon_id": 20836
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3831,7 +3831,7 @@
       "taxon_id": 474333
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3839,7 +3839,7 @@
       "taxon_id": 19074
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3847,7 +3847,7 @@
       "taxon_id": 4892
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3855,7 +3855,7 @@
       "taxon_id": 116946
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3863,7 +3863,7 @@
       "taxon_id": 980043
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3871,7 +3871,7 @@
       "taxon_id": 13785
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3879,7 +3879,7 @@
       "taxon_id": 792926
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3887,7 +3887,7 @@
       "taxon_id": 4684
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3895,7 +3895,7 @@
       "taxon_id": 13767
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3903,7 +3903,7 @@
       "taxon_id": 13963
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3911,7 +3911,7 @@
       "taxon_id": 1583576
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3919,7 +3919,7 @@
       "taxon_id": 4876
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3927,7 +3927,7 @@
       "taxon_id": 7676
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3935,7 +3935,7 @@
       "taxon_id": 7661
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3943,7 +3943,7 @@
       "taxon_id": 59845
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3951,7 +3951,7 @@
       "taxon_id": 144520
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3959,7 +3959,7 @@
       "taxon_id": 517005
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3967,7 +3967,7 @@
       "taxon_id": 14101
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3975,7 +3975,7 @@
       "taxon_id": 12784
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3983,7 +3983,7 @@
       "taxon_id": 117070
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3991,7 +3991,7 @@
       "taxon_id": 5165
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -3999,7 +3999,7 @@
       "taxon_id": 145019
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4007,7 +4007,7 @@
       "taxon_id": 3863
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4015,7 +4015,7 @@
       "taxon_id": 102823
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4023,7 +4023,7 @@
       "taxon_id": 49303
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4031,7 +4031,7 @@
       "taxon_id": 180787
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4039,7 +4039,7 @@
       "taxon_id": 123459
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4047,7 +4047,7 @@
       "taxon_id": 84970
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4055,7 +4055,7 @@
       "taxon_id": 121324
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4063,7 +4063,7 @@
       "taxon_id": 49401
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4071,7 +4071,7 @@
       "taxon_id": 49403
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4079,7 +4079,7 @@
       "taxon_id": 121375
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4087,7 +4087,7 @@
       "taxon_id": 113976
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4095,7 +4095,7 @@
       "taxon_id": 48744
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4103,7 +4103,7 @@
       "taxon_id": 129549
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4111,7 +4111,7 @@
       "taxon_id": 83290
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4119,7 +4119,7 @@
       "taxon_id": 123269
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4127,7 +4127,7 @@
       "taxon_id": 338765
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4135,7 +4135,7 @@
       "taxon_id": 103901
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4143,7 +4143,7 @@
       "taxon_id": 154702
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4151,7 +4151,7 @@
       "taxon_id": 47239
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4159,7 +4159,7 @@
       "taxon_id": 102045
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4167,7 +4167,7 @@
       "taxon_id": 127538
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4175,7 +4175,7 @@
       "taxon_id": 196837
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4183,7 +4183,7 @@
       "taxon_id": 68028
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4191,7 +4191,7 @@
       "taxon_id": 52457
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4199,7 +4199,7 @@
       "taxon_id": 67963
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4207,7 +4207,7 @@
       "taxon_id": 474803
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4215,7 +4215,7 @@
       "taxon_id": 82779
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4223,7 +4223,7 @@
       "taxon_id": 67658
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4231,7 +4231,7 @@
       "taxon_id": 53567
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4239,7 +4239,7 @@
       "taxon_id": 123268
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4247,7 +4247,7 @@
       "taxon_id": 152996
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4255,7 +4255,7 @@
       "taxon_id": 354111
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4263,7 +4263,7 @@
       "taxon_id": 52509
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4271,7 +4271,7 @@
       "taxon_id": 69859
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4279,7 +4279,7 @@
       "taxon_id": 201024
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4287,7 +4287,7 @@
       "taxon_id": 54441
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4295,7 +4295,7 @@
       "taxon_id": 49922
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4303,7 +4303,7 @@
       "taxon_id": 144017
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4311,7 +4311,7 @@
       "taxon_id": 84175
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4319,7 +4319,7 @@
       "taxon_id": 47316
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4327,7 +4327,7 @@
       "taxon_id": 1325088
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4335,7 +4335,7 @@
       "taxon_id": 179873
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4343,7 +4343,7 @@
       "taxon_id": 121321
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4351,7 +4351,7 @@
       "taxon_id": 84116
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4359,7 +4359,7 @@
       "taxon_id": 84181
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4367,7 +4367,7 @@
       "taxon_id": 49378
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4375,7 +4375,7 @@
       "taxon_id": 113980
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4383,7 +4383,7 @@
       "taxon_id": 1314828
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4391,7 +4391,7 @@
       "taxon_id": 143046
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4399,7 +4399,7 @@
       "taxon_id": 123525
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4407,7 +4407,7 @@
       "taxon_id": 98511
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4415,7 +4415,7 @@
       "taxon_id": 97167
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4423,7 +4423,7 @@
       "taxon_id": 187283
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4431,7 +4431,7 @@
       "taxon_id": 127530
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4439,7 +4439,7 @@
       "taxon_id": 107885
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4447,7 +4447,7 @@
       "taxon_id": 52456
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4455,7 +4455,7 @@
       "taxon_id": 196574
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4463,7 +4463,7 @@
       "taxon_id": 54679
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4471,7 +4471,7 @@
       "taxon_id": 118574
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4479,7 +4479,7 @@
       "taxon_id": 59931
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4487,7 +4487,7 @@
       "taxon_id": 69858
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4495,7 +4495,7 @@
       "taxon_id": 204571
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4503,7 +4503,7 @@
       "taxon_id": 57743
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4511,7 +4511,7 @@
       "taxon_id": 199600
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4519,7 +4519,7 @@
       "taxon_id": 47527
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4527,7 +4527,7 @@
       "taxon_id": 119310
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4535,7 +4535,7 @@
       "taxon_id": 49641
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4543,7 +4543,7 @@
       "taxon_id": 110019
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4551,7 +4551,7 @@
       "taxon_id": 97311
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4559,7 +4559,7 @@
       "taxon_id": 102080
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4567,7 +4567,7 @@
       "taxon_id": 112145
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4575,7 +4575,7 @@
       "taxon_id": 119385
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4583,7 +4583,7 @@
       "taxon_id": 914304
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4591,7 +4591,7 @@
       "taxon_id": 123124
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4599,7 +4599,7 @@
       "taxon_id": 100099
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "unknown",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4607,7 +4607,7 @@
       "taxon_id": 173412
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4615,7 +4615,7 @@
       "taxon_id": 111389
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4623,7 +4623,7 @@
       "taxon_id": 83318
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4631,7 +4631,7 @@
       "taxon_id": 130526
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4639,7 +4639,7 @@
       "taxon_id": 135280
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4647,7 +4647,7 @@
       "taxon_id": 1556597
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4655,7 +4655,7 @@
       "taxon_id": 98505
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4663,7 +4663,7 @@
       "taxon_id": 180389
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4671,7 +4671,7 @@
       "taxon_id": 372161
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4679,7 +4679,7 @@
       "taxon_id": 1571801
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4687,7 +4687,7 @@
       "taxon_id": 196931
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4695,7 +4695,7 @@
       "taxon_id": 471653
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4703,7 +4703,7 @@
       "taxon_id": 52465
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4711,7 +4711,7 @@
       "taxon_id": 116736
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4719,7 +4719,7 @@
       "taxon_id": 196933
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4727,7 +4727,7 @@
       "taxon_id": 417616
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4735,7 +4735,7 @@
       "taxon_id": 445728
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4743,7 +4743,7 @@
       "taxon_id": 341863
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4751,7 +4751,7 @@
       "taxon_id": 1561489
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4759,7 +4759,7 @@
       "taxon_id": 117459
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4767,7 +4767,7 @@
       "taxon_id": 129552
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4775,7 +4775,7 @@
       "taxon_id": 132687
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4783,7 +4783,7 @@
       "taxon_id": 338073
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4791,7 +4791,7 @@
       "taxon_id": 49210
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4799,7 +4799,7 @@
       "taxon_id": 49269
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4807,7 +4807,7 @@
       "taxon_id": 196838
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4815,7 +4815,7 @@
       "taxon_id": 64490
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4823,7 +4823,7 @@
       "taxon_id": 179880
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4831,7 +4831,7 @@
       "taxon_id": 113200
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4839,7 +4839,7 @@
       "taxon_id": 96498
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4847,7 +4847,7 @@
       "taxon_id": 181019
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "unknown",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4855,7 +4855,7 @@
       "taxon_id": 208535
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4863,7 +4863,7 @@
       "taxon_id": 311609
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4871,7 +4871,7 @@
       "taxon_id": 49364
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4879,7 +4879,7 @@
       "taxon_id": 83879
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4887,7 +4887,7 @@
       "taxon_id": 97211
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4895,7 +4895,7 @@
       "taxon_id": 52399
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4903,7 +4903,7 @@
       "taxon_id": 51376
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4911,7 +4911,7 @@
       "taxon_id": 57399
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4919,7 +4919,7 @@
       "taxon_id": 52313
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4927,7 +4927,7 @@
       "taxon_id": 97312
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4935,7 +4935,7 @@
       "taxon_id": 121740
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4943,7 +4943,7 @@
       "taxon_id": 123392
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4951,7 +4951,7 @@
       "taxon_id": 47578
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4959,7 +4959,7 @@
       "taxon_id": 49639
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4967,7 +4967,7 @@
       "taxon_id": 100990
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4975,7 +4975,7 @@
       "taxon_id": 194784
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4983,7 +4983,7 @@
       "taxon_id": 208069
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4991,7 +4991,7 @@
       "taxon_id": 97165
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -4999,7 +4999,7 @@
       "taxon_id": 95813
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5007,7 +5007,7 @@
       "taxon_id": 132396
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5015,7 +5015,7 @@
       "taxon_id": 49979
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5023,7 +5023,7 @@
       "taxon_id": 82355
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5031,7 +5031,7 @@
       "taxon_id": 142704
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5039,7 +5039,7 @@
       "taxon_id": 194743
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5047,7 +5047,7 @@
       "taxon_id": 334629
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5055,7 +5055,7 @@
       "taxon_id": 1571793
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5063,7 +5063,7 @@
       "taxon_id": 102631
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5071,7 +5071,7 @@
       "taxon_id": 103900
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5079,7 +5079,7 @@
       "taxon_id": 108076
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5087,7 +5087,7 @@
       "taxon_id": 125802
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5167,7 +5167,7 @@
       "taxon_id": 83884
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "unknown",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5255,7 +5255,7 @@
       "taxon_id": 100121
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5263,7 +5263,7 @@
       "taxon_id": 121705
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5271,7 +5271,7 @@
       "taxon_id": 196904
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5279,7 +5279,7 @@
       "taxon_id": 415123
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "unknown",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5567,7 +5567,7 @@
       "taxon_id": 1075514
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5615,7 +5615,7 @@
       "taxon_id": 43523
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5679,7 +5679,7 @@
       "taxon_id": 43092
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5703,7 +5703,7 @@
       "taxon_id": 74724
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5743,7 +5743,7 @@
       "taxon_id": 42120
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5759,7 +5759,7 @@
       "taxon_id": 43055
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5767,7 +5767,7 @@
       "taxon_id": 46196
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5783,7 +5783,7 @@
       "taxon_id": 925661
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5799,7 +5799,7 @@
       "taxon_id": 1510574
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5807,7 +5807,7 @@
       "taxon_id": 46113
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5839,7 +5839,7 @@
       "taxon_id": 42424
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5871,7 +5871,7 @@
       "taxon_id": 43350
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5903,7 +5903,7 @@
       "taxon_id": 41955
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5911,7 +5911,7 @@
       "taxon_id": 74725
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5919,7 +5919,7 @@
       "taxon_id": 41380
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5935,7 +5935,7 @@
       "taxon_id": 42095
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5943,7 +5943,7 @@
       "taxon_id": 41324
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5951,7 +5951,7 @@
       "taxon_id": 42138
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5959,7 +5959,7 @@
       "taxon_id": 57560
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5967,7 +5967,7 @@
       "taxon_id": 43535
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5975,7 +5975,7 @@
       "taxon_id": 417389
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5983,7 +5983,7 @@
       "taxon_id": 41907
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -5999,7 +5999,7 @@
       "taxon_id": 42093
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6007,7 +6007,7 @@
       "taxon_id": 47062
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6015,7 +6015,7 @@
       "taxon_id": 75042
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6023,7 +6023,7 @@
       "taxon_id": 43222
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6039,7 +6039,7 @@
       "taxon_id": 42362
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6047,7 +6047,7 @@
       "taxon_id": 41919
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6063,7 +6063,7 @@
       "taxon_id": 43565
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6071,7 +6071,7 @@
       "taxon_id": 326023
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6079,7 +6079,7 @@
       "taxon_id": 46195
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6111,7 +6111,7 @@
       "taxon_id": 371414
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6135,7 +6135,7 @@
       "taxon_id": 43567
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6151,7 +6151,7 @@
       "taxon_id": 45496
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6159,7 +6159,7 @@
       "taxon_id": 45669
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6167,7 +6167,7 @@
       "taxon_id": 1431008
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6175,7 +6175,7 @@
       "taxon_id": 41582
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6191,7 +6191,7 @@
       "taxon_id": 43997
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6199,7 +6199,7 @@
       "taxon_id": 42340
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6207,7 +6207,7 @@
       "taxon_id": 42375
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6215,7 +6215,7 @@
       "taxon_id": 43480
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6223,7 +6223,7 @@
       "taxon_id": 40901
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6231,7 +6231,7 @@
       "taxon_id": 42354
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6239,7 +6239,7 @@
       "taxon_id": 469961
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6247,7 +6247,7 @@
       "taxon_id": 43348
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6255,7 +6255,7 @@
       "taxon_id": 42341
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6271,7 +6271,7 @@
       "taxon_id": 43224
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6279,7 +6279,7 @@
       "taxon_id": 44990
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6287,7 +6287,7 @@
       "taxon_id": 46202
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6303,7 +6303,7 @@
       "taxon_id": 41900
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6311,7 +6311,7 @@
       "taxon_id": 40811
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6319,7 +6319,7 @@
       "taxon_id": 43137
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6327,7 +6327,7 @@
       "taxon_id": 43564
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6335,7 +6335,7 @@
       "taxon_id": 42364
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6359,7 +6359,7 @@
       "taxon_id": 46109
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6431,7 +6431,7 @@
       "taxon_id": 42332
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6439,7 +6439,7 @@
       "taxon_id": 43746
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6463,7 +6463,7 @@
       "taxon_id": 549031
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6487,7 +6487,7 @@
       "taxon_id": 40843
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6495,7 +6495,7 @@
       "taxon_id": 43468
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6503,7 +6503,7 @@
       "taxon_id": 44950
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6511,7 +6511,7 @@
       "taxon_id": 520070
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6631,7 +6631,7 @@
       "taxon_id": 93500
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6671,7 +6671,7 @@
       "taxon_id": 34463
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6687,7 +6687,7 @@
       "taxon_id": 146246
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6711,7 +6711,7 @@
       "taxon_id": 1439535
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6719,7 +6719,7 @@
       "taxon_id": 39659
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6735,7 +6735,7 @@
       "taxon_id": 32852
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6783,7 +6783,7 @@
       "taxon_id": 85377
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6823,7 +6823,7 @@
       "taxon_id": 29073
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6831,7 +6831,7 @@
       "taxon_id": 28964
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6839,7 +6839,7 @@
       "taxon_id": 889688
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6847,7 +6847,7 @@
       "taxon_id": 32820
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6855,7 +6855,7 @@
       "taxon_id": 34496
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6863,7 +6863,7 @@
       "taxon_id": 34303
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6871,7 +6871,7 @@
       "taxon_id": 39672
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6879,7 +6879,7 @@
       "taxon_id": 797733
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6887,7 +6887,7 @@
       "taxon_id": 37415
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6895,7 +6895,7 @@
       "taxon_id": 37423
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6903,7 +6903,7 @@
       "taxon_id": 35972
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6911,7 +6911,7 @@
       "taxon_id": 28333
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6919,7 +6919,7 @@
       "taxon_id": 34059
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6927,7 +6927,7 @@
       "taxon_id": 40126
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6935,7 +6935,7 @@
       "taxon_id": 30476
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6943,7 +6943,7 @@
       "taxon_id": 37932
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6951,7 +6951,7 @@
       "taxon_id": 30358
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "unknown",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6959,7 +6959,7 @@
       "taxon_id": 539233
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6967,7 +6967,7 @@
       "taxon_id": 109304
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6975,7 +6975,7 @@
       "taxon_id": 29084
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6983,7 +6983,7 @@
       "taxon_id": 103682
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6991,7 +6991,7 @@
       "taxon_id": 37439
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -6999,7 +6999,7 @@
       "taxon_id": 32871
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7007,7 +7007,7 @@
       "taxon_id": 32950
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7015,7 +7015,7 @@
       "taxon_id": 1630133
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7023,7 +7023,7 @@
       "taxon_id": 32947
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7031,7 +7031,7 @@
       "taxon_id": 40065
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7039,7 +7039,7 @@
       "taxon_id": 67433
     },
     {
-      "encounter_rarity": "common",
+      "encounter_rarity": "uncommon",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7079,7 +7079,7 @@
       "taxon_id": 964785
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7095,7 +7095,7 @@
       "taxon_id": 29508
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7103,7 +7103,7 @@
       "taxon_id": 110765
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7111,7 +7111,7 @@
       "taxon_id": 539884
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7119,7 +7119,7 @@
       "taxon_id": 30880
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7127,7 +7127,7 @@
       "taxon_id": 28338
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7135,7 +7135,7 @@
       "taxon_id": 28771
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7143,7 +7143,7 @@
       "taxon_id": 30855
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7151,7 +7151,7 @@
       "taxon_id": 34312
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7159,7 +7159,7 @@
       "taxon_id": 32988
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7167,7 +7167,7 @@
       "taxon_id": 26717
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7175,7 +7175,7 @@
       "taxon_id": 30853
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7183,7 +7183,7 @@
       "taxon_id": 32819
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7191,7 +7191,7 @@
       "taxon_id": 318701
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7199,7 +7199,7 @@
       "taxon_id": 30877
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7207,7 +7207,7 @@
       "taxon_id": 40063
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7215,7 +7215,7 @@
       "taxon_id": 32610
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7223,7 +7223,7 @@
       "taxon_id": 32814
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7231,7 +7231,7 @@
       "taxon_id": 82807
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7239,7 +7239,7 @@
       "taxon_id": 1403184
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7255,7 +7255,7 @@
       "taxon_id": 35827
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7263,7 +7263,7 @@
       "taxon_id": 488396
     },
     {
-      "encounter_rarity": "uncommon",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7279,7 +7279,7 @@
       "taxon_id": 34454
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "unknown",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7303,7 +7303,7 @@
       "taxon_id": 797597
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "unknown",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7367,7 +7367,7 @@
       "taxon_id": 341973
     },
     {
-      "encounter_rarity": "rare",
+      "encounter_rarity": "very_rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7375,7 +7375,7 @@
       "taxon_id": 31120
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7383,7 +7383,7 @@
       "taxon_id": 31147
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7391,7 +7391,7 @@
       "taxon_id": 32208
     },
     {
-      "encounter_rarity": "very_rare",
+      "encounter_rarity": "rare",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"
@@ -7399,7 +7399,7 @@
       "taxon_id": 31088
     },
     {
-      "encounter_rarity": "unknown",
+      "encounter_rarity": "common",
       "inclusion_provenance": "Selected by wildlife-catalogue-v1 from read-only iNaturalist regional verifiable observation counts. Rarity is encounter frequency, not conservation status.",
       "seasonality": {
         "en": "year-round"

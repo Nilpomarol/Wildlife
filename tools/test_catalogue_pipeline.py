@@ -1,28 +1,22 @@
 from __future__ import annotations
 
 import io
+import json
+import shutil
 import tempfile
 import unittest
 from pathlib import Path
 
 from tools.catalogue.commons import CommonsSearchResolver, score_commons_page
-from tools.catalogue.config import PipelineConfig
 from tools.catalogue.io import atomic_json, publish_directory, sha256_file
 from tools.catalogue.pipeline import (
+    CataloguePipeline,
     normalized_candidate_page,
-    rarity_for,
     refreshed_selection,
     select_usable_candidates,
 )
 from tools.catalogue.progress import ConsoleProgressReporter
 from tools.reference_media_rejections import normalized_source_key
-
-
-def config() -> PipelineConfig:
-    return PipelineConfig({
-        "minimum_rarity_observations": 5,
-        "rarity_percentiles": {"common": 0.6, "uncommon": 0.85, "rare": 0.97},
-    })
 
 
 def commons_page(*, title: str = "File:Panthera leo alive.jpg", width: int = 1800, height: int = 1200):
@@ -45,10 +39,35 @@ def commons_page(*, title: str = "File:Panthera leo alive.jpg", width: int = 180
 
 
 class CataloguePolicyTest(unittest.TestCase):
-    def test_rarity_keeps_insufficient_evidence_unknown(self):
-        self.assertEqual("unknown", rarity_for(99, 100, 4, config()))
-        self.assertEqual("common", rarity_for(0, 100, 100, config()))
-        self.assertEqual("very_rare", rarity_for(99, 100, 100, config()))
+    def test_a_refresh_keeps_the_agreed_rarity_and_new_species_have_none(self):
+        repository = Path(__file__).resolve().parents[1]
+        region = "caribbean"
+        with tempfile.TemporaryDirectory() as temporary:
+            root = Path(temporary)
+            for name in ("pipeline.json", "candidate_exclusions.yaml", "taxa.yaml", "achievements.yaml"):
+                (root / "catalogues").mkdir(exist_ok=True)
+                shutil.copy(repository / "catalogues" / name, root / "catalogues")
+            path = root / "catalogues" / "regions" / region / "catalogue.yaml"
+            path.parent.mkdir(parents=True)
+            document = json.loads(
+                (repository / "catalogues" / "regions" / region / "catalogue.yaml").read_text(encoding="utf-8")
+            )
+            agreed = {row["taxon_id"]: row["encounter_rarity"] for row in document["taxa"]}
+            new = document["taxa"].pop()["taxon_id"]  # An Essential or Icon that is not in yet.
+            atomic_json(path, document)
+            pipeline = CataloguePipeline(root, offline=True)
+            pipeline._resolve_taxonomy = lambda _: ({}, {})
+            rows = [
+                {"group": "birds", "target": 9, "taxon_id": taxon_id, "rank": 1, "observation_count": 1}
+                for taxon_id in agreed
+            ]
+            pipeline.apply_selection({region: rows})
+            refreshed = json.loads(path.read_text(encoding="utf-8"))
+        self.assertEqual(
+            {**agreed, new: "unknown"},
+            {row["taxon_id"]: row["encounter_rarity"] for row in refreshed["taxa"]},
+        )
+        self.assertEqual(document["rarity_model_version"], refreshed["rarity_model_version"])
 
     def test_candidate_normalization_drops_unneeded_provider_fields(self):
         normalized = normalized_candidate_page({

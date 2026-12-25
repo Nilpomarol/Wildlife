@@ -200,24 +200,24 @@ A complete series (0 of 22) and the same species in 5 years (3 of 22) were tried
 
 ### 6.7 Rarity
 
-No screen reads `encounterRarity`. The field stays in the catalogue. The XP rules give up to 300 XP for it.
+No screen reads `encounterRarity`. The field stays in the catalogue. The XP rules give up to 150 XP for it.
 
-**Decided on 25 December 2026:** the bonus stays, and the data is made reliable first. The new levels and amounts below were agreed the same day and are not in the catalogue or the app yet.
+**Decided on 25 December 2026:** the bonus stays, and the data is made reliable first. The new levels and amounts below were agreed the same day and are in the catalogue and the app. A refresh keeps them, and a new species has no level until someone reviews it.
 
-What is wrong today, checked on the Mediterranean catalogue:
+What was wrong before, checked on the Mediterranean catalogue:
 
-- The tool ranks each animal group apart and always calls the first 60% common. The roe deer (14,654 reports) and the monk seal (235) are both common.
-- It counts reports, not people. One place with many photographers makes an animal look easy to find.
-- It leaves out sightings identified to a subspecies: it counted 3,032 of 8,091 wolf reports and 437 of 1,161 bear reports.
-- Tracks and droppings count like seeing the animal. Domestic and escaped animals are mixed in.
+- The tool ranked each animal group apart and always called the first 60% common. The roe deer (14,654 reports) and the monk seal (235) were both common.
+- It counted reports, not people. One place with many photographers made an animal look easy to find.
+- It left out sightings identified to a subspecies: it counted 3,032 of 8,091 wolf reports and 437 of 1,161 bear reports.
+- Tracks and droppings counted like seeing the animal. Domestic and escaped animals were mixed in.
 
 **Rule agreed on 25 December 2026:** count different people, including subspecies and without reports marked as tracks or droppings; use one scale for all animal groups, adjusted to how many people report in each region (in the Mediterranean: 1,500 people or more is common, 500 uncommon, 150 rare, fewer very rare); use "unknown", with no bonus, when there is too little data; mark domestic and escaped animals by hand; and review by hand every Icon, every Essential and the doubtful cases.
 
 The rule was tried on all 800 Mediterranean species on 25 December 2026, without changing the catalogue: `catalogues/review/mediterranean_europe_rarity_trial.html`, and `.csv` for the data. It is the column *Simpler* in the list. A step that made animals found in few places one level rarer was tried and left out: it was too hard on island and mountain species that are easy to see where they live. Any run must use the current iNaturalist IDs in `inaturalist-ids.json`, because five species in this catalogue have retired ones.
 
-The 195 doubtful species have a suggested level with its reason in `catalogues/review/mediterranean_europe_rarity_review.html`. The owner agreed them all on 25 December 2026; the levels of the 800 species are in the `suggested` column of the `.csv` and are not in the catalogue yet. They follow three rules: close to a limit, a species seen in 50 map squares or more takes the easier level; for animals known mostly by tracks, only the share of marked reports that show the animal counts; introduced animals that would come out rare, and domestic ones, get no level and no bonus.
+The 195 doubtful species have a suggested level with its reason in `catalogues/review/mediterranean_europe_rarity_review.html`. The owner agreed them all on 25 December 2026; the levels of the 800 species are in the `suggested` column of the `.csv`. They follow three rules: close to a limit, a species seen in 50 map squares or more takes the easier level; for animals known mostly by tracks, only the share of marked reports that show the animal counts; introduced animals that would come out rare, and domestic ones, get no level and no bonus.
 
-East Africa and the Caribbean were tried the same way on 25 December 2026 (`catalogues/review/east_africa_rarity_review.html` and `caribbean_rarity_review.html`). The owner agreed both lists the same day; they are not in the catalogue yet. The limits follow the number of people who report in each region:
+East Africa and the Caribbean were tried the same way on 25 December 2026 (`catalogues/review/east_africa_rarity_review.html` and `caribbean_rarity_review.html`). The owner agreed both lists the same day. The limits follow the number of people who report in each region:
 
 | Region | People reporting | Common | Uncommon | Rare | "Widespread" |
 |---|---|---|---|---|---|
@@ -227,13 +227,13 @@ East Africa and the Caribbean were tried the same way on 25 December 2026 (`cata
 
 Fewer than 10 people means no level. "Widespread" is the number of squares that almost half of the region's species reach. Known limit of the rule: in the Caribbean, a bird that is easy to see on its own island can come out rare, because most people report from other islands.
 
-**Bonus amounts agreed on 25 December 2026:** half of today's: uncommon 25, rare 75, very rare 150. They enter the configuration together with the new levels, never before.
+**Bonus amounts agreed on 25 December 2026:** half of the earlier ones: uncommon 25, rare 75, very rare 150.
 
 **Leaving the catalogue, agreed on 25 December 2026:** 21 entries for domestic and extinct animals, as the Mediterranean list already does for dogs, cats and livestock. Mediterranean: Indian peafowl, water buffalo. East Africa: dog, cat, cattle, goat, donkey, dromedary. Caribbean: dog, cat, cattle, goat, donkey, horse, sheep, water buffalo, chicken, Muscovy duck, Indian peafowl, Caribbean monk seal and Puerto Rican hutia (both extinct). They left the catalogue the same day, so the regions have 798, 925 and 800 species.
 
-**The amounts.** The new levels make many more species rare, so today's amounts (50, 150, 300) would more than double the most a player can earn in the Mediterranean and the Caribbean:
+**The amounts.** The new levels make many more species rare, so the earlier amounts (50, 150, 300) would have more than doubled the most a player can earn in the Mediterranean and the Caribbean:
 
-| Region, all species found | Old levels, today's amounts | New levels, today's amounts | New levels, half |
+| Region, all species found | Old levels, old amounts | New levels, old amounts | New levels, half (now) |
 |---|---|---|---|
 | Mediterranean | 31,050 XP | 76,300 XP | 38,150 XP |
 | East Africa | 36,250 XP | 50,700 XP | 25,350 XP |

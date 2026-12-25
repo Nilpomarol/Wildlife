@@ -188,7 +188,7 @@ Bird songs require **Xeno-canto** (open API, CC-licensed). Birds only.
 | Confirmed observation repeats in one ISO week | 10, 5, 5, then 0 |
 | First species globally, including an Extra discovery | +100 |
 | First valid unlock in the containing regional catalogue | +100 |
-| Regional encounter rarity on first unlock | Common +0; Uncommon +50; Rare +150; Very Rare +300 |
+| Regional encounter rarity on first unlock | Common +0; Uncommon +25; Rare +75; Very Rare +150; not known +0 |
 | Regional Icon on first regional unlock | +1,000 |
 | Complete 10 Regional Essentials | +1,500 |
 | Complete 5 Regional Icons | +3,000 |
@@ -198,7 +198,7 @@ Bird songs require **Xeno-canto** (open API, CC-licensed). Birds only.
 
 **Encounter rarity** is regional and versioned: Common, Uncommon, Rare and Very Rare. It estimates encounter/photograph difficulty from reviewed evidence; raw observation count, conservation status and verification are not rarity.
 
-**Rarity is hidden (24 December 2026).** The data is not reliable enough, so no screen shows, filters or orders by it. Its XP bonus stays active. New levels and lower amounts (25, 75, 150) were agreed on 25 December 2026 and will enter the app together.
+**Rarity is hidden (24 December 2026).** No screen shows, filters or orders by it. Its XP bonus stays active, with the levels and lower amounts agreed on 25 December 2026.
 
 **Regional standing** is orthogonal to rarity. A region's fixed five-species Icons list is the highest standing a species can hold, and it carries game value independently of how hard the animal is to find. A species may be `Common · Regional Icon`: an elephant can be locally attainable but still carry more game value than a common warthog because it defines the regional collection fantasy. Standing is not a claim that the species is scarce or threatened.
 

@@ -1,4 +1,4 @@
-# Wildlife Progression Rules — Regional runtime v0.3
+# Wildlife Progression Rules — Regional runtime v0.4
 
 **Status:** Implemented for internal development; XP values remain deliberately experimental
 **Date:** 21 August 2026
@@ -6,7 +6,7 @@
 
 **Catalan review copy:** [`progression_rules_ca.md`](progression_rules_ca.md)
 
-**Implementation:** `GeneratedProgressionConfig.kt` holds `progression-0.3-regional-experimental`. It adds regional events without rewriting existing ledger entries. The regional catalogue, rarity and achievement contracts are defined in [`regional_catalogues.md`](regional_catalogues.md).
+**Implementation:** `GeneratedProgressionConfig.kt` holds `progression-0.4-regional-experimental`. It adds regional events without rewriting existing ledger entries. The regional catalogue, rarity and achievement contracts are defined in [`regional_catalogues.md`](regional_catalogues.md).
 
 ## 1. How to revise this proposal
 
@@ -41,7 +41,7 @@ These keys and values are the editable source for the current internal implement
 | `first_species` | The user's first confirmed species-level collection taxon globally | 100 | Yes | Global. Lowered from 500 so that regional guides matter |
 | `research_grade` | A previously known public observation first reaches Research Grade | 50 | Yes | Enabled after durable quality-transition detection and idempotency were implemented in lifecycle schema v5 |
 | `regional_discovery` | First confirmed unlock of a taxon in the region containing the observation | 100 | Yes | Keyed by region, frozen catalogue version and taxon |
-| `regional_rarity_bonus` | Additive encounter-rarity bonus on the first regional discovery | 0–300 | Yes | Never a multiplier; fixed by the catalogue version at award time |
+| `regional_rarity_bonus` | Additive encounter-rarity bonus on the first regional discovery | 0–150 | Yes | Never a multiplier; fixed by the catalogue version at award time |
 | `regional_icon_discovery` | First regional discovery of one of the region's five Icons | 1,000 | Yes | Standing reward; independent from encounter rarity |
 | `regional_essentials_complete` | Complete the region's 10-species Essentials checklist | 1,500 | Yes | One award per frozen checklist version |
 | `regional_icons_complete` | Complete the region's 5-species Icons checklist | 3,000 | Yes | One award per frozen checklist version |
@@ -68,11 +68,12 @@ Encounter rarity bonuses are enabled for the bundled pilot catalogues. They are 
 | Encounter rarity | First-regional-discovery bonus | Enabled |
 |---|---:|---|
 | Common | +0 | Yes |
-| Uncommon | +50 | Yes |
-| Rare | +150 | Yes |
-| Very Rare | +300 | Yes |
+| Uncommon | +25 | Yes |
+| Rare | +75 | Yes |
+| Very Rare | +150 | Yes |
+| Unknown | +0 | Yes |
 
-Raw observation frequency must not be presented as biological rarity. The generator should prefer distinct observation days and spatial coverage over raw totals, exclude accidental/vagrant records from the normal catalogue, and allow reviewed overrides with reasons. Bonuses are frozen with the catalogue version used by the award.
+Raw observation frequency must not be presented as biological rarity. The levels count how many different people report a species in the region and were reviewed by hand; the rule is in `ui_architecture.md`, section 6.7. The catalogue tool never calculates or changes them. A new species is Unknown until someone reviews it. Bonuses are frozen with the catalogue version used by the award.
 
 ### 3.3 Regional Icon discovery
 
@@ -87,7 +88,7 @@ Illustrative first-discovery totals, before Research Grade:
 | Common ordinary species, first ever sighting | 10 | 100 | 100 | 0 | 0 | 210 |
 | Common Regional Icon, first ever sighting | 10 | 100 | 100 | 0 | 1,000 | 1,210 |
 | Common Regional Icon already seen in another region | 10 | 0 | 100 | 0 | 1,000 | 1,110 |
-| Very Rare ordinary species, first ever sighting | 10 | 100 | 100 | 300 | 0 | 510 |
+| Very Rare ordinary species, first ever sighting | 10 | 100 | 100 | 150 | 0 | 360 |
 
 These values express game significance without falsely labelling an iconic animal as biologically rare. They remain subject to account simulation before closed beta.
 
@@ -124,7 +125,7 @@ Illustrative runtime events, before any later Research Grade reward:
 | Scenario | XP awarded | Resulting level from a new account |
 |---|---:|---|
 | First Common regional species | 210 | Tourist |
-| First Very Rare regional species | 510 | Explorer |
+| First Very Rare regional species | 360 | Tourist |
 | First Common Regional Icon | 1,210 | Explorer |
 | Complete Essentials after their final first-regional discovery | +1,500 | Depends on prior discoveries |
 | Complete Icons after their final first-regional discovery | +3,000 | Depends on prior discoveries |
@@ -135,7 +136,8 @@ These examples no longer predict runtime pacing because regional discoveries, ra
 
 `calculateProgress` was run on 24 public accounts, mostly active in Spain and nearby. With the
 previous values everyone with 300 or more observations was already at the highest level, and new
-species gave about 90% of all XP. With the current values:
+species gave about 90% of all XP. The table below was made with the rarity levels and amounts of
+version 0.3 and has not been repeated with those of 25 December 2026:
 
 | Public observations | Level |
 |---:|---|
@@ -153,9 +155,9 @@ One observation of each species in a guide, before Research Grade, gives:
 | 10 Common guide species | 2,100 | Explorer |
 | 50 Common guide species | 10,500 | Tracker |
 | 200 Common guide species | 42,000 | Field Ranger |
-| Complete Caribbean (813 taxa) | 207,780 | Legendary Ranger |
-| Complete Mediterranean Europe (800 taxa) | 208,550 | Legendary Ranger |
-| Complete East Africa (931 taxa) | 241,260 | Legendary Ranger |
+| Complete Caribbean (800 taxa) | 216,375 | Legendary Ranger |
+| Complete Mediterranean Europe (798 taxa) | 215,230 | Legendary Ranger |
+| Complete East Africa (925 taxa) | 229,100 | Legendary Ranger |
 
 ## 5. Rewards and unlocks
 
@@ -226,13 +228,13 @@ The first progression UI may show:
 
 It must not show disabled badges, rarity multipliers, streaks or “coming soon” rewards as if they were earned features. Loading, empty, unlinked and recoverable-error states are required.
 
-Encounter rarity is hidden from every screen since 24 December 2026. The rarity bonus in section 3.2 is still active in the code, so the app could not explain that part of the XP. On 25 December 2026 the owner agreed new levels for every species and new amounts: uncommon 25, rare 75, very rare 150. Both will enter the app together; until then the values in section 3.2 apply. How the app explains this XP is still open. See `ui_architecture.md`, section 6.7.
+Encounter rarity is hidden from every screen since 24 December 2026. The rarity bonus in section 3.2 is active, with the levels and amounts agreed on 25 December 2026. How the app explains this XP is still open. See `ui_architecture.md`, section 6.7.
 
 ## 9. Versioning and revision policy
 
 | Field | Current value |
 |---|---|
-| Current runtime rules | `progression-0.3-regional-experimental` |
+| Current runtime rules | `progression-0.4-regional-experimental` |
 | Planned rules | Freeze a reviewed release version before beta |
 | Intended audience | Internal development and pre-beta device testing |
 | Threshold stability guarantee | None before closed beta |
@@ -250,4 +252,5 @@ Implementation should centralize enabled events, XP values and thresholds in one
 | 21 August 2026 | `progression-0.2-regional` | Product owner direction | Keep Legendary as regional prestige, separate from encounter rarity; add region-bound discovery and checklist rewards without rewriting existing XP |
 | 21 August 2026 | `progression-0.2-regional-experimental` | Internal implementation | Enabled regional discovery, rarity, Legendary and checklist rewards with higher internal-test values; values remain adjustable before release |
 | 24 December 2026 | `progression-0.3-regional-experimental` | Product owner direction | Recalculate XP from all public observations, let XP and level drop, exclude captive organisms, and use the public country for regions. Lower a new species from 500 to 100 XP and set new level thresholds, based on 24 real accounts |
+| 25 December 2026 | `progression-0.4-regional-experimental` | Product owner direction | New rarity levels for every species, based on how many people report it, with half the bonus: 25, 75 and 150. Domestic and extinct animals (21 entries) left the catalogues |
 | 23 August 2026 | `progression-0.2-regional-experimental` | Product owner direction | Remove the Legendary prestige tier: it named exactly the region's five Icons, so its 1,000 XP reward moved onto Icon discovery as `regional_icon_discovery`. Existing `regional_legend:` ledger keys are rewritten in place by lifecycle schema v8, so earned XP and its history survive and no species is rewarded twice |

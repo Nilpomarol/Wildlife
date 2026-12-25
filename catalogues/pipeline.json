@@ -2,12 +2,6 @@
   "schema_version": 1,
   "policy_version": "wildlife-catalogue-v1",
   "candidate_oversample_factor": 1.2,
-  "minimum_rarity_observations": 5,
-  "rarity_percentiles": {
-    "common": 0.6,
-    "uncommon": 0.85,
-    "rare": 0.97
-  },
   "photo": {
     "commons_search_limit": 12,
     "minimum_landscape_ratio": 1.05,

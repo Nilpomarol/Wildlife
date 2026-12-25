@@ -1,7 +1,7 @@
 {
   "achievements": [
     {
-      "catalogue_version": "caribbean-auto-7ed5999b07-2",
+      "catalogue_version": "caribbean-auto-7ed5999b07-3",
       "essentials": [
         2117,
         4257,
@@ -24,7 +24,7 @@
       "region": "caribbean"
     },
     {
-      "catalogue_version": "east-africa-auto-b9df3159f6-2",
+      "catalogue_version": "east-africa-auto-b9df3159f6-3",
       "essentials": [
         1510574,
         43335,
@@ -47,7 +47,7 @@
       "region": "east_africa"
     },
     {
-      "catalogue_version": "mediterranean-europe-auto-ceeaefe294-2",
+      "catalogue_version": "mediterranean-europe-auto-ceeaefe294-3",
       "essentials": [
         13094,
         20969,
