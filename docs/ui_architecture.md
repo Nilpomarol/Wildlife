@@ -93,7 +93,7 @@ Look in `ui/components` before creating anything. A pattern used on two screens 
 |---|---|
 | `SpeciesCard` | One component for found, Icon and missing, in the three, two and five-column sizes. Takes a ready model: photo or silhouette, number, name, optional line. No repository, rule or rarity inside |
 | `SpeciesSilhouette` | Draws an exact shape solid and any other pale with an outline. Falls back to the animal group. Never empty |
-| `SpeciesGrid` | Three or two columns, fewer with large text. Lazy, with stable keys |
+| `SpeciesGrid` | Three or two columns, fewer with large text, six or four in landscape. Lazy, with stable keys |
 | `SeriesSection` | Heading, progress and grid for one series, with the "+N to find" tile |
 | `ProgressDots` | 2 to 12 steps; above that, the count alone |
 | `RegionPoster` | `regionKey` and layers reached, 0 to 6. Drawn once per size and theme and cached |
@@ -107,8 +107,10 @@ Look in `ui/components` before creating anything. A pattern used on two screens 
 | `FlipCard` | Species card with two sides; the back is also readable without turning it |
 | `GoalCard` | The current goal and three missing species |
 | `WildlifeButton`, `SegmentedTabs`, `FilterRow`, `IconCircle`, `SectionHeader`, `WildlifeSheet` | Controls in `style.md` §9 |
-| `WildlifeBottomBar` | Three tabs and the camera. The camera opens an Activity, so it is announced as a button, not a tab |
-| `WildlifeMessage` | One treatment for empty, offline and error states, with an optional action |
+| `WildlifeBottomBar` | Three tabs and the camera; a rail on the left in landscape. The camera opens an Activity, so it is announced as a button, not a tab |
+| `WildlifeStrip` | One line on a page with content: icon, sentence and an optional action |
+| `WildlifeMessage` | One block for a page without content: heading, sentence and an optional button |
+| `SpeciesRow` | Search result: small card, number, name with the match underlined, second line |
 
 These existing pieces lose their purpose and are deleted with the last screen that uses them: `JournalChapterRail`, `RangerHeader`, `RecordHead`, `SpecimenPlate`, `SlipStack`, `FieldStamp`, `RecordLine`, `JournalButton`, `RegionalGuideHeader`, the encounter-rarity and regional standing marks, everything in `NearbyCarousel.kt`, and the painted background.
 
@@ -128,7 +130,18 @@ The screens read `WildlifeRepository.snapshot`. These are new pure functions ove
 
 An outing is everything the user recorded in one visit to a place, or on consecutive days away from home. It is calculated, never stored as truth, so corrected observations are always reflected.
 
-Its title comes from its place names, and its dates and counts from its sightings. Titles such as "Kenya and Tanzania" are possible; invented names are not. **Open:** the distance and gap in days that separate two outings, and how "home" is found. Test the rule on several real accounts before building the screen.
+Its title comes from its place names, and its dates and counts from its sightings. Titles such as "Kenya and Tanzania" are possible; invented names are not.
+
+**Rules agreed on 25 December 2026,** after trying them on 22 public accounts with sightings in Spain. Check them with the owner's own sightings when the screen is built:
+
+- **Home** is the area 25 km around where the user has sightings in the most different months, once there are 3 months. It was found for 17 of 22. For 14 of them, half of the sightings gave the same home; for 3 it was too early. The phone calculates it and it never leaves the phone. Settings lets the user choose another place or have none.
+- **Near home** (up to 50 km), an outing is one day, with every sighting within 10 km of another.
+- **Away**, sightings belong to the same outing while the next is at most 2 days later and there is none near home in between. From two days on it is called a trip. No distance limit, so Kenya and Tanzania stay together.
+- **Without a home**, every outing follows the rule for near home.
+- **Hidden locations** (iNaturalist moves them on purpose) join the outing of that day and never decide the home or split an outing.
+- **On Records**, trips first. "Outings close to home" shows those with 3 sightings or more, or all of them if there are none: 1,221 of 1,741 have fewer.
+
+Changing the numbers changes little: 121 trips with 50 km, 126 with 30 and 114 with 75; 121 with 2 days, 118 with 3 and 112 with 4.
 
 The app has no place name from iNaturalist. `PlaceLabeler` asks the phone for one, may get nothing, and forgets the answers when the app closes. Outings and places need names that are stored and a readable fallback.
 
@@ -136,7 +149,19 @@ The app has no place name from iNaturalist. `PlaceLabeler` asks the phone for on
 
 The catalogue has order and family, but no series. The 36 series, their Catalan and English names and the order or family that belongs to each are in [`design-exploration/source/series.py`](design-exploration/source/series.py). Move them into the catalogue pipeline as reviewed content; do not copy them into a screen.
 
-The album number is the position in the region's catalogue, in series order. **Open:** a new catalogue version would shift the numbers. The simple solution is to store a number per species and give new species the next free one.
+The album number is the position in the region's catalogue, in series order. If it were calculated each time, a new catalogue version would shift the numbers: the prototype follows the number of reports inside each series, and refreshing that order with the reports of 25 December 2026 moves 306 of 800 numbers in the Mediterranean, 501 of 931 in East Africa and 434 of 813 in the Caribbean.
+
+**Agreed on 25 December 2026:**
+
+- Each species has a stored number in its region's catalogue, given once, after the 21 agreed removals: 1 to 798, 925 and 800.
+- The first order is by series, and inside a series by order, family and scientific name, so close relatives are together. It does not use the number of reports, which would be an order by rarity.
+- A new species takes the next free number and appears at the end of its series. No other number changes.
+- The number of a species that leaves is never used again. If the user had found it, the sighting and photo stay and it moves to "Outside the catalogue".
+- A species renamed by iNaturalist keeps its number. If one species is split in two, the one that keeps the catalogue entry keeps the number and the other takes the next free one.
+- Species leave only when someone puts them in `candidate_exclusions.yaml`. Today the tool chooses the species again at each refresh and protects only Essentials and Icons, so others could disappear by themselves.
+- The catalogue check fails if a number is repeated, missing, changed or reused.
+
+Because of retired numbers, the highest number can be greater than the number of species. The app never writes "195 of 798" beside a number.
 
 ### 6.3 Extra fields from iNaturalist
 
@@ -161,12 +186,58 @@ Prefer a typical animal of the same **series** over one of the same order. In th
 ### 6.6 Memories, goal and awards
 
 - **Memory of the day:** the first that applies of: an outing on this date in an earlier year, a large trip, a first sighting of an Icon, a place not visited for a long time, the latest outing. It changes once a day, not each time the app opens. All sentences are templates over stored facts.
-- **Goal:** one at a time, no deadline, no XP. The user picks a series; until then the app suggests the Essentials page for a small collection, or a series that is close to complete. Saved on the device.
-- **Awards:** the Essentials and Icons pages exist in the game rules. Four more were shown as proposals: first complete series, one place in all four seasons, all five animal groups, and the same species in five different years. They give no XP. **Open:** the owner agreed the look, not yet these rules one by one.
+- **Goal, agreed on 25 December 2026:** one at a time, no deadline, no XP. Until the user chooses, it is the Essentials page of the region of the latest sighting. Once that page is complete, it is the fullest series with at least 8 species. A chosen goal stays until it is complete or changed. Saved on the device.
+- **Awards, agreed on 25 December 2026:** the Essentials and Icons pages exist in the game rules. Four more give no XP. They were tried on 22 public accounts with sightings in Spain, from 8 to 1,492 sightings:
+
+| Award | Rule | Accounts that earn it |
+|---|---|---|
+| Ten of a series | 10 species of one series in one region | 8 |
+| Four seasons | Sightings of any kind at one place in all four seasons, in any year | 7 |
+| All five groups | A bird, a mammal, a reptile, an amphibian and a fish | 6 |
+| Old friends | The same species in 3 different years | 8 |
+
+A complete series (0 of 22) and the same species in 5 years (3 of 22) were tried and left out as too hard.
 
 ### 6.7 Rarity
 
-No screen reads `encounterRarity`. The field stays in the catalogue. **Open:** the XP rules still give up to 300 XP for it, which the app could not explain on screen. The recommendation is to switch that bonus off until the data is reliable. XP is recalculated, so totals would drop.
+No screen reads `encounterRarity`. The field stays in the catalogue. The XP rules give up to 300 XP for it.
+
+**Decided on 25 December 2026:** the bonus stays, and the data is made reliable first. The new levels and amounts below were agreed the same day and are not in the catalogue or the app yet.
+
+What is wrong today, checked on the Mediterranean catalogue:
+
+- The tool ranks each animal group apart and always calls the first 60% common. The roe deer (14,654 reports) and the monk seal (235) are both common.
+- It counts reports, not people. One place with many photographers makes an animal look easy to find.
+- It leaves out sightings identified to a subspecies: it counted 3,032 of 8,091 wolf reports and 437 of 1,161 bear reports.
+- Tracks and droppings count like seeing the animal. Domestic and escaped animals are mixed in.
+
+**Rule agreed on 25 December 2026:** count different people, including subspecies and without reports marked as tracks or droppings; use one scale for all animal groups, adjusted to how many people report in each region (in the Mediterranean: 1,500 people or more is common, 500 uncommon, 150 rare, fewer very rare); use "unknown", with no bonus, when there is too little data; mark domestic and escaped animals by hand; and review by hand every Icon, every Essential and the doubtful cases.
+
+The rule was tried on all 800 Mediterranean species on 25 December 2026, without changing the catalogue: `catalogues/review/mediterranean_europe_rarity_trial.html`, and `.csv` for the data. It is the column *Simpler* in the list. A step that made animals found in few places one level rarer was tried and left out: it was too hard on island and mountain species that are easy to see where they live. Any run must use the current iNaturalist IDs in `inaturalist-ids.json`, because five species in this catalogue have retired ones.
+
+The 195 doubtful species have a suggested level with its reason in `catalogues/review/mediterranean_europe_rarity_review.html`. The owner agreed them all on 25 December 2026; the levels of the 800 species are in the `suggested` column of the `.csv` and are not in the catalogue yet. They follow three rules: close to a limit, a species seen in 50 map squares or more takes the easier level; for animals known mostly by tracks, only the share of marked reports that show the animal counts; introduced animals that would come out rare, and domestic ones, get no level and no bonus.
+
+East Africa and the Caribbean were tried the same way on 25 December 2026 (`catalogues/review/east_africa_rarity_review.html` and `caribbean_rarity_review.html`). The owner agreed both lists the same day; they are not in the catalogue yet. The limits follow the number of people who report in each region:
+
+| Region | People reporting | Common | Uncommon | Rare | "Widespread" |
+|---|---|---|---|---|---|
+| Mediterranean | 117,833 | 1,500 | 500 | 150 | 50 squares |
+| East Africa | 12,633 | 160 | 55 | 15 | 25 squares |
+| Caribbean | 25,783 | 330 | 110 | 35 | 15 squares |
+
+Fewer than 10 people means no level. "Widespread" is the number of squares that almost half of the region's species reach. Known limit of the rule: in the Caribbean, a bird that is easy to see on its own island can come out rare, because most people report from other islands.
+
+**Bonus amounts agreed on 25 December 2026:** half of today's: uncommon 25, rare 75, very rare 150. They enter the configuration together with the new levels, never before.
+
+**Leaving the catalogue, agreed on 25 December 2026:** 21 entries for domestic and extinct animals, as the Mediterranean list already does for dogs, cats and livestock. Mediterranean: Indian peafowl, water buffalo. East Africa: dog, cat, cattle, goat, donkey, dromedary. Caribbean: dog, cat, cattle, goat, donkey, horse, sheep, water buffalo, chicken, Muscovy duck, Indian peafowl, Caribbean monk seal and Puerto Rican hutia (both extinct). Add them to `catalogues/candidate_exclusions.yaml` when the catalogue is next generated. The regions then have 798, 925 and 800 species.
+
+**The amounts.** The new levels make many more species rare, so today's amounts (50, 150, 300) would more than double the most a player can earn in the Mediterranean and the Caribbean:
+
+| Region, all species found | Old levels, today's amounts | New levels, today's amounts | New levels, half |
+|---|---|---|---|
+| Mediterranean | 31,050 XP | 76,300 XP | 38,150 XP |
+| East Africa | 36,250 XP | 50,700 XP | 25,350 XP |
+| Caribbean | 27,550 XP | 77,750 XP | 38,875 XP |
 
 ## 7. Screen contracts
 
@@ -175,7 +246,8 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 ### Records (home)
 
 - Reads only stored data, so it opens at once and offline.
-- Without an account or sightings it explains how to begin; that state is still to be drawn.
+- Without an account or sightings it explains how to begin, as in `style.md` §10.12.
+- The first download reports how many observations it has and how many there are. iNaturalist gives the total with the first page; the repository does not pass it on yet. Nothing is saved until all of it has arrived, so an interrupted download starts again.
 - After photos are handed to iNaturalist, it shows that they are on their way until a new observation appears, the user hides it or a day passes. It never claims that the observation was submitted.
 
 ### Collection and regions
@@ -185,8 +257,8 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - A sighting counts only in the region where it was made.
 - Extra discoveries are shown apart, without a number, and never change the total, the Essentials or the Icons.
 - Species from regions without a catalogue stay in the user's history and are mentioned on the regions page.
-- Captive animals do not count. Sightings without a species are not cards. Both remain visible among the outings with the reason.
-- Search covers the open region and works offline.
+- Captive animals do not count. Sightings without a species are not cards. Both remain visible in their outing and on one shared page, with the reason: see `style.md` §10.16.
+- Search covers the open region and works offline. It compares names without accents and also looks at the other regions.
 - Works without a linked account: every species is still to find.
 
 ### Species
@@ -202,13 +274,13 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - A sighting links to its species, place and outing, and to the public record on iNaturalist.
 - The app never edits or deletes an observation.
 - Community confirmation is a sentence with an icon, not a stamp.
-- One place shows when the data was last updated and allows a retry. It replaces the current Observations list; still to be drawn.
+- One place shows when the data was last updated and allows a retry. It replaces the current Observations list: see `style.md` §10.14.
 
 ### Map
 
 - The map is MapLibre with the app's own local land shapes. It requests no map tiles.
 - Photos are placed at the centre of a **0.1° cell**, about 10 km, never at the exact point. The small map on a sighting follows the same rule and says that the place is approximate.
-- Hidden, approximate and user-hidden locations are three separate states in words. The user can still hide a sighting from the map.
+- Hidden, approximate and user-hidden locations are three separate states in words. The user can still hide a sighting from the map. See `style.md` §10.17.
 - Regional progress leaves this map and moves to the regions page.
 - The exact boundary file still decides which region a sighting belongs to. The simplified one is only for drawing.
 
@@ -230,13 +302,13 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - `CaptureScreen` is one step between the gallery and the official iNaturalist app. It opens the system file picker, shows the photos and whether they have date and location, and shares the original files. It stores nothing.
 - Use `ACTION_OPEN_DOCUMENT`, never the Android photo picker, which removes the location.
 - Without iNaturalist installed, offer to install it or open the website. Never write through the API.
-- The celebration belongs to the app shell and can appear over any main screen. It has three forms: a summary of past sightings (once), one sighting, or several. It shows `Celebration`, which the repository derives from unseen news. Closing it marks exactly what was shown as seen.
+- The celebration belongs to the app shell and can appear over any main screen. It has three contents: a summary of past sightings (once), one sighting, or several. `style.md` §10.10 decides which are a full page and which a sheet. It shows `Celebration`, which the repository derives from unseen news. Closing it marks exactly what was shown as seen.
 - States: new, community confirmed, captive (no XP), not identified yet, no photo and large text.
 
 ### Profile, settings and account
 
 - Profile owns rank, XP, awards, goal and statistics. Home shows only the emblem.
-- An earned rank can be chosen as the user's title. This exists today and was not in the prototype; keep it.
+- An earned rank can be chosen as the user's title, in Settings.
 - Settings holds theme, language, account, stored data, the privacy-safe report and deletion. Deleting asks for confirmation and removes only Wildlife's data from the phone.
 - `AccountLinkScreen` asks for a username only.
 
@@ -324,7 +396,7 @@ One `Scaffold`, Navigation Compose and a bottom bar with **Records, Col·lecció
 | Camera | Opens `CaptureActivity` and returns to where the user was |
 | A prop (`nearby`) | What has been seen around here |
 
-Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `timeline`, `regions`, `region`, `profile`, `awards`, `stats`, `goals`, `settings`. They have a back button and no bottom bar. Back returns to the same scroll position.
+Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `timeline`, `regions`, `region`, `search`, `link`, `data`, `not-in-album`, `not-on-map`, `settings`, `account`, `profile`, `awards`, `stats`, `goals`. They have a back button and no bottom bar. Back returns to the same scroll position.
 
 - Tabs keep their position and filters when switching.
 - The rank emblem on the three tabs opens the profile. There is no profile tab.
@@ -333,19 +405,27 @@ Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `tim
 
 ## 11. Order of work
 
-A proposal. Agree the plan before writing code. Each step ends with tests, screenshots in both themes and a review by the owner.
+**Proposed on 25 December 2026. The owner asked the same day for another session to start it.**
 
-1. **Missing designs.** Draw the states in `style.md` §15 and settle the open points in §6.
-2. **Foundation.** Fonts, tokens for both themes and three regions, posters, emblems, badges, controls and `SpeciesCard`, all with previews.
-3. **Data.** Series, numbers, outings, places, note field, Catalan names, with unit tests.
-4. **Collection and regions.** Replaces Collection and Explore's guide.
-5. **Species.**
-6. **Records, outings, sightings, places and map.**
-7. **Nearby, then the new navigation bar.**
-8. **Profile, statistics, awards and goal.**
-9. **Capture, celebration, account and settings.** Delete everything left of the old look.
+Every decision in §6 is closed. Each step is one or a few small pull requests from `main`. It ends with tests, pictures in both themes and languages, the app on the owner's phone and the owner's review. Until step 9 the app has new screens beside old ones, never both looks on one screen.
 
-Localisation is part of every step: a converted screen has no text in code.
+| Step | What is built | What the owner reviews |
+|---|---|---|
+| **0. Save the design** | Commit the documents, prototype and rarity lists on `design/album-matur`, then a pull request to `main` | The list of files |
+| **1. Catalogue** | (a) The 21 removals, stored numbers, series, and a tool that never drops a species by itself. (b) The agreed rarity levels and the 25/75/150 bonus, together. (c) Catalan names with their source | The app looks the same, with 21 species fewer and different XP. A list of species still without a Catalan name |
+| **2. Pieces** | (a) Fonts, colours, shapes, and texts in Catalan and English. (b) Posters, emblems and awards. (c) Species card, controls, strips and messages | Pictures of every piece. No screen changes yet |
+| **3. Collection** | Collection, regions and search. Replaces Collection and Explore's guide | First new screens on the phone |
+| **4. Species** | The species page and the reference photo | One found and one missing species |
+| **5. Outings, without screens** | Outings, home, places with stored names, the user's note | A plain list of the owner's own outings, to correct the rules if needed |
+| **6. Records** | (a) Home, outing and sighting. (b) Photos, timeline, places and map | The new home |
+| **7. Nearby and navigation** | Nearby with credited photos, and the new bar. Explore and Observations disappear | The whole app in its final order |
+| **8. Profile** | Rank, awards, goal, statistics and settings | Awards and goal with the owner's data |
+| **9. The rest** | First launch, account, capture, celebrations, data status. Delete everything left of the old look | Every flow from an empty app |
+| **10. Final check** | Large text, TalkBack, small phone, offline and a release build | A few days of normal use |
+
+Order: 1 before 3 because the cards need numbers, series and names; 2 before every screen; 5 before 6. Steps 4, 5 and 8 do not depend on each other.
+
+Small decisions left for their step: how the app explains the rarity bonus (9), and which species without a Catalan name are worth naming by hand (1c).
 
 ## 12. UI definition of done
 

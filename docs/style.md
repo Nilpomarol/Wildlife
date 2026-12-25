@@ -11,7 +11,7 @@
 - If the prototype and this document disagree, this document wins. The prototype is a picture of the intent; its **Before** setting, Gallery home and Places home were not chosen.
 - Sample counts, dates, notes and people in the prototype are invented. Never copy them into the app.
 - The prototype loads photos and silhouettes from the internet. Open it online.
-- §15 lists the screens and states that have not been drawn. Draw and agree them before building them.
+- A screen or state that is not in §10 needs a drawing and the owner's agreement first. See §15.
 
 **The previous look.** Until a screen is converted it keeps the look it has now, called Ranger's Journal in the code. Do not mix the two on one screen and do not build anything new in the old one. Its rules are in git: `git show d082ef9:docs/style.md`. The images in `docs/assets/` and `docs/reference/` belong to it and are no longer references.
 
@@ -213,7 +213,7 @@ Square enough to feel printed, soft enough to feel friendly. Never pills.
 
 ### 7.4 The album number
 
-The number is the species' place in its region's catalogue, series by series. It is not a rank or a count. A species outside the catalogue has no number. Which rules keep numbers stable when a catalogue changes is open; see the architecture document.
+Each species has its own number in its region's catalogue, given once and never changed or reused. The first numbering goes series by series, with close relatives together. A species added later takes the next free number and stands at the end of its series. The number is not a rank or a count, and it is never written as "195 of 798". A species outside the catalogue has no number. The rules are in `ui_architecture.md` §6.2.
 
 ## 8. Illustration
 
@@ -242,6 +242,8 @@ One small round landscape that gains something at each rank: sun and ground, hil
 
 A flat disc with one simple shape. Earned: filled. Not yet: dashed circle, shape at 55%, and the count, for example "3 of 5".
 
+The awards are the Essentials and Icons pages of each region, ten of a series, four seasons, all five groups and old friends. Their rules are in `ui_architecture.md` §6.6.
+
 ### 8.4 Icons
 
 Simple 1.7dp outline icons on a 24dp grid with round ends. Material Symbols are fine if they match that weight. Animal group marks reuse the existing group drawings.
@@ -269,7 +271,7 @@ Names are Catalan first, with English in brackets.
 3. Trips, as tall covers.
 4. Just added: the three newest species.
 5. One goal, with three species still missing.
-6. Outings close to home, as small covers.
+6. Outings close to home with three sightings or more, as small covers.
 
 The rank emblem at the top right opens the profile. With a small collection, trips are replaced by the user's outings.
 
@@ -292,11 +294,11 @@ Always dark. The photo at full width, all its photos as dots, then the species n
 
 ### 10.5 Col·lecció (Collection)
 
-- One region at a time. Poster, region name, which opens the regions, and "48 species found of 800". The found number leads.
+- One region at a time. Poster, region name, which opens the regions, and "48 species found of 798". The found number leads.
 - Animal groups, each with the count found. Then All, Found and To find. Both rows stay visible while scrolling.
 - Species in **series**, such as Waders or Marine mammals. Each series shows everything found, then only enough spaces to complete the row, and a "+23 to find" tile that opens the rest. This avoids a wall of blanks.
 - Series with something found come first.
-- **Tot el catàleg (The whole catalogue)** shows one small square per species, so all 800 fit on a few screens. Tapping a series jumps to it.
+- **Tot el catàleg (The whole catalogue)** shows one small square per species, so all 798 fit on a few screens. Tapping a series jumps to it.
 - Order: by series, most recently found, seen most often, name. Columns: three by default, or two.
 
 ### 10.6 Regions
@@ -319,7 +321,82 @@ Large emblem, rank, XP and what is left to the next rank, then all the ranks, th
 
 ### 10.10 Celebration
 
-See motion below. It says what happened in this order: the photo, the name, the XP and its reasons, and what changed in the collection.
+It says what happened in this order: the photo, the name, the XP and its reasons, and what changed in the collection. The size of the moment decides the form:
+
+| What happened | Form |
+|---|---|
+| First sighting of a species | Full orange page with the motion in section 11 |
+| Several things at once, with at least one new species | One full orange page: how many new species, three of them as cards, the rest in words, the XP by reason and its total |
+| Everything found before linking | One full orange page, shown once: species, sightings, eight photos, one poster per region, rank and XP |
+| Several updates with no new species | A bottom sheet with a list: photo, name, what happened and XP, then the total |
+| Another sighting of a species, a community confirmation, or an animal not identified yet | A bottom sheet over the current screen: photo, what happened, one sentence, XP, **Done**, and a link to the sighting |
+
+- Only the first form has the long motion. The other pages fade in within 250ms.
+- An unidentified animal says that it will enter the album once its species is known.
+
+### 10.11 Search
+
+- A magnifier at the start of the animal groups in Collection. It stays visible while scrolling.
+- It opens a page with the field focused. The field names the region it searches.
+- It finds Catalan, English and scientific names, ignores accents and works offline. It ignores the filters of the page behind.
+- Results are rows with a small card, the album number, the name with the matching part underlined, and the scientific name. If another name matched, that name is shown.
+- Order: matching series, **Found**, **To find**, then up to three from **other regions** with their region. Names that start with the text come first.
+- With no result it says so, and offers other regions or a shorter text.
+
+### 10.12 First launch and no account
+
+- No tour and no wall. The app opens on Records with the usual layout, all dashed: poster, one large space and two small ones.
+- One main button links iNaturalist. A text link leads to creating an account there. Below, **In the meantime** leads to the albums and to Nearby.
+- **Linking** asks for the username only and says three things: public observations are read, nothing changes on iNaturalist, and the copy stays on the phone. An error is written under the field, with an icon and a thicker edge.
+- **Downloading** shows the real count and a bar on the same page. The rest of the app can be used. It ends in the summary of past sightings.
+- **Collection without a location:** the first time it asks which album to open, with a button that finds the region. Later it opens the last known region and says so.
+- An album with nothing found says "800 species to find", not "0 of 800".
+- The profile shows the first rank and all the others in grey.
+
+### 10.13 Empty, loading, offline and error
+
+- **There is content:** one line on `surface` with an icon, a sentence and at most one action. The content stays.
+- **There is none:** a heading, a sentence that says what will be here or what to do, and usually one button. No drawing and no apology.
+- **Loading:** still shapes in `slot` with a sentence. No spinner and no shimmer.
+- A found species whose photo is not on the phone keeps its solid cream card, with the drawing of its group on `cardRule`. It never becomes dashed.
+- A silhouette that is not on the phone is replaced by the drawing of its group.
+
+### 10.14 Dades d'iNaturalist (iNaturalist data)
+
+The one place that explains how recent the data is, opened from the profile and Settings. It also leads to the sightings that are not in the album. It shows the state in words, the date, one button to update or retry, and the counts: public, confirmed and waiting. Records shows a line leading here only after seven days without an update.
+
+### 10.15 Sharing a sighting
+
+- One step between the gallery and the official iNaturalist app. Before choosing, it says that the photos open there, that the user submits them there and that Wildlife publishes nothing.
+- The chosen photos: one large and the rest in two columns. Under each, its date and whether it has a location. Each can be removed.
+- A line warns only when no photo has a date, or none has a location, and says to add it in iNaturalist.
+- Without iNaturalist, a sheet offers to install it or use the website, and says that there the photos must be chosen again.
+- **On its way:** a panel above the memory in Records, with the first photo, one sentence and a link to iNaturalist. It can be hidden. It says "once you have submitted it", never that it was submitted.
+
+### 10.16 What has no number, or is not in the album
+
+- **Outside the catalogue:** a section after the last series, with solid cards without a number, and a link to it under the count. It is never part of the total.
+- **Seen in a region without an album:** solid cards at the end of the regions page. They count in the user's history and enter the album when it opens.
+- Both have a species page with the user's photo and the reason there is no number.
+- **Not identified to species, and captive:** not cards. They appear at the end of their outing and together on the page **No són a l'àlbum (Not in the album)**, always with the reason. An animal without a species shows its scientific name in italics; a captive one has an outlined label.
+- **A sighting without a photo** shows the silhouette and says that it has no photo. It never shows a reference photo as if it were the user's.
+
+### 10.17 Where a sighting was
+
+| Situation | What the sighting shows |
+|---|---|
+| Public | Small map, and that it is drawn within about 10 km |
+| Approximate on iNaturalist | The map with a circle, and that iNaturalist publishes only an area |
+| No public location | No map. The app cannot tell a private location from one that was never added, so it says it may be either |
+| Hidden by the user | No map. It is hidden only on this phone, with a link to show it again |
+
+**Fora del mapa (Not on the map)** lists the last three together. It opens from the map and Settings.
+
+### 10.18 Configuració (Settings)
+
+- Plain rows in groups: appearance, iNaturalist, this phone, Wildlife. No cards and no illustrations.
+- The user chooses here the title to wear, among the ranks already reached.
+- Unlinking and deleting open a sheet that says what disappears, what does not change on iNaturalist and whether it can be undone. The filled button keeps things as they are. The outlined one names the action: "Delete everything".
 
 ## 11. Motion
 
@@ -369,30 +446,15 @@ Essential and Icon, conservation status, community confirmation and found or mis
 
 - 48dp targets and labels on every navigation item.
 - Text grows with the system setting. Three columns become two at large sizes and one at very large sizes; the five-across pages become three. No sentence is cut off or has to be scrolled sideways.
+- With large text, controls go one under another, and at very large sizes cards become rows with the photo on the left.
+- In landscape the bar becomes a rail on the left and the grid has six columns, or four instead of two. A sighting and the celebration put the photo on the left and the text on the right.
 - Screen readers hear the name, "found" or "not found yet", and "Icon" when it applies. Poster, emblem and progress have a text equivalent.
 - Reduced motion is respected.
 - Check outdoor reading in light mode on a real phone. This has not been done yet.
 
-## 15. Not drawn yet
+## 15. Drawing something new
 
-The prototype covers the main path. These need a design in this style before they are built:
-
-| Missing | What must be kept |
-|---|---|
-| Search by name | It exists today and must not disappear. It belongs in Collection |
-| First launch and no linked account | The app is usable without an account |
-| Loading, empty, offline and error states | Stored content stays readable and errors say what to do |
-| Sync status and retry | Shown in one place, with stale data explained |
-| Choosing photos and handing them to iNaturalist | Behaviour in the PRD, section 4 |
-| "On its way" after sharing | Never claims that the sighting was submitted |
-| Several news items, community confirmation, summary of past sightings | The other forms of the celebration |
-| Species outside the catalogue (Extra discoveries) | No number; never counted in the catalogue total |
-| Sightings identified only to genus or higher, and captive animals | Shown with the reason they do not count |
-| Species from regions without a catalogue | They count in the user's history |
-| Sightings without a photo or without a place | Common in real accounts |
-| Hidden and approximate locations | Three separate states, in words |
-| Settings, account linking, data deletion | Standard Material forms with this theme |
-| Large text, landscape and small phones for each screen | See section 14 |
+Every screen and state in section 10 is drawn in the prototype and agreed. Large text and landscape are drawn for the main screens only; the others follow section 14. Anything else needs a drawing and the owner's agreement before it is built.
 
 ## 16. Checks before accepting a screen
 

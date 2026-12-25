@@ -226,7 +226,7 @@ The first progression UI may show:
 
 It must not show disabled badges, rarity multipliers, streaks or “coming soon” rewards as if they were earned features. Loading, empty, unlinked and recoverable-error states are required.
 
-Encounter rarity is hidden from every screen since 24 December 2026. The rarity bonus in section 3.2 is still active in the code, so the app could not explain that part of the XP. Whether to switch it off meanwhile is open.
+Encounter rarity is hidden from every screen since 24 December 2026. The rarity bonus in section 3.2 is still active in the code, so the app could not explain that part of the XP. On 25 December 2026 the owner agreed new levels for every species and new amounts: uncommon 25, rare 75, very rare 150. Both will enter the app together; until then the values in section 3.2 apply. How the app explains this XP is still open. See `ui_architecture.md`, section 6.7.
 
 ## 9. Versioning and revision policy
 

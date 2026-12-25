@@ -1,0 +1,814 @@
+﻿taxon_id,group,catalan,english,scientific,old,new,simple,people,seen,reports,squares,signs,introduced,check
+22454,amphibians,,Common Coqui,Eleutherodactylus coqui,common,common,common,1663,1663,4833,5,0,2,Essential: always checked by hand
+24382,amphibians,,Cuban Tree Frog,Osteopilus septentrionalis,common,common,common,1706,1706,2878,32,0,62,"Mostly introduced, escaped or domestic"
+553515,amphibians,,Cane Toad,Rhinella marina,common,common,common,1679,1671,2940,20,0,100,"Mostly introduced, escaped or domestic"
+22771,amphibians,,Antillean Coqui,Eleutherodactylus antillensis,common,common,common,633,633,1186,6,0,0,
+22979,amphibians,,Caribbean White-lipped Frog,Leptodactylus albilabris,common,common,common,612,612,1071,8,0,0,
+22333,amphibians,,Lesser Antillean whistling frog,Eleutherodactylus johnstonei,common,common,common,356,356,729,8,0,100,"Close to a limit (330 people); Mostly introduced, escaped or domestic"
+24379,amphibians,,Hispaniolan Common Tree Frog,Osteopilus dominicensis,common,common,common,387,387,662,13,0,0,
+66349,amphibians,,Eastern Giant Toad,Peltophryne peltocephala,common,uncommon,uncommon,116,116,217,19,0,0,Close to a limit (110 people)
+22761,amphibians,,Whistling Coqui,Eleutherodactylus cochranae,common,uncommon,uncommon,155,155,221,5,0,0,
+22631,amphibians,,Greenhouse Frog,Eleutherodactylus planirostris,common,uncommon,uncommon,122,122,214,28,0,42,
+22739,amphibians,,Martinique Robber Frog,Eleutherodactylus martinicensis,common,rare,rare,78,78,172,4,0,0,Moves two levels or more
+22302,amphibians,,Hispaniolan Giant Frog,Eleutherodactylus inoptatus,common,rare,rare,86,86,170,11,0,0,Moves two levels or more
+22601,amphibians,,Abbott's Robber Frog,Eleutherodactylus abbotti,common,rare,rare,68,68,154,7,0,0,Moves two levels or more
+65979,amphibians,Granota toro,American Bullfrog,Lithobates catesbeianus,common,rare,rare,106,106,141,15,0,100,"Close to a limit (110 people); Mostly introduced, escaped or domestic; Moves two levels or more"
+22445,amphibians,,Yellow Split-Toed Frog,Eleutherodactylus flavescens,common,rare,rare,90,90,124,6,0,0,Moves two levels or more
+22616,amphibians,,Grass Coqui,Eleutherodactylus brittoni,common,rare,rare,71,71,140,3,0,0,Moves two levels or more
+65443,amphibians,,Bahamian Flat-headed Frog,Eleutherodactylus rogersi,common,rare,rare,39,39,103,11,0,0,Moves two levels or more
+22334,amphibians,,Hispaniolan Red-Rumped Frog,Eleutherodactylus weinlandi,common,rare,rare,65,65,96,7,0,0,Moves two levels or more
+22411,amphibians,,Forest Coqui,Eleutherodactylus portoricensis,common,rare,rare,47,47,68,3,0,0,Moves two levels or more
+66347,amphibians,,Puerto Rican Crested Toad,Peltophryne lemur,common,rare,rare,57,57,69,2,0,0,Moves two levels or more
+70617,amphibians,,Coastal Red-Rumped Frog,Eleutherodactylus paralius,common,rare,rare,50,50,66,3,0,0,Moves two levels or more
+24378,amphibians,,Jamaican Laughing Frog,Osteopilus ocellatus,common,very_rare,very_rare,27,27,63,5,2,0,Moves two levels or more
+24375,amphibians,,Hispaniolan Giant Tree Frog,Osteopilus vastus,common,rare,rare,35,35,53,9,0,0,Close to a limit (35 people); Moves two levels or more
+22375,amphibians,,Spaldings Robber Frog,Eleutherodactylus gossei,common,very_rare,very_rare,18,18,47,2,0,0,Moves two levels or more
+555111,amphibians,,Hispaniolan Green Tree Frog,Boana heilprini,common,very_rare,very_rare,30,30,44,6,0,0,Moves two levels or more
+22384,amphibians,,Mute Coqui,Eleutherodactylus lentus,common,very_rare,very_rare,29,29,39,2,0,0,Moves two levels or more
+22636,amphibians,,Cuban Groin-spot Frog,Eleutherodactylus atkinsi,common,very_rare,very_rare,25,25,42,11,0,0,Moves two levels or more
+24360,amphibians,,Venezuela Snouted Tree Frog,Scinax x-signatus,common,very_rare,very_rare,31,31,38,4,0,100,"Mostly introduced, escaped or domestic; Moves two levels or more"
+22423,amphibians,,Ground Coqui,Eleutherodactylus richmondi,common,very_rare,very_rare,23,23,42,2,0,0,Moves two levels or more
+22663,amphibians,,Monte Iberia Eleuth,Eleutherodactylus iberia,common,very_rare,very_rare,29,29,32,1,0,0,Moves two levels or more
+22376,amphibians,,Jamaican Rockfrog,Eleutherodactylus cundalli,common,unknown,unknown,9,9,29,3,0,0,
+22408,amphibians,,Wrinkled Coqui,Eleutherodactylus wightmanae,common,very_rare,very_rare,21,21,29,3,0,0,Moves two levels or more
+22496,amphibians,,Pinchon's Piping Frog,Eleutherodactylus pinchoni,common,very_rare,very_rare,13,13,29,2,0,0,Moves two levels or more
+22460,amphibians,,Hispaniolan yellow-mottled frog,Eleutherodactylus pictissimus,common,very_rare,very_rare,27,27,30,6,0,0,Moves two levels or more
+22369,amphibians,,Cook's Robber Frog,Eleutherodactylus cooki,common,very_rare,very_rare,21,21,46,2,0,0,Moves two levels or more
+22456,amphibians,,South Island Telegraph Frog,Eleutherodactylus audanti,common,very_rare,very_rare,11,11,25,2,0,0,Moves two levels or more
+66345,amphibians,,Eastern Crested Toad,Peltophryne guentheri,common,very_rare,very_rare,22,22,27,4,0,0,Moves two levels or more
+22612,amphibians,,Boca de Yuma Frog,Eleutherodactylus probolaeus,common,very_rare,very_rare,18,18,24,1,0,0,Moves two levels or more
+22446,amphibians,,Baoruco Hammer Frog,Eleutherodactylus armstrongi,common,unknown,unknown,8,8,21,2,0,0,
+66344,amphibians,,Western Giant Toad,Peltophryne fustiger,common,very_rare,very_rare,17,17,26,1,0,0,Moves two levels or more
+22745,amphibians,,Burrowing Coqui,Eleutherodactylus unicolor,common,very_rare,very_rare,17,17,21,1,0,0,Moves two levels or more
+22417,amphibians,,La Selle Red-Legged Frog,Eleutherodactylus furcyensis,common,unknown,unknown,6,6,16,2,0,0,
+22440,amphibians,,Mona Coqui,Eleutherodactylus monensis,uncommon,very_rare,very_rare,12,12,18,1,0,0,Moves two levels or more
+22752,amphibians,,Jamaican Yellow-bellied Frog,Eleutherodactylus pantoni,uncommon,unknown,unknown,8,8,13,2,0,0,
+66350,amphibians,,Cuban Spotted Toad,Peltophryne taladai,uncommon,very_rare,very_rare,11,11,13,6,0,0,Moves two levels or more
+22236,amphibians,,Blue Mountain Rockfrog,Eleutherodactylus glaucoreius,uncommon,unknown,unknown,5,5,12,2,0,0,
+22120,amphibians,,Barahona Rock Frog,Eleutherodactylus alcoae,uncommon,very_rare,very_rare,10,10,14,2,0,0,Moves two levels or more
+22478,amphibians,,Zeus' Robber Frog,Eleutherodactylus zeus,uncommon,very_rare,very_rare,11,11,11,2,0,0,Moves two levels or more
+22581,amphibians,,Miniature Robber Frog,Eleutherodactylus dimidiatus,uncommon,unknown,unknown,9,9,11,4,0,0,
+22617,amphibians,,Hispaniolan Montane Frog,Eleutherodactylus montanus,uncommon,unknown,unknown,9,9,30,2,0,0,
+22614,amphibians,,Etheridge's Robber Frog,Eleutherodactylus etheridgei,uncommon,unknown,unknown,6,6,10,1,0,0,
+22619,amphibians,,Tree-hole Coqui,Eleutherodactylus hedricki,uncommon,unknown,unknown,6,6,9,1,0,0,
+22632,amphibians,,Eastern Cuba Robber Frog,Eleutherodactylus auriculatus,uncommon,unknown,unknown,9,9,13,5,0,0,
+22718,amphibians,,John Crow Yellow-bellied Frog,Eleutherodactylus pentasyringos,uncommon,unknown,unknown,8,8,10,1,0,0,
+22190,amphibians,,Spiny Giant Frog,Eleutherodactylus nortoni,uncommon,unknown,unknown,4,4,9,2,0,0,
+22453,amphibians,,Tiburon Whistling Frog,Eleutherodactylus wetmorei,uncommon,unknown,unknown,5,5,9,4,0,0,
+22374,amphibians,,Jamaican Red-eyed Frog,Eleutherodactylus nubicola,uncommon,unknown,unknown,4,4,8,1,0,0,
+24322,amphibians,,Red Snouted Tree Frog,Scinax ruber,uncommon,unknown,unknown,9,9,9,2,0,100,"Mostly introduced, escaped or domestic"
+24376,amphibians,,Hispaniolan Yellow Tree Frog,Osteopilus pulchrilineatus,uncommon,unknown,unknown,5,5,9,4,0,0,
+22413,amphibians,,Hispaniola Cordillera Frog,Eleutherodactylus patriciae,uncommon,unknown,unknown,6,6,21,1,0,0,
+66340,amphibians,,Cuban Small-eared Toad,Peltophryne empusa,rare,unknown,unknown,3,3,7,2,0,0,
+66341,amphibians,,Zapata toad,Peltophryne florentinoi,rare,unknown,unknown,7,7,7,1,0,0,
+1668858,amphibians,,Green Treefrog,Dryophytes cinereus,rare,unknown,unknown,7,7,7,4,0,86,"Mostly introduced, escaped or domestic"
+22232,amphibians,,Guanahacabibes Robber Frog,Eleutherodactylus guanahacabibes,rare,unknown,unknown,4,4,6,1,0,0,
+22337,amphibians,,Montane Cricket Frog,Eleutherodactylus haitianus,rare,unknown,unknown,3,3,7,2,0,0,
+22488,amphibians,,Yellow Cave Frog,Eleutherodactylus counouspeus,rare,unknown,unknown,3,3,6,2,0,0,
+24380,amphibians,,Jamaican Snoring Frog,Osteopilus crucialis,rare,unknown,unknown,6,6,6,1,0,0,
+22285,amphibians,,Ball Bearing Frog,Eleutherodactylus glaphycompus,rare,unknown,unknown,4,4,5,2,0,0,
+22580,amphibians,,Juventud Robber Frog,Eleutherodactylus cuneatus,very_rare,unknown,unknown,4,4,6,3,0,0,
+22635,amphibians,,Grey's Robber Frog,Eleutherodactylus greyi,very_rare,unknown,unknown,5,5,5,2,0,0,
+9609,birds,,Greater Antillean Grackle,Quiscalus niger,common,common,common,4109,4109,6776,25,0,0,
+16798,birds,,Gray Kingbird,Tyrannus dominicensis,common,common,common,2114,2114,5110,35,0,0,
+3465,birds,,Zenaida Dove,Zenaida aurita,common,common,common,2326,2326,4304,21,0,0,
+4328,birds,,Brown Pelican,Pelecanus occidentalis,common,common,common,2288,2288,4116,32,0,0,Essential: always checked by hand
+10199,birds,,Bananaquit,Coereba flaveola,common,common,common,2181,2116,4455,28,3,0,
+14984,birds,,Pearly-eyed Thrasher,Margarops fuscatus,common,common,common,1918,1918,3134,9,0,0,
+14886,birds,,Northern Mockingbird,Mimus polyglottos,common,common,common,1551,1543,3340,37,0,0,
+144455,birds,Agró blanc,Great Egret,Ardea alba,common,common,common,1886,1886,3060,34,0,0,
+5020,birds,,Green Heron,Butorides virescens,common,common,common,1531,1531,2681,36,0,0,
+4631,birds,,Magnificent Frigatebird,Fregata magnificens,common,common,common,1516,1516,2736,38,0,0,Essential: always checked by hand
+144514,birds,Gavina capnegra americana,Laughing Gull,Leucophaeus atricilla,common,common,common,1536,1528,2469,29,0,0,
+411086,birds,Esplugabous,Western Cattle-Egret,Ardea ibis,common,common,common,1311,1311,2367,33,0,0,
+4999,birds,,Yellow-crowned Night Heron,Nyctanassa violacea,common,common,common,1523,1515,2360,42,0,0,
+4665,birds,Xoriguer americà,American Kestrel,Falco sparverius,common,common,common,1306,1299,2686,48,0,0,
+144539,birds,,Royal Tern,Thalasseus maximus,common,common,common,1012,1012,1900,45,0,0,
+2969,birds,Tórtora turca,Eurasian Collared-Dove,Streptopelia decaocto,common,common,common,962,957,1818,36,0,100,"Mostly introduced, escaped or domestic"
+979800,birds,,Black-faced Grassquit,Melanospiza bicolor,common,common,common,764,756,1905,25,1,0,
+144479,birds,,Common Gallinule,Gallinula galeata,common,common,common,1360,1353,2357,29,0,0,
+3545,birds,,Common Ground Dove,Columbina passerina,common,common,common,1008,1008,1919,49,0,0,
+1971,birds,,Smooth-billed Ani,Crotophaga ani,common,common,common,925,925,1732,42,0,0,
+3460,birds,,White-winged Dove,Zenaida asiatica,common,common,common,975,956,1834,23,2,0,
+4756,birds,Zopilot capvermell,Turkey Vulture,Cathartes aura,common,common,common,948,948,1790,38,0,19,
+3938,birds,Remena-rocs,Ruddy Turnstone,Arenaria interpres,common,common,common,1022,1022,1564,36,0,0,
+13858,birds,Pardal,House Sparrow,Passer domesticus,common,common,common,823,823,1466,30,0,100,"Mostly introduced, escaped or domestic"
+4937,birds,,Little Blue Heron,Egretta caerulea,common,common,common,822,822,1423,39,0,0,
+18180,birds,,Hispaniolan Woodpecker,Melanerpes striatus,common,common,common,747,743,1349,10,0,0,
+7434,birds,,Palmchat,Dulus dominicus,common,common,common,528,515,1301,9,2,0,
+16771,birds,,Loggerhead Kingbird,Tyrannus caudifasciatus,common,common,common,719,719,1391,35,0,0,
+3080,birds,,Scaly-naped Pigeon,Patagioenas squamosa,common,common,common,734,727,1332,14,1,0,
+145242,birds,,Palm Warbler,Setophaga palmarum,common,common,common,513,513,1341,40,0,0,
+4836,birds,,Black-necked Stilt,Himantopus mexicanus,common,common,common,673,666,1315,36,1,0,
+9600,birds,,Carib Grackle,Quiscalus lugubris,common,common,common,366,366,1271,4,0,0,
+10019,birds,,Lesser Antillean Bullfinch,Loxigilla noctis,common,common,common,481,481,1176,6,0,0,
+3093,birds,,White-crowned Pigeon,Patagioenas leucocephala,common,common,common,606,603,1117,29,0,0,
+1650089,birds,,Eastern Red-legged Thrush,Turdus ardosiaceus,common,common,common,767,767,1398,10,0,0,
+72458,birds,Xivitona maculada,Spotted Sandpiper,Actitis macularius,common,common,common,533,533,1112,36,0,0,
+18182,birds,,Puerto Rican Woodpecker,Melanerpes portoricensis,common,common,common,517,517,1078,6,0,0,
+4940,birds,,Snowy Egret,Egretta thula,common,common,common,595,595,1126,36,0,0,
+2121,birds,,Puerto Rican Tody,Todus mexicanus,common,common,common,547,547,995,5,0,0,
+1289681,birds,,Cuban Emerald,Riccordia ricordii,common,common,common,440,438,940,25,0,0,
+6951,birds,Ànec de les bahames,White-cheeked Pintail,Anas bahamensis,common,common,common,680,680,1120,25,0,0,
+145231,birds,,Cape May Warbler,Setophaga tigrina,common,common,common,344,344,907,45,0,0,Close to a limit (330 people)
+12718,birds,,Western Red-legged Thrush,Turdus plumbeus,common,common,common,483,483,915,23,0,0,
+10247,birds,,American Redstart,Setophaga ruticilla,common,common,common,387,387,911,39,0,0,
+1964,birds,,Mangrove Cuckoo,Coccyzus minor,common,common,common,518,515,882,31,0,0,
+9345,birds,,Venezuelan Troupial,Icterus icterus,common,common,common,579,579,864,5,0,100,"Mostly introduced, escaped or domestic"
+4793,birds,,Killdeer,Charadrius vociferus,common,common,common,553,550,995,45,0,0,
+6377,birds,,Antillean Crested Hummingbird,Orthorhyncus cristatus,common,common,common,418,416,902,11,0,0,Essential: always checked by hand
+145233,birds,,Northern Parula,Setophaga americana,common,common,common,331,331,785,42,0,0,Close to a limit (330 people)
+73504,birds,,Yellow-faced Grassquit,Tiaris olivaceus,common,common,common,450,450,925,35,0,0,
+4938,birds,,Tricolored Heron,Egretta tricolor,common,common,common,504,504,910,37,0,0,
+145249,birds,,Prairie Warbler,Setophaga discolor,common,common,common,337,337,761,42,0,0,Close to a limit (330 people)
+5212,birds,Aligot cua-roig,Red-tailed Hawk,Buteo jamaicensis,common,common,common,436,436,939,23,0,0,
+6427,birds,,Green-throated Carib,Eulampis holosericeus,common,common,common,453,451,749,10,0,0,
+5795,birds,,Hispaniolan Mango,Anthracothorax dominicus,common,uncommon,uncommon,331,329,681,12,0,0,Close to a limit (330 people)
+6892,birds,,West Indian Whistling-Duck,Dendrocygna arborea,common,common,common,442,442,691,20,0,0,Essential: always checked by hand
+3797,birds,,Brown Booby,Sula leucogaster,common,common,common,502,502,747,28,0,0,
+73412,birds,,Puerto Rican Spindalis,Spindalis portoricensis,common,common,common,353,353,699,5,0,0,Close to a limit (330 people)
+199916,birds,,Black-throated Blue Warbler,Setophaga caerulescens,common,uncommon,uncommon,293,293,650,36,0,0,
+116999,birds,Àguila pescadora,Osprey,Pandion haliaetus,common,common,common,451,444,844,43,2,0,
+19349,birds,Cotorreta de pit gris,Monk Parakeet,Myiopsitta monachus,common,common,common,419,411,667,6,2,100,"Mostly introduced, escaped or domestic"
+4817,birds,,Semipalmated Plover,Charadrius semipalmatus,common,uncommon,uncommon,326,326,633,34,0,0,Close to a limit (330 people)
+4956,birds,,Great Blue Heron,Ardea herodias,common,common,common,402,402,652,46,0,0,
+882,birds,Gall,Red Junglefowl,Gallus gallus,common,common,common,1766,1757,2715,20,0,100,"Mostly introduced, escaped or domestic"
+17399,birds,,Black-whiskered Vireo,Vireo altiloquus,common,uncommon,uncommon,328,328,616,41,0,0,Close to a limit (330 people)
+3454,birds,,Mourning Dove,Zenaida macroura,common,common,common,500,498,930,32,0,0,
+3893,birds,Gamba groga petita,Lesser Yellowlegs,Tringa flavipes,common,uncommon,uncommon,274,274,576,33,0,0,
+4840,birds,,American Oystercatcher,Haematopus palliatus,common,common,common,444,444,606,25,0,0,
+10371,birds,,Shiny Cowbird,Molothrus bonariensis,common,uncommon,uncommon,258,258,572,34,0,0,
+4257,birds,,American Flamingo,Phoenicopterus ruber,common,common,common,377,373,626,31,1,0,Essential: always checked by hand
+16085,birds,,Cuban Pewee,Contopus caribaeus,common,uncommon,uncommon,261,261,561,28,0,0,
+509678,birds,,Red-billed Streamertail,Trochilus polytmus,common,uncommon,uncommon,272,272,543,5,0,0,
+2117,birds,,Cuban Tody,Todus multicolor,common,uncommon,uncommon,261,261,530,21,0,0,Essential: always checked by hand
+18193,birds,,West Indian Woodpecker,Melanerpes superciliaris,common,uncommon,uncommon,294,294,587,22,0,0,
+16024,birds,,Puerto Rican Flycatcher,Myiarchus antillarum,common,uncommon,uncommon,252,252,557,5,0,0,
+6430,birds,,Purple-throated Carib,Eulampis jugularis,common,uncommon,uncommon,276,276,535,4,0,0,
+2118,birds,,Broad-billed Tody,Todus subulatus,common,uncommon,uncommon,252,252,535,10,0,0,
+1505633,birds,,Wilson's Plover,Anarhynchus wilsonia,common,uncommon,uncommon,270,269,529,37,0,0,
+145238,birds,,Mangrove Yellow Warbler,Setophaga petechia,common,common,common,388,388,705,34,0,0,
+558593,birds,,Cuban Blackbird,Ptiloxena atroviolacea,common,uncommon,uncommon,219,219,481,21,0,0,
+20844,birds,,Cuban Trogon,Priotelus temnurus,common,uncommon,uncommon,276,276,484,19,0,0,
+3849,birds,Territ de tres dits,Sanderling,Calidris alba,common,uncommon,uncommon,291,291,474,39,0,0,
+13796,birds,Teixidor social,Village Weaver,Ploceus cucullatus,common,uncommon,uncommon,268,253,476,12,6,100,"Mostly introduced, escaped or domestic"
+13893,birds,,Scaly-breasted Munia,Lonchura punctulata,common,uncommon,uncommon,254,254,479,21,0,100,"Mostly introduced, escaped or domestic"
+145246,birds,,Yellow-throated Warbler,Setophaga dominica,common,uncommon,uncommon,296,296,467,42,0,0,
+10286,birds,Bosquerola zebrada,Black-and-white Warbler,Mniotilta varia,common,uncommon,uncommon,256,256,444,41,0,0,
+4892,birds,Pigre gris,Black-bellied Plover,Pluvialis squatarola,common,uncommon,uncommon,242,241,444,38,0,0,
+19602,birds,,Antillean Nighthawk,Chordeiles gundlachii,common,uncommon,uncommon,217,215,431,33,1,0,
+11874,birds,,Caribbean Martin,Progne dominicensis,common,uncommon,uncommon,250,249,415,25,0,0,
+3751,birds,,White Ibis,Eudocimus albus,common,uncommon,uncommon,304,304,485,26,0,0,Close to a limit (330 people)
+72743,birds,,Great Lizard-Cuckoo,Coccyzus merlini,common,uncommon,uncommon,232,232,416,22,0,0,
+14884,birds,,Tropical Mockingbird,Mimus gilvus,common,rare,rare,107,106,437,4,1,0,Close to a limit (110 people); Moves two levels or more
+144541,birds,Xatrac becllarg,Sandwich Tern,Thalasseus sandvicensis,common,uncommon,uncommon,228,228,436,31,0,0,
+16025,birds,,La Sagra's Flycatcher,Myiarchus sagrae,common,uncommon,uncommon,196,196,402,26,0,0,
+3756,birds,Capó reial,Glossy Ibis,Plegadis falcinellus,common,uncommon,uncommon,253,253,406,31,0,0,
+3864,birds,Territ menut canadenc,Least Sandpiper,Calidris minutilla,common,uncommon,uncommon,191,191,433,42,0,0,
+72952,birds,,Puerto Rican Oriole,Icterus portoricensis,common,uncommon,uncommon,235,235,406,6,0,0,
+6425,birds,,Bee Hummingbird,Mellisuga helenae,common,uncommon,uncommon,166,165,371,14,0,0,
+10290,birds,,Black-crowned Palm-Tanager,Phaenicophilus palmarum,common,uncommon,uncommon,189,189,383,10,0,0,
+72747,birds,,Puerto Rican Lizard-Cuckoo,Coccyzus vieilloti,common,uncommon,uncommon,263,263,398,4,0,0,
+1428819,birds,,Puerto Rican Mango,Anthracothorax aurulentus,common,uncommon,uncommon,229,229,389,5,0,0,
+16702,birds,,Caribbean Elaenia,Elaenia martinica,common,uncommon,uncommon,189,189,370,13,0,0,
+18475,birds,,Cuban Green Woodpecker,Xiphidiopicus percussus,common,uncommon,uncommon,204,204,358,20,0,0,
+10731,birds,,Western Spindalis,Spindalis zena,common,uncommon,uncommon,203,203,397,28,0,0,
+145250,birds,,Adelaide's Warbler,Setophaga adelaidae,common,uncommon,uncommon,196,196,359,7,0,0,
+6864,birds,,Antillean Palm Swift,Tachornis phoenicobia,common,uncommon,uncommon,246,246,441,24,0,0,
+1289679,birds,,Puerto Rican Emerald,Riccordia maugaeus,common,uncommon,uncommon,226,224,358,5,1,0,
+4981,birds,Martinet de nit,Black-crowned Night Heron,Nycticorax nycticorax,common,uncommon,uncommon,323,323,470,32,0,0,Close to a limit (330 people)
+4948,birds,,Reddish Egret,Egretta rufescens,common,uncommon,uncommon,205,205,352,36,0,0,
+11855,birds,,Cave Swallow,Petrochelidon fulva,common,uncommon,uncommon,204,199,371,34,2,0,
+72950,birds,,Cuban Oriole,Icterus melanopsis,common,uncommon,uncommon,160,160,310,20,0,0,
+6422,birds,,Vervain Hummingbird,Mellisuga minima,common,uncommon,uncommon,274,273,478,14,0,0,
+793273,birds,,Puerto Rican Bullfinch,Melopyrrha portoricensis,common,uncommon,uncommon,190,190,328,5,0,0,
+3892,birds,,Greater Yellowlegs,Tringa melanoleuca,common,uncommon,uncommon,194,194,325,43,0,0,
+473,birds,,American Coot,Fulica americana,common,uncommon,uncommon,248,248,365,37,0,0,
+367575,birds,,Hispaniolan Parakeet,Psittacara chloropterus,common,uncommon,uncommon,171,170,309,6,0,0,
+62550,birds,,Ovenbird,Seiurus aurocapilla,common,uncommon,uncommon,194,194,313,37,0,0,
+558433,birds,,Blue-winged Teal,Spatula discors,common,uncommon,uncommon,165,165,309,42,0,0,
+19809,birds,,Cuban Pygmy-Owl,Glaucidium siju,common,uncommon,uncommon,174,174,295,19,0,0,
+979880,birds,,Bahama Woodstar,Nesophlox evelynae,common,uncommon,uncommon,149,147,293,13,2,0,
+18159,birds,,Jamaican Woodpecker,Melanerpes radiolatus,common,uncommon,uncommon,161,161,295,5,0,0,
+72578,birds,,Cuban Black Hawk,Buteogallus gundlachii,common,uncommon,uncommon,179,179,282,14,0,0,
+13780,birds,Bec de corall de galtes taronges,Orange-cheeked Waxbill,Estrilda melpoda,common,uncommon,uncommon,151,151,285,9,0,100,"Mostly introduced, escaped or domestic"
+72742,birds,,Hispaniolan Lizard-Cuckoo,Coccyzus longirostris,common,uncommon,uncommon,284,283,495,9,0,0,
+9929,birds,,Puerto Rican Tanager,Nesospingus speculiferus,common,uncommon,uncommon,174,174,267,3,0,0,
+4239,birds,,Least Grebe,Tachybaptus dominicus,common,uncommon,uncommon,229,229,403,35,0,0,
+9864,birds,,Saffron Finch,Sicalis flaveola,common,uncommon,uncommon,146,146,259,9,0,100,"Mostly introduced, escaped or domestic"
+3862,birds,,Semipalmated Sandpiper,Calidris pusilla,common,uncommon,uncommon,141,141,283,25,0,0,
+144530,birds,,Least Tern,Sternula antillarum,common,uncommon,uncommon,145,144,256,33,1,0,
+18983,birds,,Hispaniolan Amazon,Amazona ventralis,common,uncommon,uncommon,123,123,257,8,0,0,
+8033,birds,,White-necked Crow,Corvus leucognaphalus,common,uncommon,uncommon,153,153,258,12,0,0,
+144491,birds,,Willet,Tringa semipalmata,common,uncommon,uncommon,145,145,255,42,0,0,
+9721,birds,,Common Yellowthroat,Geothlypis trichas,common,uncommon,uncommon,131,131,254,39,0,0,
+9849,birds,,Lesser Antillean Saltator,Saltator albicollis,common,rare,rare,85,85,251,4,0,0,Moves two levels or more
+979799,birds,,Cuban Grassquit,Phonipara canora,common,rare,rare,109,109,231,16,0,16,Close to a limit (110 people); Moves two levels or more
+2548,birds,,Belted Kingfisher,Megaceryle alcyon,common,uncommon,uncommon,164,164,246,47,0,0,
+73149,birds,,Northern Waterthrush,Parkesia noveboracensis,common,uncommon,uncommon,164,164,257,38,0,0,
+367700,birds,,Bronze Mannikin,Spermestes cucullata,common,uncommon,uncommon,115,115,224,6,0,100,"Close to a limit (110 people); Mostly introduced, escaped or domestic"
+10266,birds,,Cuban Bullfinch,Melopyrrha nigra,common,uncommon,uncommon,133,133,223,17,0,0,
+12777,birds,,White-chinned Thrush,Turdus aurantius,common,uncommon,uncommon,114,114,233,4,0,0,Close to a limit (110 people)
+3850,birds,,Stilt Sandpiper,Calidris himantopus,common,uncommon,uncommon,140,140,228,24,0,0,
+4314,birds,,White-tailed Tropicbird,Phaethon lepturus,common,uncommon,uncommon,140,140,226,25,0,0,
+793274,birds,,Greater Antillean Bullfinch,Melopyrrha violacea,common,uncommon,uncommon,172,172,322,26,0,0,
+19210,birds,,White-winged Parakeet,Brotogeris versicolurus,common,uncommon,uncommon,136,136,248,3,0,100,"Mostly introduced, escaped or domestic"
+519,birds,,Purple Gallinule,Porphyrio martinica,common,uncommon,uncommon,141,140,210,32,0,0,
+18463,birds,Picot de pit groc,Yellow-bellied Sapsucker,Sphyrapicus varius,common,uncommon,uncommon,154,149,207,41,4,0,
+17384,birds,,Puerto Rican Vireo,Vireo latimeri,common,uncommon,uncommon,119,119,213,6,0,0,Close to a limit (110 people)
+145090,birds,,Scaly-breasted Thrasher,Allenia fusca,common,rare,rare,74,74,210,4,0,0,Moves two levels or more
+1204,birds,Paó comú,Indian Peafowl,Pavo cristatus,common,uncommon,uncommon,178,177,202,16,0,96,"Mostly introduced, escaped or domestic"
+19018,birds,Guacamai ararauna,Blue-and-yellow Macaw,Ara ararauna,common,uncommon,uncommon,148,145,244,5,2,100,"Mostly introduced, escaped or domestic"
+4672,birds,Esmerla,Merlin,Falco columbarius,common,uncommon,uncommon,142,141,220,42,0,0,
+4246,birds,,Pied-billed Grebe,Podilymbus podiceps,common,uncommon,uncommon,177,176,328,28,0,0,
+4381,birds,Gavià fosc,Lesser Black-backed Gull,Larus fuscus,common,uncommon,uncommon,124,124,196,27,0,0,
+9335,birds,,Jamaican Oriole,Icterus leucopteryx,common,uncommon,uncommon,115,115,186,5,0,0,Close to a limit (110 people)
+1289601,birds,,Neotropic Cormorant,Nannopterum brasilianum,common,uncommon,uncommon,122,122,182,23,0,0,
+2966,birds,Tórtora de collar,African Collared-Dove,Streptopelia roseogrisea,common,uncommon,uncommon,128,127,193,16,1,97,"Mostly introduced, escaped or domestic"
+14880,birds,,Bahama Mockingbird,Mimus gundlachii,common,uncommon,uncommon,143,143,194,18,0,0,
+17390,birds,,Cuban Vireo,Vireo gundlachii,common,rare,rare,109,109,181,18,0,0,Close to a limit (110 people); Moves two levels or more
+5806,birds,,Green Mango,Anthracothorax viridis,common,uncommon,uncommon,123,122,182,4,1,0,
+9765,birds,Sergent de muscle daurat,Tawny-shouldered Blackbird,Agelaius humeralis,common,rare,rare,99,99,178,17,0,0,Close to a limit (110 people); Moves two levels or more
+10268,birds,,Orangequit,Euneornis campestris,common,rare,rare,90,90,176,2,0,0,Moves two levels or more
+1289585,birds,,Puerto Rican Owl,Gymnasio nudipes,common,uncommon,uncommon,137,136,185,5,1,0,
+19006,birds,,Puerto Rican Amazon,Amazona vittata,common,uncommon,uncommon,111,111,185,3,0,0,Close to a limit (110 people); Icon: always checked by hand
+18988,birds,,Cuban Amazon,Amazona leucocephala,common,uncommon,uncommon,143,143,220,19,0,0,
+980033,birds,,Thick-billed Vireo,Vireo crassirostris,common,rare,rare,101,100,175,17,1,0,Close to a limit (110 people); Moves two levels or more
+3523,birds,,Bridled Quail-Dove,Geotrygon mystacea,common,uncommon,uncommon,135,135,157,5,0,0,
+5227,birds,Aligot alaample,Broad-winged Hawk,Buteo platypterus,common,rare,rare,100,98,189,16,2,0,Moves two levels or more
+9764,birds,Sergent de muscle groc,Yellow-shouldered Blackbird,Agelaius xanthomus,common,rare,rare,109,109,158,5,0,0,Close to a limit (110 people); Moves two levels or more
+13966,birds,,Northern Red Bishop,Euplectes franciscanus,common,rare,rare,94,94,162,9,0,100,"Mostly introduced, escaped or domestic; Moves two levels or more"
+1454382,birds,,Double-crested Cormorant,Nannopterum auritum,common,uncommon,uncommon,125,125,167,25,0,0,
+5794,birds,,Jamaican Mango,Anthracothorax mango,common,uncommon,uncommon,112,112,155,5,0,0,Close to a limit (110 people)
+367556,birds,,Olive-throated Parakeet,Eupsittula nana,common,uncommon,uncommon,114,114,225,5,0,16,Close to a limit (110 people)
+2119,birds,,Jamaican Tody,Todus todus,common,uncommon,uncommon,111,111,153,5,0,0,Close to a limit (110 people)
+3875,birds,,Solitary Sandpiper,Tringa solitaria,common,rare,rare,104,104,167,35,0,0,Close to a limit (110 people); Moves two levels or more
+850859,birds,,Ruddy Duck,Oxyura jamaicensis,common,rare,rare,86,86,145,23,0,0,Moves two levels or more
+13770,birds,Bec de corall senegalès,Common Waxbill,Estrilda astrild,common,very_rare,very_rare,25,25,145,3,0,100,"Mostly introduced, escaped or domestic; Moves two levels or more"
+14980,birds,,Brown Trembler,Cinclocerthia ruficauda,common,uncommon,uncommon,116,116,167,4,0,0,Close to a limit (110 people)
+14011,birds,,Pin-tailed Whydah,Vidua macroura,common,rare,rare,101,101,160,5,0,100,"Close to a limit (110 people); Mostly introduced, escaped or domestic; Moves two levels or more"
+4647,birds,Falcó pelegrí,Peregrine Falcon,Falco peregrinus,common,rare,rare,105,104,171,37,1,0,Close to a limit (110 people); Moves two levels or more
+10516,birds,,Oriente Warbler,Teretistris fornsi,common,rare,rare,66,66,144,11,0,0,Moves two levels or more
+14995,birds,,Gray Catbird,Dumetella carolinensis,common,rare,rare,99,99,145,28,0,0,Close to a limit (110 people); Moves two levels or more
+18979,birds,,Yellow-billed Amazon,Amazona collaria,common,rare,rare,65,65,151,2,0,0,Moves two levels or more
+62529,birds,,Roseate Spoonbill,Platalea ajaja,common,rare,rare,90,90,153,20,0,0,Moves two levels or more
+339607,birds,,Bare-legged Owl,Margarobyas lawrencii,common,uncommon,uncommon,118,118,149,12,0,0,Close to a limit (110 people)
+3869,birds,Tetolet gris,Short-billed Dowitcher,Limnodromus griseus,common,rare,rare,83,83,149,33,0,0,Moves two levels or more
+16057,birds,,Sad Flycatcher,Myiarchus barbirostris,common,rare,rare,74,74,141,5,0,0,Moves two levels or more
+367477,birds,,Clapper Rail,Rallus crepitans,common,uncommon,uncommon,151,151,200,28,0,0,
+7,birds,,Limpkin,Aramus guarauna,common,uncommon,uncommon,159,159,236,29,0,0,
+145245,birds,,Yellow-rumped Warbler,Setophaga coronata,common,rare,rare,95,95,189,36,0,0,Moves two levels or more
+16102,birds,,Lesser Antillean Pewee,Contopus latirostris,common,uncommon,uncommon,133,133,196,7,0,0,
+144527,birds,,Bridled Tern,Onychoprion anaethetus,common,rare,rare,78,77,140,19,1,0,Moves two levels or more
+1289680,birds,,Hispaniolan Emerald,Riccordia swainsonii,common,rare,rare,79,79,141,7,0,0,Moves two levels or more
+10515,birds,,Yellow-headed Warbler,Teretistris fernandinae,common,rare,rare,86,86,131,10,0,0,Moves two levels or more
+20847,birds,Trogon de la hispaniola,Hispaniolan Trogon,Priotelus roseigaster,common,rare,rare,83,82,134,6,1,0,Moves two levels or more
+73148,birds,,Louisiana Waterthrush,Parkesia motacilla,common,rare,rare,95,95,138,31,0,0,Moves two levels or more
+3499,birds,,Key West Quail-Dove,Geotrygon chrysia,common,rare,rare,106,105,136,25,1,0,Close to a limit (110 people); Moves two levels or more
+7504,birds,,Cuban Gnatcatcher,Polioptila lembeyei,common,rare,rare,65,65,129,10,0,0,Moves two levels or more
+2120,birds,,Narrow-billed Tody,Todus angustirostris,common,rare,rare,70,70,134,6,0,0,Moves two levels or more
+8053,birds,,Jamaican Crow,Corvus jamaicensis,uncommon,rare,rare,66,66,127,5,0,0,
+12767,birds,,Spectacled Thrush,Turdus nudigenis,uncommon,rare,rare,46,46,132,3,1,0,
+5197,birds,,Ridgway's Hawk,Buteo ridgwayi,uncommon,rare,rare,86,85,128,5,1,0,
+3656,birds,,Blue-headed Quail-Dove,Starnoenas cyanocephala,uncommon,rare,rare,93,93,122,7,0,0,
+4715,birds,Caracarà crestat,Crested Caracara,Caracara plancus,uncommon,rare,rare,87,87,140,15,0,0,
+10645,birds,,Zapata Sparrow,Torreornis inexpectata,uncommon,rare,rare,87,87,117,7,0,0,
+16013,birds,,Stolid Flycatcher,Myiarchus stolidus,uncommon,uncommon,uncommon,147,147,257,14,0,0,
+18235,birds,,Fernandina's Flicker,Colaptes fernandinae,uncommon,rare,rare,83,83,118,8,0,0,
+73410,birds,,Hispaniolan Spindalis,Spindalis dominicensis,uncommon,rare,rare,66,66,128,5,0,0,
+73411,birds,,Jamaican Spindalis,Spindalis nigricephala,uncommon,rare,rare,65,65,117,3,0,0,
+4798,birds,,Piping Plover,Charadrius melodus,uncommon,rare,rare,71,71,115,20,0,0,
+5063,birds,,Anhinga,Anhinga anhinga,uncommon,rare,rare,77,77,112,18,0,0,
+1428,birds,Gallina de guinea,Helmeted Guineafowl,Numida meleagris,uncommon,uncommon,uncommon,207,193,275,26,7,98,"Mostly introduced, escaped or domestic"
+4436,birds,,Roseate Tern,Sterna dougallii,uncommon,rare,rare,65,65,108,20,0,0,
+18184,birds,,Guadeloupe Woodpecker,Melanerpes herminieri,uncommon,rare,rare,63,63,102,2,0,0,
+9288,birds,,Jamaican Euphonia,Euphonia jamaica,uncommon,rare,rare,61,61,106,5,0,0,
+4364,birds,,Ring-billed Gull,Larus delawarensis,uncommon,rare,rare,82,82,102,23,0,0,
+11864,birds,,Cuban Martin,Progne cryptoleuca,uncommon,rare,rare,48,48,98,15,0,0,
+145227,birds,,Elfin-woods Warbler,Setophaga angelae,uncommon,rare,rare,79,79,100,3,0,0,
+3272,birds,,Caribbean Dove,Leptotila jamaicensis,uncommon,rare,rare,69,68,99,6,1,19,
+8051,birds,,Palm Crow,Corvus palmarum,uncommon,rare,rare,61,61,103,3,0,0,
+4578,birds,,Northern Jacana,Jacana spinosa,uncommon,rare,rare,74,74,96,18,0,0,
+8019,birds,,Cuban Crow,Corvus nasicus,uncommon,rare,rare,69,69,97,11,0,0,
+4317,birds,,Red-billed Tropicbird,Phaethon aethereus,uncommon,rare,rare,69,69,91,10,0,0,
+9326,birds,,Hispaniolan Oriole,Icterus dominicensis,uncommon,rare,rare,64,64,92,10,0,0,
+16097,birds,,Hispaniolan Pewee,Contopus hispaniolensis,uncommon,rare,rare,81,81,165,7,0,0,
+4535,birds,,Brown Noddy,Anous stolidus,uncommon,rare,rare,69,69,99,23,0,0,
+3092,birds,,Ring-tailed Pigeon,Patagioenas caribaea,uncommon,rare,rare,55,55,90,4,0,0,
+1506249,birds,,Puerto Rican Euphonia,Chlorophonia sclateri,uncommon,rare,rare,74,74,109,3,0,0,
+16005,birds,,Rufous-tailed Flycatcher,Myiarchus validus,uncommon,rare,rare,61,61,88,3,0,0,
+10262,birds,,Red-legged Honeycreeper,Cyanerpes cyaneus,uncommon,rare,rare,53,53,92,14,0,91,"Mostly introduced, escaped or domestic"
+145243,birds,,Olive-capped Warbler,Setophaga pityophila,uncommon,rare,rare,59,59,86,8,0,0,
+11901,birds,Oreneta vulgar,Barn Swallow,Hirundo rustica,uncommon,rare,rare,68,68,114,33,0,0,
+1289369,birds,,Hispaniolan Euphonia,Chlorophonia musica,uncommon,rare,rare,47,47,87,5,0,0,
+1578960,birds,,Least Bittern,Botaurus exilis,uncommon,rare,rare,61,60,102,20,1,0,
+10422,birds,,Hispaniolan Crossbill,Loxia megaplaga,uncommon,rare,rare,40,40,81,5,0,0,
+367558,birds,,Orange-fronted Parakeet,Eupsittula canicularis,uncommon,rare,rare,57,57,84,2,0,100,"Mostly introduced, escaped or domestic"
+1188213,birds,,Hudsonian Whimbrel,Numenius hudsonicus,uncommon,rare,rare,53,53,81,16,0,0,
+12955,birds,,Cuban Solitaire,Myadestes elisabeth,uncommon,rare,rare,65,65,77,8,0,0,
+367574,birds,,Cuban Parakeet,Psittacara euops,uncommon,rare,rare,54,54,78,6,0,0,
+9607,birds,,Great-tailed Grackle,Quiscalus mexicanus,uncommon,very_rare,very_rare,28,28,74,8,0,8,Moves two levels or more
+9601,birds,,Boat-tailed Grackle,Quiscalus major,uncommon,rare,rare,46,46,83,2,0,0,
+204515,birds,,Gray-fronted Quail-Dove,Geotrygon caniceps,uncommon,rare,rare,61,61,73,5,0,0,
+8687,birds,,Jamaican Becard,Pachyramphus niger,uncommon,rare,rare,45,44,74,4,1,0,
+19670,birds,,Northern Potoo,Nyctibius jamaicensis,uncommon,rare,rare,85,85,123,8,0,0,
+145258,birds,,Black-throated Green Warbler,Setophaga virens,uncommon,rare,rare,53,53,68,21,0,0,
+558438,birds,Ànec cullerot,Northern Shoveler,Spatula clypeata,uncommon,rare,rare,46,46,71,21,0,0,
+7054,birds,,Lesser Scaup,Aythya affinis,uncommon,rare,rare,48,48,69,22,0,0,
+1650088,birds,,Hispaniolan Elaenia,Elaenia cherriei,uncommon,rare,rare,39,39,73,4,0,0,
+145307,birds,,Antillean Siskin,Spinus dominicensis,uncommon,rare,rare,46,46,73,4,0,0,
+201070,birds,,Puerto Rican Nightjar,Antrostomus noctitherus,uncommon,rare,rare,58,58,69,4,0,0,
+3503,birds,,Ruddy Quail-Dove,Geotrygon montana,uncommon,rare,rare,66,65,94,19,2,0,
+18911,birds,Cotorra de Kramer,Rose-ringed Parakeet,Psittacula krameri,uncommon,very_rare,very_rare,33,33,67,10,0,100,"Close to a limit (35 people); Mostly introduced, escaped or domestic; Moves two levels or more"
+1965,birds,,Yellow-billed Cuckoo,Coccyzus americanus,uncommon,rare,rare,50,50,72,27,0,0,
+7044,birds,,Ring-necked Duck,Aythya collaris,uncommon,rare,rare,43,43,68,20,0,0,
+7172,birds,,Masked Duck,Nomonyx dominicus,uncommon,rare,rare,45,45,62,8,0,0,
+7493,birds,,Blue-gray Gnatcatcher,Polioptila caerulea,uncommon,rare,rare,53,52,67,22,1,0,
+20331,birds,,Stygian Owl,Asio stygius,uncommon,rare,rare,70,70,89,11,0,0,
+10597,birds,,Green-tailed Warbler,Microligea palustris,uncommon,rare,rare,48,48,79,6,0,0,
+1578502,birds,,American Barn Owl,Tyto furcata,uncommon,rare,rare,74,72,94,30,2,0,
+1578489,birds,,American Herring Gull,Larus smithsonianus,uncommon,rare,rare,49,49,60,21,0,0,
+16101,birds,,Jamaican Pewee,Contopus pallidus,uncommon,rare,rare,43,42,59,2,2,0,
+145240,birds,,Blackpoll Warbler,Setophaga striata,uncommon,rare,rare,43,43,76,25,0,0,
+1289584,birds,,Jamaican Owl,Asio grammicus,uncommon,rare,rare,49,49,61,3,0,0,
+4334,birds,,American White Pelican,Pelecanus erythrorhynchos,uncommon,rare,rare,49,49,56,8,0,0,
+9744,birds,,Red-winged Blackbird,Agelaius phoeniceus,uncommon,rare,rare,47,47,56,7,0,0,
+5349,birds,,Snail Kite,Rostrhamus sociabilis,uncommon,rare,rare,39,39,57,10,0,0,
+1435192,birds,,Black-billed Streamertail,Trochilus scitulus,uncommon,rare,rare,39,38,58,2,2,0,Close to a limit (35 people)
+4450,birds,Xatrac comú,Common Tern,Sterna hirundo,uncommon,rare,rare,53,53,65,23,0,0,
+17370,birds,,Jamaican Vireo,Vireo modestus,uncommon,rare,rare,41,41,58,5,0,0,
+20436,birds,,Ashy-faced Owl,Tyto glaucops,uncommon,rare,rare,42,41,55,10,2,0,
+3515,birds,,Crested Quail-Dove,Geotrygon versicolor,uncommon,rare,rare,41,41,55,2,0,0,
+7610,birds,,Zapata Wren,Ferminia cerverai,uncommon,rare,rare,48,48,52,3,0,0,
+10227,birds,,Indigo Bunting,Passerina cyanea,uncommon,rare,rare,37,37,54,19,0,0,Close to a limit (35 people)
+15047,birds,,Martinique thrasher,Ramphocinclus brachyurus,uncommon,rare,rare,38,38,53,1,0,0,Close to a limit (35 people)
+18989,birds,,Black-billed Amazon,Amazona agilis,uncommon,rare,rare,38,38,55,4,0,0,Close to a limit (35 people)
+145226,birds,,Plumbeous Warbler,Setophaga plumbea,uncommon,very_rare,very_rare,30,30,50,1,0,0,Moves two levels or more
+162,birds,,Sora,Porzana carolina,uncommon,rare,rare,46,46,53,19,0,0,
+10205,birds,,Yellow-shouldered Grassquit,Loxipasser anoxanthus,uncommon,rare,rare,39,39,51,4,0,0,
+16801,birds,,Giant Kingbird,Tyrannus cubensis,uncommon,rare,rare,41,41,50,7,0,0,
+72746,birds,,Jamaican Lizard-Cuckoo,Coccyzus vetula,uncommon,rare,rare,43,43,52,4,0,0,
+144536,birds,Curroc,Gull-billed Tern,Gelochelidon nilotica,uncommon,rare,rare,36,36,59,14,0,0,Close to a limit (35 people)
+1505663,birds,,Snowy Plover,Anarhynchus nivosus,uncommon,rare,rare,36,36,54,7,0,0,Close to a limit (35 people)
+144525,birds,,Sooty Tern,Onychoprion fuscatus,rare,rare,rare,38,37,58,14,2,0,Close to a limit (35 people)
+144537,birds,Xatrac gros,Caspian Tern,Hydroprogne caspia,rare,very_rare,very_rare,27,27,48,14,0,0,
+72912,birds,,Worm-eating Warbler,Helmitheros vermivorum,rare,rare,rare,42,42,51,20,0,0,
+145229,birds,,Hooded Warbler,Setophaga citrina,rare,rare,rare,35,35,51,19,0,0,Close to a limit (35 people)
+145228,birds,,Arrowhead Warbler,Setophaga pharetra,rare,rare,rare,35,35,48,2,0,0,Close to a limit (35 people)
+9762,birds,,Red-shouldered Blackbird,Agelaius assimilis,rare,very_rare,very_rare,30,30,43,2,0,0,
+17365,birds,,Yellow-throated Vireo,Vireo flavifrons,rare,rare,rare,42,42,49,19,0,0,
+1579014,birds,,Gundlach's Hawk,Astur gundlachi,rare,very_rare,very_rare,29,29,45,12,0,0,
+3866,birds,,White-rumped Sandpiper,Calidris fuscicollis,rare,very_rare,very_rare,27,27,46,16,0,0,
+10619,birds,,Jamaican Blackbird,Nesopsar nigerrimus,rare,rare,rare,35,35,46,1,0,0,Close to a limit (35 people)
+12950,birds,,Rufous-throated Solitaire,Myadestes genibarbis,rare,rare,rare,89,89,166,8,0,0,
+72744,birds,,Chestnut-bellied Cuckoo,Coccyzus pluvialis,rare,rare,rare,35,35,44,2,0,0,Close to a limit (35 people)
+72745,birds,,Bay-breasted Cuckoo,Coccyzus rufigularis,rare,very_rare,very_rare,32,31,47,3,4,0,
+3750,birds,,Scarlet Ibis,Eudocimus ruber,rare,rare,rare,35,35,46,4,0,91,"Close to a limit (35 people); Mostly introduced, escaped or domestic"
+145350,birds,,Indian Silverbill,Euodice malabarica,rare,very_rare,very_rare,32,32,43,4,0,100,"Close to a limit (35 people); Mostly introduced, escaped or domestic"
+979790,birds,,Tricolored Munia,Lonchura malacca,rare,rare,rare,35,35,42,12,0,100,"Close to a limit (35 people); Mostly introduced, escaped or domestic"
+13974,birds,Teixidor daurat,Yellow-crowned Bishop,Euplectes afer,rare,very_rare,very_rare,11,11,39,3,0,100,"Mostly introduced, escaped or domestic"
+3865,birds,Territ pectoral,Pectoral Sandpiper,Calidris melanotos,rare,very_rare,very_rare,34,34,43,18,0,0,Close to a limit (35 people)
+16049,birds,,Lesser Antillean Flycatcher,Myiarchus oberi,rare,very_rare,very_rare,29,29,52,3,0,0,
+17361,birds,,Flat-billed Vireo,Vireo nanus,rare,very_rare,very_rare,31,31,44,2,0,0,
+3855,birds,,Western Sandpiper,Calidris mauri,rare,very_rare,very_rare,29,29,41,15,0,0,
+9528,birds,,Eastern Meadowlark,Sturnella magna,rare,rare,rare,63,63,112,15,0,0,
+12778,birds,,White-eyed Thrush,Turdus jamaicensis,rare,very_rare,very_rare,33,33,40,2,0,0,Close to a limit (35 people)
+145235,birds,,Magnolia Warbler,Setophaga magnolia,rare,very_rare,very_rare,29,29,38,18,0,0,
+3128,birds,,Plain Pigeon,Patagioenas inornata,rare,rare,rare,103,103,132,12,0,0,Close to a limit (110 people)
+7120,birds,Ànec mut,Muscovy Duck,Cairina moschata,rare,common,common,567,567,810,18,0,76,"Mostly introduced, escaped or domestic; Moves two levels or more"
+17387,birds,,Blue Mountain Vireo,Vireo osburni,rare,very_rare,very_rare,30,30,35,2,0,0,
+17408,birds,,White-eyed Vireo,Vireo griseus,rare,very_rare,very_rare,28,28,34,19,0,0,
+18236,birds,,Northern Flicker,Colaptes auratus,rare,rare,rare,51,51,63,10,0,0,
+19065,birds,,Green-rumped Parrotlet,Forpus passerinus,rare,very_rare,very_rare,28,28,33,4,0,100,"Mostly introduced, escaped or domestic"
+485176,birds,,American Wigeon,Mareca americana,rare,very_rare,very_rare,22,22,33,14,0,0,
+144554,birds,,White-fronted Quail-Dove,Geotrygon leucometopia,rare,very_rare,very_rare,28,28,34,3,0,0,
+145244,birds,,Pine Warbler,Setophaga pinus,rare,rare,rare,44,44,67,11,0,0,
+4496,birds,,Black Skimmer,Rynchops niger,rare,very_rare,very_rare,27,27,34,14,0,0,
+72951,birds,,Bahama Oriole,Icterus northropi,rare,very_rare,very_rare,19,18,31,3,3,0,
+1289678,birds,,Blue-headed Hummingbird,Riccordia bicolor,rare,very_rare,very_rare,18,18,28,1,0,0,
+4742,birds,,Wood Stork,Mycteria americana,rare,very_rare,very_rare,26,26,30,7,0,0,
+9327,birds,,Martinique Oriole,Icterus bonana,rare,very_rare,very_rare,24,23,29,2,3,0,
+9915,birds,,Summer Tanager,Piranga rubra,rare,very_rare,very_rare,24,24,29,12,0,0,
+10224,birds,,Painted Bunting,Passerina ciris,rare,very_rare,very_rare,21,21,29,13,0,0,
+10576,birds,,White-winged Warbler,Xenoligea montana,very_rare,very_rare,very_rare,23,23,31,2,0,0,
+6597,birds,,White-collared Swift,Streptoprocne zonaris,very_rare,very_rare,very_rare,31,31,46,11,0,0,
+16891,birds,,Jamaican Elaenia,Myiopagis cotta,very_rare,very_rare,very_rare,23,23,26,3,0,0,
+19975,birds,Mussol de lloriguera,Burrowing Owl,Athene cunicularia,very_rare,rare,rare,106,106,175,15,0,0,Close to a limit (110 people)
+367560,birds,,Brown-throated Parakeet,Eupsittula pertinax,very_rare,very_rare,very_rare,26,26,28,3,0,7,
+1506094,birds,,Cuban Palm-Crow,Corvus minutus,very_rare,very_rare,very_rare,22,22,26,5,0,0,
+4893,birds,,American Golden-Plover,Pluvialis dominica,very_rare,very_rare,very_rare,21,21,26,13,0,0,
+144496,birds,,Wilson's Snipe,Gallinago delicata,very_rare,very_rare,very_rare,21,21,24,16,0,0,
+145279,birds,,Western Chat-Tanager,Calyptophilus tertius,very_rare,very_rare,very_rare,21,21,28,1,0,0,
+121196,fish,Peix cirurgià blau del carib,Atlantic Blue Tang,Acanthurus coeruleus,common,common,common,894,894,2567,40,0,0,
+49402,fish,Sergent major de l’Atlàntic,Atlantic Sergeant Major,Abudefduf saxatilis,common,common,common,1261,1261,2613,35,0,0,
+49491,fish,,Caribbean Bluehead Wrasse,Thalassoma bifasciatum,common,common,common,730,730,2143,40,0,0,
+81989,fish,,Schoolmaster Snapper,Lutjanus apodus,common,common,common,733,733,1640,37,0,0,
+62600,fish,Roncador de les guyanes,French Grunt,Haemulon flavolineatum,common,common,common,615,615,1590,39,0,0,
+49272,fish,,Slippery Dick,Halichoeres bivittatus,common,common,common,525,525,1482,32,0,0,
+871060,fish,Peix cirurgià del golf,Caribbean Ocean Surgeonfish,Acanthurus tractus,common,common,common,534,534,1484,36,0,0,
+112867,fish,Peix lloro d’escull,Stoplight Parrotfish,Sparisoma viride,common,common,common,561,561,1392,35,0,0,
+47292,fish,,Yellowtail Snapper,Ocyurus chrysurus,common,common,common,579,579,1219,38,0,0,
+47251,fish,,Great Barracuda,Sphyraena barracuda,common,common,common,707,707,1147,38,0,0,
+82330,fish,,Bar Jack,Caranx ruber,common,common,common,555,555,1112,40,0,0,
+49690,fish,Peix lloro coral·lí,Striped Parrotfish,Scarus iseri,common,common,common,365,365,1005,35,0,0,
+47238,fish,,Western Atlantic Trumpetfish,Aulostomus maculatus,common,common,common,403,403,988,34,0,0,
+52956,fish,Peix papallona de quatre ulls,Four-eyed Butterflyfish,Chaetodon capistratus,common,common,common,447,447,927,36,0,0,
+47280,fish,Peix escorpí,Common Lionfish,Pterois volitans,common,common,common,478,478,921,46,0,100,"Mostly introduced, escaped or domestic"
+180708,fish,Damisel·la d’esquena blava,Beaugregory,Stegastes leucostictus,common,common,common,405,405,856,34,0,0,
+49753,fish,Damisel·la de punts neó,Yellowtail Damselfish,Microspathodon chrysurus,common,common,common,360,360,831,36,0,0,Close to a limit (330 people)
+49625,fish,Peix esquirol d’espina llarga,Longspine Squirrelfish,Holocentrus rufus,common,common,common,377,377,787,35,0,0,
+49509,fish,,Gray Snapper,Lutjanus griseus,common,common,common,388,388,811,30,0,0,
+49257,fish,Peix àngel de les guyanes,French Angelfish,Pomacanthus paru,common,common,common,421,421,800,30,0,0,
+577603,fish,Peix cofre llis,Smooth Trunkfish,Lactophrys triqueter,common,common,common,412,412,777,24,0,0,
+51402,fish,,Atlantic Tarpon,Megalops atlanticus,common,common,common,585,585,765,24,0,0,
+112858,fish,Peix lloro de les antilles,Redband Parrotfish,Sparisoma aurofrenatum,common,uncommon,uncommon,271,271,715,35,0,0,
+112864,fish,Peix lloro tropical,Yellowtail Parrotfish,Sparisoma rubripinne,common,uncommon,uncommon,312,312,714,40,0,0,Close to a limit (330 people)
+101420,fish,,Yellowfin Mojarra,Gerres cinereus,common,common,common,358,358,667,35,0,0,Close to a limit (330 people)
+49262,fish,Roncador de línies blaves,Bluestriped Grunt,Haemulon sciurus,common,common,common,354,354,669,39,0,0,Close to a limit (330 people)
+97202,fish,Peix papallona ratllat de l’Atlàntic,Banded Butterflyfish,Chaetodon striatus,common,uncommon,uncommon,323,323,626,38,0,0,Close to a limit (330 people)
+49404,fish,,Sand Diver,Synodus intermedius,common,uncommon,uncommon,319,319,625,34,0,0,Close to a limit (330 people)
+128172,fish,,Yellow Goatfish,Mulloidichthys martinicus,common,uncommon,uncommon,266,266,607,35,0,0,
+52313,fish,Dot,Spotted Porcupinefish,Diodon hystrix,common,common,common,389,389,608,39,0,0,
+52460,fish,,Houndfish,Tylosurus crocodilus,common,common,common,402,402,569,41,0,0,
+49923,fish,Damisel·la negra,Dusky Damselfish,Stegastes adustus,common,uncommon,uncommon,247,247,531,35,0,0,
+49942,fish,,Puddingwife Wrasse,Halichoeres radiatus,common,uncommon,uncommon,240,240,523,29,0,0,
+49746,fish,,Nassau Grouper,Epinephelus striatus,common,uncommon,uncommon,264,264,517,32,0,0,
+49626,fish,Peix esquirol insular,Squirrelfish,Holocentrus adscensionis,common,uncommon,uncommon,280,280,499,37,0,0,
+112169,fish,Peix lloro reina,Queen Parrotfish,Scarus vetula,common,uncommon,uncommon,236,236,520,31,0,0,
+49946,fish,,Yellowhead Wrasse,Halichoeres garnoti,common,uncommon,uncommon,184,184,469,40,0,0,
+128853,fish,,Atlantic Peacock Flounder,Bothus lunatus,common,common,common,334,334,486,36,0,0,Close to a limit (330 people)
+49428,fish,,Spanish Hogfish,Bodianus rufus,common,uncommon,uncommon,228,228,458,32,0,0,
+128857,fish,Peix bola nan del carib,Caribbean Sharpnose Puffer,Canthigaster rostrata,common,uncommon,uncommon,177,177,449,30,0,0,
+128105,fish,,Spotted Moray,Gymnothorax moringa,common,uncommon,uncommon,246,246,448,28,0,0,
+49951,fish,Roncador de plumier,White Grunt,Haemulon plumierii,common,uncommon,uncommon,226,226,435,44,0,0,
+1315935,fish,Damisel·la blau de l’Atlàntic,Blue Chromis,Azurina cyanea,common,uncommon,uncommon,225,225,439,37,0,0,
+96991,fish,,Graysby,Cephalopholis cruentata,common,uncommon,uncommon,204,204,429,33,0,0,
+121195,fish,Peix cirurgià de l’Atlàntic,Doctorfish,Acanthurus chirurgus,common,uncommon,uncommon,234,234,415,43,0,0,
+131387,fish,,Mahogany Snapper,Lutjanus mahogoni,common,uncommon,uncommon,177,177,412,34,0,0,
+47227,fish,,Horse-eye Jack,Caranx latus,common,uncommon,uncommon,230,230,413,31,0,0,
+47235,fish,Peix àngel reina,Queen Angelfish,Holacanthus ciliaris,common,uncommon,uncommon,203,203,406,29,0,0,
+1316786,fish,Roncador de les índies occidentals,Smallmouth Grunt,Brachygenys chrysargyrea,common,uncommon,uncommon,167,167,405,23,0,0,
+1316746,fish,,Mountain Mullet,Dajaus monticola,common,uncommon,uncommon,278,278,399,20,0,0,
+49427,fish,Peix àngel gris,Grey Angelfish,Pomacanthus arcuatus,common,uncommon,uncommon,227,227,385,33,0,0,
+96993,fish,,Coney,Cephalopholis fulva,common,uncommon,uncommon,184,184,400,28,0,0,
+1315932,fish,Damisel·la caribenya,Brown Chromis,Azurina multilineata,common,uncommon,uncommon,151,151,384,21,0,0,
+131385,fish,,Spotted Goatfish,Pseudupeneus maculatus,common,uncommon,uncommon,196,196,371,31,0,0,
+49624,fish,Peix soldat de l’Atlàntic,Blackbar Soldierfish,Myripristis jacobus,common,uncommon,uncommon,177,177,365,27,0,0,
+49304,fish,Damisel·la de tres punts,Threespot Damselfish,Stegastes planifrons,common,uncommon,uncommon,153,153,353,28,0,0,
+128183,fish,Damisel·la bicolor,Bicolor Damselfish,Stegastes partitus,common,uncommon,uncommon,144,144,342,35,0,0,
+128185,fish,Damisel·la de les antilles,Longfin Damselfish,Stegastes diencaeus,common,uncommon,uncommon,160,160,344,35,0,0,
+49244,fish,,Spotted Scorpionfish,Scorpaena plumieri,common,uncommon,uncommon,195,195,363,30,0,0,
+49269,fish,Peix eriçó d’espines llargues,Longspined Porcupinefish,Diodon holocanthus,common,uncommon,uncommon,188,188,362,28,0,0,
+104853,fish,,Mutton Snapper,Lutjanus analis,common,uncommon,uncommon,210,210,332,37,0,0,
+131530,fish,,Lane Snapper,Lutjanus synagris,common,uncommon,uncommon,172,172,306,37,0,0,
+114269,fish,,Palometa,Trachinotus goodei,common,uncommon,uncommon,206,206,294,28,0,0,
+192654,fish,,Spinyhead Blenny,Acanthemblemaria spinosa,common,rare,rare,67,67,285,16,0,0,Moves two levels or more
+49950,fish,Roncador brillant,Tomtate,Haemulon aurolineatum,common,uncommon,uncommon,137,137,279,31,0,0,
+130053,fish,,Caribbean Redlip Blenny,Ophioblennius macclurei,common,uncommon,uncommon,126,126,288,27,0,0,
+49275,fish,Peix llima bicolor,Orangespotted Filefish,Cantherhines pullus,common,uncommon,uncommon,165,165,281,33,0,0,
+100104,fish,,Red Hind,Epinephelus guttatus,common,uncommon,uncommon,155,155,299,33,0,0,
+317382,fish,Peix bola d’herba marina,Checkered Puffer,Sphoeroides testudineus,common,uncommon,uncommon,232,232,287,37,0,0,
+62606,fish,,Saddled Blenny,Malacoctenus triangulatus,common,rare,rare,89,89,288,23,0,0,Moves two levels or more
+49929,fish,Peix lloro de cua vermella,Redtail Parrotfish,Sparisoma chrysopterum,common,uncommon,uncommon,140,140,286,34,0,0,
+49947,fish,Dara pallasso de l’Atlàntic,Porkfish,Anisotremus virginicus,common,uncommon,uncommon,182,182,268,34,0,0,
+130054,fish,Roncador de poey,Caesar Grunt,Haemulon carbonarium,common,uncommon,uncommon,124,124,265,29,0,0,
+57338,fish,Sergent veneçolà,Night Sergeant,Abudefduf taurus,common,uncommon,uncommon,161,161,263,24,0,0,
+49747,fish,Serrà del carib,Harlequin Bass,Serranus tigrinus,common,uncommon,uncommon,123,123,259,30,0,0,
+128186,fish,Peix àvia reial,Royal Gramma,Gramma loreto,common,uncommon,uncommon,123,123,263,29,0,0,
+1630712,fish,Peix esquirol fosc,Dusky Squirrelfish,Neoniphon vexillarius,common,rare,rare,103,103,251,30,0,0,Close to a limit (110 people); Moves two levels or more
+317131,fish,Roncador platejat,Sailor's Choice,Haemulon parra,common,uncommon,uncommon,133,133,251,37,0,0,
+63415,fish,,Glasseye,Heteropriacanthus cruentatus,common,uncommon,uncommon,125,125,249,27,0,0,
+102053,fish,,Clown Wrasse,Halichoeres maculipinna,common,rare,rare,100,100,237,32,0,0,Close to a limit (110 people); Moves two levels or more
+49273,fish,Peix papallona nacrat,Spotfin Butterflyfish,Chaetodon ocellatus,common,uncommon,uncommon,144,144,248,37,0,0,
+95066,fish,Ballesta reina,Queen Triggerfish,Balistes vetula,common,uncommon,uncommon,162,162,242,38,0,0,
+153471,fish,,Chain Moray,Echidna catenata,common,uncommon,uncommon,171,171,248,28,0,0,
+96740,fish,Sorella del sud,Blue Runner,Caranx crysos,common,uncommon,uncommon,156,156,252,35,0,0,
+179445,fish,,Permit,Trachinotus falcatus,common,uncommon,uncommon,163,163,239,35,0,0,
+48844,fish,,Sharksucker,Echeneis naucrates,common,uncommon,uncommon,188,188,239,34,0,0,
+130051,fish,Hamlet barrat,Barred Hamlet,Hypoplectrus puella,common,uncommon,uncommon,114,114,241,31,0,0,Close to a limit (110 people)
+112166,fish,Peix lloro princesa,Princess Parrotfish,Scarus taeniopterus,common,uncommon,uncommon,130,130,251,32,0,0,
+1316037,fish,,Spotted Drum,Eques punctatus,common,uncommon,uncommon,113,113,228,28,0,0,Close to a limit (110 people)
+49495,fish,Peix àngel tricolor,Rock Beauty,Holacanthus tricolor,common,uncommon,uncommon,124,124,231,40,0,0,
+619700,fish,Damisel·la reial,Caribbean Cocoa Damselfish,Stegastes xanthurus,common,uncommon,uncommon,139,139,211,36,0,0,
+52464,fish,Ballesta negra de l’Indopacífic,Black Triggerfish,Melichthys niger,common,uncommon,uncommon,125,125,204,31,0,0,
+1316792,fish,,Yellow Jack,Caranx bartholomaei,common,uncommon,uncommon,117,117,207,43,0,0,Close to a limit (110 people)
+131523,fish,,Bermuda Chub,Kyphosus sectatrix,common,uncommon,uncommon,143,143,222,33,0,0,
+49498,fish,Peix llima de cua elegant,Scrawled Filefish,Aluterus scriptus,common,uncommon,uncommon,140,140,211,28,0,0,
+179572,fish,,Ballyhoo,Hemiramphus brasiliensis,common,uncommon,uncommon,169,169,196,33,0,0,
+1439789,fish,,Creole Wrasse,Bodianus parrae,common,rare,rare,98,98,196,28,0,0,Moves two levels or more
+129656,fish,Peix llima pintat del carib,Whitespotted Filefish,Cantherhines macrocerus,common,uncommon,uncommon,121,121,198,23,0,0,Close to a limit (110 people)
+49256,fish,,Goldentail Moray,Gymnothorax miliaris,common,uncommon,uncommon,113,113,188,30,0,0,Close to a limit (110 people)
+128170,fish,,Sharknose Goby,Elacatinus evelynae,common,rare,rare,59,59,187,20,0,0,Moves two levels or more
+102074,fish,,Blackear Wrasse,Halichoeres poeyi,common,rare,rare,86,86,179,35,1,0,Moves two levels or more
+49248,fish,,Sharptail Eel,Myrichthys breviceps,common,uncommon,uncommon,119,119,182,17,0,0,Close to a limit (110 people)
+120129,fish,Peix cofre blanc,Spotted Trunkfish,Lactophrys bicaudalis,common,uncommon,uncommon,129,128,179,36,1,0,
+107889,fish,Tilàpia de moçambic,Mozambique Tilapia,Oreochromis mossambicus,common,rare,rare,107,107,167,18,0,100,"Close to a limit (110 people); Mostly introduced, escaped or domestic; Moves two levels or more"
+52293,fish,,Highhat,Pareques acuminatus,common,rare,rare,106,106,159,38,0,0,Close to a limit (110 people); Moves two levels or more
+129567,fish,,Yellowhead Jawfish,Opistognathus aurifrons,common,rare,rare,82,80,162,21,2,0,Moves two levels or more
+102831,fish,Cavallet de mar esvelt,Longsnout Seahorse,Hippocampus reidi,common,rare,rare,59,59,145,25,0,0,Moves two levels or more
+180709,fish,Hamlet indigo,Indigo Hamlet,Hypoplectrus indigo,common,rare,rare,88,88,147,22,0,0,Moves two levels or more
+317134,fish,,Redear Herring,Harengula humeralis,uncommon,rare,rare,98,98,143,28,0,0,
+129665,fish,,Sand Tilefish,Malacanthus plumieri,uncommon,rare,rare,95,95,145,29,0,0,
+179551,fish,,Hairy Blenny,Labrisomus nuchipinnis,uncommon,rare,rare,77,77,143,24,0,0,
+49432,fish,,Hogfish,Lachnolaimus maximus,uncommon,rare,rare,90,90,136,29,0,0,
+131500,fish,,Goldspot Goby,Gnatholepis thompsoni,uncommon,rare,rare,58,58,137,24,0,0,
+182608,fish,,Dog Snapper,Lutjanus jocu,uncommon,rare,rare,86,86,137,21,0,0,
+1315642,fish,Vaqueta hexagonal,Honeycomb Cowfish,Acanthostracion polygonium,uncommon,rare,rare,104,103,137,28,1,0,Close to a limit (110 people)
+120125,fish,,Green Moray,Gymnothorax funebris,uncommon,rare,rare,93,93,139,33,0,0,
+130052,fish,Hamlet mantega,Butter Hamlet,Hypoplectrus unicolor,uncommon,rare,rare,71,71,138,25,0,0,
+173412,fish,Gupi,Guppy,Poecilia reticulata,uncommon,rare,rare,88,88,134,17,0,80,"Mostly introduced, escaped or domestic"
+105114,fish,,Rosy Blenny,Malacoctenus macropus,uncommon,rare,rare,49,49,126,29,0,0,
+49300,fish,,Glassy Sweeper,Pempheris schomburgkii,uncommon,rare,rare,68,68,129,21,0,0,
+49265,fish,Peix bola d’escull,Bandtail Puffer,Sphoeroides spengleri,uncommon,rare,rare,72,72,119,27,0,0,
+49925,fish,Vaqueta del carib,Scrawled Cowfish,Acanthostracion quadricornis,uncommon,rare,rare,90,90,112,21,0,0,
+317206,fish,,Goldline Blenny,Malacoctenus aurolineatus,uncommon,rare,rare,40,40,113,20,0,0,
+49617,fish,,Cero,Scomberomorus regalis,uncommon,rare,rare,78,78,113,36,0,0,
+179537,fish,,White Mullet,Mugil curema,uncommon,rare,rare,81,81,113,24,0,0,
+47761,fish,,Black Grouper,Mycteroperca bonaci,uncommon,rare,rare,62,62,105,20,0,0,
+131402,fish,,Goldspotted Eel,Myrichthys ocellatus,uncommon,rare,rare,78,78,111,16,0,0,
+52166,fish,Peix sabó de l’Atlàntic,Greater Soapfish,Rypticus saponaceus,uncommon,rare,rare,63,63,111,23,0,0,
+132531,fish,,Western Atlantic Seabream,Archosargus rhomboidalis,uncommon,rare,rare,52,52,113,11,0,0,
+128156,fish,,Longlure Frogfish,Antennarius multiocellatus,uncommon,very_rare,very_rare,26,26,101,6,0,0,Moves two levels or more
+210173,fish,,Brassy Drummer,Kyphosus vaigiensis,uncommon,rare,rare,79,79,107,29,0,0,
+131513,fish,Peix cofre búfal,Buffalo Trunkfish,Lactophrys trigonus,uncommon,rare,rare,76,76,101,22,0,0,
+131484,fish,Serrà tabac,Tobaccofish,Serranus tabacarius,uncommon,rare,rare,53,53,96,23,0,0,
+147118,fish,,Flagfin Mojarra,Eucinostomus melanopterus,uncommon,rare,rare,50,50,98,25,0,0,
+63718,fish,,Common Bonefish,Albula vulpes,uncommon,rare,rare,74,74,92,29,0,0,
+113308,fish,,Atlantic Needlefish,Strongylura marina,uncommon,rare,rare,84,84,98,28,0,0,
+317208,fish,,Dusky Blenny,Malacoctenus gilli,uncommon,very_rare,very_rare,27,27,88,16,0,0,Moves two levels or more
+55016,fish,Xoriguer,Flying Gurnard,Dactylopterus volitans,uncommon,rare,rare,69,69,94,19,0,0,
+94800,fish,,Hardhead Silverside,Atherinomorus stipes,uncommon,rare,rare,80,80,104,26,0,0,
+131522,fish,,Redspotted Hawkfish,Amblycirrhitus pinos,uncommon,rare,rare,39,39,94,19,0,0,
+49316,fish,,Atlantic Spadefish,Chaetodipterus faber,uncommon,rare,rare,66,66,92,27,0,0,
+131514,fish,Peix llima esvelt,Slender Filefish,Monacanthus tuckeri,uncommon,rare,rare,38,38,86,21,0,0,Close to a limit (35 people)
+52296,fish,Dara de surinam,Black Margate,Anisotremus surinamensis,uncommon,rare,rare,58,58,88,21,0,0,
+131526,fish,Ballesta oceànica,Oceanic Triggerfish,Canthidermis sufflamen,uncommon,rare,rare,73,73,98,26,0,0,
+112863,fish,Peix lloro críptic,Bucktooth Parrotfish,Sparisoma radians,uncommon,rare,rare,40,40,87,20,0,0,
+131487,fish,,Flamefish,Apogon maculatus,uncommon,rare,rare,36,36,83,17,0,0,Close to a limit (35 people)
+132342,fish,,Convict Cichlid,Amatitlania nigrofasciata,uncommon,rare,rare,52,52,83,2,0,100,"Mostly introduced, escaped or domestic"
+127706,fish,,Brown Garden Eel,Heteroconger longissimus,uncommon,rare,rare,46,46,76,19,0,0,
+49496,fish,,Rock Hind,Epinephelus adscensionis,uncommon,rare,rare,51,51,78,17,0,0,
+128191,fish,Peix esquirol caribeny,Caribbean Longjaw Squirrelfish,Neoniphon marianus,uncommon,rare,rare,39,39,76,21,0,0,
+131525,fish,,Saucereye Porgy,Calamus calamus,uncommon,rare,rare,52,52,73,22,0,0,
+317092,fish,,Pearl Blenny,Entomacrodus nigricans,uncommon,rare,rare,49,49,71,20,0,0,
+112136,fish,Peix lloro blau del carib,Blue Parrotfish,Scarus coeruleus,uncommon,rare,rare,52,52,67,17,0,0,
+131507,fish,,Colon Goby,Coryphopterus dicrus,rare,very_rare,very_rare,24,24,69,17,0,0,
+317005,fish,,Mottled Flounder,Bothus maculiferus,rare,rare,rare,38,38,69,15,0,0,Close to a limit (35 people)
+317017,fish,,Pluma Porgy,Calamus pennatula,rare,rare,rare,50,50,68,20,0,0,
+101604,fish,,Bigmouth Sleeper,Gobiomorus dormitor,rare,rare,rare,44,44,77,17,0,0,
+317251,fish,,Reef Croaker,Odontoscion dentex,rare,very_rare,very_rare,29,29,60,17,0,0,
+341201,fish,,Caribbean Gambusia,Gambusia puncticulata,rare,very_rare,very_rare,25,25,61,14,0,0,
+446046,fish,,Puffcheek Blenny,Gobioclinus bucciferus,rare,very_rare,very_rare,26,26,64,16,0,0,
+49606,fish,Ballesta comuna,Grey Triggerfish,Balistes capriscus,rare,rare,rare,47,47,58,20,0,0,
+110594,fish,Peix papallona de les antilles,Longsnout Butterflyfish,Prognathodes aculeatus,rare,rare,rare,35,35,60,12,0,0,Close to a limit (35 people)
+115185,fish,,Rosy Razorfish,Xyrichtys martinicensis,rare,very_rare,very_rare,34,34,60,10,0,0,Close to a limit (35 people)
+131512,fish,Peix eriçó de les antilles,Web Burrfish,Chilomycterus antillarum,rare,rare,rare,43,43,61,17,0,0,
+64470,fish,,Tiger Grouper,Mycteroperca tigris,rare,rare,rare,35,35,62,16,0,0,Close to a limit (35 people)
+131475,fish,Hamlet negre,Black Hamlet,Hypoplectrus nigricans,rare,very_rare,very_rare,29,29,58,15,0,0,
+179865,fish,,Secretary Blenny,Acanthemblemaria maria,rare,very_rare,very_rare,16,16,60,10,0,0,
+109633,fish,,Keeltail Needlefish,Platybelone argalus,rare,rare,rare,55,55,63,25,0,0,
+500328,fish,,Sand-canyon Goby,Coryphopterus venezuelae,rare,very_rare,very_rare,25,25,64,11,0,0,
+49953,fish,Roncador blanc,White Margate,Haemulon album,rare,rare,rare,36,36,53,15,0,0,Close to a limit (35 people)
+63418,fish,,Cubera Snapper,Lutjanus cyanopterus,rare,rare,rare,47,47,57,27,0,0,
+358211,fish,,spotted algae-eating goby,Sicydium punctatum,rare,very_rare,very_rare,34,34,66,6,0,0,Close to a limit (35 people)
+131510,fish,,Roughhead Blenny,Acanthemblemaria aspera,rare,very_rare,very_rare,13,13,48,9,0,0,
+179467,fish,,Redfin Needlefish,Strongylura notata,rare,rare,rare,42,42,51,21,0,0,
+446140,fish,,Masquerader Hairy Blenny,Labrisomus conditus,rare,very_rare,very_rare,25,25,49,14,0,0,
+192655,fish,,Peppermint Goby,Coryphopterus lipernes,very_rare,very_rare,very_rare,22,22,47,10,0,0,
+208884,fish,,Midas Cichlid,Amphilophus citrinellus,very_rare,very_rare,very_rare,27,27,54,3,0,100,"Mostly introduced, escaped or domestic"
+614339,fish,,Antilles Frillfin,Bathygobius antilliensis,very_rare,very_rare,very_rare,31,31,49,16,0,0,
+131509,fish,,Sailfin Blenny,Emblemaria pandionis,very_rare,very_rare,very_rare,17,17,45,9,0,0,
+1630713,fish,Peix esquirol de taca negra,Reef Squirrelfish,Neoniphon coruscus,very_rare,very_rare,very_rare,22,22,47,15,0,0,
+118552,mammals,Gat,Domestic Cat,Felis catus,common,common,common,1009,999,2045,27,1,100,"Mostly introduced, escaped or domestic"
+925979,mammals,,Small Indian Mongoose,Urva auropunctata,common,common,common,497,485,654,21,2,100,"Mostly introduced, escaped or domestic"
+41005,mammals,,Jamaican Fruit-eating Bat,Artibeus jamaicensis,common,common,common,371,371,576,29,0,0,
+47144,mammals,Gos,Domestic Dog,Canis familiaris,common,uncommon,uncommon,232,226,509,28,2,100,"Mostly introduced, escaped or domestic"
+42223,mammals,,White-tailed Deer,Odocoileus virginianus,common,uncommon,uncommon,234,228,309,8,2,100,"Mostly introduced, escaped or domestic"
+43769,mammals,,Cuban Ground Hutia,Capromys pilorides,common,rare,rare,71,66,130,14,7,0,Moves two levels or more
+209233,mammals,Cavall,Domestic Horse,Equus caballus,common,uncommon,uncommon,142,139,177,6,2,100,"Mostly introduced, escaped or domestic"
+123070,mammals,Cabra domèstica,Domestic Goat,Capra hircus,common,rare,rare,80,79,107,13,1,100,"Mostly introduced, escaped or domestic; Moves two levels or more"
+41482,mammals,Dofí mular,Common Bottlenose Dolphin,Tursiops truncatus,common,uncommon,uncommon,140,140,169,36,0,0,
+44575,mammals,Rata negra,Black Rat,Rattus rattus,common,uncommon,uncommon,123,121,155,36,2,100,"Close to a limit (110 people); Mostly introduced, escaped or domestic"
+41254,mammals,,Velvety Free-tailed Bat,Molossus molossus,common,rare,rare,69,69,144,20,0,0,Moves two levels or more
+148030,mammals,Ruc,Donkey,Equus asinus,common,rare,rare,104,103,116,6,1,100,"Close to a limit (110 people); Mostly introduced, escaped or domestic; Moves two levels or more"
+41566,mammals,,Humpback Whale,Megaptera novaeangliae,common,rare,rare,82,82,138,15,0,0,Moves two levels or more
+41146,mammals,,Waterhouse's Leaf-nosed Bat,Macrotus waterhousii,common,rare,rare,68,68,100,27,0,0,Moves two levels or more
+44576,mammals,Rata comuna,Brown Rat,Rattus norvegicus,common,rare,rare,60,60,81,21,0,100,"Mostly introduced, escaped or domestic; Moves two levels or more"
+42134,mammals,Porc senglar,Wild Boar,Sus scrofa,common,rare,rare,99,95,132,29,4,97,"Mostly introduced, escaped or domestic; Moves two levels or more"
+42649,mammals,,Southern Opossum,Didelphis marsupialis,common,very_rare,very_rare,26,23,65,2,11,100,"Mostly introduced, escaped or domestic; Moves two levels or more"
+44705,mammals,Ratolí comú,House Mouse,Mus musculus,common,rare,rare,61,61,70,29,0,100,"Mostly introduced, escaped or domestic; Moves two levels or more"
+74113,mammals,Bou,Domestic Cattle,Bos taurus,common,very_rare,very_rare,16,13,19,8,21,95,"Mostly introduced, escaped or domestic; Moves two levels or more"
+46337,mammals,,Hispaniolan Solenodon,Solenodon paradoxus,common,very_rare,very_rare,13,12,59,4,7,0,Moves two levels or more
+41178,mammals,,Buffy Flower Bat,Erophylla sezekorni,common,rare,rare,45,45,58,16,0,0,Moves two levels or more
+41500,mammals,,Pantropical Spotted Dolphin,Stenella attenuata,common,very_rare,very_rare,33,33,54,4,0,0,Close to a limit (35 people); Moves two levels or more
+41175,mammals,,Leach's Single Leaf Bat,Monophyllus redmani,common,rare,rare,41,41,55,12,0,0,Moves two levels or more
+41301,mammals,,Mexican Free-tailed Bat,Tadarida brasiliensis,common,rare,rare,45,45,55,21,0,0,Moves two levels or more
+41171,mammals,,Antillean Fruit-eating Bat,Brachyphylla cavernarum,common,rare,rare,40,40,53,9,0,0,Moves two levels or more
+74647,mammals,,Antillean Ghost-faced Bat,Mormoops blainvillei,common,very_rare,very_rare,30,30,46,15,0,0,Moves two levels or more
+41663,mammals,Ós rentador,Common Raccoon,Procyon lotor,common,rare,rare,40,36,48,12,10,100,"Close to a limit (35 people); Mostly introduced, escaped or domestic; Moves two levels or more"
+46316,mammals,,West Indian Manatee,Trichechus manatus,common,uncommon,uncommon,134,133,199,23,1,0,Icon: always checked by hand
+41200,mammals,,Greater Bulldog Bat,Noctilio leporinus,common,very_rare,very_rare,31,31,37,11,0,0,Moves two levels or more
+41222,mammals,,Sooty Moustached Bat,Pteronotus quadridens,common,very_rare,very_rare,23,23,29,8,0,0,Moves two levels or more
+74317,mammals,,Brown Flower Bat,Erophylla bombifrons,common,very_rare,very_rare,24,24,34,6,0,0,Moves two levels or more
+41156,mammals,,Tree Bat,Ardops nichollsi,common,very_rare,very_rare,19,19,28,4,0,0,Moves two levels or more
+43774,mammals,,Hispaniolan Hutia,Plagiodontia aedium,common,very_rare,very_rare,11,10,26,3,8,0,Moves two levels or more
+121578,mammals,Ovella,Domestic Sheep,Ovis aries,common,very_rare,very_rare,10,10,10,6,0,100,"Mostly introduced, escaped or domestic; Moves two levels or more"
+46010,mammals,,Red-tailed Squirrel,Sciurus granatensis,common,very_rare,very_rare,10,10,20,2,0,100,"Mostly introduced, escaped or domestic; Moves two levels or more"
+74890,mammals,Catxalot,Sperm Whale,Physeter macrocephalus,common,very_rare,very_rare,14,14,18,6,0,0,Moves two levels or more
+41151,mammals,,Cuban Fig-eating Bat,Phyllops falcatus,common,very_rare,very_rare,15,15,18,9,0,0,Moves two levels or more
+43460,mammals,,Rhesus Macaque,Macaca mulatta,common,very_rare,very_rare,15,15,15,5,0,100,"Mostly introduced, escaped or domestic; Moves two levels or more"
+41503,mammals,Dofí tacat de l’Atlàntic,Atlantic Spotted Dolphin,Stenella frontalis,common,very_rare,very_rare,15,15,17,4,0,0,Moves two levels or more
+74184,mammals,,Bahaman Funnel-eared Bat,Chilonatalus tumidifrons,common,very_rare,very_rare,12,12,13,2,0,0,Moves two levels or more
+74183,mammals,,Caribbean Lesser Funnel-eared Bat,Chilonatalus micropus,common,unknown,unknown,7,7,12,6,0,0,
+41170,mammals,,Western Antillean Fruit-eating Bat,Brachyphylla nana,common,very_rare,very_rare,12,12,12,7,0,0,Moves two levels or more
+40273,mammals,,Schwartz's myotis,Myotis martiniquensis,common,unknown,unknown,9,9,10,2,0,0,
+852338,mammals,,Red-rumped Agouti,Dasyprocta leporina,common,unknown,unknown,9,9,9,2,0,44,
+41131,mammals,,Cuban Flower Bat,Phyllonycteris poeyi,common,unknown,unknown,6,6,9,7,0,0,
+41164,mammals,,Jamaican fig-eating bat,Ariteus flavescens,common,unknown,unknown,6,6,8,3,0,0,
+41176,mammals,,Insular Long-tongued Bat,Monophyllus plethodon,common,unknown,unknown,5,5,8,2,0,0,
+41219,mammals,,Davy's naked-backed bat,Pteronotus davyi,common,unknown,unknown,6,6,9,3,0,0,
+41523,mammals,,Fraser's Dolphin,Lagenodelphis hosei,common,unknown,unknown,8,8,8,3,0,0,
+41532,mammals,Cap d’olla negre d’aleta curta,Short-finned Pilot Whale,Globicephala macrorhynchus,common,unknown,unknown,8,8,8,3,0,0,
+43779,mammals,,Bahamian Hutia,Geocapromys ingrahami,common,unknown,unknown,7,5,8,2,25,0,"Many tracks, droppings or similar"
+1596125,mammals,,Caribbean Brown Bat,Eptesicus dutertreus,common,very_rare,very_rare,30,30,36,13,0,0,Moves two levels or more
+41221,mammals,,Parnell's Common Mustached Bat,Pteronotus parnellii,common,unknown,unknown,5,5,5,5,0,0,
+43151,mammals,Conill de bosc,European Rabbit,Oryctolagus cuniculus,common,very_rare,very_rare,15,14,17,7,6,100,"Mostly introduced, escaped or domestic; Moves two levels or more"
+43778,mammals,,Jamaican Hutia,Geocapromys brownii,common,unknown,unknown,1,0,5,1,100,0,"Many tracks, droppings or similar"
+43781,mammals,,Prehensile-tailed Hutia,Mysateles prehensilis,common,unknown,unknown,9,9,9,6,0,0,
+41130,mammals,,Jamaican flower bat,Phyllonycteris aphylla,unknown,unknown,unknown,4,4,4,2,0,0,
+40509,mammals,,Big Brown Bat,Eptesicus fuscus,unknown,unknown,unknown,0,0,0,0,0,0,iNaturalist replaced its ID; the catalogue has the old one
+41173,mammals,,red fig-eating bat,Stenoderma rufum,unknown,unknown,unknown,3,3,4,1,0,0,
+43111,mammals,,Eastern Cottontail,Sylvilagus floridanus,unknown,unknown,unknown,4,4,6,4,0,100,"Mostly introduced, escaped or domestic"
+74796,mammals,,Gervais's Funnel-eared Bat,Nyctiellus lepidus,unknown,unknown,unknown,2,2,4,2,0,0,
+1067746,mammals,,Thomas's Yellow-shouldered Bat,Sturnira angeli,unknown,unknown,unknown,2,2,2,2,0,0,
+1453918,mammals,,Hispaniolan Common Mustached Bat,Pteronotus pusillus,unknown,unknown,unknown,2,2,3,2,0,0,
+40321,mammals,,Dominican myotis,Myotis dominicensis,unknown,unknown,unknown,2,2,2,2,0,0,
+40519,mammals,,Minor Red Bat,Lasiurus minor,unknown,unknown,unknown,4,4,4,4,0,0,
+40522,mammals,,Eastern Red Bat,Lasiurus borealis,unknown,unknown,unknown,0,0,0,0,0,0,iNaturalist replaced its ID; the catalogue has the old one
+41090,mammals,,Pallas's Long-tongued Bat,Glossophaga soricina,unknown,unknown,unknown,1,1,2,2,0,0,
+41204,mammals,,Mexican Funnel-eared Bat,Natalus stramineus,unknown,unknown,unknown,2,2,2,2,0,0,
+41428,mammals,Zífid comí,Cuvier's Beaked Whale,Ziphius cavirostris,unknown,unknown,unknown,2,1,2,2,50,0,"Many tracks, droppings or similar"
+41465,mammals,,Dwarf Sperm Whale,Kogia sima,unknown,unknown,unknown,2,1,2,2,50,0,"Many tracks, droppings or similar"
+41539,mammals,Orca falsa,False Killer Whale,Pseudorca crassidens,unknown,unknown,unknown,2,2,2,2,0,0,
+41545,mammals,Dofí rostrat,Rough-toothed Dolphin,Steno bredanensis,unknown,unknown,unknown,4,4,6,3,0,0,
+74190,mammals,,Green Monkey,Chlorocebus sabaeus,unknown,unknown,unknown,4,4,5,5,0,100,"Mostly introduced, escaped or domestic"
+1431096,mammals,,Jamaican Long-tongued Bat,Glossophaga antillarum,unknown,unknown,unknown,2,2,2,1,0,0,
+1453919,mammals,,Puerto Rican Common Mustached Bat,Pteronotus portoricensis,unknown,unknown,unknown,2,2,2,1,0,0,
+40344,mammals,,Long-legged Myotis,Myotis volans,unknown,unknown,unknown,1,1,1,1,0,0,
+41011,mammals,,Guadeloupe big-eyed bat,Chiroderma improvisum,unknown,unknown,unknown,1,1,1,1,0,0,
+41218,mammals,,MacLeay's moustached bat,Pteronotus macleayii,unknown,unknown,unknown,2,2,2,1,0,0,
+41274,mammals,,Black Bonneted Bat,Eumops auripendulus,unknown,unknown,unknown,1,1,1,1,0,0,
+41315,mammals,,Big Free-tailed Bat,Nyctinomops macrotis,unknown,unknown,unknown,1,1,1,1,0,0,
+41348,mammals,,Lesser Dog-like Bat,Peropteryx macrotis,unknown,unknown,unknown,0,0,0,0,0,0,iNaturalist replaced its ID; the catalogue has the old one
+41407,mammals,,Gulf Stream Beaked Whale,Mesoplodon europaeus,unknown,unknown,unknown,1,1,1,1,0,0,
+41464,mammals,,Pygmy Sperm Whale,Kogia breviceps,unknown,unknown,unknown,1,1,1,1,0,0,
+41496,mammals,,Spinner Dolphin,Stenella longirostris,unknown,unknown,unknown,1,1,1,1,0,0,
+41521,mammals,Orca,Orca,Orcinus orca,unknown,unknown,unknown,1,1,1,1,0,0,
+41543,mammals,,Melon-headed Whale,Peponocephala electra,unknown,unknown,unknown,1,1,1,1,0,0,
+41562,mammals,Rorqual comú,Fin Whale,Balaenoptera physalus,unknown,unknown,unknown,1,1,1,1,0,0,
+42161,mammals,Daina,European Fallow Deer,Dama dama,unknown,unknown,unknown,1,1,1,1,0,100,"Mostly introduced, escaped or domestic"
+43428,mammals,,Common Squirrel Monkey,Saimiri sciureus,unknown,unknown,unknown,1,1,1,1,0,100,"Mostly introduced, escaped or domestic"
+43462,mammals,,Patas Monkey,Erythrocebus patas,unknown,unknown,unknown,1,1,1,1,0,100,"Mostly introduced, escaped or domestic"
+43789,mammals,,Puerto Rican Hutia,Isolobodon portoricensis,unknown,unknown,unknown,1,0,1,1,100,100,"Mostly introduced, escaped or domestic; Many tracks, droppings or similar"
+74795,mammals,,Cuban Evening Bat,Nycticeius cubanus,unknown,unknown,unknown,1,1,1,1,0,0,
+81925,mammals,Búfal aquàtic,Domestic Water Buffalo,Bubalus bubalis,unknown,unknown,unknown,1,1,1,1,0,100,"Mostly introduced, escaped or domestic"
+446641,mammals,,Caribbean Monk Seal,Neomonachus tropicalis,unknown,unknown,unknown,0,0,0,0,0,0,iNaturalist replaced its ID; the catalogue has the old one
+607152,mammals,,Cuban Solenodon,Atopogale cubana,unknown,unknown,unknown,1,1,1,1,0,0,
+1102769,mammals,,Fierce Bonneted Bat,Eumops ferox,unknown,unknown,unknown,1,1,1,1,0,0,
+1275370,mammals,,Seven-banded Long-nosed Armadillo,Dasypus septemcinctus,unknown,unknown,unknown,0,0,0,0,0,0,iNaturalist replaced its ID; the catalogue has the old one
+1369296,mammals,,Central American White-faced Capuchin,Cebus imitator,unknown,unknown,unknown,1,1,1,1,0,0,
+1430973,mammals,,Black-tailed Hutia,Mesocapromys melanurus,unknown,unknown,unknown,2,2,2,2,0,0,
+1431065,mammals,,Hispaniolan Mastiff Bat,Molossus verrilli,unknown,unknown,unknown,5,5,5,4,0,0,
+36488,reptiles,,Crested Anole,Anolis cristatellus,common,common,common,4674,4674,13065,6,0,1,
+35342,reptiles,,Green Iguana,Iguana iguana,common,common,common,4463,4463,7396,15,0,99,"Mostly introduced, escaped or domestic; Essential: always checked by hand"
+540071,reptiles,,Common Puerto Rican Ameiva,Pholidoscelis exsul,common,common,common,2420,2420,3908,7,0,0,
+36455,reptiles,,Bark Anole,Anolis distichus,common,common,common,1360,1360,3152,14,0,0,
+116461,reptiles,,Brown Anole,Anolis sagrei,common,common,common,1379,1379,2912,34,0,19,
+68492,reptiles,,Tropical House Gecko,Hemidactylus mabouia,common,common,common,1641,1641,2646,42,0,100,"Mostly introduced, escaped or domestic"
+39280,reptiles,,Northern Curly-tailed Lizard,Leiocephalus carinatus,common,common,common,1514,1514,2344,22,0,0,
+39659,reptiles,Tortuga verda,Green Sea Turtle,Chelonia mydas,common,common,common,1115,1115,1939,30,0,0,
+36445,reptiles,,Emerald anole,Anolis evermanni,common,common,common,871,871,1573,3,0,0,
+36732,reptiles,,Krug's Anole,Anolis krugi,common,common,common,729,729,1460,4,0,0,
+36606,reptiles,,Banded Anole,Anolis stratulus,common,common,common,778,778,1431,6,0,0,
+36363,reptiles,,Martinique's anole,Anolis roquet,common,common,common,402,402,1854,2,0,0,
+36380,reptiles,,Graham's Anole,Anolis grahami,common,common,common,460,460,1161,5,0,0,
+1148911,reptiles,,Common Stout Anole,Anolis hispaniolae,common,common,common,618,618,1123,8,0,0,
+36375,reptiles,,Stripefoot Anole,Anolis lineatopus,common,common,common,330,330,1088,5,0,0,Close to a limit (330 people)
+30121,reptiles,,Puerto Rican Racer,Borikenophis portoricensis,common,common,common,726,719,1123,5,1,0,
+36695,reptiles,,Guadeloupean anole,Anolis marmoratus,common,common,common,367,365,1034,2,0,0,
+36651,reptiles,,Cuban Green Anole,Anolis porcatus,common,common,common,391,391,652,15,0,21,
+36645,reptiles,,Puerto Rican Bush Anole,Anolis pulchellus,common,common,common,461,461,859,6,0,0,
+36427,reptiles,,Gundlach’s Anole,Anolis gundlachi,common,common,common,353,353,813,3,0,0,Close to a limit (330 people)
+39778,reptiles,,Central Antillean slider,Trachemys stejnegeri,common,common,common,724,724,1172,12,0,4,
+1129179,reptiles,,East Dominican Green Anole,Anolis callainus,common,common,common,403,403,638,6,0,0,
+540064,reptiles,,Auber's Ameiva,Pholidoscelis auberi,common,common,common,347,347,617,26,0,0,Close to a limit (330 people)
+146565,reptiles,,Rhinoceros Iguana,Cyclura cornuta,common,uncommon,uncommon,315,315,603,8,0,0,Close to a limit (330 people)
+36570,reptiles,,Allison's Anole,Anolis allisoni,common,common,common,335,335,540,19,0,0,Close to a limit (330 people)
+36372,reptiles,,Habana Anole,Anolis homolechis,common,uncommon,uncommon,195,195,507,18,0,0,
+39672,reptiles,,Hawksbill Sea Turtle,Eretmochelys imbricata,common,uncommon,uncommon,259,253,449,34,2,0,Icon: always checked by hand
+35345,reptiles,,Lesser Antillean Iguana,Iguana delicatissima,common,uncommon,uncommon,157,157,439,4,0,0,
+539461,reptiles,,Puerto Rican Boa,Chilabothrus inornatus,common,uncommon,uncommon,259,258,421,5,0,0,
+81525,reptiles,,Cuban Ground Iguana,Cyclura nubila,common,uncommon,uncommon,255,255,429,20,0,11,
+94158,reptiles,,Jamaican Giant Anole,Anolis garmani,common,uncommon,uncommon,178,178,326,5,0,0,
+1119889,reptiles,,Big-scaled least gecko,Sphaerodactylus grandisquamis,common,uncommon,uncommon,261,261,398,5,0,0,
+36580,reptiles,,Saint Croix Anole,Anolis acutus,common,uncommon,uncommon,173,173,321,2,0,0,
+39782,reptiles,Tortuga de florida,Pond Slider,Trachemys scripta,common,common,common,350,350,456,19,0,98,"Close to a limit (330 people); Mostly introduced, escaped or domestic"
+39345,reptiles,,Haitian Curlytail Lizard,Leiocephalus personatus,common,common,common,406,406,674,10,0,0,
+36558,reptiles,,Guantanamo Anole,Anolis argenteolus,common,rare,rare,51,51,269,9,0,0,Moves two levels or more
+36696,reptiles,,Les Saintes Anole,Anolis terraealtae,common,rare,rare,76,76,267,1,0,0,Moves two levels or more
+36485,reptiles,,Cuvier's Anole,Anolis cuvieri,common,uncommon,uncommon,175,175,287,4,0,0,
+94169,reptiles,,Bluefields Anole,Anolis opalinus,common,uncommon,uncommon,125,125,278,5,0,0,
+39292,reptiles,,Cuban Curlytail Lizard,Leiocephalus cubensis,common,uncommon,uncommon,175,175,265,15,0,0,
+1148910,reptiles,,Cordillera Oriental Stout Anole,Anolis higuey,common,uncommon,uncommon,182,182,286,4,0,0,
+104226,reptiles,,Mourning Gecko,Lepidodactylus lugubris,common,uncommon,uncommon,185,183,242,13,1,83,"Mostly introduced, escaped or domestic"
+26085,reptiles,,American Crocodile,Crocodylus acutus,common,uncommon,uncommon,118,115,235,16,2,0,Close to a limit (110 people)
+39361,reptiles,,Monte Verde Curlytail Lizard,Leiocephalus macropus,common,rare,rare,62,62,232,14,0,0,Moves two levels or more
+30131,reptiles,,Cuban Racer,Cubophis cantherigerus,common,uncommon,uncommon,141,140,232,22,1,0,
+51940,reptiles,Dragó domèstic asiàtic,Asian House Gecko,Hemidactylus frenatus,common,uncommon,uncommon,177,177,247,26,0,100,"Mostly introduced, escaped or domestic"
+1148908,reptiles,,Desert Stout Anole,Anolis aridius,common,rare,rare,39,39,186,2,0,0,Moves two levels or more
+32093,reptiles,,Boa Constrictor,Boa constrictor,common,uncommon,uncommon,156,156,198,6,0,99,"Mostly introduced, escaped or domestic"
+539039,reptiles,,Red-footed Tortoise,Chelonoidis carbonarius,common,uncommon,uncommon,169,169,198,13,0,11,
+33560,reptiles,,Croaking Lizard,Aristelliger praesignis,common,rare,rare,82,82,191,5,0,0,Moves two levels or more
+36432,reptiles,,Anguilla Anole,Anolis gingivinus,common,rare,rare,50,50,173,4,0,0,Moves two levels or more
+567060,reptiles,,Hispaniolan Giant Ameiva,Pholidoscelis chrysolaemus,common,uncommon,uncommon,197,197,312,8,0,0,
+146059,reptiles,,Hispaniolan Ground Iguana,Cyclura ricordii,common,rare,rare,74,74,162,2,1,0,Moves two levels or more
+114268,reptiles,,Cuban Slider,Trachemys decussata,common,uncommon,uncommon,121,120,159,21,1,0,Close to a limit (110 people)
+539340,reptiles,,Barahona Green Anole,Anolis viridius,common,rare,rare,56,56,153,2,0,0,Moves two levels or more
+32314,reptiles,,Cuban Dwarf Boa,Tropidophis melanurus,common,rare,rare,101,101,158,20,0,0,Close to a limit (110 people); Moves two levels or more
+36613,reptiles,,Bahamian Green Anole,Anolis smaragdinus,common,uncommon,uncommon,128,128,147,14,0,0,
+35290,reptiles,,Allen's Island Iguana,Cyclura cychlura,common,uncommon,uncommon,154,154,198,8,0,0,
+39322,reptiles,,Hispaniolan Khaki Curlytail,Leiocephalus schreibersii,common,uncommon,uncommon,125,125,279,6,0,0,
+30112,reptiles,,Bahamian Racer,Cubophis vudii,common,uncommon,uncommon,141,140,200,13,0,0,
+28605,reptiles,,Cope's Antilles Snake,Hypsirhynchus parvifrons,common,uncommon,uncommon,213,213,303,12,0,0,
+474355,reptiles,,Hispaniolan Boa,Chilabothrus striatus,common,uncommon,uncommon,130,129,193,13,1,0,
+36391,reptiles,,Knight Anole,Anolis equestris,common,uncommon,uncommon,132,131,160,22,1,15,
+36720,reptiles,,Cave Anole,Anolis lucius,common,rare,rare,87,87,126,14,0,0,Moves two levels or more
+36441,reptiles,,Morne Constant Anole,Anolis ferreus,common,very_rare,very_rare,29,29,122,2,0,0,Moves two levels or more
+116389,reptiles,,Bueycito Anole,Anolis allogus,common,very_rare,very_rare,28,28,133,6,0,0,Moves two levels or more
+28169,reptiles,,Catesby's Pointed Snake,Uromacer catesbyi,common,uncommon,uncommon,130,130,182,11,0,0,
+36491,reptiles,,Cook's Anole,Anolis cooki,common,rare,rare,83,83,132,4,0,0,Moves two levels or more
+36623,reptiles,,Half-lined Hispaniolan Grass Anole,Anolis semilineatus,common,rare,rare,67,67,128,10,0,0,Moves two levels or more
+39298,reptiles,,Mountain Curlytail Lizard,Leiocephalus raviceps,common,rare,rare,45,45,139,9,0,0,Moves two levels or more
+33640,reptiles,,Difficult Least Gecko,Sphaerodactylus difficilis,common,rare,rare,78,78,134,8,0,0,Moves two levels or more
+33752,reptiles,,Ashy Gecko,Sphaerodactylus elegans,common,rare,rare,93,93,121,17,0,0,Moves two levels or more
+39777,reptiles,,Cat Island Slider,Trachemys terrapen,common,rare,rare,79,79,101,9,0,67,"Mostly introduced, escaped or domestic; Moves two levels or more"
+36567,reptiles,,Blue-eyed Grass-bush Anole,Anolis alutaceus,common,very_rare,very_rare,33,33,104,11,0,0,Close to a limit (35 people); Moves two levels or more
+104129,reptiles,,Cabo Corrientes Curlytail lizard,Leiocephalus stictigaster,common,rare,rare,80,80,119,11,0,0,Moves two levels or more
+539454,reptiles,,Cuban Tree Boa,Chilabothrus angulifer,common,rare,rare,66,65,104,16,1,0,Moves two levels or more
+34615,reptiles,,Tokay Gecko,Gekko gecko,common,very_rare,very_rare,31,31,99,2,1,100,"Mostly introduced, escaped or domestic; Moves two levels or more"
+1120226,reptiles,,Big-scaled Dwarf Gecko,Sphaerodactylus macrolepis,common,rare,rare,67,67,99,5,0,0,Moves two levels or more
+67967,reptiles,,Northern Turniptail Gecko,Thecadactylus rapicauda,uncommon,rare,rare,76,76,104,7,0,0,
+539844,reptiles,,Brahminy Blindsnake,Indotyphlops braminus,uncommon,rare,rare,93,92,112,21,1,89,"Mostly introduced, escaped or domestic"
+39373,reptiles,,Santo Domingo Curlytail Lizard,Leiocephalus lunatus,uncommon,uncommon,uncommon,172,172,220,3,0,0,
+539331,reptiles,,Northern Hispaniolan Green Anole,Anolis peynadoi,uncommon,rare,rare,54,54,92,6,0,0,
+33740,reptiles,,Fantastic Least Gecko,Sphaerodactylus fantasticus,uncommon,rare,rare,58,58,116,2,0,0,
+540077,reptiles,,Anguilla Bank Ameiva,Pholidoscelis plei,uncommon,rare,rare,44,44,184,2,0,0,
+145902,reptiles,,Oriente Pallid Anole,Anolis litoralis,uncommon,unknown,unknown,7,7,89,4,0,0,
+35303,reptiles,,Black Spiny-tailed Iguana,Ctenosaura similis,uncommon,rare,rare,66,66,101,4,0,98,"Mostly introduced, escaped or domestic"
+33788,reptiles,,Ocellated Gecko,Sphaerodactylus argus,uncommon,rare,rare,58,58,94,11,0,15,
+28157,reptiles,,Pointed Snake,Uromacer oxyrhynchus,uncommon,rare,rare,69,69,93,7,0,0,
+33563,reptiles,,Hispaniolan Giant Gecko,Aristelliger lar,uncommon,rare,rare,64,63,87,8,1,0,
+39677,reptiles,Tortuga llaüt,Leatherback Sea Turtle,Dermochelys coriacea,uncommon,rare,rare,63,59,79,15,6,0,
+28598,reptiles,,Cuban Lesser Racer,Caraiba andreae,uncommon,rare,rare,61,61,76,19,0,0,
+116517,reptiles,,Spectacled Caiman,Caiman crocodilus,uncommon,rare,rare,47,46,70,2,3,99,"Mostly introduced, escaped or domestic"
+32319,reptiles,,Haitian Dwarf Boa,Tropidophis haetianus,uncommon,rare,rare,54,54,88,10,0,0,
+36520,reptiles,,Desert Gracile Anole,Anolis brevirostris,uncommon,rare,rare,39,39,66,4,0,0,
+1659760,reptiles,,Hispaniolan Keeled Forest Lizard,Comptus weinlandi,uncommon,rare,rare,53,53,64,9,0,0,
+33623,reptiles,,American Wall Gecko,Tarentola americana,uncommon,very_rare,very_rare,25,25,66,11,0,0,Moves two levels or more
+39336,reptiles,,Barahona Curlytail Lizard,Leiocephalus barahonensis,uncommon,rare,rare,78,78,145,3,0,0,
+116426,reptiles,,Cubitas Anole,Anolis jubar,uncommon,rare,rare,53,53,220,16,0,0,
+33708,reptiles,,Puerto Rican Crescent Sphaero,Sphaerodactylus nicholsi,uncommon,rare,rare,49,49,69,4,0,0,
+34964,reptiles,,Underwood's Spectacled Tegu,Gymnophthalmus underwoodi,uncommon,rare,rare,48,48,62,18,0,87,"Mostly introduced, escaped or domestic"
+116475,reptiles,,Jamaican Twig Anole,Anolis valencienni,uncommon,rare,rare,37,37,63,5,0,0,Close to a limit (35 people)
+33730,reptiles,,Puerto Rican Upland Sphaero,Sphaerodactylus klauberi,uncommon,rare,rare,42,42,61,3,0,0,
+540082,reptiles,,Blue-tailed Ground Lizard,Pholidoscelis wetmorei,uncommon,rare,rare,62,62,66,3,0,0,
+146451,reptiles,,Puerto Rican Skink,Spondylurus nitidus,uncommon,very_rare,very_rare,27,27,59,2,0,0,Moves two levels or more
+36532,reptiles,,West Cuban Anole,Anolis bartschi,uncommon,rare,rare,43,43,62,3,0,0,
+36448,reptiles,,Etheridge's Anole,Anolis etheridgei,uncommon,very_rare,very_rare,20,20,75,3,0,0,Moves two levels or more
+36503,reptiles,,big-fanned trunk anole,Anolis christophei,uncommon,rare,rare,40,40,63,3,0,0,
+36654,reptiles,,Ponce Anole,Anolis poncensis,uncommon,rare,rare,39,39,54,5,0,0,
+116440,reptiles,,Pinar del Rio Anole,Anolis mestrei,uncommon,very_rare,very_rare,25,25,55,3,0,0,Moves two levels or more
+568929,reptiles,,Pygmy Blue-tailed Ameiva,Pholidoscelis lineolatus,uncommon,rare,rare,67,67,98,10,0,0,
+64004,reptiles,,Ground Snake,Magliophis exiguus,uncommon,rare,rare,42,42,54,5,0,0,
+34496,reptiles,,West African House Gecko,Hemidactylus angulatus,rare,very_rare,very_rare,31,31,49,16,0,47,
+26061,reptiles,Cocodril de Cuba,Cuban Crocodile,Crocodylus rhombifer,rare,rare,rare,45,45,50,3,0,0,Icon: always checked by hand
+94152,reptiles,,Hispaniolan Green Anole,Anolis chlorocyanus,rare,very_rare,very_rare,13,13,49,4,0,0,
+36710,reptiles,,Western giant anole,Anolis luteogularis,rare,rare,rare,39,39,52,6,0,0,
+36616,reptiles,,Smallwood's Anole,Anolis smallwoodi,rare,very_rare,very_rare,15,15,61,3,0,0,
+540069,reptiles,,Jamaica Ameiva,Pholidoscelis dorsalis,rare,very_rare,very_rare,15,15,43,3,0,0,
+39320,reptiles,,Pale-bellied Hispaniolan Curlytail,Leiocephalus semilineatus,rare,very_rare,very_rare,28,28,44,4,0,0,
+36561,reptiles,,Cuban Twig Anole,Anolis angusticeps,rare,very_rare,very_rare,23,23,47,14,0,0,
+1673680,reptiles,,Martinique Geckolet,Sphaerodactylus festus,rare,very_rare,very_rare,30,30,49,2,0,0,
+33768,reptiles,,Peninsula Least Gecko,Sphaerodactylus clenchi,rare,very_rare,very_rare,26,26,48,4,0,0,
+36607,reptiles,,Strahm's Anole,Anolis strahmi,rare,very_rare,very_rare,21,21,39,2,0,0,
+94180,reptiles,,Sagua de Tanamo Anole,Anolis rubribarbus,rare,very_rare,very_rare,14,14,39,1,0,0,
+33811,reptiles,,Windward Sphaero,Sphaerodactylus vincenti,rare,very_rare,very_rare,21,21,42,2,0,0,
+36621,reptiles,,Shreve's Anole,Anolis shrevei,rare,very_rare,very_rare,22,22,38,2,0,0,
+36677,reptiles,,Dwarf Anole,Anolis occultus,rare,very_rare,very_rare,31,31,38,2,0,0,
+568930,reptiles,,Hispaniolan Blue-tailed Ameiva,Pholidoscelis taeniurus,rare,rare,rare,73,73,95,10,0,0,
+36599,reptiles,,Vinales Anole,Anolis vermiculatus,very_rare,very_rare,very_rare,25,25,40,2,0,0,
+1148909,reptiles,,Southern Stout Anole,Anolis australis,very_rare,very_rare,very_rare,19,19,36,5,0,0,
+1223358,reptiles,,pallid stout anole,Anolis saxatilis,very_rare,very_rare,very_rare,27,27,45,3,0,0,
+35298,Reptilia,,Jamaica Ground Iguana,Cyclura collei,unknown,unknown,unknown,4,4,5,1,0,0,Icon: always checked by hand
+47299,Malacostraca,,Caribbean Spiny Lobster,Panulirus argus,unknown,common,common,461,459,825,44,0,0,Essential: always checked by hand
+188767,Chondrichthyes,,Caribbean Reef Shark,Carcharhinus perezii,unknown,uncommon,uncommon,189,189,367,23,0,0,Essential: always checked by hand

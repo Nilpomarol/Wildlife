@@ -198,7 +198,7 @@ Bird songs require **Xeno-canto** (open API, CC-licensed). Birds only.
 
 **Encounter rarity** is regional and versioned: Common, Uncommon, Rare and Very Rare. It estimates encounter/photograph difficulty from reviewed evidence; raw observation count, conservation status and verification are not rarity.
 
-**Rarity is hidden (24 December 2026).** The data is not reliable enough, so no screen shows, filters or orders by it. Whether its XP bonus stays active meanwhile is still to be decided.
+**Rarity is hidden (24 December 2026).** The data is not reliable enough, so no screen shows, filters or orders by it. Its XP bonus stays active. New levels and lower amounts (25, 75, 150) were agreed on 25 December 2026 and will enter the app together.
 
 **Regional standing** is orthogonal to rarity. A region's fixed five-species Icons list is the highest standing a species can hold, and it carries game value independently of how hard the animal is to find. A species may be `Common · Regional Icon`: an elephant can be locally attainable but still carry more game value than a common warthog because it defines the regional collection fantasy. Standing is not a claim that the species is scarce or threatened.
 
@@ -211,8 +211,8 @@ A separate `Legendary` prestige tier was specified alongside this and shipped in
 
 - Levels: Tourist → Legendary Ranger. Unlocks strictly cosmetic.
 - Streaks: consecutive days and consecutive weekends with at least one observation.
-- Awards: the Essentials and Icons pages. Proposed and not yet confirmed: first complete series, one place in all four seasons, all five animal groups, and the same species in five different years. Awards beyond the first two give no XP.
-- One goal at a time, chosen by the user, with no deadline and no XP. Nearby shows its species first. Also proposed.
+- Awards: the Essentials and Icons pages. Also ten species of one series, one place in all four seasons, all five animal groups, and the same species in three different years. These four give no XP.
+- One goal at a time, chosen by the user, with no deadline and no XP. Nearby shows its species first. Until the user chooses, it is the Essentials page of the region of the latest sighting.
 - Earlier ideas, not planned: *Night Owl* (5 nocturnal sightings), *Biome Master* (50% of a region), seasonal badges.
 
 The editable internal placeholder for level thresholds, event eligibility, cosmetic rewards, disabled mechanics and migration behavior is maintained in [`progression_rules.md`](progression_rules.md). It is not a final product decision and must be reviewed before closed beta.
@@ -344,4 +344,4 @@ If sharing through iNaturalist proves too cumbersome, reposition Wildlife as a d
 
 ## 16. Current action item
 
-The data layer is rebuilt and a release build works. The visual direction was agreed on 24 December 2026. Next: draw the missing screens and states listed in `style.md` section 15, settle the open points in `ui_architecture.md` section 6, and agree the build plan before writing code.
+The data layer is rebuilt and a release build works. The visual direction was agreed on 24 December 2026. The remaining screens and states were drawn and agreed on 25 December 2026. Every decision in `ui_architecture.md` section 6 is closed. Next: build it step by step, following section 11 of that document.
