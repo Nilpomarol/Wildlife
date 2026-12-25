@@ -50,6 +50,14 @@ fun DrawScope.drawFittedPath(
     color: Color,
     origin: SvgOrigin,
     inset: Float = 0f,
+) = withFittedPath(path, origin, inset) { fitted, _ -> drawPath(fitted, color) }
+
+/** As [drawFittedPath], for art drawn in another way. Also gives the scale it is drawn at. */
+fun DrawScope.withFittedPath(
+    path: Path?,
+    origin: SvgOrigin,
+    inset: Float = 0f,
+    draw: DrawScope.(path: Path, scale: Float) -> Unit,
 ) {
     path ?: return
     val b = path.getBounds()
@@ -72,7 +80,7 @@ fun DrawScope.drawFittedPath(
             }
         }
     }) {
-        drawPath(path, color)
+        draw(path, s)
     }
 }
 

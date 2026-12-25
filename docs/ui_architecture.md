@@ -1,6 +1,6 @@
 # Wildlife UI Architecture
 
-**Status:** Design agreed on 24 December 2026; not built yet
+**Status:** Design agreed on 24 December 2026. The shared pieces are built; no screen uses them yet
 **Visual system:** Àlbum
 **Platform:** Android phones, Kotlin, Jetpack Compose, Material 3
 **Source of visual truth:** [`style.md`](style.md)
@@ -75,28 +75,33 @@ This is a migration target, not permission for an unrelated repository-wide move
 
 ## 4. Theme contract
 
-`WildlifeTheme` owns every visual value. Raw colours, fonts, corners and spacing appear only in `ui/theme`.
+`AlbumTheme` owns every visual value of the new look. Raw colours, fonts, corners and spacing appear only in `ui/theme`, in the files that start with `Album`. General spacing is still `WildlifeSpacing`.
 
-- **Mode:** light, dark or follow system, saved on the device. Follow system is the default.
-- **`WildlifeColors`** holds the roles in `style.md` §3, with one instance per theme and region. `RegionTheme(regionKey)` provides the region's page and poster colours to everything inside it. A component asks for `page` or `number`; it never checks which region or theme it is in.
+`WildlifeTheme` and the other files belong to the old look. Old and new have to live side by side while there are screens of both, but a screen uses only one. Step 9 deletes the old files.
+
+- **Mode:** light, dark or follow system. Follow system is the default and the only one until Settings lets the user choose (step 8).
+- **`AlbumColors`** holds the roles in `style.md` §3, with one instance per theme and region. `RegionTheme(regionKey)` provides the region's page and poster colours to everything inside it. A component asks for `page` or `number`; it never checks which region or theme it is in.
 - **Material `ColorScheme`** is filled from the same roles, so standard dialogs, forms and menus match.
 - **Type, shapes, spacing, elevation and motion** follow `style.md` §5, §6 and §11.
-- `AlwaysDark` wraps the sighting page and `CelebrationColors` the celebration.
+- `AlwaysDark` wraps the sighting page, `CelebrationTheme` the celebration and `CompletedPageTheme` a finished page of Essentials or Icons.
+- **Texts** are in `res/values` (Catalan, the default) and `res/values-en`.
 
-Replace the current tokens; do not add a second set next to them. Region accents, level accents, rarity colours and axis colours from the old look go away with the last screen that uses them.
+Region accents, level accents, rarity colours and axis colours from the old look go away with the last screen that uses them.
 
 ## 5. Components
 
-Look in `ui/components` before creating anything. A pattern used on two screens is one component with parameters.
+Look in `ui/album` before creating anything. A pattern used on two screens is one component with parameters. `ui/components` has the pieces of the old look.
+
+**Built on 25 December 2026:** `SpeciesCard`, `SpeciesSilhouette`, `SpeciesGrid`, `ProgressDots`, `RegionPoster`, `RankEmblem`, `AwardBadge`, the controls, `WildlifeStrip` and `WildlifeMessage`. The others come with the first screen that needs them. `AlbumPreviews.kt` shows every piece, and `AlbumPiecesScreenshotTest` makes the pictures.
 
 | Component | Contract |
 |---|---|
 | `SpeciesCard` | One component for found, Icon and missing, in the three, two and five-column sizes. Takes a ready model: photo or silhouette, number, name, optional line. No repository, rule or rarity inside |
 | `SpeciesSilhouette` | Draws an exact shape solid and any other pale with an outline. Falls back to the animal group. Never empty |
-| `SpeciesGrid` | Three or two columns, fewer with large text, six or four in landscape. Lazy, with stable keys |
+| `SpeciesGrid` | Rows for a `LazyColumn`, with stable keys. Three or two columns, or five for Essentials and Icons; fewer with large text, six or four in landscape |
 | `SeriesSection` | Heading, progress and grid for one series, with the "+N to find" tile |
 | `ProgressDots` | 2 to 12 steps; above that, the count alone |
-| `RegionPoster` | `regionKey` and layers reached, 0 to 6. Drawn once per size and theme and cached |
+| `RegionPoster` | `regionKey` and layers reached, 0 to 6. Its shapes are read once and kept |
 | `RankEmblem` | Rank and optional progress ring |
 | `AwardBadge` | Award and progress |
 | `CoverCard` | Photo, title and date for a trip, outing or place, in two sizes |

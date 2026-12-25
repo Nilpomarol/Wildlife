@@ -1,6 +1,6 @@
 # Wildlife UI Style Guide
 
-**Status:** Agreed by the product owner on 24 December 2026. Not built yet: the app still has the previous look.
+**Status:** Agreed by the product owner on 24 December 2026. The shared pieces are built; every screen still has the previous look.
 **Style name:** Àlbum
 **Reference:** [`design-exploration/wildlife-album-matur.html`](design-exploration/wildlife-album-matur.html), with the **Softer** setting and the **Front page** home
 **Implementation contract:** [`ui_architecture.md`](ui_architecture.md)
@@ -39,7 +39,7 @@ Avoid:
 
 ## 3. Colour
 
-Raw colours live only in `ui/theme/Color.kt`. Everything else uses the role names below.
+Raw colours live only in `ui/theme/AlbumColor.kt`. Everything else uses the role names below.
 
 ### 3.1 Roles that do not change with the region
 
@@ -89,7 +89,7 @@ Screens that belong to no region use the Mediterranean set.
 | Its accent | `#C9623F` | `#B55C3B` | `#663226` | `#381A13` | `#CB8061` | `#AE6A4C` |
 | Trees | `#1F3F39` | `#142A26` | `#3A2237` | `#1B0F14` | `#2A4D47` | `#0F211F` |
 
-Animals in every poster are `#2A1029`.
+Animals in every poster are `#2A1029`. The snow on the East African mountain is `#FFF5DC` in light and `#FFEABD` in dark.
 
 A new region needs one full column pair here before its album opens. Choose a page colour clearly different from its neighbours, then check every text role on it.
 
