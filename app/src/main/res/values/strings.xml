@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Catalan is the default language. English is in values-en. -->
+<resources>
+    <string name="species_card_found">%1$s, trobada</string>
+    <string name="species_card_found_icon">%1$s, icona, trobada</string>
+    <string name="species_card_missing">%1$s, encara per trobar</string>
+
+    <string name="group_birds">Ocells</string>
+    <string name="group_mammals">Mamífers</string>
+    <string name="group_reptiles">Rèptils</string>
+    <string name="group_amphibians">Amfibis</string>
+    <string name="group_fish">Peixos</string>
+
+    <string name="region_mediterranean_europe">Europa mediterrània</string>
+    <string name="region_east_africa">Àfrica oriental</string>
+    <string name="region_caribbean">Carib</string>
+
+    <string name="poster_description">Paisatge de la regió %1$s, amb %2$d de 6 parts</string>
+    <plurals name="poster_next_layer">
+        <item quantity="one">Falta %1$d espècie perquè el paisatge guanyi %2$s.</item>
+        <item quantity="other">Falten %1$d espècies perquè el paisatge guanyi %2$s.</item>
+    </plurals>
+    <string name="poster_complete">El paisatge ja és complet.</string>
+    <string-array name="poster_layers">
+        <item>el cel</item>
+        <item>l’horitzó</item>
+        <item>la terra i l’aigua</item>
+        <item>el primer pla</item>
+        <item>els arbres</item>
+        <item>els animals</item>
+    </string-array>
+
+    <string name="rank_tourist">Turista</string>
+    <string name="rank_explorer">Explorador/a</string>
+    <string name="rank_naturalist">Naturalista</string>
+    <string name="rank_tracker">Rastrejador/a</string>
+    <string name="rank_field_ranger">Guarda de camp</string>
+    <string name="rank_master_ranger">Guarda major</string>
+    <string name="rank_legendary_ranger">Guarda de llegenda</string>
+    <string name="rank_not_reached">%1$s, encara per assolir</string>
+
+    <string name="award_essentials">Pàgina d’imprescindibles</string>
+    <string name="award_icons">Pàgina d’icones</string>
+    <string name="award_series">Deu d’una sèrie</string>
+    <string name="award_seasons">Quatre estacions</string>
+    <string name="award_groups">Els cinc grups</string>
+    <string name="award_old_friends">Vells coneguts</string>
+    <string name="award_earned">Aconseguida</string>
+    <string name="count_of">%1$d de %2$d</string>
+</resources>

@@ -69,6 +69,9 @@ android {
             all {
                 it.systemProperty 'robolectric.graphicsMode', 'NATIVE'
                 it.systemProperty 'robolectric.pixelCopyRenderMode', 'hardware'
+                // The Java 21.0.10 of Android Studio crashes when it optimises this function.
+                it.jvmArgs '-XX:CompileCommand=quiet',
+                    '-XX:CompileCommand=exclude,com.wildlife.feasibility.data.Catalogue::rows'
             }
         }
     }
