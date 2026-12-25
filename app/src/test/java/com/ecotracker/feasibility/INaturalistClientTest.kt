@@ -37,6 +37,15 @@ class NearbySpeciesParsingTest {
     }
 
     @Test
+    fun usesTheEnglishNameWhenThereIsNoCatalanOne() {
+        val parsed = client.parseNearbySpecies(
+            response("""{"id":1,"name":"Erithacus rubecula","english_common_name":"European Robin"}"""),
+        )
+
+        assertEquals("European Robin", parsed.single().commonName)
+    }
+
+    @Test
     fun leavesAnUnknownIconicTaxonAsNoGroupRatherThanGuessing() {
         val parsed = client.parseNearbySpecies(
             response("""{"id":1,"name":"Bombus terrestris","iconic_taxon_name":"Insecta"}"""),

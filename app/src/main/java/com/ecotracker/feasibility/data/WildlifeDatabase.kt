@@ -245,7 +245,7 @@ private fun newsIn(observations: List<Observation>, gradesBefore: Map<Long, Stri
         HiddenFromMap::class,
         DownloadedSpecies::class,
     ],
-    version = 2,
+    version = 3,
 )
 @TypeConverters(PlaceIdsConverter::class)
 abstract class WildlifeDatabase : RoomDatabase() {
@@ -256,8 +256,16 @@ abstract class WildlifeDatabase : RoomDatabase() {
 
         fun open(context: Context): WildlifeDatabase =
             Room.databaseBuilder(context.applicationContext, WildlifeDatabase::class.java, NAME)
-                .addMigrations(ADD_MAP_AND_SPECIES)
+                .addMigrations(ADD_MAP_AND_SPECIES, ASK_NAMES_AGAIN)
                 .build()
+
+        /** Names were stored in English. The next sync downloads everything again, in Catalan. */
+        private val ASK_NAMES_AGAIN = object : Migration(2, 3) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("UPDATE account SET lastFullSyncAtMs = NULL")
+                db.execSQL("UPDATE species SET downloadedAtMs = 0")
+            }
+        }
 
         private val ADD_MAP_AND_SPECIES = object : Migration(1, 2) {
             override fun migrate(db: SupportSQLiteDatabase) {

@@ -34,10 +34,23 @@ class PublishedContentValidationTest(unittest.TestCase):
         }])
         self.assertEqual({}, rows[1]["common_names"])
 
+    def test_a_catalan_name_needs_a_source(self) -> None:
+        robin = {
+            "taxon_id": 1,
+            "rank": "species",
+            "scientific_name": "Erithacus rubecula",
+            "taxonomy": {"family": "Muscicapidae"},
+            "source_url": "https://www.inaturalist.org/taxa/1",
+            "common_names": {"en": "Robin", "ca": "Pit-roig"},
+        }
+        with self.assertRaisesRegex(ValueError, "source of that name"):
+            validate_taxa([robin])
+        validate_taxa([{**robin, "common_name_sources": {"ca": "https://www.inaturalist.org/taxa/1"}}])
+
     def test_generated_database_uses_the_canonical_runtime_media_contract(self) -> None:
         database_path = TOOLS.parent / "app" / "src" / "main" / "assets" / "catalogues" / "catalogue.sqlite"
         with sqlite3.connect(database_path) as database:
-            self.assertEqual(5, database.execute("PRAGMA user_version").fetchone()[0])
+            self.assertEqual(6, database.execute("PRAGMA user_version").fetchone()[0])
             photos = database.execute(
                 "SELECT licence_code, creator, matched_taxon_name FROM media_asset WHERE media_type='photo'"
             ).fetchall()
@@ -331,8 +344,8 @@ class PublishedContentScaleTest(unittest.TestCase):
             ),
         )
         database.executemany(
-            "INSERT INTO taxon_name VALUES (?, ?, ?, ?)",
-            ((taxon_id, "en", f"Synthetic species {taxon_id}", 1) for taxon_id in taxon_ids),
+            "INSERT INTO taxon_name VALUES (?, ?, ?, ?, ?)",
+            ((taxon_id, "en", f"Synthetic species {taxon_id}", 1, "https://example.org") for taxon_id in taxon_ids),
         )
         database.execute("INSERT INTO series VALUES (?, ?, ?, ?)", ("birds", 1, "birds", "{}"))
         region_ids = range(self.REGIONS, 0, -1) if reverse else range(1, self.REGIONS + 1)

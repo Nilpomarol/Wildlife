@@ -1,5 +1,6 @@
 package com.wildlife.feasibility
 
+import com.wildlife.feasibility.data.catalanOrEnglishName
 import org.json.JSONObject
 
 class INaturalistClient(
@@ -51,8 +52,7 @@ class INaturalistClient(
                 add(
                     NearbySpecies(
                         taxonId = taxonId,
-                        commonName = taxon.optString("preferred_common_name")
-                            .takeIf { it.isNotBlank() && it != "null" },
+                        commonName = taxon.catalanOrEnglishName(),
                         scientificName = scientificName,
                         // Normalized here, not at the render site. `iconic_taxon_name` is
                         // "Aves"; the silhouette assets are named "birds", and the loader

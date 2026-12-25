@@ -60,6 +60,16 @@ class CatalogueTest {
         assertNull(catalogue.species(-1))
     }
 
+    @Test
+    fun `names are Catalan, or else English`() {
+        val names = catalogue.guides.flatMap { catalogue.taxa(it.regionKey) }.associate { it.taxonId to it.commonName }
+        assertEquals("Pit-roig", names[13094L])
+        assertEquals("Secretarybird", names[117214L])
+        assertEquals("Pit-roig", catalogue.species(13094)?.commonName)
+        assertEquals("Secretarybird", catalogue.species(117214)?.commonName)
+        assertNull(catalogue.species(25361)?.commonName)
+    }
+
     /** One sighting of each kind, shown by every screen, which must all agree. */
     @Test
     fun `all screens tell the same story`() {

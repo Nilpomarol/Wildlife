@@ -8,6 +8,7 @@ contacts a network; networked source refresh is a separate authoring step.
 from __future__ import annotations
 
 import argparse
+import csv
 import hashlib
 import json
 import re
@@ -367,6 +368,8 @@ def insert_content(database: sqlite3.Connection, content: dict, release: bool) -
     )
     for taxon in sorted(content["taxa"], key=lambda row: row["taxon_id"]):
         common_names = taxon.get("common_names", {})
+        # English names come with the taxon itself. Other languages have a source or none is known.
+        name_sources = {"en": taxon["source_url"], **taxon.get("common_name_sources", {})}
         database.execute(
             "INSERT INTO taxon VALUES (?, ?, ?, ?, ?, ?, ?)",
             (
@@ -381,8 +384,14 @@ def insert_content(database: sqlite3.Connection, content: dict, release: bool) -
         )
         for locale, common_name in sorted(common_names.items()):
             database.execute(
-                "INSERT INTO taxon_name VALUES (?, ?, ?, ?)",
-                (taxon["taxon_id"], locale, common_name, 1),
+                "INSERT INTO taxon_name VALUES (?, ?, ?, ?, ?)",
+                (
+                    taxon["taxon_id"],
+                    locale,
+                    common_name,
+                    1,
+                    name_sources.get(locale),
+                ),
             )
     for row in sorted(content["descriptions"].rows, key=lambda value: (value["taxon_id"], value["locale"])):
         database.execute(
@@ -557,6 +566,38 @@ def validate_publication_revision(
         fail("a new generation_sequence requires a new generation_id")
 
 
+def write_missing_catalan_names(content: dict, path: Path) -> int:
+    """List the published species without a Catalan name, Essentials and Icons first."""
+    taxa = {taxon["taxon_id"]: taxon for taxon in content["taxa"]}
+    series_names = {row["key"]: row["names"]["ca"] for row in content["series"]}
+    positions = {key: position for position, key in enumerate(series_names)}
+    regions: dict[int, list[str]] = {}
+    for catalogue in sorted(content["catalogues"], key=lambda row: row["region"]):
+        for entry in catalogue["taxa"]:
+            regions.setdefault(entry["taxon_id"], []).append(catalogue["region"])
+    missing = [taxa[key] for key in regions if "ca" not in taxa[key].get("common_names", {})]
+    standing = content["achievement_taxa"]
+
+    def order(taxon: dict) -> tuple:
+        position = positions[series_of(taxon["taxonomy"], content["series"])]
+        return (taxon["taxon_id"] not in standing, position, taxon["scientific_name"])
+
+    with path.open("w", encoding="utf-8-sig", newline="") as file:
+        writer = csv.writer(file, lineterminator="\n")
+        writer.writerow(("essential_or_icon", "series", "english", "scientific", "regions", "taxon_id", "link"))
+        for taxon in sorted(missing, key=order):
+            writer.writerow((
+                "yes" if taxon["taxon_id"] in standing else "",
+                series_names[series_of(taxon["taxonomy"], content["series"])],
+                taxon.get("common_names", {}).get("en", ""),
+                taxon["scientific_name"],
+                " ".join(regions[taxon["taxon_id"]]),
+                taxon["taxon_id"],
+                taxon["source_url"],
+            ))
+    return len(missing)
+
+
 def write_outputs(
     content: dict,
     release: bool,
@@ -609,6 +650,7 @@ def write_outputs(
         if asset["media_type"] == "silhouette" and asset["match_rank"] in {"family", "order"}
     }
 
+    without_catalan = write_missing_catalan_names(content, output_directory / "missing-catalan-names.csv")
     report = {
         "schema_version": CONTENT_SCHEMA_VERSION,
         "generation_id": content["generation_id"],
@@ -625,6 +667,7 @@ def write_outputs(
             1 for taxon in content["taxa"]
             if taxon["taxon_id"] in content["published_taxon_ids"] and not taxon.get("common_names")
         ),
+        "published_taxa_without_catalan_names": without_catalan,
         "descriptions": len(content["descriptions"].rows),
         "description_waivers": len(content["descriptions"].waived_taxon_ids),
         "missing_published_descriptions": len(content["missing_descriptions"]),

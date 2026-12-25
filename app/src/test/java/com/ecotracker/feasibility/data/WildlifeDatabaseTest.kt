@@ -19,9 +19,9 @@ class WildlifeDatabaseTest {
 
     /** Room itself checks that the upgraded tables match the ones it would create today. */
     @Test
-    fun `upgrading from version 1 keeps the account and its observations`() = runBlocking {
+    fun `upgrading keeps the account and its observations, and asks for their names again`() = runBlocking {
         createVersion1().use { old ->
-            old.execSQL("INSERT INTO account (userId, login, historySeen) VALUES (1, 'robin', 1)")
+            old.execSQL("INSERT INTO account (userId, login, lastFullSyncAtMs, historySeen) VALUES (1, 'robin', 5, 1)")
             old.execSQL(
                 "INSERT INTO observation (id, uuid, updatedAtMs, qualityGrade, captive, obscured, placeIds) " +
                     "VALUES (7, 'seven', 0, 'research', 0, 0, '')",

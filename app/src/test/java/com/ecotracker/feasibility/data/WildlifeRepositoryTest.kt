@@ -86,7 +86,7 @@ class WildlifeRepositoryTest {
         repository.downloadSpecies(5)
         repository.downloadSpecies(5)
 
-        assertEquals(1, server.requests.size)
+        assertEquals("the page and its Catalan name", listOf("en", "ca"), server.requests.map { it["locale"] })
         val info = repository.species(5).first()!!
         assertEquals("European Robin", info.commonName)
         assertEquals("Aves", info.taxonClass)
@@ -98,9 +98,23 @@ class WildlifeRepositoryTest {
         assertEquals("cc-by", info.images.photo?.licence)
 
         now += 31 * DAY
-        server.species[5] = robin().put("preferred_common_name", "Robin")
+        server.species[5] = robin().put("preferred_common_name", "pit-roig")
         repository.downloadSpecies(5)
-        assertEquals("Robin", repository.species(5).first()?.commonName)
+        assertEquals("Pit-roig", repository.species(5).first()?.commonName)
+    }
+
+    @Test
+    fun `sightings have the Catalan name, or else the English one`() = runBlocking {
+        server.put(1, updatedAtMs = DAY) {
+            put("taxon", JSONObject("""{"id": 5, "preferred_common_name": "pit-roig", "english_common_name": "Robin"}"""))
+        }
+        server.put(2, updatedAtMs = DAY) {
+            put("taxon", JSONObject("""{"id": 6, "preferred_common_name": null, "english_common_name": "Wren"}"""))
+        }
+        linkAndSync()
+
+        assertEquals(setOf("Pit-roig", "Wren"), repository.observations.first().map { it.commonName }.toSet())
+        assertEquals(emptyList<String?>(), server.requests.map { it["locale"] }.filter { it == "en" })
     }
 
     @Test
@@ -142,7 +156,7 @@ class WildlifeRepositoryTest {
     }
 
     private fun robin() = JSONObject(
-        """{"id": 5, "name": "Erithacus rubecula", "preferred_common_name": "European Robin",
+        """{"id": 5, "name": "Erithacus rubecula", "english_common_name": "European Robin",
         "iconic_taxon_name": "Aves", "wikipedia_summary": "The <b>robin</b> is a small bird.",
         "wikipedia_url": "https://en.wikipedia.org/wiki/Erithacus rubecula",
         "ancestors": [{"rank": "class", "name": "Aves"}, {"rank": "family", "name": "Muscicapidae"}],

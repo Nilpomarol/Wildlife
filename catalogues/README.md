@@ -58,6 +58,10 @@ chain without prompts:
 8. validate, revise, build and atomically publish SQLite, report and Android assets; and
 9. verify that every published byte matches its authored source manifest.
 
+To add a Catalan name, write it in `common_names.ca` of its species in `taxa.yaml` and the page it
+comes from in `common_name_sources.ca`; the build fails without the source. A refresh keeps both.
+Each build lists the published species that have none in `generated/missing-catalan-names.csv`.
+
 When iNaturalist has no preferred common name, the source deliberately stores none. Runtime queries
 fall back to the scientific name; the pipeline never fabricates a vernacular name to satisfy a
 schema requirement.

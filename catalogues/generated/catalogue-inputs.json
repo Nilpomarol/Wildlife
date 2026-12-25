@@ -1,7 +1,7 @@
 {
   "android_assets": {
-    "catalogue-report.json": "fa590a44418a6fb7709aa0f2780b4d4e0c4c8f222d86c183981cda084681435d",
-    "catalogue.sqlite": "70e6adf56c7dc4b7e19537c8cbd42959d6fc1fb5deb13d0469e25741c329ba9d"
+    "catalogue-report.json": "fb93de899c1e4756545a5691d5ef2f64801b232f8bc520013434ed4770f983e2",
+    "catalogue.sqlite": "2704e8fcecf393fed2b3a88f15ec802b029de83bf16b36eff0e3062f217c921a"
   },
   "files": {
     "app/src/main/assets/taxon-glyphs/amphibians.svg": "f3d622f5ef8d61a0e003662b0c3e78c096b05bc2261b694a6e71c76a2938925d",
@@ -12,7 +12,7 @@
     "catalogues/achievements.yaml": "ec3d61e16062e3ebac94d1bd21c42c8724c8a438612e0f2233efc6dcae886c5b",
     "catalogues/candidate_exclusions.yaml": "dc7bfacd0c8dae4cb46f97491ee28a6fb516137e8d2b92aa5dcf4e67013805f4",
     "catalogues/candidate_sources.yaml": "c539acd96104446f809052f3be75c1c11dccc0f72e8bc765cd697504dc23a42b",
-    "catalogues/content_manifest.yaml": "0613021c0141590c0d9287e995fcae64d229cfc1b90ed97debf3819f1df94e27",
+    "catalogues/content_manifest.yaml": "699036ea3d64a0eaec81b00831917552cb8aff0f077eace03d409748bdc9e3d0",
     "catalogues/country_territory_assignments.yaml": "d9462c65851a23026d85490a6c00f4cfc66196782f220571e8bc73346baa38d3",
     "catalogues/media_manifest.yaml": "726f7a5d48f38e359bf6c54eb547b8e8befe51cc0b7823ca5083583863b41779",
     "catalogues/media_rejections.yaml": "91848651f9db3213438e6abdfec6ed9a2306bb86b42268e50767faf392226ea3",
@@ -30,7 +30,7 @@
     "catalogues/regions/mediterranean_europe/catalogue.yaml": "203ee132a9a67ad5551ee442b32410b7faa25d559edffcb8919096ea6b2755f6",
     "catalogues/regions/mediterranean_europe/overrides.yaml": "e8cdd69c3777e45ef60b3af2bdb65b8edb3a671988c24d78ac7b0a8e8bde241c",
     "catalogues/series.yaml": "715d6eb3a1a0dfaf8a7295fc78a3a69c1be92cbc5199526a096114957d621d0d",
-    "catalogues/taxa.yaml": "86ac35cdbb94b59b60c0bea87da0678cd56955b5d34dbb8f03c8f1f254a9331c",
+    "catalogues/taxa.yaml": "2b086ce612caf2fccbd6eada4ec6a9cc771bc82b319d09b447d30a74674fc903",
     "catalogues/taxon_changes.yaml": "268130fdf7c8b60c71ae1885bb7a71b6605d1707cff58f547f912bac288d01ba",
     "catalogues/taxon_conservation.yaml": "cddbec75930d55abac26f5adf1a541e3f5847b58c4e8b811931d4b327c4035f8",
     "catalogues/taxon_descriptions.yaml": "ed979dd925cd5b19532014b3c53c87e048b1e349e9ee49fa08dc76b66d4a5302",
@@ -43,13 +43,13 @@
     "tools/catalogue/io.py": "281173afe21452f39fa4a8c66678c95f2f78fbf4bb1a4d83005a70407179a731",
     "tools/catalogue/pipeline.py": "a801093db9305ab715eb00a7157621a4f063b496ecbc229a8dda85be18509c81",
     "tools/catalogue/progress.py": "8f109450014f8ceaf0eaea6cd127bc6c204b73965136df0d64df28045835bfa7",
-    "tools/catalogue_content.py": "110c832a99a006dcb05274ae2218b4a83e9853bf92df9f953d7d5e848016759c",
+    "tools/catalogue_content.py": "758b0f55058c1633206bcc19e9cd8ba861388248ab59deece53275e245e05a42",
     "tools/content_refresh.py": "80b71f3ef5b09c774d3c994aebb560234f925076e09de9031ec52deae2fe3513",
-    "tools/generate_catalogues.py": "3d7e396dd3bd052565191ad63d2b411bbf8c9b266256d93b48c77ace15927b8a",
+    "tools/generate_catalogues.py": "5f412212a53acd497deb82e64a9ecc3f41537361ddea5015982be88a7e9b5251",
     "tools/reference_media_rejections.py": "ecbc8374727e59ef81238460ea08d6ba17ff23ebf85a230c98b77912d840ed17"
   },
-  "generation_id": "catalogue-v27-20261225T205615Z",
-  "generation_sequence": 27,
-  "input_fingerprint": "3302e569a45221313e281f450ebe57ef30a35bd3d23ed95ec2186d85d921357a",
+  "generation_id": "catalogue-v29-20261225T205958Z",
+  "generation_sequence": 29,
+  "input_fingerprint": "39fa81a6731c99b93cc852c3a601ffaa5cb23a9b0f6c3d219d3b3f8ba6676d03",
   "schema_version": 1
 }

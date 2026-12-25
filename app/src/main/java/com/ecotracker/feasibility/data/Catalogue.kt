@@ -43,9 +43,8 @@ class Catalogue internal constructor(private val context: Context) {
 
     private val taxaByRegion: Map<String, List<InstalledRegionalTaxon>> by lazy {
         rows(
-            "SELECT region_key, taxon_id, common_name, scientific_name, encounter_rarity, taxonomy_json " +
-                "FROM regional_taxon JOIN taxon USING (taxon_id) " +
-                "LEFT JOIN (SELECT taxon_id, common_name FROM taxon_name WHERE locale = 'en') USING (taxon_id) " +
+            "SELECT region_key, taxon_id, $COMMON_NAME, scientific_name, encounter_rarity, taxonomy_json " +
+                "FROM regional_taxon JOIN taxon t USING (taxon_id) " +
                 "ORDER BY region_key, sort_order",
         ) {
             it.getString(0) to InstalledRegionalTaxon(
@@ -111,9 +110,8 @@ class Catalogue internal constructor(private val context: Context) {
 
     /** Everything the catalogue knows about one species, or null if it does not describe it. */
     fun species(taxonId: Long): SpeciesInfo? = rows(
-        "SELECT t.scientific_name, n.common_name, t.taxonomy_json, d.summary, d.source_url, c.status " +
+        "SELECT t.scientific_name, $COMMON_NAME, t.taxonomy_json, d.summary, d.source_url, c.status " +
             "FROM taxon t " +
-            "LEFT JOIN taxon_name n ON n.taxon_id = t.taxon_id AND n.locale = 'en' " +
             "LEFT JOIN taxon_description d ON d.taxon_id = t.taxon_id AND d.locale = 'en' " +
             "LEFT JOIN taxon_conservation c ON c.taxon_id = t.taxon_id " +
             "WHERE t.taxon_id = $taxonId",
@@ -177,6 +175,11 @@ class Catalogue internal constructor(private val context: Context) {
     }
 
     companion object {
+        /** The Catalan name of taxon `t`, or else the English one, or else null. */
+        private const val COMMON_NAME =
+            "(SELECT common_name FROM taxon_name n WHERE n.taxon_id = t.taxon_id " +
+                "AND locale IN ('ca', 'en') ORDER BY locale LIMIT 1)"
+
         private val SILHOUETTE_RANKS = listOf("species", "genus", "family", "order")
 
         @Volatile private var instance: Catalogue? = null

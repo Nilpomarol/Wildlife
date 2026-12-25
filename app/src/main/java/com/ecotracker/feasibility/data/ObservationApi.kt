@@ -13,6 +13,15 @@ import java.time.OffsetDateTime
 import org.json.JSONException
 import org.json.JSONObject
 
+/**
+ * The Catalan name, or else the English one, of a taxon requested with `locale=ca`. iNaturalist
+ * leaves `preferred_common_name` out when it has no Catalan name.
+ */
+internal fun JSONObject.catalanOrEnglishName(): String? =
+    listOf("preferred_common_name", "english_common_name")
+        .firstNotNullOfOrNull { key -> if (isNull(key)) null else getString(key).trim().ifEmpty { null } }
+        ?.replaceFirstChar(Char::uppercaseChar)
+
 internal data class RemoteUser(val id: Long, val login: String)
 
 /** Everything a paged query returned. [complete] is false if iNaturalist reported more. */
@@ -67,20 +76,25 @@ internal class ObservationApi(
         return parsing { root.getInt("total_results") }
     }
 
-    /** Returns null when iNaturalist has no such species. */
+    /**
+     * Returns null when iNaturalist has no such species. The name is asked for separately, because
+     * asking for everything in Catalan would lose the descriptions that only exist in English.
+     */
     fun species(taxonId: Long, nowMs: Long): DownloadedSpecies? {
-        val root = try {
-            get("taxa/$taxonId", mapOf("locale" to "en", "fields" to SPECIES_FIELDS))
+        val (root, names) = try {
+            get("taxa/$taxonId", mapOf("locale" to "en", "fields" to SPECIES_FIELDS)) to
+                get("taxa/$taxonId", mapOf("locale" to "ca", "fields" to "($NAME_FIELDS)"))
         } catch (error: RemoteDataException.HttpFailure) {
             if (error.statusCode == 404) return null
             throw error
         }
         return parsing {
-            root.getJSONArray("results").optJSONObject(0)?.let { parseSpecies(it, nowMs) }
+            val name = names.getJSONArray("results").optJSONObject(0)?.catalanOrEnglishName()
+            root.getJSONArray("results").optJSONObject(0)?.let { parseSpecies(it, name, nowMs) }
         }
     }
 
-    private fun parseSpecies(raw: JSONObject, nowMs: Long): DownloadedSpecies {
+    private fun parseSpecies(raw: JSONObject, commonName: String?, nowMs: Long): DownloadedSpecies {
         val photo = raw.optJSONObject("default_photo")
         // Null for licences that do not allow reuse here, in which case the photo is not kept.
         val licence = CataloguePhotoPolicy.reusableLicence(photo?.text("license_code"))
@@ -89,7 +103,7 @@ internal class ObservationApi(
         return DownloadedSpecies(
             taxonId = raw.getLong("id"),
             scientificName = raw.getString("name"),
-            commonName = raw.text("preferred_common_name"),
+            commonName = commonName,
             taxonClass = raw.text("iconic_taxon_name"),
             family = raw.objects("ancestors").firstOrNull { it.text("rank") == "family" }?.text("name"),
             summary = raw.text("wikipedia_summary")?.let {
@@ -126,7 +140,7 @@ internal class ObservationApi(
                     "order" to "asc",
                     "id_above" to "${items.lastOrNull()?.let(id) ?: 0L}",
                     "per_page" to "$PAGE_SIZE",
-                    "locale" to "en",
+                    "locale" to "ca",
                     "fields" to fields,
                 ),
             )
@@ -165,7 +179,7 @@ internal class ObservationApi(
                 ?.let { it.optLong("min_species_taxon_id").takeIf { id -> id > 0L } ?: it.getLong("id") },
             taxonRank = taxon?.text("rank"),
             scientificName = taxon?.text("name"),
-            commonName = taxon?.text("preferred_common_name"),
+            commonName = taxon?.catalanOrEnglishName(),
             iconicTaxon = taxon?.text("iconic_taxon_name"),
             photoUrl = photo?.text("url")?.replace("/square.", "/medium."),
             photoLicence = photo?.text("license_code"),
@@ -194,14 +208,15 @@ internal class ObservationApi(
     private companion object {
         const val PAGE_SIZE = 200
         const val SPECIES_RANK_LEVEL = 10.0
+        const val NAME_FIELDS = "preferred_common_name:!t,english_common_name:!t"
         const val OBSERVATION_FIELDS =
             "(id:!t,uuid:!t,observed_on:!t,time_observed_at:!t,created_at:!t,updated_at:!t," +
                 "quality_grade:!t,captive:!t,location:!t,obscured:!t,place_ids:!t," +
                 "taxon:(id:!t,name:!t,rank:!t,rank_level:!t,min_species_taxon_id:!t," +
-                "preferred_common_name:!t,iconic_taxon_name:!t)," +
+                "$NAME_FIELDS,iconic_taxon_name:!t)," +
                 "photos:(url:!t,license_code:!t,attribution:!t))"
         const val SPECIES_FIELDS =
-            "(id:!t,name:!t,preferred_common_name:!t,iconic_taxon_name:!t,wikipedia_summary:!t," +
+            "(id:!t,name:!t,iconic_taxon_name:!t,wikipedia_summary:!t," +
                 "wikipedia_url:!t,ancestors:(rank:!t,name:!t)," +
                 "conservation_statuses:(status:!t,authority:!t,place:(id:!t))," +
                 "default_photo:(id:!t,medium_url:!t,license_code:!t,attribution:!t))"

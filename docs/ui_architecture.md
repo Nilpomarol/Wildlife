@@ -175,7 +175,11 @@ Reading one more public field keeps the app read-only. The user's text is shown 
 
 ### 6.4 Species names
 
-Catalan species names are needed for a Catalan-first app and the catalogue has almost none: 15 of 3,639 species. In the prototype, iNaturalist supplied names for 592 of the 800 Mediterranean species, but only 185 of 931 in East Africa and 159 of 813 in the Caribbean. Add names by language in the catalogue pipeline, with their source, and use the order Catalan, English, scientific.
+**In the catalogue and the app since 25 December 2026.** Every species shows its Catalan name, or else the English one, or else the scientific one. There are Catalan names for 591 of 798 species in the Mediterranean, 179 of 925 in East Africa and 148 of 800 in the Caribbean. They come from iNaturalist, except the monk seal, from the Catalan Wikipedia.
+
+They are in `catalogues/taxa.yaml`: `common_names.ca`, and the page each one comes from in `common_name_sources.ca`. The build fails if one is there without the other. Each build lists the species still without one in `catalogues/generated/missing-catalan-names.csv`, Essentials and Icons first.
+
+The names of species outside the catalogue come from iNaturalist with the user's sightings, in the same order.
 
 ### 6.5 Silhouettes
 

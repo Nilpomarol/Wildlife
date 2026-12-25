@@ -12,7 +12,7 @@ from datetime import date
 from urllib.parse import urlparse
 
 
-CONTENT_SCHEMA_VERSION = 5
+CONTENT_SCHEMA_VERSION = 6
 SOURCE_SCHEMA_VERSION = 1
 COMPATIBLE_LICENCES = {"pdm", "cc0", "cc-by", "cc-by-sa"}
 MEDIA_TYPES = {"photo", "silhouette"}
@@ -79,6 +79,11 @@ def validate_taxa(taxa: list[dict]) -> dict[int, dict]:
         for locale, name in common_names.items():
             if not isinstance(locale, str) or not locale.strip() or not isinstance(name, str) or not name.strip():
                 fail(f"taxon {taxon_id} has an invalid common name")
+        name_sources = taxon.get("common_name_sources", {})
+        if ("ca" in common_names) != ("ca" in name_sources):
+            fail(f"taxon {taxon_id} needs its Catalan name and the source of that name together")
+        for locale, url in name_sources.items():
+            https_url(url, f"taxon {taxon_id} {locale} name source")
         taxonomy = taxon.get("taxonomy")
         if not isinstance(taxonomy, dict):
             fail(f"taxon {taxon_id} requires taxonomy")
@@ -408,6 +413,7 @@ def create_schema(database: sqlite3.Connection) -> None:
             locale TEXT NOT NULL,
             common_name TEXT NOT NULL,
             is_primary INTEGER NOT NULL,
+            source_url TEXT,
             PRIMARY KEY(taxon_id, locale),
             CHECK(is_primary IN (0,1)),
             FOREIGN KEY(taxon_id) REFERENCES taxon(taxon_id)
