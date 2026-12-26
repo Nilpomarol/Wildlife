@@ -31,8 +31,8 @@ Step 9: the rest
 - Everything is built and accepted.
 - Still to decide with me: how the app explains the XP bonus of species that are
   hard to find, which no screen names.
-- The old look is deleted. My drawings for it are still in `app/src/main/assets`
-  (`field_marks`, `nav_marks`, `rank_badges`, `region_marks`), unused: I decide.
+- The old look is deleted. My drawings for it (`field_marks`, `nav_marks`,
+  `rank_badges`, `region_marks`) are in git: `git show 5d382d1:app/src/main/assets/`.
 
 Rules
 - Wildlife only reads from iNaturalist: no login, no tokens, no write calls. At
@@ -72,7 +72,7 @@ Rules
 | 9. The rest, part (a): first launch and linking an account | Accepted by the owner | `8d354f1` |
 | 9. The rest, part (b): sharing photos | Accepted by the owner from pictures. On the owner's phone, not tried there yet | `d0f3add` |
 | 9. The rest, part (c): celebrations | Accepted by the owner from pictures. On the owner's phone, not tried there yet | `b97fab3` |
-| 9. The rest, part (d): deleting the old look | Accepted by the owner | |
+| 9. The rest, part (d): deleting the old look | Accepted by the owner | `5d382d1` and the commit after it |
 
 - Records and all its pages, Collection, the regions, the whole catalogue, the search and the species page have the new look. So do Nearby, the bar, Profile and all its pages, linking an account, sharing photos and the celebrations. The old one is deleted, with its fonts, background and tests. Explore, the old list of observations, the old map and the old profile are gone.
 - There is no pull request yet. The owner decides when.
