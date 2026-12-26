@@ -17,6 +17,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.ui.components.RegionEmblem
+import com.wildlife.feasibility.ui.theme.WildlifeTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -40,7 +41,7 @@ class RegionMarkTest {
     fun regionMarks() {
         val keys = listOf("mediterranean_europe", "east_africa", "caribbean", "not_yet_drawn")
         composeRule.setContent {
-            StillTheme {
+            WildlifeTheme {
                 Column(
                     Modifier.fillMaxSize().background(Color(0xFF0E1209)).padding(16.dp),
                     verticalArrangement = Arrangement.spacedBy(18.dp),

@@ -1,23 +1,17 @@
 package com.wildlife.feasibility.ui.screens.records
 
-import android.content.res.Configuration
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyRow
@@ -25,11 +19,9 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.remember
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
-import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
@@ -81,24 +73,14 @@ fun OutingScreen(id: String, state: RecordsUiState, actions: RecordsActions) {
 
 @Composable
 private fun Page(outing: RecordOuting, records: Records, actions: RecordsActions) {
-    val phone = LocalConfiguration.current
-    val rowWidth = (phone.screenWidthDp - 2 * WildlifeSpacing.Screen.value) / PHOTO_HEIGHT
+    val rowWidth = photoRowWidth()
     val days = remember(outing) { outing.sightings.filter { it.card != null }.groupBy { it.day!! } }
     val areas = remember(outing, records) { records.areas(outing.sightings) }
     val notInAlbum = outing.sightings.filter { it.card == null }
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageEnd()) {
         item("photo") {
-            if (outing.best.photoUrl == null) {
-                // Room for the back button.
-                Spacer(Modifier.statusBarsPadding().height(AlbumDimens.Target + WildlifeSpacing.Small))
-            } else {
-                val height = when {
-                    phone.orientation == Configuration.ORIENTATION_LANDSCAPE -> 240.dp
-                    phone.smallestScreenWidthDp < 400 -> 360.dp
-                    else -> 460.dp
-                }
-                UserPhoto(outing.best.photoUrl, outing.best.group, Modifier.fillMaxWidth().height(height), large = true)
-            }
+            if (outing.best.photoUrl == null) Spacer(underBack())
+            else UserPhoto(outing.best.photoUrl, outing.best.group, Modifier.fillMaxWidth().height(largePhotoHeight()), large = true)
         }
         item("title") {
             Column(
@@ -133,8 +115,18 @@ private fun Page(outing: RecordOuting, records: Records, actions: RecordsActions
             item("names-$day") { Names(sightings, actions.onSighting) }
         }
         if (notInAlbum.isNotEmpty()) {
-            item("not-in-album") { SectionHeader(stringResource(R.string.outing_not_in_album)) }
-            items(notInAlbum, key = Sighting::uuid) { NotInAlbumRow(it, actions.onSighting) }
+            item("not-in-album") {
+                SectionHeader(
+                    stringResource(R.string.outing_not_in_album), action = stringResource(R.string.all),
+                    onAction = actions.onNotInAlbum,
+                )
+            }
+            items(notInAlbum, key = Sighting::uuid) {
+                SightingRow(
+                    it, stringResource(if (it.observation.captive) R.string.sighting_captive_text else R.string.sighting_not_identified),
+                    actions.onSighting,
+                )
+            }
         }
     }
 }
@@ -206,29 +198,6 @@ private fun NoteCard(sighting: Sighting, onSighting: (String) -> Unit) {
     }
 }
 
-@Composable
-private fun PhotoRow(photos: List<Sighting>, rowWidth: Float, onSighting: (String) -> Unit) = Row(
-    Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(bottom = 6.dp).fillMaxWidth(),
-    horizontalArrangement = Arrangement.spacedBy(6.dp),
-) {
-    photos.forEach { sighting ->
-        UserPhoto(
-            sighting.photoUrl, sighting.group,
-            Modifier
-                .weight(sighting.ratio)
-                .aspectRatio(sighting.ratio)
-                .clip(AlbumShapes.Card)
-                .clickable(onClickLabel = stringResource(R.string.species_open_sighting), role = Role.Button) {
-                    onSighting(sighting.uuid)
-                },
-            description = sighting.title(),
-        )
-    }
-    // A last row with little in it would be much higher than the others.
-    val missing = rowWidth / 1.25f - photos.map(Sighting::ratio).sum()
-    if (missing > 0.05f) Spacer(Modifier.weight(missing))
-}
-
 /** Everything seen that day, once each. The new ones in bold. */
 @Composable
 private fun Names(sightings: List<Sighting>, onSighting: (String) -> Unit) {
@@ -253,40 +222,3 @@ private fun Names(sightings: List<Sighting>, onSighting: (String) -> Unit) {
         style = AlbumTheme.type.body.copy(lineHeight = AlbumTheme.type.lead.lineHeight),
     )
 }
-
-/** An animal without a card, with the reason. */
-@Composable
-private fun NotInAlbumRow(sighting: Sighting, onSighting: (String) -> Unit) = Row(
-    Modifier
-        .fillMaxWidth()
-        .height(IntrinsicSize.Min)
-        .clickable(onClickLabel = stringResource(R.string.species_open_sighting), role = Role.Button) {
-            onSighting(sighting.uuid)
-        }
-        .padding(horizontal = WildlifeSpacing.Screen, vertical = 6.dp),
-    horizontalArrangement = Arrangement.spacedBy(14.dp),
-    verticalAlignment = Alignment.CenterVertically,
-) {
-    UserPhoto(sighting.photoUrl, sighting.group, Modifier.size(64.dp).clip(AlbumShapes.Card))
-    Box(Modifier.weight(1f).fillMaxHeight(), contentAlignment = Alignment.CenterStart) {
-        Column {
-            Text(sighting.title(), style = AlbumTheme.type.cardNameTwo.styled(sighting))
-            Text(
-                stringResource(
-                    if (sighting.observation.captive) R.string.sighting_captive_reason else R.string.sighting_not_identified,
-                ),
-                style = AlbumTheme.type.small,
-                color = AlbumTheme.colors.inkSoft,
-            )
-        }
-    }
-}
-
-private fun androidx.compose.ui.text.TextStyle.styled(sighting: Sighting) =
-    if (sighting.nameIsScientific && sighting.name != null) copy(fontStyle = FontStyle.Italic) else this
-
-/** Very long or very high photos are cut, so that a row does not depend on one of them. */
-private val Sighting.ratio: Float get() = (observation.photoRatio ?: 1.33f).coerceIn(0.7f, 1.9f)
-
-/** About how high a row of photos is. */
-private const val PHOTO_HEIGHT = 150f

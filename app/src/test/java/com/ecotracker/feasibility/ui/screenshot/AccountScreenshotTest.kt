@@ -13,6 +13,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.data.Account
 import com.wildlife.feasibility.ui.screens.account.AccountLinkScreen
 import com.wildlife.feasibility.ui.screens.account.AccountLinkUiState
+import com.wildlife.feasibility.ui.theme.WildlifeTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -45,7 +46,7 @@ class AccountScreenshotTest {
 
     private fun capture(vararg scenes: Pair<String, @Composable () -> Unit>) {
         var scene by mutableStateOf(scenes.first().second)
-        composeRule.setContent { StillTheme { scene() } }
+        composeRule.setContent { WildlifeTheme { scene() } }
         scenes.forEach { (name, content) ->
             scene = content
             composeRule.waitForIdle()

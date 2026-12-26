@@ -264,7 +264,7 @@
     <string name="meanwhile_albums">Browse the albums</string>
     <string name="meanwhile_albums_text">Every species you can find, region by region</string>
     <string name="meanwhile_nearby">See what is nearby</string>
-    <string name="meanwhile_nearby_text">Species seen this month where you are</string>
+    <string name="meanwhile_nearby_text">Species that are seen where you are in this month</string>
     <string name="outing_first_time">Seen for the first time</string>
     <string name="outing_new">New in the album</string>
     <string name="outing_map">Where you were</string>
@@ -276,7 +276,6 @@
     <string name="counts">%1$s of %2$s.</string>
     <string name="counts_new">%1$s of %2$s, %3$s.</string>
     <string name="sighting_not_identified">No species yet</string>
-    <string name="sighting_captive_reason">In captivity: it does not go into the album</string>
     <string name="sighting_unnamed">Unidentified animal</string>
     <string name="sighting_first">First sighting</string>
     <string name="sighting_captive">In captivity</string>
@@ -352,4 +351,102 @@
         <item quantity="one">Map with %1$d area</item>
         <item quantity="other">Map with %1$d areas</item>
     </plurals>
+    <string name="photos_title">Photos</string>
+    <string name="photos_years">Years</string>
+    <string name="outings">Outings</string>
+    <string name="photos_none_title">No photos yet</string>
+    <string name="photos_none">They will appear here when you share sightings with a photo on iNaturalist.</string>
+    <string name="timeline_title">Timeline</string>
+    <string name="timeline_none_title">No outings yet</string>
+    <string name="timeline_none">Sightings that have a date will be grouped here in outings.</string>
+    <string name="places_title">Your places</string>
+    <string name="place_open">open the place</string>
+    <string name="place_months">Months you have been there</string>
+    <string name="place_since">First sighting: %1$s</string>
+    <string name="place_most">What you see most here</string>
+    <string name="place_species">What you have seen here</string>
+    <string name="place_gone_title">This place is no longer here</string>
+    <string name="map_description">Map with your photos</string>
+    <string name="map_closer">Zoom in</string>
+    <string name="map_further">Zoom out</string>
+    <string name="map_whole">Show everything</string>
+    <string name="map_note">Each photo is in the middle of an area of about 10 km, not at the exact place.</string>
+    <string name="map_none_title">Nothing on the map yet</string>
+    <string name="map_none">Sightings with a public location on iNaturalist will appear here.</string>
+    <string name="map_elsewhere">Not on the map, or only roughly</string>
+    <string name="not_on_map_title">Not on the map</string>
+    <string name="not_on_map_text">The map is only yours. These sightings are still in your album and outings.</string>
+    <string name="not_on_map_hidden">Hidden by you</string>
+    <string name="not_on_map_show">Show</string>
+    <string name="not_on_map_show_name">Show on the map: %1$s</string>
+    <string name="not_on_map_private">On iNaturalist it is private or was never added.</string>
+    <string name="not_on_map_approximate">Approximate area</string>
+    <string name="not_on_map_approximate_text">These are on the map, but iNaturalist publishes only a larger area.</string>
+    <string name="not_on_map_none_title">They are all on the map</string>
+    <string name="not_on_map_none">The ones you hide and the ones without a public location would be here.</string>
+    <string name="not_in_album_unidentified">No species yet</string>
+    <string name="not_in_album_unidentified_text">Their species is not known yet. They will go into the album when the community identifies them.</string>
+    <string name="not_in_album_captive_text">Captive animals do not go into the album and give no XP.</string>
+    <string name="not_in_album_none_title">They are all in the album</string>
+    <string name="not_in_album_none">Captive animals and the ones without a species yet would be here.</string>
+    <plurals name="new_species">
+        <item quantity="one">%1$d new species</item>
+        <item quantity="other">%1$d new species</item>
+    </plurals>
+    <plurals name="outings_count">
+        <item quantity="one">%1$d outing</item>
+        <item quantity="other">%1$d outings</item>
+    </plurals>
+    <plurals name="times_seen">
+        <item quantity="one">%1$d time</item>
+        <item quantity="other">%1$d times</item>
+    </plurals>
+
+    <string name="tab_records">Memories</string>
+    <string name="tab_collection">Collection</string>
+    <string name="tab_nearby">Nearby</string>
+    <string name="add_sighting">Add a sighting</string>
+
+    <plurals name="nearby_to_find">
+        <item quantity="one">Within %1$d km, %2$s. %3$d species you do not have yet.</item>
+        <item quantity="other">Within %1$d km, %2$s. %3$d species you do not have yet.</item>
+    </plurals>
+    <string name="nearby_order">The most observed in this month come first, counting every year.</string>
+    <string name="nearby_order_goal">Those of your goal come first. Then, the most observed in this month, counting every year.</string>
+    <plurals name="nearby_observations">
+        <item quantity="one">%1$d observation</item>
+        <item quantity="other">%1$d observations</item>
+    </plurals>
+    <string name="nearby_in_goal">Part of your goal</string>
+    <string name="nearby_photo_by">Photo: %1$s</string>
+    <string name="nearby_no_photo">No openly licensed photo</string>
+    <string name="nearby_found">You already have these</string>
+    <string name="nearby_all_title">You have them all around here</string>
+    <plurals name="nearby_all">
+        <item quantity="one">In this month, counting every year, %1$d species of the album was seen within %2$d km, and you have it.</item>
+        <item quantity="other">In this month, counting every year, %1$d species of the album were seen within %2$d km, and you have every one.</item>
+    </plurals>
+    <string name="nearby_none_title">None seen nearby in this month</string>
+    <string name="nearby_none">iNaturalist has no observations of species of the album within %1$d km in this month, in any year.</string>
+    <string name="nearby_further">Search up to %1$d km</string>
+    <string name="nearby_first_title">What is being seen where you are?</string>
+    <string name="nearby_first">This page shows the species that are seen within %1$d km in this month and that you do not have yet.</string>
+    <string name="nearby_use_location">Use my location</string>
+    <string name="nearby_privacy">To search, your location is sent to iNaturalist. On the phone it is stored rounded to about one kilometre.</string>
+    <string name="nearby_searching">Looking for this month’s species…</string>
+    <string name="nearby_loading">Opening the results…</string>
+    <string name="nearby_failed_title">The results could not be opened</string>
+    <string name="nearby_denied_title">Location permission is missing</string>
+    <string name="nearby_denied">To know what is seen nearby, the app has to know where you are. It looks only once, when you search. You can allow it in the settings.</string>
+    <string name="nearby_open_settings">Open settings</string>
+    <string name="nearby_no_location_title">Your location was not available</string>
+    <string name="nearby_no_location">Turn on location on your phone, or try outdoors.</string>
+    <string name="nearby_no_album_title">There is no album yet where you are</string>
+    <string name="nearby_no_album">When the region has an album, the species seen there will be here.</string>
+    <string name="nearby_connection_title">The search did not work</string>
+    <string name="nearby_connection">Searching nearby needs a connection. You can still look through your memories and collection.</string>
+    <string name="nearby_old_denied">Location permission is missing. These are the results from %1$s.</string>
+    <string name="nearby_old_no_location">Your location was not available. These are the results from %1$s.</string>
+    <string name="nearby_old_no_album">There is no album yet where you are. These are the results from %1$s.</string>
+    <string name="nearby_old_connection">The search did not work. These are the results from %1$s.</string>
 </resources>

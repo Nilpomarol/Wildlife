@@ -25,7 +25,7 @@ class NearbyCachePolicyTest {
         species: List<NearbySpecies> = listOf(
             NearbySpecies(1, "European robin", "Erithacus rubecula", "birds", 412),
         ),
-    ) = CachedNearbyDiscovery(latitude, longitude, radiusKm, month, fetchedAtMs, species)
+    ) = CachedNearbyDiscovery(latitude, longitude, radiusKm, month, fetchedAtMs, species, "mediterranean_europe")
 
     private fun isFresh(
         cache: CachedNearbyDiscovery,

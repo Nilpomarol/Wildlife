@@ -54,6 +54,8 @@ object AlbumDimens {
 /** How long things move, from `docs/style.md` §11. */
 object AlbumMotion {
     const val CARD_TURN_MS = 550
+    /** The map going closer or further. */
+    const val MAP_MOVE_MS = 250
 }
 
 internal val AlbumMaterialShapes = Shapes(

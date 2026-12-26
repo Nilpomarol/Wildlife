@@ -241,7 +241,7 @@ The strongest fit with the API, and entirely unauthenticated.
 | "What can I see here?" | `species_counts?lat=&lng=&radius=&month=` |
 | "What am I missing?" | `species_counts?unobserved_by_user_id=&lat=&lng=` — works with a public user ID, no auth needed |
 | Completion and achievements per region | Frozen catalogue/checklists vs. observations assigned to that region |
-| Map | App-owned local Field Atlas rendered by MapLibre Native from a simplified, dissolved Natural Earth-derived display asset; coarse observation overlays remain on device. No external basemap or iNaturalist tiles are used |
+| Map | App-owned local map drawn by the app itself from a simplified, dissolved Natural Earth-derived display asset; coarse observation overlays remain on device. No external basemap or iNaturalist tiles are used |
 
 Resolve required iNaturalist place IDs during catalogue authoring and store them. At runtime the region is that of the country iNaturalist publishes for the observation, which remains available when exact coordinates are obscured. Observations without a public country do not earn regional progress.
 

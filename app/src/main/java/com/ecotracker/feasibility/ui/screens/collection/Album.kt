@@ -12,7 +12,7 @@ import com.wildlife.feasibility.taxonGroupForClass
 import com.wildlife.feasibility.ui.album.GeoPoint
 import com.wildlife.feasibility.ui.album.SpeciesCardModel
 import com.wildlife.feasibility.ui.album.silhouette
-import com.wildlife.feasibility.ui.screens.map.PersonalObservationMapProjection
+import com.wildlife.feasibility.ui.screens.map.mapArea
 import java.time.LocalDate
 
 /** One species of an album and what the user has seen of it in that region. */
@@ -112,8 +112,7 @@ internal fun albums(snapshot: Snapshot, catalogue: Catalogue, hiddenFromMap: Set
             essentials = guide.essentials.mapNotNull(byId::get),
             icons = guide.icons.mapNotNull(byId::get),
             firstFoundOn = byTaxon.filterKeys { it != null }.values.flatten().firstDay(),
-            places = PersonalObservationMapProjection.build(sightings, hiddenFromMap).cells
-                .map { GeoPoint(it.longitude.toFloat(), it.latitude.toFloat()) },
+            places = sightings.mapNotNull { it.mapArea(hiddenFromMap) }.distinct(),
         )
     }
 }

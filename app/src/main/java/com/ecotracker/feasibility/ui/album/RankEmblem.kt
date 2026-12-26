@@ -2,9 +2,18 @@ package com.wildlife.feasibility.ui.album
 
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -20,11 +29,16 @@ import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.R
+import com.wildlife.feasibility.ui.theme.AlbumDimens
 import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.RankColors
+import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 import kotlin.math.PI
 import kotlin.math.cos
 import kotlin.math.pow
@@ -91,6 +105,25 @@ fun RankEmblem(
         }
     }
 }
+
+/** The emblem on the main pages. It opens the profile, which has no place in the bar. */
+@Composable
+fun RankButton(rank: Rank, progress: Float, onProfile: () -> Unit, modifier: Modifier = Modifier) {
+    val label = stringResource(R.string.open_card, stringResource(rank.title))
+    Box(
+        modifier
+            .padding(WildlifeSpacing.Small)
+            .size(EMBLEM)
+            .shadow(AlbumDimens.CardElevation, CircleShape)
+            .background(AlbumTheme.colors.card, CircleShape)
+            .clip(CircleShape)
+            .clickable(role = Role.Button, onClick = onProfile)
+            .padding(3.dp)
+            .clearAndSetSemantics { contentDescription = label },
+    ) { RankEmblem(rank, Modifier.fillMaxSize(), progress) }
+}
+
+internal val EMBLEM = 56.dp
 
 private val Center = Offset(50f, 50f)
 

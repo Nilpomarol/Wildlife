@@ -5,6 +5,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.test.assertIsDisplayed
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -13,7 +14,11 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTouchInput
+import androidx.compose.ui.test.pinch
+import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onFirst
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
@@ -25,15 +30,22 @@ import com.wildlife.feasibility.data.testObservation
 import com.wildlife.feasibility.game.calculateProgress
 import com.wildlife.feasibility.ui.album.Rank
 import com.wildlife.feasibility.ui.album.readLandShapes
+import com.wildlife.feasibility.ui.screens.records.NotInAlbumScreen
+import com.wildlife.feasibility.ui.screens.records.NotOnMapScreen
 import com.wildlife.feasibility.ui.screens.records.OutingScreen
+import com.wildlife.feasibility.ui.screens.records.PhotosScreen
+import com.wildlife.feasibility.ui.screens.records.PlaceScreen
+import com.wildlife.feasibility.ui.screens.records.PlacesScreen
 import com.wildlife.feasibility.ui.screens.records.RecordsActions
 import com.wildlife.feasibility.ui.screens.records.RecordsActivity
 import com.wildlife.feasibility.ui.screens.records.RecordsScreen
 import com.wildlife.feasibility.ui.screens.records.RecordsUiState
 import com.wildlife.feasibility.ui.screens.records.SightingScreen
+import com.wildlife.feasibility.ui.screens.records.TimelineScreen
 import com.wildlife.feasibility.ui.screens.records.records
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -123,6 +135,103 @@ class RecordsScreenshotTest {
     @Config(sdk = [34], qualifiers = "ca-w412dp-h2500dp-xhdpi")
     fun phone() = capture("", listOf(home, outing))
 
+    private val photos = Shot("photos") { PhotosScreen(full, RecordsActions()) }
+    private val timeline = Shot("timeline") { TimelineScreen(full, RecordsActions()) }
+    private val places = Shot("places") { PlacesScreen(special, RecordsActions()) }
+    private val place = Shot("place") { PlaceScreen(uuid(1), full, RecordsActions()) }
+    private val notOnMap = Shot("not-on-map") { NotOnMapScreen(special, RecordsActions()) }
+    private val notInAlbum = Shot("not-in-album") { NotInAlbumScreen(full, RecordsActions()) }
+
+    /** With a sighting for each reason not to be on the map. */
+    private val special by lazy {
+        state(
+            all.map {
+                when (it.id) {
+                    106L -> it.copy(latitude = null, longitude = null)
+                    108L, 109L -> it.copy(obscured = true, latitude = 39.4, longitude = -5.6)
+                    else -> it
+                }
+            },
+            hidden = setOf(uuid(105)),
+        )
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "ca-w412dp-h1250dp-xhdpi")
+    fun lists() = capture("", listOf(photos, timeline, places, place, notOnMap, notInAlbum))
+
+    @Test
+    @Config(sdk = [34], qualifiers = "ca-w412dp-h1250dp-xhdpi")
+    fun listsWithNothing() = capture(
+        "-none",
+        listOf(
+            Shot("photos") { PhotosScreen(empty, RecordsActions()) }, Shot("timeline") { TimelineScreen(empty, RecordsActions()) },
+            Shot("places") { PlacesScreen(empty, RecordsActions()) }, Shot("place") { PlaceScreen("no", full, RecordsActions()) },
+            Shot("not-on-map") { NotOnMapScreen(full, RecordsActions()) }, Shot("not-in-album") { NotInAlbumScreen(empty, RecordsActions()) },
+            Shot("photos-loading") { PhotosScreen(RecordsUiState(), RecordsActions()) },
+            Shot("places-loading") { PlacesScreen(RecordsUiState(), RecordsActions()) },
+        ),
+        themes = listOf(false),
+    )
+
+    @Test
+    @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi")
+    fun theMapOpensAndDivides() {
+        val opened = mutableListOf<String>()
+        composeRule.setContent {
+            PlacesScreen(
+                full,
+                RecordsActions(
+                    onPlace = { opened += full.records!!.place(it)!!.name!! }, onSighting = { opened += it },
+                    onNotOnMap = { opened += "not on map" },
+                ),
+            )
+        }
+        // Too close to each other to show both.
+        composeRule.onNodeWithContentDescription("Roses, 3 trobades").assertDoesNotExist()
+        composeRule.onNodeWithContentDescription("Sant Cugat del Vallès, 12 trobades").performClick()
+        composeRule.waitForIdle()
+        assertEquals("a group of places comes closer", emptyList<String>(), opened)
+        composeRule.onNodeWithContentDescription("Roses, 3 trobades").assertIsDisplayed().performClick()
+        composeRule.onNodeWithContentDescription("Mostra-ho tot").performClick()
+        composeRule.onNodeWithContentDescription("Andújar", substring = true).assertIsDisplayed().performClick()
+        assertEquals(listOf("Roses", "Andújar"), opened)
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi")
+    fun theMapFollowsTheFingers() {
+        composeRule.setContent { PlacesScreen(full, RecordsActions()) }
+        val map = composeRule.onNodeWithContentDescription("Mapa amb les teves fotos")
+        fun at(place: String) =
+            composeRule.onNodeWithContentDescription(place, substring = true).fetchSemanticsNode().positionInRoot
+        val before = at("Andújar")
+        val apart = before - at("Doñana")
+
+        // Up, which must move the map and not scroll the page.
+        map.performTouchInput { swipe(center, center - Offset(100f, 300f), 500) }
+        val dragged = at("Andújar") - before
+        assertTrue("$dragged", dragged.x in -100f..-60f && dragged.y in -300f..-260f)
+        assertEquals(Offset.Zero, map.fetchSemanticsNode().positionInRoot)
+
+        map.performTouchInput {
+            pinch(center - Offset(50f, 0f), center - Offset(100f, 0f), center + Offset(50f, 0f), center + Offset(100f, 0f), 500)
+        }
+        val now = at("Andújar") - at("Doñana")
+        assertTrue("$apart to $now", now.getDistance() > apart.getDistance() * 1.4f)
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi")
+    fun thePhotosChangeTheirView() {
+        composeRule.setContent { PhotosScreen(full, RecordsActions()) }
+        composeRule.onNodeWithText("Totes").performClick()
+        composeRule.onRoot().captureRoboImage("build/screenshots/records-photos-all.png")
+        composeRule.onNodeWithText("Anys").performClick()
+        composeRule.onRoot().captureRoboImage("build/screenshots/records-photos-years.png")
+        composeRule.onNodeWithText("2026").assertIsDisplayed()
+    }
+
     @Test
     @Config(sdk = [34], qualifiers = "ca-w412dp-h1250dp-xhdpi")
     fun others() = capture(
@@ -150,15 +259,15 @@ class RecordsScreenshotTest {
 
     @Test
     @Config(sdk = [34], qualifiers = "en-w360dp-h2300dp-xhdpi")
-    fun smallPhoneInEnglish() = capture("-small-en", listOf(home, outing, sighting), themes = listOf(false))
+    fun smallPhoneInEnglish() = capture("-small-en", listOf(home, outing, sighting, photos, timeline, places, place, notOnMap, notInAlbum), themes = listOf(false))
 
     @Test
     @Config(sdk = [34], qualifiers = "ca-w412dp-h3400dp-xhdpi")
-    fun veryLargeText() = capture("-very-large", listOf(home, outing, sighting), 1.8f, listOf(false))
+    fun veryLargeText() = capture("-very-large", listOf(home, outing, sighting, photos, timeline, places, place, notOnMap, notInAlbum), 1.8f, listOf(false))
 
     @Test
     @Config(sdk = [34], qualifiers = "ca-w892dp-h412dp-land-xhdpi")
-    fun landscape() = capture("-landscape", listOf(home, outing, sighting), themes = listOf(false))
+    fun landscape() = capture("-landscape", listOf(home, outing, sighting, photos, places), themes = listOf(false))
 
     @Test
     @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi")
@@ -177,8 +286,9 @@ class RecordsScreenshotTest {
         composeRule.onNodeWithText("Avui fa 2 anys: Roses", useUnmergedTree = true).assertIsDisplayed().performClick()
         composeRule.onNodeWithContentDescription("El teu carnet.", substring = true).performClick()
         composeRule.onNodeWithText("fotos", useUnmergedTree = true).performClick()
-        composeRule.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasText("Totes"))
-        composeRule.onNodeWithText("Totes", useUnmergedTree = true).performClick()
+        composeRule.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasText("El teu objectiu"))
+        // The trips, the goal and the outings close to home.
+        composeRule.onAllNodesWithText("Totes")[1].performClick()
         assertEquals(
             listOf("outing ${full.records!!.outing(uuid(200))!!.id}", "profile", "photos", "goal mediterranean_europe"), opened,
         )

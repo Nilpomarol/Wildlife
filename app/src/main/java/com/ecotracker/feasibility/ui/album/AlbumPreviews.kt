@@ -175,6 +175,13 @@ internal fun ListPieces() = Page {
         ),
         points = listOf(GeoPoint(2.2f, 41.4f)),
     )
+    PhotoMap(
+        listOf(
+            MapPhoto(GeoPoint(2.2f, 41.4f), null, "birds", 12, wide = false),
+            MapPhoto(GeoPoint(-6.4f, 37f), null, "mammals", 1, wide = true),
+        ),
+        "Mapa amb fotos", { "Lloc" }, { _, _ -> true }, Modifier.fillMaxWidth().height(260.dp),
+    )
     RegionCard(
         AlbumRegions.EAST_AFRICA, 60, "60 espècies, 4 de 10 imprescindibles", {},
         Modifier.padding(horizontal = WildlifeSpacing.Screen),

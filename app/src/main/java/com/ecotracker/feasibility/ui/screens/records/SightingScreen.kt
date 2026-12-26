@@ -92,7 +92,9 @@ private fun Page(sighting: Sighting, records: Records, actions: RecordsActions) 
         item("location") { Location(sighting, records, actions) }
         item("links") {
             Column(Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(top = WildlifeSpacing.Small)) {
-                sighting.placeName?.let { Line(stringResource(R.string.sighting_place), it) }
+                records.place(sighting.uuid)?.let { place ->
+                    Line(stringResource(R.string.sighting_place), place.title()) { actions.onPlace(sighting.uuid) }
+                }
                 outing?.let { Line(stringResource(R.string.sighting_outing), it.title()) { actions.onOuting(it.id) } }
             }
         }

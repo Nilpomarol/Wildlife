@@ -41,6 +41,10 @@ internal fun daysText(from: LocalDate, to: LocalDate, locale: Locale): String {
     return intervalText(from, to, "dMMMMy", locale)
 }
 
+/** The same under the heading of its year. It still says the years when there are two. */
+internal fun daysOfYearText(from: LocalDate, to: LocalDate, locale: Locale): String =
+    if (from == to) from.partText("dMMMM", locale) else intervalText(from, to, "dMMMM", locale)
+
 /** The month, or the first and the last when there are two. */
 internal fun monthsText(from: LocalDate, to: LocalDate, locale: Locale): String =
     intervalText(from, to, "MMMMy", locale)

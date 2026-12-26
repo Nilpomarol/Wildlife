@@ -18,6 +18,7 @@ import com.wildlife.feasibility.ui.theme.AlbumTheme
  * One of the user's photos, or the drawing of its [group] when there is none or it is not on the
  * phone.
  *
+ * @param silhouette of the species, when it is known, instead of the drawing of its group.
  * @param large asks for the size that fills a screen. If only the usual one is on the phone, it
  * shows that.
  */
@@ -29,6 +30,7 @@ fun UserPhoto(
     large: Boolean = false,
     description: String? = null,
     contentScale: ContentScale = ContentScale.Crop,
+    silhouette: Silhouette? = null,
 ) {
     val colors = AlbumTheme.colors
     val sizes = remember(url, large) {
@@ -40,7 +42,7 @@ fun UserPhoto(
         modifier.background(if (photo == null) colors.cardRule else colors.slot),
         contentAlignment = Alignment.Center,
     ) {
-        if (photo == null) SpeciesSilhouette(null, group, Modifier.fillMaxSize(0.82f), colors.onCard)
+        if (photo == null) SpeciesSilhouette(silhouette, group, Modifier.fillMaxSize(0.82f), colors.onCard)
         else AsyncImage(photo, description, Modifier.fillMaxSize(), contentScale = contentScale, onError = { failed++ })
     }
 }

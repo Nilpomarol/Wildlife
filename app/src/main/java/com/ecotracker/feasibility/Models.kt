@@ -42,11 +42,6 @@ data class NearbySpecies(
     val photoUrl: String? = null,
     val photoAttribution: String? = null,
     val photoLicenseCode: String? = null,
-    /** Region-scoped user sighting selected by the local projection; never provider media. */
-    val personalPhotoUrl: String? = null,
-    /** Most specific validated local catalogue silhouette, with the group glyph beneath it. */
-    val silhouetteUrl: String? = null,
-    val silhouetteMatchRank: String? = null,
 ) {
     /**
      * The photo for a surface that shows a credit line, which is the wider set.

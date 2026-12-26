@@ -6,6 +6,7 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -63,6 +64,8 @@ import com.wildlife.feasibility.ui.album.FilterOption
 import com.wildlife.feasibility.ui.album.FilterRow
 import com.wildlife.feasibility.ui.album.IconCircle
 import com.wildlife.feasibility.ui.album.LARGE_TEXT
+import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.RankButton
 import com.wildlife.feasibility.ui.album.RegionPoster
 import com.wildlife.feasibility.ui.album.SegmentedTabs
 import com.wildlife.feasibility.ui.album.SeriesHeader
@@ -90,6 +93,7 @@ data class CollectionActions(
     val onLocate: () -> Unit = {},
     val onLink: () -> Unit = {},
     val onRetry: () -> Unit = {},
+    val onProfile: () -> Unit = {},
     val onBack: () -> Unit = {},
 )
 
@@ -105,31 +109,26 @@ fun CollectionScreen(
     locating: Locating = Locating.IDLE,
     jump: AlbumJump? = null,
     onJumped: () -> Unit = {},
-    bottomBar: @Composable () -> Unit = {},
-) {
-    Column(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f)) {
-            AlbumTheme(state.open?.regionKey) {
-                val album = state.album
-                when {
-                    album != null -> key(album.regionKey) {
-                        AlbumPage(state, album, actions, offline, jump, onJumped)
-                    }
-                    state.failed -> AlbumBackground {
-                        WildlifeMessage(
-                            stringResource(R.string.album_failed_title), stringResource(R.string.album_failed),
-                            Modifier.statusBarsPadding(), stringResource(R.string.retry), actions.onRetry,
-                        )
-                    }
-                    state.loading -> AlbumBackground {
-                        WildlifeLoading(stringResource(R.string.album_loading), Modifier.statusBarsPadding())
-                    }
-                    else -> PickAlbum(state.albums, locating, actions)
-                }
+    rank: Rank = Rank.Tourist,
+    rankProgress: Float = 0f,
+) = AlbumTheme(state.open?.regionKey) {
+    val album = state.album
+    when {
+        album != null -> key(album.regionKey) {
+            AlbumPage(state, album, actions, offline, jump, onJumped) {
+                RankButton(rank, rankProgress, actions.onProfile, Modifier.align(Alignment.TopEnd))
             }
         }
-        // It keeps the previous look, and so stays out of this page's theme, until step 7.
-        bottomBar()
+        state.failed -> AlbumBackground {
+            WildlifeMessage(
+                stringResource(R.string.album_failed_title), stringResource(R.string.album_failed),
+                Modifier.statusBarsPadding(), stringResource(R.string.retry), actions.onRetry,
+            )
+        }
+        state.loading -> AlbumBackground {
+            WildlifeLoading(stringResource(R.string.album_loading), Modifier.statusBarsPadding())
+        }
+        else -> PickAlbum(state.albums, locating, actions)
     }
 }
 
@@ -146,6 +145,7 @@ private fun AlbumPage(
     offline: Boolean,
     jump: AlbumJump?,
     onJumped: () -> Unit,
+    emblem: @Composable BoxScope.() -> Unit,
 ) {
     var group by rememberSaveable { mutableStateOf<String?>(null) }
     var filter by rememberSaveable { mutableStateOf(FoundFilter.ALL) }
@@ -196,13 +196,19 @@ private fun AlbumPage(
             // The first items are always these, whatever they show, so that ROWS_START is right.
             item("poster") {
                 val description = stringResource(R.string.album_open_region, regionName(album.regionKey))
-                Spacer(
+                Box(
                     Modifier
                         .fillMaxWidth()
-                        .height((posterHeight - statusBar).coerceAtLeast(AlbumDimens.Target))
-                        .clickable(role = Role.Button) { actions.onRegion(album.regionKey) }
-                        .semantics { contentDescription = description },
-                )
+                        .height((posterHeight - statusBar).coerceAtLeast(AlbumDimens.Target)),
+                ) {
+                    Spacer(
+                        Modifier
+                            .fillMaxSize()
+                            .clickable(role = Role.Button) { actions.onRegion(album.regionKey) }
+                            .semantics { contentDescription = description },
+                    )
+                    emblem()
+                }
             }
             item("title") { AlbumTitle(album, actions) }
             item("strip") { AlbumStrip(state, offline, actions.onLink) }

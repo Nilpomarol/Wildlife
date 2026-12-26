@@ -6,12 +6,14 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.graphics.Color
+import android.location.Location
 import android.location.LocationManager
 import android.net.Uri
-import android.os.Build
 import android.os.Bundle
 import android.os.CancellationSignal
+import android.provider.Settings
 import android.widget.Toast
 import androidx.activity.ComponentActivity
 import androidx.activity.SystemBarStyle
@@ -19,7 +21,12 @@ import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.activity.viewModels
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
 import androidx.compose.foundation.isSystemInDarkTheme
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.padding
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.collectAsState
@@ -27,6 +34,9 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalConfiguration
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
 import androidx.core.view.WindowCompat
@@ -34,17 +44,19 @@ import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavGraphBuilder
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
-import androidx.navigation.navArgument
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.WildlifeRepository
-import com.wildlife.feasibility.ui.navigation.WildlifeBottomBar
+import com.wildlife.feasibility.ui.navigation.WildlifeBar
 import com.wildlife.feasibility.ui.navigation.WildlifeDestination
+import com.wildlife.feasibility.ui.navigation.barRoom
 import com.wildlife.feasibility.ui.rememberOffline
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationDialog
 import com.wildlife.feasibility.ui.screens.collection.AlbumIndexScreen
@@ -55,39 +67,45 @@ import com.wildlife.feasibility.ui.screens.collection.Locating
 import com.wildlife.feasibility.ui.screens.collection.RegionScreen
 import com.wildlife.feasibility.ui.screens.collection.RegionsScreen
 import com.wildlife.feasibility.ui.screens.collection.SearchScreen
-import com.wildlife.feasibility.ui.screens.explore.ExploreScreen
-import com.wildlife.feasibility.ui.screens.explore.ExploreViewModel
-import com.wildlife.feasibility.ui.screens.map.MapScreen
-import com.wildlife.feasibility.ui.screens.observations.ObservationsScreen
-import com.wildlife.feasibility.ui.screens.observations.ObservationsViewModel
+import com.wildlife.feasibility.ui.screens.nearby.NEARBY_KM
+import com.wildlife.feasibility.ui.screens.nearby.NearbyActions
+import com.wildlife.feasibility.ui.screens.nearby.NearbyProblem
+import com.wildlife.feasibility.ui.screens.nearby.NearbyScreen
+import com.wildlife.feasibility.ui.screens.nearby.NearbyViewModel
+import com.wildlife.feasibility.ui.screens.records.NotInAlbumScreen
+import com.wildlife.feasibility.ui.screens.records.NotOnMapScreen
 import com.wildlife.feasibility.ui.screens.records.OutingScreen
+import com.wildlife.feasibility.ui.screens.records.PhotosScreen
+import com.wildlife.feasibility.ui.screens.records.PlaceScreen
+import com.wildlife.feasibility.ui.screens.records.PlacesScreen
 import com.wildlife.feasibility.ui.screens.records.RecordsActions
 import com.wildlife.feasibility.ui.screens.records.RecordsActivity
 import com.wildlife.feasibility.ui.screens.records.RecordsScreen
 import com.wildlife.feasibility.ui.screens.records.RecordsViewModel
 import com.wildlife.feasibility.ui.screens.records.SightingScreen
+import com.wildlife.feasibility.ui.screens.records.TimelineScreen
 import com.wildlife.feasibility.ui.screens.shell.ProfileScreen
 import com.wildlife.feasibility.ui.screens.shell.ShellViewModel
 import com.wildlife.feasibility.ui.screens.species.SpeciesActions
 import com.wildlife.feasibility.ui.screens.species.SpeciesScreen
 import com.wildlife.feasibility.ui.screens.species.SpeciesViewModel
+import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.WildlifeTheme
 import kotlinx.coroutines.CancellationException
-import kotlinx.coroutines.Deferred
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.async
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 class MainActivity : ComponentActivity() {
     private val shellViewModel by viewModels<ShellViewModel>()
     private val recordsViewModel by viewModels<RecordsViewModel>()
     private val collectionViewModel by viewModels<CollectionViewModel>()
-    private val exploreViewModel by viewModels<ExploreViewModel>()
-    private val observationsViewModel by viewModels<ObservationsViewModel>()
-    private var requestedDestination by mutableStateOf(WildlifeDestination.HOME)
-    private var activeRoute = WildlifeDestination.HOME.route
+    private val nearbyViewModel by viewModels<NearbyViewModel>()
+    private var requestedDestination by mutableStateOf(WildlifeDestination.RECORDS)
+    private var activeRoute = WildlifeDestination.RECORDS.route
+    private var nearbyKm = NEARBY_KM
     private var syncJob: Job? = null
     private val repository by lazy { WildlifeRepository.get(this) }
     private val locationPermissionLauncher = registerForActivityResult(
@@ -97,11 +115,9 @@ class MainActivity : ComponentActivity() {
         if (collectionViewModel.locating == Locating.SEARCHING) {
             if (granted) findRegion() else collectionViewModel.locating = Locating.DENIED
         } else if (granted) {
-            requestCurrentLocation()
+            findNearby()
         } else {
-            exploreViewModel.nearbyLocationFailed(
-                "Location permission sets your current region and checks nearby wildlife.",
-            )
+            nearbyViewModel.failed(NearbyProblem.DENIED)
         }
     }
 
@@ -113,7 +129,7 @@ class MainActivity : ComponentActivity() {
         }
         enableEdgeToEdge(
             statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(Color.rgb(8, 11, 9)),
+            navigationBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
         )
         requestedDestination = destinationFrom(intent)
         setContent {
@@ -155,15 +171,15 @@ class MainActivity : ComponentActivity() {
             .filter { runCatching { manager.isProviderEnabled(it) }.getOrDefault(false) }
             .mapNotNull { runCatching { manager.getLastKnownLocation(it) }.getOrNull() }
             .maxByOrNull { it.time }
-        if (location == null) RegionContextStore(this).markCurrentAsLastKnown()
-        else updateCurrentRegion(location.latitude, location.longitude, location.time, isCurrentFix = false)
-        if (activeRoute == WildlifeDestination.HOME.route ||
-            activeRoute == WildlifeDestination.EXPLORE.route
-        ) {
-            exploreViewModel.refreshNearbyIfStale(
-                latitude = location?.latitude,
-                longitude = location?.longitude,
-            )
+        if (location == null) {
+            RegionContextStore(this).markCurrentAsLastKnown()
+            return
+        }
+        lifecycleScope.launch {
+            val region = updateCurrentRegion(location, isCurrentFix = false)
+            if (activeRoute == WildlifeDestination.NEARBY.route) {
+                nearbyViewModel.refresh(location.latitude, location.longitude, region.regionKey)
+            }
         }
     }
 
@@ -180,17 +196,9 @@ class MainActivity : ComponentActivity() {
     private fun WildlifeShell(requestedDestination: WildlifeDestination) {
         val navController = rememberNavController()
         val currentRoute = navController.currentBackStackEntryAsState().value?.destination?.route
-        val selected = WildlifeDestination.entries.firstOrNull { it.route == currentRoute }
-            ?: WildlifeDestination.HOME
-        val bottomBar: @Composable () -> Unit = {
-            WildlifeBottomBar(selected = selected) { destination ->
-                if (destination == WildlifeDestination.CAPTURE) {
-                    startActivity(Intent(this, CaptureActivity::class.java))
-                } else {
-                    navController.openDestination(destination)
-                }
-            }
-        }
+        // Null on a page without the bar.
+        val tab = if (currentRoute == null) WildlifeDestination.RECORDS
+        else WildlifeDestination.entries.firstOrNull { it.route == currentRoute }
 
         val celebration by repository.celebration.collectAsState(initial = null)
         celebration?.let { shown ->
@@ -208,29 +216,53 @@ class MainActivity : ComponentActivity() {
         }
 
         LaunchedEffect(requestedDestination) {
-            if (requestedDestination != WildlifeDestination.HOME) {
+            if (requestedDestination != WildlifeDestination.RECORDS) {
                 navController.openDestination(requestedDestination)
             }
         }
 
         val lightPage = currentRoute in ALBUM_ROUTES && !isSystemInDarkTheme()
-        LaunchedEffect(currentRoute, lightPage) {
-            activeRoute = currentRoute ?: WildlifeDestination.HOME.route
+        val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+        LaunchedEffect(currentRoute, lightPage, landscape) {
             WindowCompat.getInsetsController(window, window.decorView).run {
-                isAppearanceLightStatusBars = lightPage
-                // Under Records and Collection there is still the dark bar of the previous look.
-                isAppearanceLightNavigationBars = lightPage && WildlifeDestination.entries.none { it.route == currentRoute }
+                // The bar is dark in both themes. In landscape it is also behind the clock.
+                isAppearanceLightStatusBars = lightPage && (tab == null || !landscape)
+                isAppearanceLightNavigationBars = lightPage && tab == null
             }
+        }
+        LaunchedEffect(currentRoute) {
+            activeRoute = currentRoute ?: return@LaunchedEffect
+            if (tab == WildlifeDestination.NEARBY) refreshLocationContext()
         }
 
         val collectionActions = remember(navController) { collectionActions(navController) }
         val recordsActions = remember(navController) { recordsActions(navController, collectionActions) }
 
+        Box {
+            Pages(navController, collectionActions, recordsActions)
+            // It stays still while the main pages change, and it is out of their colours.
+            AnimatedVisibility(tab != null, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.align(Alignment.BottomCenter)) {
+                val selected = remember { mutableStateOf(tab ?: WildlifeDestination.RECORDS) }
+                if (tab != null) selected.value = tab
+                AlbumTheme(null) {
+                    WildlifeBar(selected.value, { navController.openDestination(it) }, ::openCapture)
+                }
+            }
+        }
+    }
+
+    @Composable
+    private fun Pages(
+        navController: NavHostController,
+        collectionActions: CollectionActions,
+        recordsActions: RecordsActions,
+    ) {
+        val rank = recordsViewModel.uiState
         NavHost(
             navController = navController,
-            startDestination = WildlifeDestination.HOME.route,
+            startDestination = WildlifeDestination.RECORDS.route,
         ) {
-            composable(WildlifeDestination.HOME.route) {
+            mainPage(WildlifeDestination.RECORDS) {
                 val shell = shellViewModel.uiState
                 RecordsScreen(
                     recordsViewModel.uiState,
@@ -241,16 +273,23 @@ class MainActivity : ComponentActivity() {
                         offline = rememberOffline().value,
                         awaitingShared = shell.awaitingShared,
                     ),
-                    bottomBar,
                 )
             }
             composable("$OUTING_ROUTE/{id}") { entry ->
                 OutingScreen(entry.arguments?.getString("id").orEmpty(), recordsViewModel.uiState, recordsActions)
             }
+            composable(PHOTOS_ROUTE) { PhotosScreen(recordsViewModel.uiState, recordsActions) }
+            composable(TIMELINE_ROUTE) { TimelineScreen(recordsViewModel.uiState, recordsActions) }
+            composable(MAP_ROUTE) { PlacesScreen(recordsViewModel.uiState, recordsActions) }
+            composable("$PLACE_ROUTE/{id}") { entry ->
+                PlaceScreen(entry.arguments?.getString("id").orEmpty(), recordsViewModel.uiState, recordsActions)
+            }
+            composable(NOT_ON_MAP_ROUTE) { NotOnMapScreen(recordsViewModel.uiState, recordsActions) }
+            composable(NOT_IN_ALBUM_ROUTE) { NotInAlbumScreen(recordsViewModel.uiState, recordsActions) }
             composable("$SIGHTING_ROUTE/{id}") { entry ->
                 SightingScreen(entry.arguments?.getString("id").orEmpty(), recordsViewModel.uiState, recordsActions)
             }
-            composable(WildlifeDestination.COLLECTION.route) {
+            mainPage(WildlifeDestination.COLLECTION) {
                 CollectionScreen(
                     state = collectionViewModel.uiState,
                     actions = collectionActions,
@@ -258,7 +297,8 @@ class MainActivity : ComponentActivity() {
                     locating = collectionViewModel.locating,
                     jump = collectionViewModel.jump,
                     onJumped = collectionViewModel::jumped,
-                    bottomBar = bottomBar,
+                    rank = rank.rank,
+                    rankProgress = rank.rankProgress,
                 )
             }
             composable(REGIONS_ROUTE) { RegionsScreen(collectionViewModel.uiState, collectionActions) }
@@ -295,44 +335,25 @@ class MainActivity : ComponentActivity() {
                     showReference = entry.arguments?.getBoolean(SHOW_REFERENCE) == true,
                 )
             }
-            composable(MAP_ROUTE) {
-                MapScreen(
-                    accountLinked = exploreViewModel.uiState.accountLinked,
-                    map = exploreViewModel.uiState.personalMap,
-                    regionalProgress = exploreViewModel.uiState.regionalMapProgress,
-                    onOpenObservation = { uuid ->
-                        openExternal("https://www.inaturalist.org/observations/$uuid")
-                    },
-                    onMapVisibilityChanged = exploreViewModel::setObservationMapVisible,
-                    onBack = { navController.popBackStack() },
+            mainPage(WildlifeDestination.NEARBY) {
+                NearbyScreen(
+                    nearbyViewModel.uiState,
+                    NearbyActions(
+                        onSpecies = { species, regionKey ->
+                            navController.openSpecies(
+                                species.taxonId, species.card.name, regionKey, showReference = !species.found,
+                            )
+                        },
+                        onSearch = ::searchNearby,
+                        onLocationSettings = ::openLocationSettings,
+                        onRetry = nearbyViewModel::load,
+                        onProfile = recordsActions.onProfile,
+                    ),
+                    rank.rank,
+                    rank.rankProgress,
                 )
             }
-            composable(WildlifeDestination.EXPLORE.route) {
-                ExploreScreen(
-                    state = exploreViewModel.uiState,
-                    onOpenTaxon = { taxonId ->
-                        val species = exploreViewModel.uiState.nearby.species.firstOrNull { it.taxonId == taxonId }
-                        navController.openSpecies(
-                            taxonId, species?.commonName ?: species?.scientificName,
-                            shellViewModel.uiState.currentRegionKey, showReference = true,
-                        )
-                    },
-                    onDiscoverNearby = ::beginNearbyDiscovery,
-                    bottomBar = bottomBar,
-                )
-            }
-            composable(OBSERVATIONS_ROUTE) {
-                ObservationsScreen(
-                    state = observationsViewModel.uiState,
-                    onBack = { navController.popBackStack() },
-                    onSync = observationsViewModel::sync,
-                    onOpenObservation = { uuid ->
-                        openExternal("https://www.inaturalist.org/observations/$uuid")
-                    },
-                    bottomBar = bottomBar,
-                )
-            }
-            composable(WildlifeDestination.PROFILE.route) {
+            composable(PROFILE_ROUTE) {
                 ProfileScreen(
                     state = shellViewModel.uiState,
                     onManageAccount = ::openAccountManagement,
@@ -340,10 +361,10 @@ class MainActivity : ComponentActivity() {
                         openExternal("https://www.inaturalist.org/people/$login")
                     },
                     onSelectProgressionTitle = shellViewModel::selectProgressionTitle,
-                    onOpenObservations = { openObservations(navController) },
+                    onSync = { startSync() },
                     onCopyTestReport = ::copyTestReport,
                     onDeleteLocalData = ::deleteLocalData,
-                    bottomBar = bottomBar,
+                    onBack = { navController.popBackStack() },
                 )
             }
         }
@@ -361,7 +382,7 @@ class MainActivity : ComponentActivity() {
             collectionViewModel.openAlbum(regionKey, seriesKey)
             val collection = WildlifeDestination.COLLECTION
             if (!navController.popBackStack(collection.route, inclusive = false)) {
-                // A species opened from Home or Explore. Collection may come back with a page on top.
+                // A species opened from Records or Nearby. Collection may come back with a page on top.
                 navController.openDestination(collection)
                 navController.popBackStack(collection.route, inclusive = false)
             }
@@ -369,6 +390,7 @@ class MainActivity : ComponentActivity() {
         onLocate = ::beginFindingRegion,
         onLink = ::openAccountManagement,
         onRetry = collectionViewModel::load,
+        onProfile = { navController.openProfile() },
         onBack = { navController.popBackStack() },
     )
 
@@ -380,18 +402,20 @@ class MainActivity : ComponentActivity() {
             navController.navigate("$SIGHTING_ROUTE/$it")
         },
         onOuting = { navController.navigate("$OUTING_ROUTE/$it") { launchSingleTop = true } },
-        // Their own pages come with part (b) of step 6.
-        onPhotos = { openObservations(navController) },
+        onPhotos = { navController.navigate(PHOTOS_ROUTE) },
         onPlaces = { navController.navigate(MAP_ROUTE) },
-        onOutings = { openObservations(navController) },
+        onTimeline = { navController.navigate(TIMELINE_ROUTE) },
+        onPlace = { navController.navigate("$PLACE_ROUTE/$it") { launchSingleTop = true } },
+        onNotOnMap = { navController.navigate(NOT_ON_MAP_ROUTE) },
+        onNotInAlbum = { navController.navigate(NOT_IN_ALBUM_ROUTE) },
         onCollection = { navController.openDestination(WildlifeDestination.COLLECTION) },
-        onNearby = { navController.openDestination(WildlifeDestination.EXPLORE) },
+        onNearby = { navController.openDestination(WildlifeDestination.NEARBY) },
         onGoal = { goal ->
             if (goal.seriesKey == null) collection.onRegion(goal.regionKey)
             else collection.onOpenAlbum(goal.regionKey, goal.seriesKey)
         },
-        onProfile = { navController.openDestination(WildlifeDestination.PROFILE) },
-        onCapture = { startActivity(Intent(this, CaptureActivity::class.java)) },
+        onProfile = { navController.openProfile() },
+        onCapture = ::openCapture,
         onLink = ::openAccountManagement,
         onCreateAccount = { openExternal(INaturalistApp.WEB_SIGNUP_URL) },
         onSync = { startSync() },
@@ -405,15 +429,17 @@ class MainActivity : ComponentActivity() {
 
     private fun NavHostController.openDestination(destination: WildlifeDestination) {
         navigate(destination.route) {
-            popUpTo(WildlifeDestination.HOME.route) { saveState = true }
+            popUpTo(WildlifeDestination.RECORDS.route) { saveState = true }
             launchSingleTop = true
             restoreState = true
         }
     }
 
-    private fun openObservations(navController: NavHostController) {
-        navController.navigate(OBSERVATIONS_ROUTE) { launchSingleTop = true }
-    }
+    private fun NavHostController.openProfile() = navigate(PROFILE_ROUTE) { launchSingleTop = true }
+
+    /** A page with the bar, which takes its room from the page. */
+    private fun NavGraphBuilder.mainPage(tab: WildlifeDestination, content: @Composable () -> Unit) =
+        composable(tab.route) { Box(Modifier.padding(barRoom())) { content() } }
 
     /** @param showReference true from a list whose aim is to recognise the animal. */
     private fun NavHostController.openSpecies(
@@ -428,6 +454,16 @@ class MainActivity : ComponentActivity() {
             regionKey?.let { append("&${SpeciesViewModel.REGION}=$it") }
         },
     ) { launchSingleTop = true }
+
+    private fun openCapture() = startActivity(Intent(this, CaptureActivity::class.java))
+
+    /** Where the user can allow the location after having said no. */
+    private fun openLocationSettings() {
+        if (hasLocationPermission()) searchNearby(NEARBY_KM)
+        else startActivity(
+            Intent(Settings.ACTION_APPLICATION_DETAILS_SETTINGS, Uri.fromParts("package", packageName, null)),
+        )
+    }
 
     private fun openAccountManagement() {
         startActivity(Intent(this, AccountLinkActivity::class.java))
@@ -482,7 +518,7 @@ class MainActivity : ComponentActivity() {
         }
         lifecycleScope.launch {
             val result = runCatching { LocalDataManager(this@MainActivity).clearAllLocalData() }
-            exploreViewModel.forgetNearby()
+            nearbyViewModel.forget()
             val message = if (result.isSuccess) {
                 "Wildlife local data deleted. iNaturalist was not changed."
             } else {
@@ -492,12 +528,18 @@ class MainActivity : ComponentActivity() {
         }
     }
 
-    private fun beginNearbyDiscovery() {
-        exploreViewModel.nearbyLocationStarted()
-        if (hasLocationPermission()) {
-            requestCurrentLocation()
-        } else {
-            locationPermissionLauncher.launch(LOCATION_PERMISSIONS)
+    private fun searchNearby(radiusKm: Int) {
+        nearbyKm = radiusKm
+        nearbyViewModel.locating()
+        if (hasLocationPermission()) findNearby() else locationPermissionLauncher.launch(LOCATION_PERMISSIONS)
+    }
+
+    /** What is seen around here, for the region where the phone is and not for the album that is open. */
+    private fun findNearby() = readLocation { location ->
+        if (location == null) nearbyViewModel.failed(NearbyProblem.NO_LOCATION)
+        else lifecycleScope.launch {
+            val region = updateCurrentRegion(location, isCurrentFix = true)
+            nearbyViewModel.search(location.latitude, location.longitude, region.regionKey, nearbyKm)
         }
     }
 
@@ -507,105 +549,55 @@ class MainActivity : ComponentActivity() {
         if (hasLocationPermission()) findRegion() else locationPermissionLauncher.launch(LOCATION_PERMISSIONS)
     }
 
-    /** Reads the location once. When it is in a region with an album, that album opens by itself. */
+    /** When the phone is in a region with an album, that album opens by itself. */
+    private fun findRegion() = readLocation { location ->
+        if (location == null) collectionViewModel.locating = Locating.FAILED
+        else lifecycleScope.launch {
+            val region = updateCurrentRegion(location, isCurrentFix = true)
+            collectionViewModel.locating = if (region.regionKey == null) Locating.NO_ALBUM else Locating.IDLE
+        }
+    }
+
+    /** Reads the location once, after the user asked for it. It gives null when there is none. */
     @Suppress("MissingPermission")
-    private fun findRegion() {
+    private fun readLocation(onLocation: (Location?) -> Unit) {
         val manager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
         val provider = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER)
             .firstOrNull { runCatching { manager.isProviderEnabled(it) }.getOrDefault(false) }
-        if (provider == null) {
-            collectionViewModel.locating = Locating.FAILED
-            return
-        }
+            ?: return onLocation(null)
         LocationManagerCompat.getCurrentLocation(
-            manager, provider, null as CancellationSignal?, ContextCompat.getMainExecutor(this),
-        ) { location ->
-            if (location == null) {
-                collectionViewModel.locating = Locating.FAILED
-            } else {
-                lifecycleScope.launch {
-                    val region = updateCurrentRegion(
-                        location.latitude, location.longitude, location.time, isCurrentFix = true,
-                    ).await()
-                    collectionViewModel.locating =
-                        if (region.regionKey == null) Locating.NO_ALBUM else Locating.IDLE
-                }
-            }
-        }
-    }
-
-    @Suppress("MissingPermission")
-    private fun requestCurrentLocation() {
-        val manager = getSystemService(Context.LOCATION_SERVICE) as LocationManager
-        val provider = listOf(LocationManager.NETWORK_PROVIDER, LocationManager.GPS_PROVIDER)
-            .firstOrNull { runCatching { manager.isProviderEnabled(it) }.getOrDefault(false) }
-        if (provider == null) {
-            exploreViewModel.nearbyLocationFailed(
-                "Turn on device location, then try Check near me again.",
-            )
-            return
-        }
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-            manager.getCurrentLocation(provider, null, mainExecutor) { location ->
-                if (location == null) {
-                    exploreViewModel.nearbyLocationFailed(
-                        "A current location was not available. Try again outdoors or with location enabled.",
-                    )
-                } else {
-                    updateCurrentRegion(
-                        location.latitude,
-                        location.longitude,
-                        location.time,
-                        isCurrentFix = true,
-                    )
-                    exploreViewModel.discoverNearby(location.latitude, location.longitude)
-                }
-            }
-        } else {
-            val location = runCatching { manager.getLastKnownLocation(provider) }.getOrNull()
-            if (location == null) {
-                exploreViewModel.nearbyLocationFailed(
-                    "A recent location was not available. Open Maps once or try again outdoors.",
-                )
-            } else {
-                updateCurrentRegion(
-                    location.latitude,
-                    location.longitude,
-                    location.time,
-                    isCurrentFix = false,
-                )
-                exploreViewModel.discoverNearby(location.latitude, location.longitude)
-            }
-        }
-    }
-
-    private fun updateCurrentRegion(
-        latitude: Double,
-        longitude: Double,
-        locatedAtMs: Long,
-        isCurrentFix: Boolean,
-    ): Deferred<CurrentRegionContext> = lifecycleScope.async(Dispatchers.IO) {
-        RegionContextStore(this@MainActivity).recordLocation(
-            latitude = latitude,
-            longitude = longitude,
-            locatedAtMs = locatedAtMs,
-            isCurrentFix = isCurrentFix,
-            installedRegionKeys = Catalogue.get(this@MainActivity).guides
-                .mapTo(mutableSetOf()) { it.regionKey },
+            manager, provider, null as CancellationSignal?, ContextCompat.getMainExecutor(this), onLocation,
         )
     }
+
+    private suspend fun updateCurrentRegion(location: Location, isCurrentFix: Boolean): CurrentRegionContext =
+        withContext(Dispatchers.IO) {
+            RegionContextStore(this@MainActivity).recordLocation(
+                latitude = location.latitude,
+                longitude = location.longitude,
+                locatedAtMs = location.time,
+                isCurrentFix = isCurrentFix,
+                installedRegionKeys = Catalogue.get(this@MainActivity).guides
+                    .mapTo(mutableSetOf()) { it.regionKey },
+            )
+        }
 
     private fun destinationFrom(intent: Intent): WildlifeDestination =
         intent.getStringExtra(EXTRA_DESTINATION)
             ?.let { route -> WildlifeDestination.entries.firstOrNull { it.route == route } }
-            ?.takeUnless { it == WildlifeDestination.CAPTURE }
-            ?: WildlifeDestination.HOME
+            ?: WildlifeDestination.RECORDS
 
     companion object {
         private const val EXTRA_DESTINATION = "wildlife_destination"
         private const val SHARED_CHECK_INTERVAL_MS = 20_000L
-        const val OBSERVATIONS_ROUTE = "observations"
+        private const val PROFILE_ROUTE = "profile"
+        private const val PHOTOS_ROUTE = "photos"
+        private const val TIMELINE_ROUTE = "timeline"
         private const val MAP_ROUTE = "map"
+        /** With any of its sightings, because places are not stored. */
+        private const val PLACE_ROUTE = "place"
+        private const val NOT_ON_MAP_ROUTE = "not-on-map"
+        private const val NOT_IN_ALBUM_ROUTE = "not-in-album"
         /** With any of its sightings, because outings are not stored. */
         private const val OUTING_ROUTE = "outing"
         private const val SIGHTING_ROUTE = "sighting"
@@ -620,7 +612,9 @@ class MainActivity : ComponentActivity() {
 
         /** The pages in the new look, which can be light. */
         private val ALBUM_ROUTES = setOf(
-            WildlifeDestination.HOME.route, "$OUTING_ROUTE/{id}", WildlifeDestination.COLLECTION.route, REGIONS_ROUTE, "$REGION_ROUTE/{region}", ALBUM_INDEX_ROUTE, SEARCH_ROUTE,
+            WildlifeDestination.RECORDS.route, WildlifeDestination.NEARBY.route, "$OUTING_ROUTE/{id}", PHOTOS_ROUTE, TIMELINE_ROUTE, MAP_ROUTE,
+            "$PLACE_ROUTE/{id}", NOT_ON_MAP_ROUTE, NOT_IN_ALBUM_ROUTE, WildlifeDestination.COLLECTION.route, REGIONS_ROUTE,
+            "$REGION_ROUTE/{region}", ALBUM_INDEX_ROUTE, SEARCH_ROUTE,
             SPECIES_ROUTE,
         )
 

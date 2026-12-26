@@ -25,6 +25,7 @@ import com.wildlife.feasibility.ui.screens.capture.CaptureScreen
 import com.wildlife.feasibility.ui.screens.capture.CaptureUiState
 import com.wildlife.feasibility.ui.screens.capture.SharedPhotoUi
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationCard
+import com.wildlife.feasibility.ui.theme.WildlifeTheme
 import java.time.LocalDateTime
 import org.junit.Rule
 import org.junit.Test
@@ -97,7 +98,7 @@ class ShareAndCelebrateScreenshotTest {
 
     private fun capture(vararg scenes: Pair<String, @Composable () -> Unit>) {
         var scene by mutableStateOf(scenes.first().second)
-        composeRule.setContent { StillTheme { scene() } }
+        composeRule.setContent { WildlifeTheme { scene() } }
         scenes.forEach { (name, content) ->
             scene = content
             composeRule.waitForIdle()

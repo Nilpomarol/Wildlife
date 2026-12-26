@@ -1,7 +1,7 @@
 # Handoff — Àlbum redesign
 
 **Date:** 26 December 2026
-**Branch:** `album/step-6-records`. It has all the work from step 0 to step 6, part (a), on top of `main` at `d082ef9`.
+**Branch:** `album/step-6-records`. It has all the work from step 0 to step 7, on top of `main` at `d082ef9`.
 
 ## Prompt for the next session
 
@@ -9,8 +9,8 @@ Copy this into a new session opened in the repository:
 
 ```text
 Continue the Wildlife "Àlbum" redesign, one step at a time. The design and every
-decision are closed. Steps 0 to 5 of the plan in docs/ui_architecture.md, section 11,
-and part (a) of step 6 are built. The next one is part (b) of step 6.
+decision are closed. Steps 0 to 7 of the plan in docs/ui_architecture.md, section 11,
+are built. The next one is step 8.
 
 Before changing anything
 - Run `git fetch`, `git status` and `git switch album/step-6-records`. If that
@@ -24,10 +24,10 @@ Before changing anything
 
 Then tell me briefly what you found, and wait for my OK before starting.
 
-Step 6, part (b): photos, timeline, places and map
-- On the same branch, `album/step-6-records`.
-- docs/style.md section 10, and docs/ui_architecture.md section 7. It also has the page
-  for what is not in the album. It replaces the old list and the old map.
+Step 8: Profile
+- On a new branch from `album/step-6-records`.
+- docs/style.md section 10, and docs/ui_architecture.md sections 7, 10 and 11: rank,
+  awards, goal, statistics and settings.
 - Then stop for my review.
 
 Rules
@@ -58,12 +58,14 @@ Rules
 | 2. Pieces | Seen by the owner: "not bad", but the colours feel a bit too vivid | `95ec9a9`, `1c73de2`, `617240d` |
 | 3. Collection, regions and search | Built and on the owner's phone. Waiting for the owner's review | `b569189` |
 | 4. Species page | Built on `album/step-4-species`. Waiting for the owner's review | `8dbe40b` |
-| 5. Outings, without screens | Built. Tried with the owner's own sightings, and the rule without a home changed after that | |
-| 6. Records, part (a): home, outing and sighting | Built and on the owner's phone. Waiting for the owner's review | |
+| 5. Outings, without screens | Built. Tried with the owner's own sightings, and the rule without a home changed after that | `4c69c5e` |
+| 6. Records, part (a): home, outing and sighting | Built and on the owner's phone. Waiting for the owner's review | `c688a7e` |
+| 6. Records, part (b): photos, timeline, places, map, not in the album, not on the map | Built and on the owner's phone. Waiting for the owner's review | |
+| 7. Nearby and the new bar | Built and on the owner's phone. Waiting for the owner's review | |
 
-- Records, the outings, the sightings, Collection, the regions, the whole catalogue, the search and the species page have the new look. Explore, Profile, the bottom bar, the list of observations and the map still have the old one.
+- Records and all its pages, Collection, the regions, the whole catalogue, the search and the species page have the new look. So do Nearby and the bar. Profile, sharing and the account pages still have the old one. Explore, the old list of observations and the old map are gone.
 - There is no pull request yet. The owner decides when.
-- The owner's tasks are in Node, project WLD. Step 4 is WLD-9.
+- The owner's tasks are in Node, project WLD. Step 4 is WLD-9. They have not been updated for steps 4 to 7: do it at the start of the next session, which will have Node connected.
 
 **Colours:** the owner wants them a little less vivid, but only once there is a more complete app. Do not change them now; propose it later (WLD-14).
 
@@ -71,14 +73,15 @@ Rules
 
 - A sighting with a note: the owner has none. Only seen with invented data.
 - The panel after sharing photos, and the pages without an account: only in pictures.
+- Nearby without permission, location, album or connection, or with nothing new, and the bar in landscape: only in pictures.
 - On the phone: the "Troba la meva regió" button, light mode (also the colour of the clock and icons at the top), no connection and the screen reader.
-- The first tap on "My map" in the old Home once did nothing. It then worked four times out of four. The cause is not known.
 
 ## Open points
 
+- **MapLibre:** the design said that the map would use it. It was replaced by the map that the app already draws for the other pages, which was simpler. The owner has to confirm it.
 - **Global distribution map:** the old species page had one and the PRD mentions it, but `style.md` §10.4 does not. It is not on the new page. If the owner does not want it back, delete `ObservationDensityStore` and correct the PRD.
 - **Tasks section of `AGENTS.md`:** on the first computer there is an uncommitted section about Node. The owner has not said whether it is theirs, so it is in no commit.
-- **Explorador/a emblem:** its background disappears on the light Mediterranean page. Look at it again when the rank emblem is used (step 7).
+- **Explorador/a emblem:** its background disappears on the light Mediterranean page. On the three tabs it now has a light ring around it. Look at it again on the Profile page (step 8).
 - **Iberian lynx:** its reference photo in the catalogue is of a stuffed animal. It is large on the species page when the reference photo is shown.
 - **Catalan names:** 591 of 798, 179 of 925 and 148 of 800 species have one. The others are in `catalogues/generated/missing-catalan-names.csv`, Essentials and Icons first. Never invent one.
 - **Seven species** are no longer returned by iNaturalist under the identifier in the catalogue.
@@ -158,9 +161,9 @@ python -m tools.catalogue verify
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug "-Proborazzi.test.record=true"
 ```
 
-On 26 December 2026: 61 tool tests, and 231 Android tests with 2 skipped.
+On 26 December 2026: 61 tool tests, and 214 Android tests with 2 skipped.
 
-- The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `species-*.png`, of the species page; `records-*.png`, of the home, an outing and a sighting; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
+- The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `species-*.png`, of the species page; `records-*.png`, of Records and all its pages; `nearby-*.png`, of Nearby and the bar; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
 - Source folders are under `com/ecotracker/feasibility`, but the package is `com.wildlife.feasibility`.
 - **Another computer signs the app with another key.** The phone then refuses to update the installed app. Do not uninstall it without asking: that deletes its data. The owner can copy `%USERPROFILE%\.android\debug.keystore` from the first computer by hand; it never goes in the repository.
 - Tests that read JSON need Robolectric. In a test, create `Catalogue(context)`; `Catalogue.get(context)` keeps a database that another test may have closed.

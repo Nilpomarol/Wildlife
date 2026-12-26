@@ -98,10 +98,10 @@ fun ProfileScreen(
     onManageAccount: () -> Unit,
     onOpenPublicProfile: (String) -> Unit,
     onSelectProgressionTitle: (String) -> Unit,
-    onOpenObservations: () -> Unit,
+    onSync: () -> Unit,
     onCopyTestReport: (String) -> Unit,
     onDeleteLocalData: () -> Unit,
-    bottomBar: @Composable () -> Unit,
+    onBack: () -> Unit = {},
 ) {
     var confirmingLocalDeletion by remember { mutableStateOf(false) }
     val colors = WildlifeTheme.colors
@@ -109,8 +109,7 @@ fun ProfileScreen(
     // ladder rather than blank — the same fallback the masthead makes on Home.
     val progression = state.progression ?: ProgressionProjection.project(state.totalXp)
 
-    // The credential header carries the identity, so the app bar would print it twice.
-    WildlifeScaffold(title = "Profile", bottomBar = bottomBar, showTopBar = false) { innerPadding ->
+    WildlifeScaffold(title = "Profile", onBack = onBack) { innerPadding ->
         FieldGuidePage {
             if (state.isLoading && state.account == null && state.progression == null) {
                 WildlifeLoadingState(
@@ -173,7 +172,7 @@ fun ProfileScreen(
                                 state = state,
                                 onManageAccount = onManageAccount,
                                 onOpenPublicProfile = onOpenPublicProfile,
-                                onOpenObservations = onOpenObservations,
+                                onSync = onSync,
                             )
                         }
                     }
@@ -613,7 +612,7 @@ private fun INaturalistRecord(
     state: ShellUiState,
     onManageAccount: () -> Unit,
     onOpenPublicProfile: (String) -> Unit,
-    onOpenObservations: () -> Unit,
+    onSync: () -> Unit,
 ) {
     val colors = WildlifeTheme.colors
     Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
@@ -638,7 +637,7 @@ private fun INaturalistRecord(
                     onClick = { onOpenPublicProfile(account.login) },
                 )
             }
-            JournalButton("Open observations", onOpenObservations)
+            JournalButton("Check for updates", onSync)
         }
     }
 }
@@ -777,10 +776,9 @@ private fun ProfileUnlinkedPreview() {
             onManageAccount = {},
             onOpenPublicProfile = {},
             onSelectProgressionTitle = {},
-            onOpenObservations = {},
+            onSync = {},
             onCopyTestReport = {},
             onDeleteLocalData = {},
-            bottomBar = {},
         )
     }
 }
@@ -822,10 +820,9 @@ private fun ProfileProgressionPreview() {
             onManageAccount = {},
             onOpenPublicProfile = {},
             onSelectProgressionTitle = {},
-            onOpenObservations = {},
+            onSync = {},
             onCopyTestReport = {},
             onDeleteLocalData = {},
-            bottomBar = {},
         )
     }
 }
@@ -854,10 +851,9 @@ private fun ProfileLargeTextPreview() {
             onManageAccount = {},
             onOpenPublicProfile = {},
             onSelectProgressionTitle = {},
-            onOpenObservations = {},
+            onSync = {},
             onCopyTestReport = {},
             onDeleteLocalData = {},
-            bottomBar = {},
         )
     }
 }

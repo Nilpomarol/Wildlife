@@ -18,6 +18,7 @@ import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.ProgressionRules
 import com.wildlife.feasibility.ui.art.RankBadgeArt
 import com.wildlife.feasibility.ui.theme.FieldLabelStyle
+import com.wildlife.feasibility.ui.theme.WildlifeTheme
 import com.wildlife.feasibility.ui.theme.levelAccent
 import org.junit.Rule
 import org.junit.Test
@@ -38,7 +39,7 @@ class RankBadgeTest {
     @Test
     fun ladder() {
         composeRule.setContent {
-            StillTheme {
+            WildlifeTheme {
                 Column(
                     Modifier.fillMaxSize().background(Color(0xFF0E1209)).padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(20.dp),

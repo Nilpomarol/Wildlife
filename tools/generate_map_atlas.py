@@ -98,7 +98,7 @@ def main() -> None:
 
     for directory in (OUTPUT, APP_ASSETS):
         write_collection(directory / ATLAS_NAME, "regional-atlas-v1", atlas_features)
-        write_collection(directory / LABELS_NAME, "regional-atlas-labels-v1", label_features)
+    write_collection(OUTPUT / LABELS_NAME, "regional-atlas-labels-v1", label_features)
 
     source_size = BOUNDARIES.stat().st_size
     atlas_size = (APP_ASSETS / ATLAS_NAME).stat().st_size

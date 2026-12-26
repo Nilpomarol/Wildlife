@@ -21,6 +21,17 @@ internal fun RecordOuting.title(): String = when (places.size) {
     else -> stringResource(R.string.join_two, places.dropLast(1).joinToString(), places.last())
 }
 
+/** The same for a place. */
+@Composable
+internal fun RecordPlace.title(): String = name ?: regionText?.text() ?: stringResource(R.string.unknown_place)
+
+/** Its outings and its species, when it has any. */
+@Composable
+internal fun RecordPlace.counts(): List<String> = listOfNotNull(
+    outings.size.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.outings_count, it, it) },
+    species.size.takeIf { it > 0 }?.let { pluralStringResource(R.plurals.species_count, it, it) },
+)
+
 @Composable
 internal fun RecordOuting.dates(): String = daysText(firstDay, lastDay, appLocale())
 

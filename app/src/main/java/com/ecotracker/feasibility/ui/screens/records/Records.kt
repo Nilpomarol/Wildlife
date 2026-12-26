@@ -6,6 +6,7 @@ import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.data.PlaceName
 import com.wildlife.feasibility.data.Snapshot
+import com.wildlife.feasibility.data.hasExactPlace
 import com.wildlife.feasibility.data.placeKey
 import com.wildlife.feasibility.game.OLDEST_FIRST
 import com.wildlife.feasibility.game.Outing
@@ -21,7 +22,7 @@ import com.wildlife.feasibility.ui.screens.collection.AlbumEntry
 import com.wildlife.feasibility.ui.screens.collection.albums
 import com.wildlife.feasibility.ui.screens.collection.namedTaxa
 import com.wildlife.feasibility.ui.screens.collection.withoutNumber
-import com.wildlife.feasibility.ui.screens.map.PersonalObservationMapProjection
+import com.wildlife.feasibility.ui.screens.map.mapArea
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
@@ -42,6 +43,8 @@ data class Sighting(
     /** The first of its species. */
     val first: Boolean,
     val placeName: String?,
+    /** Its area of about 10 km. Null when it is not on the map. */
+    val area: GeoPoint?,
 ) {
     val uuid: String get() = observation.uuid
     val day: LocalDate? = observation.day
@@ -80,6 +83,39 @@ class RecordOuting(
     operator fun contains(uuid: String): Boolean = sightings.any { it.uuid == uuid }
 }
 
+/** Somewhere the user has been, by the name the phone gives it. */
+@Immutable
+class RecordPlace(
+    /** The oldest first. */
+    val sightings: List<Sighting>,
+    /** The newest first. */
+    val outings: List<RecordOuting>,
+) {
+    val best: Sighting = sightings.bestFirst().first()
+    /** Null when the phone knows no name, and then the region is all that is left. */
+    val name: String? = sightings.mapNotNull(Sighting::placeName).groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
+    val regionText: CatalogueText? = sightings.firstNotNullOfOrNull(Sighting::regionText)
+    val firstDay: LocalDate? = sightings.firstNotNullOfOrNull(Sighting::day)
+    val months: List<Int> = sightings.monthCounts()
+
+    /** The best sighting of each species and how many there are. The most seen first. */
+    val species: List<Pair<Sighting, Int>> = sightings.filter { it.card != null }.groupBy { it.card!!.taxonId }.values
+        .map { own -> own.bestFirst().first() to own.size }
+        .sortedWith(compareByDescending<Pair<Sighting, Int>> { it.second }.thenByDescending { it.first.weight })
+
+    /** Any of its sightings names a place, because places are never stored. */
+    val id: String get() = sightings.first().uuid
+
+    operator fun contains(uuid: String): Boolean = sightings.any { it.uuid == uuid }
+}
+
+private fun List<Sighting>.monthCounts() =
+    List(12) { month -> count { it.day?.monthValue == month + 1 } }
+
+/** The photos of one year, the best first, and how many species were new in it. */
+@Immutable
+class RecordYear(val year: Int, val photos: List<Sighting>, val new: Int)
+
 enum class MemoryKind { ANNIVERSARY, TRIP, ICON, LONG_AGO, LATEST }
 
 /** Something to remember today. Its sentences are built only from these facts. */
@@ -111,8 +147,8 @@ class Records(
     /** The species that entered the album last, whenever they were seen. */
     val justAdded: List<SpeciesCardModel>,
     val goal: Goal?,
-    /** Areas of about 10 km with sightings. */
-    val placeCount: Int,
+    /** The most visited first. */
+    val places: List<RecordPlace>,
     val hiddenFromMap: Set<String>,
     /** Species found in each album, for its landscape. */
     val foundIn: Map<String, Int>,
@@ -120,6 +156,28 @@ class Records(
     val photoCount: Int = sightings.sumOf { it.observation.photoUrls.size }
     val trips: List<RecordOuting> = outings.filter(RecordOuting::isTrip)
     val closeToHome: List<RecordOuting> = outings.filter { !it.away && it.sightings.size >= CLOSE_TO_HOME_SIGHTINGS }
+
+    /** The ones that share an area of about 10 km. The largest first, and in each the best first. */
+    val onMap: List<List<Sighting>> =
+        sightings.filter { it.area != null }.groupBy { it.area }.values.map { it.bestFirst() }.sortedByDescending { it.size }
+
+    /** The three reasons of `docs/style.md` §10.17, in the order that page has them. */
+    val hidden: List<Sighting> = sightings.filter { it.uuid in hiddenFromMap }
+    val private: List<Sighting> = sightings.filter { it.area == null && it.uuid !in hiddenFromMap }
+    val approximate: List<Sighting> = sightings.filter { it.area != null && it.observation.obscured }
+
+    /** The two reasons not to be in the album, §10.16. */
+    val unidentified: List<Sighting> = sightings.filter { it.observation.speciesId == null && !it.observation.captive }
+    val captive: List<Sighting> = sightings.filter { it.observation.captive }
+
+    /** The newest first. */
+    val years: List<RecordYear> = sightings.filter { it.day != null }.groupBy { it.day!!.year }.toSortedMap(reverseOrder())
+        .map { (year, own) -> RecordYear(year, own.bestFirst().filter { it.photoUrl != null }, own.count(Sighting::first)) }
+
+    /** Gives their colours to the pages that are about no region. */
+    val latestRegion: String? = sightings.firstNotNullOfOrNull(Sighting::regionKey)
+
+    fun place(uuid: String): RecordPlace? = places.firstOrNull { uuid in it }
 
     fun sighting(uuid: String): Sighting? = sightings.firstOrNull { it.uuid == uuid }
 
@@ -132,9 +190,7 @@ class Records(
     }
 
     /** The areas of about 10 km to mark on a map. Without what the user hides. */
-    fun areas(of: List<Sighting>): List<GeoPoint> =
-        PersonalObservationMapProjection.build(of.map(Sighting::observation), hiddenFromMap).cells
-            .map { GeoPoint(it.longitude.toFloat(), it.latitude.toFloat()) }
+    fun areas(of: List<Sighting>): List<GeoPoint> = of.mapNotNull(Sighting::area).distinct()
 }
 
 internal fun records(
@@ -171,31 +227,52 @@ internal fun records(
             regionText = content.regionOf(observation)?.let(catalogue.regionTexts::get),
             first = observation.id in firsts,
             placeName = placeNames[observation.placeKey(hiddenFromMap)]?.label,
+            area = observation.mapArea(hiddenFromMap),
         )
     }
     val byId = sightings.associateBy { it.observation.id }
+    val outings = findOutings(snapshot.observations, findHome(snapshot.observations)).map { outing ->
+        RecordOuting(
+            sightings = outing.sightings.map { byId.getValue(it.id) },
+            firstDay = outing.firstDay,
+            lastDay = outing.lastDay,
+            isTrip = outing.isTrip,
+            away = outing.away,
+            places = outingPlaces(outing, placeNames, hiddenFromMap),
+        )
+    }
     return Records(
         sightings = sightings,
-        outings = findOutings(snapshot.observations, findHome(snapshot.observations)).map { outing ->
-            RecordOuting(
-                sightings = outing.sightings.map { byId.getValue(it.id) },
-                firstDay = outing.firstDay,
-                lastDay = outing.lastDay,
-                isTrip = outing.isTrip,
-                away = outing.away,
-                places = outingPlaces(outing, placeNames, hiddenFromMap),
-            )
-        },
+        outings = outings,
         justAdded = sightings.filter { it.card != null }.groupBy { it.card!!.taxonId }.values
             .map { own -> own.minBy { it.observation.id } }
             .sortedByDescending { it.observation.id }
             .take(JUST_ADDED).map { it.card!! },
-        goal = goal(albums, latestRegion = sightings.firstOrNull { it.card != null && it.regionKey != null }?.regionKey),
-        placeCount = PersonalObservationMapProjection.build(snapshot.observations, hiddenFromMap).cells.size,
+        goal = goal(albums, snapshot.latestRegion()),
+        places = places(sightings, outings) { placeNames[it.observation.placeKey(hiddenFromMap)]?.country },
         hiddenFromMap = hiddenFromMap,
         foundIn = albums.associate { it.regionKey to it.found },
     )
 }
+
+/** Sightings with an approximate place are in none, because their town would be a guess. */
+private fun places(
+    sightings: List<Sighting>, outings: List<RecordOuting>, countryOf: (Sighting) -> String?,
+): List<RecordPlace> = sightings.filter { it.area != null && it.observation.hasExactPlace }
+    // The phone writes one place in more than one way, such as "Kotor" and "KOTOR".
+    .groupBy { (it.placeName?.lowercase() ?: it.regionText) to countryOf(it) }.values
+    .map { own ->
+        val ids = own.mapTo(HashSet(), Sighting::uuid)
+        RecordPlace(
+            own.sortedWith(compareBy(OLDEST_FIRST) { it.observation }),
+            outings.filter { outing -> outing.sightings.any { it.uuid in ids } },
+        )
+    }
+    .sortedWith(compareByDescending<RecordPlace> { it.outings.size }.thenByDescending { it.species.size }.thenBy { it.name })
+
+/** The region of the latest sighting that counts for an album. */
+internal fun Snapshot.latestRegion(): String? =
+    observations.firstNotNullOfOrNull { if (it.captive || it.speciesId == null) null else content.guideOf(it)?.regionKey }
 
 /**
  * The Essentials of the region of the latest sighting. Once they are complete, the fullest of its

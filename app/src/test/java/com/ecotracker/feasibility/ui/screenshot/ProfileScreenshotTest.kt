@@ -9,11 +9,12 @@ import androidx.compose.ui.test.onRoot
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.LocalDataInventory
 import com.wildlife.feasibility.ProgressionProjection
-import com.wildlife.feasibility.data.Account
 import com.wildlife.feasibility.XpEventRecord
 import com.wildlife.feasibility.XpEventType
+import com.wildlife.feasibility.data.Account
 import com.wildlife.feasibility.ui.screens.shell.ProfileScreen
 import com.wildlife.feasibility.ui.screens.shell.ShellUiState
+import com.wildlife.feasibility.ui.theme.WildlifeTheme
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -56,7 +57,7 @@ class ProfileScreenshotTest {
     @Config(sdk = [34], qualifiers = "w411dp-h3000dp-xhdpi")
     fun largeFont() {
         composeRule.setContent {
-            StillTheme {
+            WildlifeTheme {
                 ScaledFont(1.5f) { Record(ProfileScenarios.all[2].state) }
             }
         }
@@ -71,17 +72,16 @@ class ProfileScreenshotTest {
             onManageAccount = {},
             onOpenPublicProfile = {},
             onSelectProgressionTitle = {},
-            onOpenObservations = {},
+            onSync = {},
             onCopyTestReport = {},
             onDeleteLocalData = {},
-            bottomBar = {},
         )
     }
 
     private fun captureAll(suffix: String) {
         var scenario by mutableStateOf(ProfileScenarios.all.first())
         composeRule.setContent {
-            StillTheme { Record(scenario.state) }
+            WildlifeTheme { Record(scenario.state) }
         }
         ProfileScenarios.all.forEach { next ->
             scenario = next

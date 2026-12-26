@@ -23,10 +23,10 @@ class RecordsTest {
     private val catalogue = Catalogue(ApplicationProvider.getApplicationContext())
     private val content = catalogue.gameContent()
 
-    private fun records(vararg sightings: Observation): Records {
+    private fun records(vararg sightings: Observation, hide: Set<String> = emptySet()): Records {
         val newestFirst = sightings.sortedByDescending(Observation::observedOn)
         return records(
-            Snapshot(null, newestFirst, content, calculateProgress(newestFirst, content)), catalogue,
+            Snapshot(null, newestFirst, content, calculateProgress(newestFirst, content)), catalogue, hide,
             placeNames = mapOf("41.40,2.20" to "Barcelona", "37.00,-6.40" to "Doñana")
                 .mapValues { (key, name) -> PlaceName(key, "ca", name, null, null, null) },
         )
@@ -71,6 +71,28 @@ class RecordsTest {
         assertEquals(listOf("Linx ibèric", "Erithacus"), outing.sightings.filter { it.card == null }.map { it.name })
         assertTrue(outing.sightings.first { it.uuid == unknown.uuid }.nameIsScientific)
         assertFalse(outing.new.any { it.observation.captive })
+    }
+
+    @Test
+    fun `a place joins its visits, and only what has an exact public place`() {
+        val visits = arrayOf(seen("2024-01-05", LYNX), seen("2024-01-05"), seen("2025-01-05"), seen("2026-06-05"))
+        val approximate = seen("2024-01-05").copy(obscured = true)
+        val private = seen("2024-01-05").copy(latitude = null, longitude = null)
+        val hidden = seen("2024-01-05")
+        val records = records(seen("2025-06-05", south = true), approximate, private, hidden, *visits, hide = setOf(hidden.uuid))
+
+        assertEquals(listOf("Barcelona", "Doñana"), records.places.map(RecordPlace::name))
+        val place = records.places.first()
+        assertEquals(visits.map { it.uuid }.toSet(), place.sightings.map(Sighting::uuid).toSet())
+        assertEquals("the one with an approximate place has no name", null, records.place(approximate.uuid))
+        assertEquals(3, place.outings.size)
+        assertEquals(listOf(3, 0, 0, 0, 0, 1), place.months.take(6))
+        assertEquals(listOf(ROBIN to 3, LYNX to 1), place.species.map { (best, times) -> best.card!!.taxonId to times })
+
+        assertEquals(listOf(hidden.uuid), records.hidden.map(Sighting::uuid))
+        assertEquals(listOf(private.uuid), records.private.map(Sighting::uuid))
+        assertEquals(listOf(approximate.uuid), records.approximate.map(Sighting::uuid))
+        assertEquals("the approximate one is on the map", listOf(5, 1), records.onMap.map { it.size })
     }
 
     @Test

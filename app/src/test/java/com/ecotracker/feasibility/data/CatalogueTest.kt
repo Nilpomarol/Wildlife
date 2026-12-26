@@ -5,7 +5,6 @@ import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.wildlife.feasibility.CataloguePhotoPolicy
 import com.wildlife.feasibility.game.calculateProgress
 import com.wildlife.feasibility.ui.screens.collection.albums
-import com.wildlife.feasibility.ui.screens.explore.exploreState
 import com.wildlife.feasibility.ui.screens.records.records
 import com.wildlife.feasibility.ui.screens.shell.shellState
 import com.wildlife.feasibility.ui.screens.species.NoNumber
@@ -107,14 +106,12 @@ class CatalogueTest {
         )
 
         val album = albums(snapshot, catalogue).first { it.regionKey == "mediterranean_europe" }
-        val explore = exploreState(snapshot, catalogue, "mediterranean_europe")
-        val shell = shellState(snapshot, catalogue, "mediterranean_europe")
+        val shell = shellState(snapshot, catalogue)
 
         assertEquals(listOf(icon), album.entries.filter { it.found }.map { it.taxonId })
         assertTrue(album.icons.single { it.found }.card.icon)
         assertEquals("mine.jpg", album.icons.single { it.found }.card.photoUrl)
         assertEquals(2, shell.collectionEntries)
-        assertEquals(listOf(icon), explore.nearbyCatalogueEntries.filter { it.observed }.map { it.taxonId })
         val records = records(snapshot, catalogue)
         assertEquals(album.icons.single { it.found }.card, records.sightings.single { it.first && it.card?.icon == true }.card)
         assertEquals(listOf("Garden snail"), records.sightings.filter { it.card?.number == null && it.card != null }.map { it.name })

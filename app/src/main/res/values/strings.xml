@@ -266,7 +266,7 @@
     <string name="meanwhile_albums">Fulleja els àlbums</string>
     <string name="meanwhile_albums_text">Totes les espècies que hi pots trobar, regió per regió</string>
     <string name="meanwhile_nearby">Mira què hi ha a prop</string>
-    <string name="meanwhile_nearby_text">Les espècies que s’han vist aquest mes on ets</string>
+    <string name="meanwhile_nearby_text">Les espècies que es veuen on ets en aquest mes</string>
     <string name="outing_first_time">Vistes per primer cop</string>
     <string name="outing_new">Noves a l’àlbum</string>
     <string name="outing_map">On vas ser</string>
@@ -278,7 +278,6 @@
     <string name="counts">%1$s de %2$s.</string>
     <string name="counts_new">%1$s de %2$s, %3$s.</string>
     <string name="sighting_not_identified">Encara sense espècie</string>
-    <string name="sighting_captive_reason">En captivitat: no entra a l’àlbum</string>
     <string name="sighting_unnamed">Animal sense identificar</string>
     <string name="sighting_first">Primera trobada</string>
     <string name="sighting_captive">En captivitat</string>
@@ -354,4 +353,102 @@
         <item quantity="one">Mapa amb %1$d zona</item>
         <item quantity="other">Mapa amb %1$d zones</item>
     </plurals>
+    <string name="photos_title">Fotos</string>
+    <string name="photos_years">Anys</string>
+    <string name="outings">Sortides</string>
+    <string name="photos_none_title">Encara no hi ha cap foto</string>
+    <string name="photos_none">Hi apareixeran quan comparteixis trobades amb foto a iNaturalist.</string>
+    <string name="timeline_title">Cronologia</string>
+    <string name="timeline_none_title">Encara no hi ha cap sortida</string>
+    <string name="timeline_none">Les trobades que tinguin data s’ajuntaran aquí en sortides.</string>
+    <string name="places_title">Els teus llocs</string>
+    <string name="place_open">obrir el lloc</string>
+    <string name="place_months">Mesos en què hi has estat</string>
+    <string name="place_since">Primera trobada: %1$s</string>
+    <string name="place_most">Les que hi veus més</string>
+    <string name="place_species">Les que hi has vist</string>
+    <string name="place_gone_title">Aquest lloc ja no hi és</string>
+    <string name="map_description">Mapa amb les teves fotos</string>
+    <string name="map_closer">Apropa</string>
+    <string name="map_further">Allunya</string>
+    <string name="map_whole">Mostra-ho tot</string>
+    <string name="map_note">Cada foto és al mig d’una zona d’uns 10 km, no al lloc exacte.</string>
+    <string name="map_none_title">Encara no hi ha res al mapa</string>
+    <string name="map_none">Hi sortiran les trobades que tinguin una ubicació pública a iNaturalist.</string>
+    <string name="map_elsewhere">Fora del mapa o amb zona aproximada</string>
+    <string name="not_on_map_title">Fora del mapa</string>
+    <string name="not_on_map_text">El mapa només és teu. Aquestes trobades continuen a l’àlbum i a les sortides.</string>
+    <string name="not_on_map_hidden">Amagades per tu</string>
+    <string name="not_on_map_show">Mostra</string>
+    <string name="not_on_map_show_name">Mostra al mapa: %1$s</string>
+    <string name="not_on_map_private">A iNaturalist és privada o no s’hi va posar.</string>
+    <string name="not_on_map_approximate">Amb zona aproximada</string>
+    <string name="not_on_map_approximate_text">Aquestes sí que surten al mapa, però iNaturalist només en publica una zona més gran.</string>
+    <string name="not_on_map_none_title">Totes surten al mapa</string>
+    <string name="not_on_map_none">Aquí hi hauria les que amaguis i les que no tenen una ubicació pública.</string>
+    <string name="not_in_album_unidentified">Sense espècie, de moment</string>
+    <string name="not_in_album_unidentified_text">Encara no se’n sap l’espècie. Entraran a l’àlbum quan la comunitat la digui.</string>
+    <string name="not_in_album_captive_text">Els animals en captivitat no entren a l’àlbum ni sumen XP.</string>
+    <string name="not_in_album_none_title">Totes són a l’àlbum</string>
+    <string name="not_in_album_none">Aquí hi hauria els animals en captivitat i els que encara no tenen espècie.</string>
+    <plurals name="new_species">
+        <item quantity="one">%1$d espècie nova</item>
+        <item quantity="other">%1$d espècies noves</item>
+    </plurals>
+    <plurals name="outings_count">
+        <item quantity="one">%1$d sortida</item>
+        <item quantity="other">%1$d sortides</item>
+    </plurals>
+    <plurals name="times_seen">
+        <item quantity="one">%1$d cop</item>
+        <item quantity="other">%1$d cops</item>
+    </plurals>
+
+    <string name="tab_records">Records</string>
+    <string name="tab_collection">Col·lecció</string>
+    <string name="tab_nearby">A prop</string>
+    <string name="add_sighting">Afegeix una trobada</string>
+
+    <plurals name="nearby_to_find">
+        <item quantity="one">A menys de %1$d km, %2$s. %3$d espècie que encara no tens.</item>
+        <item quantity="other">A menys de %1$d km, %2$s. %3$d espècies que encara no tens.</item>
+    </plurals>
+    <string name="nearby_order">Primer, les més observades en aquest mes, comptant tots els anys.</string>
+    <string name="nearby_order_goal">Primer, les del teu objectiu. Després, les més observades en aquest mes, comptant tots els anys.</string>
+    <plurals name="nearby_observations">
+        <item quantity="one">%1$d observació</item>
+        <item quantity="other">%1$d observacions</item>
+    </plurals>
+    <string name="nearby_in_goal">És al teu objectiu</string>
+    <string name="nearby_photo_by">Foto: %1$s</string>
+    <string name="nearby_no_photo">Sense foto amb llicència oberta</string>
+    <string name="nearby_found">Ja les tens</string>
+    <string name="nearby_all_title">Per aquí ja les tens totes</string>
+    <plurals name="nearby_all">
+        <item quantity="one">En aquest mes, comptant tots els anys, s’ha vist %1$d espècie de l’àlbum a menys de %2$d km, i la tens.</item>
+        <item quantity="other">En aquest mes, comptant tots els anys, s’han vist %1$d espècies de l’àlbum a menys de %2$d km, i les tens totes.</item>
+    </plurals>
+    <string name="nearby_none_title">En aquest mes no se n’ha vist cap a prop</string>
+    <string name="nearby_none">A iNaturalist no hi ha observacions d’espècies de l’àlbum a menys de %1$d km en aquest mes, de cap any.</string>
+    <string name="nearby_further">Busca fins a %1$d km</string>
+    <string name="nearby_first_title">Què es veu on ets?</string>
+    <string name="nearby_first">Aquí hi haurà les espècies que es veuen en aquest mes a menys de %1$d km i que encara no tens.</string>
+    <string name="nearby_use_location">Fes servir la meva ubicació</string>
+    <string name="nearby_privacy">Per buscar, la ubicació s’envia a iNaturalist. Al telèfon es desa arrodonida, amb un marge d’un quilòmetre.</string>
+    <string name="nearby_searching">S’estan buscant les espècies d’aquest mes…</string>
+    <string name="nearby_loading">S’estan obrint els resultats…</string>
+    <string name="nearby_failed_title">Els resultats no s’han pogut obrir</string>
+    <string name="nearby_denied_title">Falta el permís d’ubicació</string>
+    <string name="nearby_denied">Per saber què es veu a prop cal saber on ets. Es mira un sol cop quan busques. Pots donar el permís a la configuració.</string>
+    <string name="nearby_open_settings">Obre la configuració</string>
+    <string name="nearby_no_location_title">No s’ha pogut saber on ets</string>
+    <string name="nearby_no_location">Activa la ubicació del telèfon o prova-ho a l’aire lliure.</string>
+    <string name="nearby_no_album_title">On ets ara encara no hi ha àlbum</string>
+    <string name="nearby_no_album">Quan la regió tingui àlbum, aquí hi haurà les espècies que s’hi veuen.</string>
+    <string name="nearby_connection_title">No s’ha pogut buscar</string>
+    <string name="nearby_connection">Per buscar a prop cal connexió. Els teus records i la col·lecció es poden mirar igualment.</string>
+    <string name="nearby_old_denied">Falta el permís d’ubicació. Són els resultats del %1$s.</string>
+    <string name="nearby_old_no_location">No s’ha pogut saber on ets. Són els resultats del %1$s.</string>
+    <string name="nearby_old_no_album">On ets ara encara no hi ha àlbum. Són els resultats del %1$s.</string>
+    <string name="nearby_old_connection">No s’ha pogut buscar. Són els resultats del %1$s.</string>
 </resources>

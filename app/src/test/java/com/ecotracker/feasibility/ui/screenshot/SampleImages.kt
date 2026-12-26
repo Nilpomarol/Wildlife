@@ -13,6 +13,8 @@ import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.unit.Density
 import androidx.core.graphics.drawable.toDrawable
 import androidx.test.core.app.ApplicationProvider
 import coil.Coil
@@ -79,4 +81,20 @@ fun SystemTheme(dark: Boolean, content: @Composable () -> Unit) {
         uiMode = (uiMode and Configuration.UI_MODE_NIGHT_MASK.inv()) or night
     }
     CompositionLocalProvider(LocalConfiguration provides configuration, content = content)
+}
+
+/**
+ * Renders at a larger type scale without changing the layout density.
+ *
+ * Robolectric's qualifiers cannot express a font scale, so it is provided directly. The
+ * device density is left where the qualifier put it: scaling both would shrink the whole
+ * page rather than testing what large type does to it.
+ */
+@Composable
+fun ScaledFont(scale: Float, content: @Composable () -> Unit) {
+    val density = LocalDensity.current
+    CompositionLocalProvider(
+        LocalDensity provides Density(density.density, scale),
+        content = content,
+    )
 }

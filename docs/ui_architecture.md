@@ -92,7 +92,7 @@ Region accents, level accents, rarity colours and axis colours from the old look
 
 Look in `ui/album` before creating anything. A pattern used on two screens is one component with parameters. `ui/components` has the pieces of the old look.
 
-**Built on 25 December 2026:** `SpeciesCard`, `SpeciesSilhouette`, `SpeciesGrid`, `SeriesHeader`, `SpeciesRow`, `ProgressDots`, `RegionPoster`, `RegionCard`, `LandMap`, `RankEmblem`, `AwardBadge`, the controls, `WildlifeStrip`, `WildlifeMessage` and `WildlifeLoading`. `FlipCard`, `MonthStrip` and `SightingCard` came with the species page on 26 December 2026. The others come with the first screen that needs them. `AlbumPreviews.kt` shows every piece, and `AlbumPiecesScreenshotTest` makes the pictures.
+**Built on 25 December 2026:** `SpeciesCard`, `SpeciesSilhouette`, `SpeciesGrid`, `SeriesHeader`, `SpeciesRow`, `ProgressDots`, `RegionPoster`, `RegionCard`, `LandMap`, `RankEmblem`, `AwardBadge`, the controls, `WildlifeStrip`, `WildlifeMessage` and `WildlifeLoading`. `FlipCard`, `MonthStrip` and `SightingCard` came with the species page, `PhotoMap` with the map, and `WildlifeBar` and `RankButton` with Nearby, on 26 December 2026. The others come with the first screen that needs them. `AlbumPreviews.kt` shows every piece, and `AlbumPiecesScreenshotTest` makes the pictures.
 
 | Component | Contract |
 |---|---|
@@ -108,12 +108,13 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `AwardBadge` | Award and progress |
 | `UserPhoto` | One of the user's photos, or the drawing of its group. Asks for the large size when it fills the screen, and keeps the usual one if that is all there is |
 | `AreaMap` | `LandMap` around some areas, with the note about how exact it is. A protected place is a wide circle |
-| `PhotoMap` | The local map with photo groups; also the small map on other pages |
+| `PhotoMap` | `LandMap` that can be moved and enlarged, with the user's photos on it. Photos closer than 50dp are one group with a count. It has buttons for everything a gesture does, and whatever it opens is also in the list under it |
 | `MonthStrip` | Twelve small bars, with a text equivalent |
 | `FlipCard` | Species card with two sides; the back is also readable without turning it |
 | `SightingCard` | One sighting, or the cover of an outing: photo, title and lines. Without a photo it has the group drawing |
 | `WildlifeButton`, `SegmentedTabs`, `FilterRow`, `IconCircle`, `SectionHeader`, `WildlifeSheet` | Controls in `style.md` §9 |
-| `WildlifeBottomBar` | Three tabs and the camera; a rail on the left in landscape. The camera opens an Activity, so it is announced as a button, not a tab |
+| `WildlifeBar` | Three tabs and the camera; a rail on the left in landscape. The camera opens an Activity, so it is announced as a button, not a tab. It is drawn once, over the pages; a main page leaves it `barRoom()` |
+| `RankButton` | The emblem at the top right of the three tabs. It opens the profile |
 | `WildlifeStrip` | One line on a page with content: icon, sentence and an optional action |
 | `WildlifeMessage` | One block for a page without content: heading, sentence and an optional button |
 | `WildlifeLoading` | Still pale cards and one sentence |
@@ -123,7 +124,7 @@ These existing pieces lose their purpose and are deleted with the last screen th
 
 ### Lessons from the current code that still apply
 
-- Any endless animation keeps the Compose test clock busy and hangs screenshot tests. Components take the progress as a parameter, and screenshot hosts use `StillTheme`.
+- Any endless animation keeps the Compose test clock busy and hangs screenshot tests. Components take the progress as a parameter.
 - Bundled marks are drawn from their SVG path, not through an image loader, so they work offline and in screenshots. Use `TaxonSilhouette` for group drawings.
 - A menu's `Popup` needs its own `Box` with its control, or it opens at the edge of the row. Keep it mounted until its exit animation ends.
 - Use `BasicTextField` for the search field. Material's field keeps spacing that no theme setting removes.
@@ -283,12 +284,12 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - An outing where no species has an album says "Seen for the first time", not "New in the album". A trip across two months shows both.
 - After 7 days without an update, one line says how old the data is and can update it.
 - **A sighting** shows the hour of the place where it was made. Its location has four cases: an area of about 10 km, the wide area of a protected animal, none, or hidden by the user, who can show it again there. Another sighting of the same species takes the place of the open one, so that back does not go through all of them.
-- Until part (b), the photo and outing counts open the old list, and the places count opens the old map. The first download shows no numbers until step 9.
+- The counts open the photos, the map with the places and the timeline. The first download shows no numbers until step 9.
 
 ### Collection and regions
 
-- Replaces both the current Collection and Explore's species guide.
-- Opens on the region where the phone is, as Explore does now. The user can open another for that session. Without a location it opens the last known region and says so; it never picks one silently.
+- It replaced the old Collection and Explore's species guide.
+- Opens on the region where the phone is. The user can open another for that session. Without a location it opens the last known region and says so; it never picks one silently.
 - A sighting counts only in the region where it was made.
 - Extra discoveries are shown apart, without a number, and never change the total, the Essentials or the Icons.
 - Species from regions without a catalogue stay in the user's history and are mentioned on the regions page.
@@ -299,7 +300,7 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - The photo of a card is the user's newest research-grade one, or else the newest.
 - A series shows what was found and fills its last row with missing species. The "+N" tile opens the rest. Ordered by date or by times seen, the page has only found species.
 - The map of a region shows areas of about 10 km, never exact places, and leaves out sightings the user hides from the map.
-- Sightings at sea or without a public region belong to no album. They are for `not-in-album` (step 6, part b).
+- Sightings at sea or without a public region belong to no album. They keep their sighting page and their outing.
 - Order and columns are kept while the app is open.
 
 ### Species
@@ -323,11 +324,15 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - A sighting links to its species, place and outing, and to the public record on iNaturalist.
 - The app never edits or deletes an observation.
 - Community confirmation is a sentence with an icon, not a stamp.
-- One place shows when the data was last updated and allows a retry. It replaces the current Observations list: see `style.md` §10.14.
+- **Place:** the sightings to which the phone gives the same name in the same country, or only their region when it knows no name. Sightings with an approximate place are in none. Like an outing, a place is never stored, and any of its sightings leads to it.
+- **Photos:** by year (the best 7), by outing (the best 9 of a trip and 5 of the others) or all. By year and by outing, photos that would not fill the last row stay out. From 8 outings on, the ones with fewer than 5 sightings are only in the timeline and in all the photos.
+- `not-in-album` opens from the end of an outing, and `not-on-map` from the map. The data page and Settings will also lead there (step 8).
+- One place shows when the data was last updated and allows a retry: see `style.md` §10.14. Until step 8 it is Profile, which has a button to check for updates.
 
 ### Map
 
-- The map is MapLibre with the app's own local land shapes. It requests no map tiles.
+- **Changed on 26 December 2026, for the owner to confirm:** the map is `PhotoMap`, drawn by the app from its own land shapes like every other map, and MapLibre is no longer in the app. It requests no map tiles.
+- It opens with everything in view. Touching a group opens its sighting or its place. When it has more than one place, the map comes closer. The closest view is 1.5° high, because the land has no more detail.
 - Photos are placed at the centre of a **0.1° cell**, about 10 km, never at the exact point. The small map on a sighting follows the same rule and says that the place is approximate.
 - Hidden, approximate and user-hidden locations are three separate states in words. The user can still hide a sighting from the map. See `style.md` §10.17.
 - Regional progress leaves this map and moves to the regions page.
@@ -337,7 +342,10 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 
 - Asks for the location only when the user acts, for the first search.
 - Uses the current region's guide, whatever region Collection has open.
-- Species order is how often they were reported. The text says so and never calls it rarity.
+- The species of the goal come first, then the most reported in this month, counting every year. The text says so and never calls it rarity.
+- Those the user already has are a second list. When there is nothing new, a button searches up to 50 km; the automatic refresh goes back to 25 km.
+- `nearbyResults` compares the reports with the album of the region **where the search was made**, which is stored with them.
+- It has five problems or empty cases, each with its own text: no permission, no location, no album in the region, no connection and nothing new. With earlier results, the problem is one line above them.
 - Reference photos need a reusable licence and show author and licence with the photo. Otherwise the silhouette is used. This replaces the "silhouettes by default" rule for Nearby only.
 - Results are stored in `NearbyDiscoveryStore` under four rules, all of them necessary:
   - The stored location is **rounded to 0.01°**, about 1 km.
@@ -449,13 +457,12 @@ Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `tim
 
 - Tabs keep their position and filters when switching.
 - The rank emblem on the three tabs opens the profile. There is no profile tab.
-- `explore` and `observations` disappear; their content is in Collection, Nearby and the outings.
-- Until part (b) of step 6, `map` and `observations` are the old map and list, on pages of their own that open from Home. Until step 7, `explore` has only what is nearby, and the rank emblem is not on Collection because Profile still has its tab.
+- `explore` and `observations` are gone; their content is in Collection, Nearby and the outings.
 - A number or control has one owner. Home may show a teaser that links to it.
 
 ## 11. Order of work
 
-**Agreed on 25 December 2026. Steps 0 to 5 and part (a) of step 6 are built.** What is open and what comes next is in `docs/design-exploration/HANDOFF.md`.
+**Agreed on 25 December 2026. Steps 0 to 7 are built.** What is open and what comes next is in `docs/design-exploration/HANDOFF.md`.
 
 Every decision in §6 is closed. Each step is one or a few small pull requests from `main`. It ends with tests, pictures in both themes and languages, the app on the owner's phone and the owner's review. Until step 9 the app has new screens beside old ones, never both looks on one screen.
 

@@ -15,7 +15,6 @@ import com.wildlife.feasibility.ProgressionProjection
 import com.wildlife.feasibility.ProgressionRules
 import com.wildlife.feasibility.ProgressionState
 import com.wildlife.feasibility.ProgressionStore
-import com.wildlife.feasibility.RegionContextStore
 import com.wildlife.feasibility.ShareStore
 import com.wildlife.feasibility.XpEventRecord
 import com.wildlife.feasibility.XpEventType
@@ -48,8 +47,6 @@ data class ShellUiState(
     /** Photos were shared with iNaturalist recently and no new observation has appeared yet. */
     val awaitingShared: Boolean = false,
     val localData: LocalDataInventory = LocalDataInventory(),
-    /** The region where the phone is, if it has an album. */
-    val currentRegionKey: String? = null,
     /**
      * Every rank in the scheme, earned or not, so Profile can print the whole ladder.
      *
@@ -70,22 +67,18 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
 
     init {
         val repository = WildlifeRepository.get(application)
-        val region = RegionContextStore(application)
         viewModelScope.launch { PlaceLabeler(application).keepNamesUpToDate(repository) }
         viewModelScope.launch {
             combine(
                 repository.snapshot,
                 repository.hiddenFromMap,
-                region.changes(),
                 progression.changes(),
                 share.changes(),
-            ) { snapshot, hidden, _, _, _ ->
+            ) { snapshot, hidden, _, _ ->
                 val catalogue = Catalogue.get(application)
                 shellState(
                     snapshot = snapshot,
                     catalogue = catalogue,
-                    currentRegionKey = region
-                        .currentRegionKey(catalogue.guides.mapTo(HashSet()) { it.regionKey }),
                     selectedLevelKey = snapshot.account
                         ?.let { progression.selectedLevelKey(it.userId) },
                 ).copy(
@@ -127,7 +120,6 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
 internal fun shellState(
     snapshot: Snapshot,
     catalogue: Catalogue,
-    currentRegionKey: String?,
     selectedLevelKey: String? = null,
     nowMs: Long = System.currentTimeMillis(),
 ): ShellUiState {
@@ -150,7 +142,6 @@ internal fun shellState(
         observationDataStale = snapshot.account?.lastSyncedAtMs
             ?.let { nowMs - it > STALE_AFTER_MS } ?: true,
         catalogueSpecies = catalogue.speciesCount,
-        currentRegionKey = currentRegionKey,
     )
 }
 

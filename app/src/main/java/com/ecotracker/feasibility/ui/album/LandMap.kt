@@ -34,28 +34,38 @@ import org.json.JSONObject
 @Immutable
 data class GeoPoint(val longitude: Float, val latitude: Float)
 
-/** The part of the world a map shows: its middle and how many degrees fit from top to bottom. */
+/**
+ * The part of the world a map shows: its middle and how many degrees fit from top to bottom.
+ *
+ * @param parallel the latitude where shapes are not stretched. Moving a map must not change it.
+ */
 @Immutable
-data class MapWindow(val center: GeoPoint, val degreesHigh: Float) {
+data class MapWindow(val center: GeoPoint, val degreesHigh: Float, val parallel: Float = center.latitude) {
+    /** A degree of longitude is shorter away from the equator. */
+    internal val narrow: Float get() = cos(parallel * PI / 180).toFloat()
+
     companion object {
         /** From Cuba to India on a narrow phone, and more to the sides on wider ones. */
-        val World = MapWindow(GeoPoint(-3f, 17f), 150f)
+        val World = MapWindow(GeoPoint(-3f, 17f), 150f, parallel = 0f)
 
-        /** All the [points] with room around them, on a map [aspect] times as wide as it is high. */
-        fun around(points: List<GeoPoint>, aspect: Float): MapWindow {
+        /** The land has too little detail to look any closer. */
+        const val CLOSEST = 1.5f
+
+        /**
+         * All the [points] with room around them, on a map [aspect] times as wide as it is high and
+         * at least [least] degrees high.
+         */
+        fun around(points: List<GeoPoint>, aspect: Float, least: Float = 4f): MapWindow {
             val west = points.minOf(GeoPoint::longitude)
             val east = points.maxOf(GeoPoint::longitude)
             val south = points.minOf(GeoPoint::latitude)
             val north = points.maxOf(GeoPoint::latitude)
-            val center = GeoPoint((west + east) / 2, (south + north) / 2)
-            val high = maxOf(north - south, (east - west) * shrink(center.latitude) / aspect)
-            return MapWindow(center, maxOf(high * 1.35f, 4f))
+            val window = MapWindow(GeoPoint((west + east) / 2, (south + north) / 2), least)
+            val high = maxOf(north - south, (east - west) * window.narrow / aspect)
+            return window.copy(degreesHigh = maxOf(high * 1.35f, least))
         }
     }
 }
-
-/** A degree of longitude is shorter away from the equator. A map of the world ignores it. */
-private fun shrink(latitude: Float) = cos(latitude * PI / 180).toFloat()
 
 /** How a region stands on the map. The others are plain land. */
 enum class RegionOnMap { Found, ToFind }
@@ -140,10 +150,10 @@ fun LandMap(
 /** iNaturalist moves a protected place inside a square of 0.2 degrees. */
 private const val ZONE_DEGREES = 0.2f
 
-private class Projection(private val window: MapWindow, private val size: Size) {
+internal class Projection(private val window: MapWindow, private val size: Size) {
     /** Pixels per degree of latitude. */
     val scale = size.height / window.degreesHigh
-    private val across = scale * if (window == MapWindow.World) 1f else shrink(window.center.latitude)
+    private val across = scale * window.narrow
 
     fun offset(longitude: Float, latitude: Float) = Offset(
         size.width / 2 + (longitude - window.center.longitude) * across,

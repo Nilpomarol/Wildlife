@@ -45,21 +45,15 @@ class NearbyDiscoveryStore(context: Context) {
     }
 
     /**
-     * Records a completed search. [latitude] and [longitude] are the real coordinates used for
-     * the request; they are coarsened here, at the boundary, so no caller can forget to.
+     * Records a completed search. Its coordinates are the real ones used for the request; they are
+     * coarsened here, at the boundary, so no caller can forget to.
      */
-    fun save(
-        latitude: Double,
-        longitude: Double,
-        radiusKm: Int,
-        month: Int,
-        fetchedAtMs: Long,
-        species: List<NearbySpecies>,
-    ) {
+    fun save(found: CachedNearbyDiscovery) = with(found) {
         val payload = JSONObject().apply {
             put(FIELD_LAT, coarsen(latitude))
             put(FIELD_LNG, coarsen(longitude))
             put(FIELD_RADIUS, radiusKm)
+            put(FIELD_REGION, regionKey)
             put(FIELD_MONTH, month)
             put(FIELD_FETCHED_AT, fetchedAtMs)
             put(FIELD_SPECIES, JSONArray().apply { species.forEach { put(it.toJson()) } })
@@ -80,6 +74,8 @@ class NearbyDiscoveryStore(context: Context) {
             latitude = payload.getDouble(FIELD_LAT),
             longitude = payload.getDouble(FIELD_LNG),
             radiusKm = payload.optInt(FIELD_RADIUS, 25),
+            // Without one, from an earlier version, it counts as never searched.
+            regionKey = payload.getString(FIELD_REGION),
             month = payload.optInt(FIELD_MONTH, 0),
             fetchedAtMs = payload.optLong(FIELD_FETCHED_AT, 0L),
             species = species,
@@ -115,6 +111,7 @@ class NearbyDiscoveryStore(context: Context) {
         private const val FIELD_LAT = "lat"
         private const val FIELD_LNG = "lng"
         private const val FIELD_RADIUS = "radius_km"
+        private const val FIELD_REGION = "region"
         private const val FIELD_MONTH = "month"
         private const val FIELD_FETCHED_AT = "fetched_at_ms"
         private const val FIELD_SPECIES = "species"
@@ -143,6 +140,8 @@ data class CachedNearbyDiscovery(
     val month: Int,
     val fetchedAtMs: Long,
     val species: List<NearbySpecies>,
+    /** The album that [species] is set against. */
+    val regionKey: String,
 )
 
 /**

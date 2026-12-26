@@ -58,9 +58,10 @@ import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.game.posterLayers
 import com.wildlife.feasibility.ui.album.AlbumIcons
+import com.wildlife.feasibility.ui.album.EMBLEM
 import com.wildlife.feasibility.ui.album.IconCircle
 import com.wildlife.feasibility.ui.album.LARGE_TEXT
-import com.wildlife.feasibility.ui.album.RankEmblem
+import com.wildlife.feasibility.ui.album.RankButton
 import com.wildlife.feasibility.ui.album.RegionPoster
 import com.wildlife.feasibility.ui.album.SectionHeader
 import com.wildlife.feasibility.ui.album.SpeciesCardModel
@@ -102,28 +103,21 @@ fun RecordsScreen(
     state: RecordsUiState,
     actions: RecordsActions,
     activity: RecordsActivity = RecordsActivity(),
-    bottomBar: @Composable () -> Unit = {},
 ) {
     val pager = rememberPagerState { state.memories.size }
     val region = state.memories.getOrNull(pager.currentPage)?.main?.regionKey
-    Column(Modifier.fillMaxSize()) {
-        Box(Modifier.weight(1f)) {
-            AlbumTheme(region) {
-                AlbumBackground {
-                    when {
-                        state.failed -> WildlifeMessage(
-                            stringResource(R.string.records_failed_title), stringResource(R.string.album_failed),
-                            Modifier.statusBarsPadding(), stringResource(R.string.retry), actions.onRetry,
-                        )
-                        state.records == null ->
-                            WildlifeLoading(stringResource(R.string.records_loading), Modifier.statusBarsPadding())
-                        else -> Page(state, state.records, activity, pager, actions)
-                    }
-                }
+    AlbumTheme(region) {
+        AlbumBackground {
+            when {
+                state.failed -> WildlifeMessage(
+                    stringResource(R.string.records_failed_title), stringResource(R.string.album_failed),
+                    Modifier.statusBarsPadding(), stringResource(R.string.retry), actions.onRetry,
+                )
+                state.records == null ->
+                    WildlifeLoading(stringResource(R.string.records_loading), Modifier.statusBarsPadding())
+                else -> Page(state, state.records, activity, pager, actions)
             }
         }
-        // It keeps the previous look, and so stays out of this page's theme, until step 7.
-        bottomBar()
     }
 }
 
@@ -147,7 +141,7 @@ private fun Page(
                 if (records.sightings.isEmpty()) Begin(state, activity, actions)
                 else if (state.memories.isEmpty()) PosterBand(null, 0)
                 else Memories(state.memories, records, pager, actions)
-                RankButton(state, actions.onProfile, Modifier.align(Alignment.TopEnd))
+                RankButton(state.rank, state.rankProgress, actions.onProfile, Modifier.align(Alignment.TopEnd).statusBarsPadding())
             }
         }
         item("news") { News(state, activity, actions) }
@@ -188,7 +182,7 @@ private fun LazyListScope.covers(
 ) {
     if (outings.isEmpty()) return
     item(key) {
-        SectionHeader(stringResource(title))
+        SectionHeader(stringResource(title), action = stringResource(R.string.all), onAction = actions.onTimeline)
         LazyRow(
             contentPadding = PaddingValues(horizontal = WildlifeSpacing.Screen),
             horizontalArrangement = Arrangement.spacedBy(AlbumDimens.GridTwoColumnGap),
@@ -196,23 +190,6 @@ private fun LazyListScope.covers(
             items(outings, key = RecordOuting::id) { OutingCover(it, { actions.onOuting(it.id) }, tall = tall) }
         }
     }
-}
-
-@Composable
-private fun RankButton(state: RecordsUiState, onProfile: () -> Unit, modifier: Modifier = Modifier) {
-    val label = stringResource(R.string.open_card, stringResource(state.rank.title))
-    Box(
-        modifier
-            .statusBarsPadding()
-            .padding(WildlifeSpacing.Small)
-            .size(EMBLEM)
-            .shadow(AlbumDimens.CardElevation, CircleShape)
-            .background(AlbumTheme.colors.card, CircleShape)
-            .clip(CircleShape)
-            .clickable(role = Role.Button, onClick = onProfile)
-            .padding(3.dp)
-            .clearAndSetSemantics { contentDescription = label },
-    ) { RankEmblem(state.rank, Modifier.fillMaxSize(), state.rankProgress) }
 }
 
 /** The landscape behind the photo. A region without an album has none, only a plain strip. */
@@ -387,8 +364,8 @@ private fun OnItsWay(checking: Boolean, actions: RecordsActions, modifier: Modif
 private fun Counts(records: Records, actions: RecordsActions) {
     val counts = listOf(
         Count(AlbumIcons.Photos, records.photoCount, R.plurals.photos_label, actions.onPhotos),
-        Count(AlbumIcons.Map, records.placeCount, R.plurals.places_label, actions.onPlaces),
-        Count(AlbumIcons.Timeline, records.outings.size, R.plurals.outings_label, actions.onOutings),
+        Count(AlbumIcons.Map, records.places.size, R.plurals.places_label, actions.onPlaces),
+        Count(AlbumIcons.Timeline, records.outings.size, R.plurals.outings_label, actions.onTimeline),
     )
     val room = Modifier
         .padding(horizontal = WildlifeSpacing.Screen)
@@ -516,5 +493,4 @@ private fun Meanwhile(actions: RecordsActions) {
 }
 
 private const val OLD_DATA_DAYS = 7
-private val EMBLEM = 56.dp
 private val SMALL_PHOTO = 88.dp

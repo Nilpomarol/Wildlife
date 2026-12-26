@@ -23,6 +23,7 @@ import com.wildlife.feasibility.ui.theme.WildlifeSpacing
  * photo it has the drawing of its [group], and for a sighting one of the [lines] should say so.
  *
  * @param photoRatio width by height.
+ * @param highlight a line that stands out, over the others.
  */
 @Composable
 fun SightingCard(
@@ -35,6 +36,8 @@ fun SightingCard(
     modifier: Modifier = Modifier,
     photoRatio: Float = 1f,
     titleStyle: TextStyle = AlbumTheme.type.cardNameTwo,
+    silhouette: Silhouette? = null,
+    highlight: String? = null,
 ) {
     val colors = AlbumTheme.colors
     Column(
@@ -45,9 +48,13 @@ fun SightingCard(
             .clickable(onClickLabel = onClickLabel, role = Role.Button, onClick = onClick)
             .padding(SpeciesCardSize.Two.border),
     ) {
-        UserPhoto(photoUrl, group, Modifier.fillMaxWidth().aspectRatio(photoRatio).clip(AlbumShapes.CardTwoPhoto))
+        UserPhoto(
+            photoUrl, group, Modifier.fillMaxWidth().aspectRatio(photoRatio).clip(AlbumShapes.CardTwoPhoto),
+            silhouette = silhouette,
+        )
         Column(Modifier.padding(horizontal = WildlifeSpacing.Micro).padding(top = WildlifeSpacing.Small)) {
             Text(title, style = titleStyle, color = colors.onCard)
+            if (highlight != null) Text(highlight, style = AlbumTheme.type.label, color = colors.cardNumber)
             lines.forEach { Text(it, style = AlbumTheme.type.small, color = colors.onCardSoft) }
         }
     }

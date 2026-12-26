@@ -18,7 +18,7 @@ import com.wildlife.feasibility.ui.album.silhouette
 import com.wildlife.feasibility.ui.screens.collection.albums
 import com.wildlife.feasibility.ui.screens.collection.namedTaxa
 import com.wildlife.feasibility.ui.screens.collection.withoutNumber
-import com.wildlife.feasibility.ui.screens.map.PersonalObservationMapProjection
+import com.wildlife.feasibility.ui.screens.map.mapArea
 import java.time.LocalDate
 
 /** One sighting on the species page. */
@@ -142,7 +142,8 @@ internal fun speciesPage(
             silhouette = info?.images?.silhouette(),
         )
     }
-    val map = PersonalObservationMapProjection.build(own, hiddenFromMap)
+    val onMap = own.filter { it.mapArea(hiddenFromMap) != null }
+    val areas = onMap.mapNotNull { it.mapArea() }.distinct()
     val sightings = own.map { it.toSighting(hiddenFromMap, placeNames) }
     return SpeciesPage(
         card = card,
@@ -161,9 +162,9 @@ internal fun speciesPage(
         },
         sightings = sightings,
         elsewhere = everywhere.size - own.size,
-        areas = map.cells.map { GeoPoint(it.longitude.toFloat(), it.latitude.toFloat()) },
-        someApproximate = map.cells.any { it.obscuredCount > 0 },
-        placeCount = map.cells.size.takeIf { sightings.isNotEmpty() && sightings.all { it.placeKey != null } },
+        areas = areas,
+        someApproximate = onMap.any(Observation::obscured),
+        placeCount = areas.size.takeIf { sightings.isNotEmpty() && sightings.all { it.placeKey != null } },
         family = info?.family,
         summary = info?.summary,
         wikipediaUrl = info?.wikipediaUrl,
