@@ -14,6 +14,9 @@ object AlbumShapes {
     val CardFivePhoto = RoundedCornerShape(4.dp)
     /** Covers, region cards, panels and maps. */
     val Panel = RoundedCornerShape(10.dp)
+    /** The large card of a species page, and a finished page. */
+    val Page = RoundedCornerShape(13.dp)
+    val PagePhoto = RoundedCornerShape(8.dp)
     val Control = RoundedCornerShape(12.dp)
     val Tabs = RoundedCornerShape(14.dp)
     val Tab = RoundedCornerShape(11.dp)
@@ -26,6 +29,10 @@ object AlbumDimens {
     val Dash = 1.5.dp
     val DashOn = 5.dp
     val DashOff = 4.dp
+    /** The same edge on the large card of a species page. */
+    val DashLarge = 2.dp
+    /** The border around the photo on that card. */
+    val PageCardBorder = 9.dp
     /** The edge of a selected filter or a secondary button. */
     val Outline = 2.dp
     /** The edge of a pale silhouette. */
@@ -42,6 +49,11 @@ object AlbumDimens {
     val ButtonHeight = 52.dp
     /** The height of a progress bar. */
     val Bar = 10.dp
+}
+
+/** How long things move, from `docs/style.md` §11. */
+object AlbumMotion {
+    const val CARD_TURN_MS = 550
 }
 
 internal val AlbumMaterialShapes = Shapes(

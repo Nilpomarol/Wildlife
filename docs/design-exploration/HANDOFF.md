@@ -57,9 +57,9 @@ Rules
 | 1. Catalogue: removals, numbers and series; rarity levels; Catalan names | Built, no comments from the owner yet | `194ad91`, `917bd47`, `330097d` |
 | 2. Pieces | Seen by the owner: "not bad", but the colours feel a bit too vivid | `95ec9a9`, `1c73de2`, `617240d` |
 | 3. Collection, regions and search | Built and on the owner's phone. Waiting for the owner's review | `b569189` |
-| 4. Species page | Not started. The owner said not to start it yet | |
+| 4. Species page | Built on `album/step-4-species`. Waiting for the owner's review | |
 
-- Collection, the regions, the whole catalogue and the search have the new look. Home, the species page, Explore, Profile and the bottom bar still have the old one.
+- Collection, the regions, the whole catalogue, the search and the species page have the new look. Home, Explore, Profile and the bottom bar still have the old one.
 - There is no pull request yet. The owner decides when.
 - The owner's tasks are in Node, project WLD. Step 4 is WLD-9.
 
@@ -72,10 +72,11 @@ Rules
 
 ## Open points
 
-- **Rarity is still visible** in the old Home ("COMMON") and the old species page. It goes away with them, in steps 6 and 4.
+- **Rarity is still visible** in the old Home ("COMMON"). It goes away with it, in step 6.
+- **Global distribution map:** the old species page had one and the PRD mentions it, but `style.md` §10.4 does not. It is not on the new page. If the owner does not want it back, delete `ObservationDensityStore` and correct the PRD.
 - **Tasks section of `AGENTS.md`:** on the first computer there is an uncommitted section about Node. The owner has not said whether it is theirs, so it is in no commit.
 - **Explorador/a emblem:** its background disappears on the light Mediterranean page. Look at it again when the rank emblem is used (step 7).
-- **Iberian lynx:** its reference photo in the catalogue is of a stuffed animal. It will be more visible on the new species page.
+- **Iberian lynx:** its reference photo in the catalogue is of a stuffed animal. It is large on the species page when the reference photo is shown.
 - **Catalan names:** 591 of 798, 179 of 925 and 148 of 800 species have one. The others are in `catalogues/generated/missing-catalan-names.csv`, Essentials and Icons first. Never invent one.
 - **Seven species** are no longer returned by iNaturalist under the identifier in the catalogue.
 - **`wildlife-content-manager.xlsx`** is older than the catalogue: it does not have the numbers, series, new levels and Catalan names.
@@ -146,9 +147,9 @@ python -m tools.catalogue verify
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug "-Proborazzi.test.record=true"
 ```
 
-On 26 December 2026: 61 tool tests, and 210 Android tests with 1 skipped.
+On 26 December 2026: 61 tool tests, and 211 Android tests with 1 skipped.
 
-- The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
+- The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `species-*.png`, of the species page; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
 - Source folders are under `com/ecotracker/feasibility`, but the package is `com.wildlife.feasibility`.
 - **Another computer signs the app with another key.** The phone then refuses to update the installed app. Do not uninstall it without asking: that deletes its data. The owner can copy `%USERPROFILE%\.android\debug.keystore` from the first computer by hand; it never goes in the repository.
 - Tests that read JSON need Robolectric. In a test, create `Catalogue(context)`; `Catalogue.get(context)` keeps a database that another test may have closed.

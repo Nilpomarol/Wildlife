@@ -130,7 +130,8 @@ class Catalogue internal constructor(private val context: Context) {
         "SELECT t.scientific_name, $COMMON_NAME, t.taxonomy_json, d.summary, d.source_url, c.status " +
             "FROM taxon t " +
             "LEFT JOIN taxon_description d ON d.taxon_id = t.taxon_id AND d.locale = 'en' " +
-            "LEFT JOIN taxon_conservation c ON c.taxon_id = t.taxon_id " +
+            // Other lists use codes with another meaning, or are about one country.
+            "LEFT JOIN taxon_conservation c ON c.taxon_id = t.taxon_id AND c.authority LIKE 'IUCN%' " +
             "WHERE t.taxon_id = $taxonId",
     ) {
         val taxonomy = JSONObject(it.getString(2))

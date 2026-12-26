@@ -35,7 +35,6 @@ data class ObservationsUiState(
     val publicObservations: List<PublicObservationUi> = emptyList(),
     val syncing: Boolean = false,
     val message: String? = null,
-    val taxonFilter: Long? = null,
 )
 
 internal object ObservationsProjection {
@@ -44,12 +43,10 @@ internal object ObservationsProjection {
         content: GameContent,
         regionNames: Map<String, String>,
         account: Account?,
-        taxonFilter: Long?,
         placeNames: Map<String, String> = emptyMap(),
     ): ObservationsUiState = ObservationsUiState(
         account = account,
         publicObservations = observations
-            .filter { taxonFilter == null || content.isOf(it, taxonFilter) }
             .map { observation ->
                 val location = observation.latitude?.let { latitude ->
                     observation.longitude?.let { ObservationLocation(latitude, it, observation.obscured) }
@@ -66,7 +63,6 @@ internal object ObservationsProjection {
                     regionalContext = regionalContext(observation, content, regionNames),
                 )
             },
-        taxonFilter = taxonFilter,
     )
 
     /** Which region a sighting counts towards, or the reason why it counts towards none. */

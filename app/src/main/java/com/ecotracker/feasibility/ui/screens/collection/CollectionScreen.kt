@@ -79,7 +79,7 @@ import com.wildlife.feasibility.ui.theme.AlbumDimens
 import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 
-/** Where Collection can lead. [onSpecies] gets null as its region for a species without a number. */
+/** Where Collection can lead. [onSpecies] gets null as its region for a species of no album. */
 data class CollectionActions(
     val onSpecies: (AlbumEntry, regionKey: String?) -> Unit = { _, _ -> },
     val onRegion: (String) -> Unit = {},
@@ -235,7 +235,7 @@ private fun AlbumPage(
                             columns,
                             onSpecies = { card ->
                                 val entry = row.entries.first { it.taxonId == card.taxonId }
-                                actions.onSpecies(entry, album.regionKey.takeUnless { outside || entry.card.number == null })
+                                actions.onSpecies(entry, album.regionKey)
                             },
                             modifier = Modifier.padding(horizontal = WildlifeSpacing.Screen),
                             rest = row.rest,

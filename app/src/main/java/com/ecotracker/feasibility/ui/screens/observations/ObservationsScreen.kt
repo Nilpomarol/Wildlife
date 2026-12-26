@@ -108,20 +108,11 @@ fun ObservationsScreen(
                     }
 
                     item("rule-public") {
-                        Rule(
-                            if (state.taxonFilter == null) "Public history" else "This species",
-                            colors.parchmentFaint,
-                        )
+                        Rule("Public history", colors.parchmentFaint)
                     }
                     if (state.publicObservations.isEmpty()) {
                         item("public-empty") {
-                            Note(
-                                if (state.taxonFilter == null) {
-                                    "No stored public observations yet."
-                                } else {
-                                    "No public sightings of this species yet."
-                                },
-                            )
+                            Note("No stored public observations yet.")
                         }
                     } else {
                         items(state.publicObservations, key = { it.uuid }) { observation ->

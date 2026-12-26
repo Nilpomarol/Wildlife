@@ -19,17 +19,6 @@ class ObservationsProjectionTest {
     )
 
     @Test
-    fun `a species filter includes its subspecies and new name`() {
-        val state = project(
-            testObservation(1), testObservation(2, 99), testObservation(3, 77),
-            testObservation(4).copy(taxonId = 43), taxonFilter = 42,
-        )
-
-        assertEquals(listOf("uuid-1", "uuid-3", "uuid-4"), state.publicObservations.map { it.uuid })
-        assertEquals(listOf(42L, 42L, 42L), state.publicObservations.map { it.taxonId })
-    }
-
-    @Test
     fun `every sighting says where it counts or why it does not`() {
         val state = project(
             testObservation(1, 42, 1),
@@ -63,10 +52,10 @@ class ObservationsProjectionTest {
         assertNull(shown.observedAtMs)
     }
 
-    private fun project(vararg observations: Observation, taxonFilter: Long? = null) =
+    private fun project(vararg observations: Observation) =
         ObservationsProjection.build(
             observations.toList(), content,
             mapOf("med" to "Mediterranean Europe", "andes" to "Andes"),
-            account = null, taxonFilter = taxonFilter,
+            account = null,
         )
 }

@@ -29,9 +29,6 @@ object PlaceKeys {
 class PlaceLabeler(context: Context) {
     private val appContext = context.applicationContext
 
-    // key -> label. An empty string marks "attempted, nothing usable" so we never retry it.
-    private val cache = ConcurrentHashMap<String, String>()
-
     @Volatile
     private var running = false
 
@@ -73,4 +70,10 @@ class PlaceLabeler(context: Context) {
             address.countryName,
         ).firstOrNull().orEmpty()
     }.getOrDefault("")
+
+    private companion object {
+        // Shared by every screen until the app closes. key -> label. An empty string marks
+        // "attempted, nothing usable" so we never retry it.
+        val cache = ConcurrentHashMap<String, String>()
+    }
 }

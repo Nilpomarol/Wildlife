@@ -119,8 +119,5 @@ private object ObservationsScenarios {
         "2-empty" to ObservationsUiState(account = account),
         "3-busy" to busy,
         "4-error" to busy.copy(message = "Could not check iNaturalist: try again later"),
-        "5-species" to busy.copy(
-            taxonFilter = 42, publicObservations = busy.publicObservations.take(1),
-        ),
     )
 }

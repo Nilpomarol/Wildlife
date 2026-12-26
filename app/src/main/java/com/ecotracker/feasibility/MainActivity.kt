@@ -33,9 +33,12 @@ import androidx.core.view.WindowCompat
 import androidx.lifecycle.Lifecycle
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.repeatOnLifecycle
+import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavHostController
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.navArgument
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
 import com.wildlife.feasibility.data.Catalogue
@@ -60,6 +63,9 @@ import com.wildlife.feasibility.ui.screens.observations.ObservationsViewModel
 import com.wildlife.feasibility.ui.screens.shell.HomeScreen
 import com.wildlife.feasibility.ui.screens.shell.ProfileScreen
 import com.wildlife.feasibility.ui.screens.shell.ShellViewModel
+import com.wildlife.feasibility.ui.screens.species.SpeciesActions
+import com.wildlife.feasibility.ui.screens.species.SpeciesScreen
+import com.wildlife.feasibility.ui.screens.species.SpeciesViewModel
 import com.wildlife.feasibility.ui.theme.WildlifeTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Deferred
@@ -75,7 +81,6 @@ class MainActivity : ComponentActivity() {
     private val exploreViewModel by viewModels<ExploreViewModel>()
     private val observationsViewModel by viewModels<ObservationsViewModel>()
     private var requestedDestination by mutableStateOf(WildlifeDestination.HOME)
-    private var observationsRequest by mutableStateOf<ObservationsRequest?>(null)
     private var activeRoute = WildlifeDestination.HOME.route
     private var syncJob: Job? = null
     private val repository by lazy { WildlifeRepository.get(this) }
@@ -105,7 +110,6 @@ class MainActivity : ComponentActivity() {
             navigationBarStyle = SystemBarStyle.dark(Color.rgb(8, 11, 9)),
         )
         requestedDestination = destinationFrom(intent)
-        observationsRequest = observationsRequestFrom(intent)
         setContent {
             WildlifeTheme {
                 WildlifeShell(requestedDestination)
@@ -120,7 +124,6 @@ class MainActivity : ComponentActivity() {
         super.onNewIntent(intent)
         setIntent(intent)
         requestedDestination = destinationFrom(intent)
-        observationsRequest = observationsRequestFrom(intent)
     }
 
     override fun onResume() {
@@ -213,14 +216,6 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        LaunchedEffect(observationsRequest) {
-            observationsRequest?.let { request ->
-                observationsViewModel.setTaxonFilter(request.taxonId)
-                navController.navigate(OBSERVATIONS_ROUTE) { launchSingleTop = true }
-                observationsRequest = null
-            }
-        }
-
         val collectionActions = remember(navController) { collectionActions(navController) }
 
         NavHost(
@@ -239,14 +234,11 @@ class MainActivity : ComponentActivity() {
                         // The latest discovery may come from any region; Near me is about this one.
                         val latest = shellViewModel.uiState.latestDiscovery
                             ?.takeIf { it.taxonId == taxonId }
-                        startActivity(
-                            SpeciesDetailActivity.intent(
-                                this@MainActivity,
-                                taxonId,
-                                latest?.label,
-                                shellViewModel.uiState.regionalProgress?.regionKey
-                                    .takeIf { latest == null },
-                            ),
+                        navController.openSpecies(
+                            taxonId,
+                            latest?.label,
+                            shellViewModel.uiState.regionalProgress?.regionKey.takeIf { latest == null },
+                            showReference = latest == null,
                         )
                     },
                     mappedObservationCount = exploreViewModel.uiState.personalMap.mappedObservationCount,
@@ -282,6 +274,28 @@ class MainActivity : ComponentActivity() {
                 val state = collectionViewModel.uiState
                 state.album?.let { SearchScreen(it, state.albums, collectionActions) }
             }
+            composable(
+                SPECIES_ROUTE,
+                listOf(
+                    navArgument(SpeciesViewModel.TAXON) { type = NavType.LongType },
+                    navArgument(SpeciesViewModel.LABEL) { nullable = true },
+                    navArgument(SpeciesViewModel.REGION) { nullable = true },
+                    navArgument(SHOW_REFERENCE) { type = NavType.BoolType },
+                ),
+            ) { entry ->
+                val species = viewModel<SpeciesViewModel>()
+                SpeciesScreen(
+                    species.uiState,
+                    SpeciesActions(
+                        onSeries = collectionActions.onOpenAlbum,
+                        onSighting = { openExternal("https://www.inaturalist.org/observations/$it") },
+                        onUrl = ::openExternal,
+                        onRetry = species::retry,
+                        onBack = { navController.popBackStack() },
+                    ),
+                    showReference = entry.arguments?.getBoolean(SHOW_REFERENCE) == true,
+                )
+            }
             composable(MAP_ROUTE) {
                 MapScreen(
                     accountLinked = exploreViewModel.uiState.accountLinked,
@@ -299,10 +313,9 @@ class MainActivity : ComponentActivity() {
                     state = exploreViewModel.uiState,
                     onOpenTaxon = { taxonId ->
                         val species = exploreViewModel.uiState.nearby.species.firstOrNull { it.taxonId == taxonId }
-                        startActivity(
-                            SpeciesDetailActivity.intent(
-                                this@MainActivity, taxonId, species?.commonName ?: species?.scientificName, null,
-                            ),
+                        navController.openSpecies(
+                            taxonId, species?.commonName ?: species?.scientificName,
+                            shellViewModel.uiState.regionalProgress?.regionKey, showReference = true,
                         )
                     },
                     onDiscoverNearby = ::beginNearbyDiscovery,
@@ -339,7 +352,7 @@ class MainActivity : ComponentActivity() {
 
     private fun collectionActions(navController: NavHostController) = CollectionActions(
         onSpecies = { species, regionKey ->
-            startActivity(SpeciesDetailActivity.intent(this, species.taxonId, species.card.name, regionKey))
+            navController.openSpecies(species.taxonId, species.card.name, regionKey)
         },
         onRegion = { navController.navigate("$REGION_ROUTE/$it") },
         onRegions = { navController.navigate(REGIONS_ROUTE) },
@@ -347,7 +360,12 @@ class MainActivity : ComponentActivity() {
         onIndex = { navController.navigate(ALBUM_INDEX_ROUTE) },
         onOpenAlbum = { regionKey, seriesKey ->
             collectionViewModel.openAlbum(regionKey, seriesKey)
-            navController.popBackStack(WildlifeDestination.COLLECTION.route, inclusive = false)
+            val collection = WildlifeDestination.COLLECTION
+            if (!navController.popBackStack(collection.route, inclusive = false)) {
+                // A species opened from Home or Explore. Collection may come back with a page on top.
+                navController.openDestination(collection)
+                navController.popBackStack(collection.route, inclusive = false)
+            }
         },
         onLocate = ::beginFindingRegion,
         onLink = ::openAccountManagement,
@@ -364,9 +382,22 @@ class MainActivity : ComponentActivity() {
     }
 
     private fun openObservations(navController: NavHostController) {
-        observationsViewModel.setTaxonFilter(null)
         navController.navigate(OBSERVATIONS_ROUTE) { launchSingleTop = true }
     }
+
+    /** @param showReference true from a list whose aim is to recognise the animal. */
+    private fun NavHostController.openSpecies(
+        taxonId: Long,
+        label: String?,
+        regionKey: String?,
+        showReference: Boolean = false,
+    ) = navigate(
+        buildString {
+            append("$SPECIES/$taxonId?$SHOW_REFERENCE=$showReference")
+            label?.let { append("&${SpeciesViewModel.LABEL}=${Uri.encode(it)}") }
+            regionKey?.let { append("&${SpeciesViewModel.REGION}=$it") }
+        },
+    ) { launchSingleTop = true }
 
     private fun openAccountManagement() {
         startActivity(Intent(this, AccountLinkActivity::class.java))
@@ -534,25 +565,14 @@ class MainActivity : ComponentActivity() {
         )
     }
 
-    private fun observationsRequestFrom(intent: Intent): ObservationsRequest? {
-        if (intent.getStringExtra(EXTRA_DESTINATION) != OBSERVATIONS_ROUTE) return null
-        val taxonId = intent.getLongExtra(EXTRA_TAXON_ID, NO_TAXON).takeIf { it != NO_TAXON }
-        return ObservationsRequest(taxonId)
-    }
-
     private fun destinationFrom(intent: Intent): WildlifeDestination =
         intent.getStringExtra(EXTRA_DESTINATION)
             ?.let { route -> WildlifeDestination.entries.firstOrNull { it.route == route } }
             ?.takeUnless { it == WildlifeDestination.CAPTURE }
             ?: WildlifeDestination.HOME
 
-    /** A pending request to open the observations route, optionally filtered to one species. */
-    private data class ObservationsRequest(val taxonId: Long?)
-
     companion object {
         private const val EXTRA_DESTINATION = "wildlife_destination"
-        private const val EXTRA_TAXON_ID = "wildlife_observations_taxon_id"
-        private const val NO_TAXON = Long.MIN_VALUE
         private const val SHARED_CHECK_INTERVAL_MS = 20_000L
         const val OBSERVATIONS_ROUTE = "observations"
         private const val MAP_ROUTE = "map"
@@ -560,10 +580,15 @@ class MainActivity : ComponentActivity() {
         private const val REGION_ROUTE = "region"
         private const val ALBUM_INDEX_ROUTE = "album-index"
         private const val SEARCH_ROUTE = "search"
+        private const val SPECIES = "species"
+        private const val SHOW_REFERENCE = "reference"
+        private const val SPECIES_ROUTE = "$SPECIES/{${SpeciesViewModel.TAXON}}?$SHOW_REFERENCE={$SHOW_REFERENCE}" +
+            "&${SpeciesViewModel.LABEL}={${SpeciesViewModel.LABEL}}&${SpeciesViewModel.REGION}={${SpeciesViewModel.REGION}}"
 
         /** The pages in the new look, which can be light. */
         private val ALBUM_ROUTES = setOf(
             WildlifeDestination.COLLECTION.route, REGIONS_ROUTE, "$REGION_ROUTE/{region}", ALBUM_INDEX_ROUTE, SEARCH_ROUTE,
+            SPECIES_ROUTE,
         )
 
         private val LOCATION_PERMISSIONS = arrayOf(
@@ -574,14 +599,6 @@ class MainActivity : ComponentActivity() {
         fun intent(context: Context, destination: WildlifeDestination) =
             Intent(context, MainActivity::class.java).apply {
                 putExtra(EXTRA_DESTINATION, destination.route)
-                addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
-            }
-
-        /** Species Detail opens the shell's observations route filtered to one species. */
-        fun observationsIntent(context: Context, taxonId: Long?) =
-            Intent(context, MainActivity::class.java).apply {
-                putExtra(EXTRA_DESTINATION, OBSERVATIONS_ROUTE)
-                taxonId?.let { putExtra(EXTRA_TAXON_ID, it) }
                 addFlags(Intent.FLAG_ACTIVITY_CLEAR_TOP or Intent.FLAG_ACTIVITY_SINGLE_TOP)
             }
     }

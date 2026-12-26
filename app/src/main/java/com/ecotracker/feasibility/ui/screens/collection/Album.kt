@@ -131,10 +131,11 @@ internal fun withoutAlbum(snapshot: Snapshot, catalogue: Catalogue): WithoutAlbu
 
 private fun Snapshot.collected() = observations.filter { !it.captive && it.speciesId != null }
 
-private fun Catalogue.namedTaxa(): Map<Long, InstalledRegionalTaxon> =
+internal fun Catalogue.namedTaxa(): Map<Long, InstalledRegionalTaxon> =
     guides.flatMap { taxa(it.regionKey) }.associateBy { it.taxonId }
 
-private fun withoutNumber(
+/** Species that are in no album, one entry for each. */
+internal fun withoutNumber(
     sightings: List<Observation>,
     content: GameContent,
     namedTaxa: Map<Long, InstalledRegionalTaxon>,

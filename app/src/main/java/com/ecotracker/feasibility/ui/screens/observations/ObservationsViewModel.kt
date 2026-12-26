@@ -24,7 +24,6 @@ import kotlinx.coroutines.launch
 /** Lists the user's public observations. New ones are created in iNaturalist. */
 class ObservationsViewModel(application: Application) : AndroidViewModel(application) {
     private val placeLabeler by lazy { PlaceLabeler(application) }
-    private val taxonFilter = MutableStateFlow<Long?>(null)
     private val placeNames = MutableStateFlow<Map<String, String>>(emptyMap())
     private var syncing = false
     private var message: String? = null
@@ -36,23 +35,17 @@ class ObservationsViewModel(application: Application) : AndroidViewModel(applica
         viewModelScope.launch {
             combine(
                 WildlifeRepository.get(application).snapshot.onEach { findPlaces(it.observations) },
-                taxonFilter,
                 placeNames,
-            ) { snapshot, filter, places ->
+            ) { snapshot, places ->
                 ObservationsProjection.build(
                     snapshot.observations, snapshot.content, Catalogue.get(application).regionNames,
-                    snapshot.account, filter, places,
+                    snapshot.account, places,
                 )
             }
                 .catch { emit(ObservationsUiState(message = "Your observations could not be read.")) }
                 .flowOn(Dispatchers.IO)
                 .collect { uiState = it.copy(syncing = syncing, message = message ?: it.message) }
         }
-    }
-
-    /** Species Detail opens this screen filtered; the shell clears the filter on a plain open. */
-    fun setTaxonFilter(taxonId: Long?) {
-        taxonFilter.value = taxonId
     }
 
     fun sync() {

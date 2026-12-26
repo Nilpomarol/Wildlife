@@ -202,7 +202,7 @@ private fun LazyListScope.hits(
         SpeciesRow(
             entry.card,
             if (showRegion) buildAnnotatedString { append(regionName(hit.regionKey)) } else hit.secondLine(),
-            { actions.onSpecies(entry, hit.regionKey.takeUnless { entry.card.number == null }) },
+            { actions.onSpecies(entry, hit.regionKey) },
             match = hit.letters.takeIf { hit.otherName == null },
         )
     }

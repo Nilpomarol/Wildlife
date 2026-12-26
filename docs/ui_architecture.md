@@ -92,7 +92,7 @@ Region accents, level accents, rarity colours and axis colours from the old look
 
 Look in `ui/album` before creating anything. A pattern used on two screens is one component with parameters. `ui/components` has the pieces of the old look.
 
-**Built on 25 December 2026:** `SpeciesCard`, `SpeciesSilhouette`, `SpeciesGrid`, `SeriesHeader`, `SpeciesRow`, `ProgressDots`, `RegionPoster`, `RegionCard`, `LandMap`, `RankEmblem`, `AwardBadge`, the controls, `WildlifeStrip`, `WildlifeMessage` and `WildlifeLoading`. The others come with the first screen that needs them. `AlbumPreviews.kt` shows every piece, and `AlbumPiecesScreenshotTest` makes the pictures.
+**Built on 25 December 2026:** `SpeciesCard`, `SpeciesSilhouette`, `SpeciesGrid`, `SeriesHeader`, `SpeciesRow`, `ProgressDots`, `RegionPoster`, `RegionCard`, `LandMap`, `RankEmblem`, `AwardBadge`, the controls, `WildlifeStrip`, `WildlifeMessage` and `WildlifeLoading`. `FlipCard`, `MonthStrip` and `SightingCard` came with the species page on 26 December 2026. The others come with the first screen that needs them. `AlbumPreviews.kt` shows every piece, and `AlbumPiecesScreenshotTest` makes the pictures.
 
 | Component | Contract |
 |---|---|
@@ -112,6 +112,7 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `PhotoMap` | The local map with photo groups; also the small map on other pages |
 | `MonthStrip` | Twelve small bars, with a text equivalent |
 | `FlipCard` | Species card with two sides; the back is also readable without turning it |
+| `SightingCard` | One sighting: photo, title and lines. Without a photo it has the group drawing and says so |
 | `GoalCard` | The current goal and three missing species |
 | `WildlifeButton`, `SegmentedTabs`, `FilterRow`, `IconCircle`, `SectionHeader`, `WildlifeSheet` | Controls in `style.md` §9 |
 | `WildlifeBottomBar` | Three tabs and the camera; a rail on the left in landscape. The camera opens an Activity, so it is announced as a button, not a tab |
@@ -281,7 +282,15 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 
 ### Species
 
-- `speciesDetailState` still combines the guide, earlier downloads and the user's sightings, and the page opens with what is stored.
+**Built on 26 December 2026** in `ui/screens/species`. It is a route of the shell, no longer an Activity of its own.
+
+- `speciesPage` combines the album, the guide, earlier downloads and the user's sightings, and the page opens with what is stored.
+- The page belongs to one album: the one it was opened from, or else where the species was seen, or else where it can be found. Only the sightings of that region count there, and one sentence says how many there are in other regions.
+- A species without a number says why. A place that is hidden or approximate never gets a name.
+- The nearby count is the one of the last stored search, for as long as that search is recent. The page never searches.
+- Conservation is shown only when the source is the IUCN, and from Near Threatened to Extinct.
+- Until the sighting page exists (step 6), a sighting opens its record on iNaturalist.
+- The old page's global distribution map is not in `style.md` §10.4, so it is not here. `ObservationDensityStore` stays until the owner decides about it.
 - A species the user has found leads with **their** photo. A missing one leads with the silhouette. The licensed reference photo appears when asked for, or directly when coming from Nearby. This replaces the current order, which puts the reference photo first.
 - Author and licence are shown with the reference photo and can be tapped.
 - A species outside the guides gets the same page with less on it. Family, description, conservation and photo are added from iNaturalist when online and kept for 30 days. The guide's own facts always win.

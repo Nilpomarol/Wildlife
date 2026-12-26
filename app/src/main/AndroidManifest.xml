@@ -25,10 +25,6 @@
         android:theme="@style/AppTheme">
 
         <activity
-            android:name=".SpeciesDetailActivity"
-            android:exported="false" />
-
-        <activity
             android:name=".AccountLinkActivity"
             android:exported="false" />
 

@@ -7,7 +7,8 @@ import com.wildlife.feasibility.game.calculateProgress
 import com.wildlife.feasibility.ui.screens.collection.albums
 import com.wildlife.feasibility.ui.screens.explore.exploreState
 import com.wildlife.feasibility.ui.screens.shell.shellState
-import com.wildlife.feasibility.ui.screens.speciesdetail.speciesDetailState
+import com.wildlife.feasibility.ui.screens.species.NoNumber
+import com.wildlife.feasibility.ui.screens.species.speciesPage
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertNull
@@ -100,7 +101,7 @@ class CatalogueTest {
         val snapshot = Snapshot(
             Account(1, "robin"), observations, content, calculateProgress(observations, content),
         )
-        fun page(taxonId: Long) = speciesDetailState(
+        fun page(taxonId: Long) = speciesPage(
             taxonId, null, "mediterranean_europe", null, catalogue.species(taxonId), snapshot, catalogue,
         )
 
@@ -122,11 +123,10 @@ class CatalogueTest {
         assertNull(album.outside.single().card.number)
         assertEquals(798, album.total)
 
-        assertEquals(setOf("icons"), page(icon).regionalContext?.achievementLabels)
-        assertTrue(page(icon).observed)
-        assertFalse("a captive animal is not a sighting", page(captive).observed)
-        assertEquals("Molluscs", page(OUTSIDE_GUIDES).taxonGroup)
-        assertNull(page(OUTSIDE_GUIDES).regionalContext)
+        assertEquals(album.icons.single { it.found }.card, page(icon).card)
+        assertFalse("a captive animal is not a sighting", page(captive).found)
+        assertTrue(page(OUTSIDE_GUIDES).found)
+        assertEquals(NoNumber.OUTSIDE_CATALOGUE, page(OUTSIDE_GUIDES).noNumber)
     }
 
     private companion object {

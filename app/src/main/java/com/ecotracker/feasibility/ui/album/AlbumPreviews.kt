@@ -38,6 +38,7 @@ import com.wildlife.feasibility.ui.theme.CelebrationTheme
 import com.wildlife.feasibility.ui.theme.CompletedPageTheme
 import com.wildlife.feasibility.ui.theme.RegionTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
+import java.util.Locale
 
 /*
  * Every Àlbum piece on four pages. No screen uses this file: the texts and counts are samples, and
@@ -176,6 +177,16 @@ internal fun ListPieces() = Page {
     )
     RegionCard(
         AlbumRegions.EAST_AFRICA, 60, "60 espècies, 4 de 10 imprescindibles", {},
+        Modifier.padding(horizontal = WildlifeSpacing.Screen),
+    )
+    Row(Modifier.padding(WildlifeSpacing.Screen), Arrangement.spacedBy(WildlifeSpacing.Small)) {
+        SightingCard(
+            species[0].photoUrl, "birds", "Roses", listOf("3 de maig 2025"), "Mostra", {}, Modifier.weight(1f),
+        )
+        SightingCard(null, "birds", "9 de febr. 2024", listOf("Sense foto"), "Mostra", {}, Modifier.weight(1f))
+    }
+    MonthStrip(
+        listOf(1, 1, 0, 0, 4, 2, 0, 0, 0, 0, 1, 0), "Mesos", Locale("ca"),
         Modifier.padding(horizontal = WildlifeSpacing.Screen),
     )
     WildlifeLoading("S’està obrint l’àlbum…")
