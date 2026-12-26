@@ -101,6 +101,7 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `SpeciesGrid` | Rows for a `LazyColumn`, with stable keys. Three or two columns, or five for Essentials and Icons; fewer with large text, six or four in landscape |
 | `SeriesHeader` | Name, dots and count of a series, of the Essentials and of the Icons. The cards under it are `SpeciesCardRow`, which can end with the "+N to find" tile |
 | `ProgressDots` | 2 to 12 steps; above that, the count alone |
+| `ProgressBar` | A filled part of a line. The number is always next to it |
 | `RegionPoster` | `regionKey` and layers reached, 0 to 6. Its shapes are read once and kept |
 | `RegionCard` | A region's poster, name and one line, always in that region's colours |
 | `LandMap` | A still map from the bundled land shapes: regions that can be tapped, or points. It works offline. What can be tapped on it must also be next to it as a normal control |
@@ -365,6 +366,10 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 ### Profile, settings and account
 
 - Profile owns rank, XP, awards, goal and statistics. Home shows only the emblem.
+- **Part (a) built on 26 December 2026** in `ui/screens/profile`: `ProfileScreen` and `AwardsScreen`. Both show `RecordsViewModel`'s state; `awards()` and `xpSources()` are pure functions, tested in `AwardsTest`.
+- Essentials and Icons have an award in each region with something found. A place needs a name to count for the four seasons, because without one it is the whole region.
+- The XP by source adds up to the total. The rarity bonus is counted with the regional discoveries and never named.
+- Until part (c), the settings button opens the previous profile, which has the account, the title and the stored data. Until part (b), the goal cannot be chosen and there are no statistics.
 - An earned rank can be chosen as the user's title, in Settings.
 - Settings holds theme, language, account, stored data, the privacy-safe report and deletion. Deleting asks for confirmation and removes only Wildlife's data from the phone.
 - `AccountLinkScreen` asks for a username only.
@@ -462,7 +467,7 @@ Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `tim
 
 ## 11. Order of work
 
-**Agreed on 25 December 2026. Steps 0 to 7 are built.** What is open and what comes next is in `docs/design-exploration/HANDOFF.md`.
+**Agreed on 25 December 2026. Steps 0 to 7 and part (a) of step 8 are built.** What is open and what comes next is in `docs/design-exploration/HANDOFF.md`.
 
 Every decision in §6 is closed. Each step is one or a few small pull requests from `main`. It ends with tests, pictures in both themes and languages, the app on the owner's phone and the owner's review. Until step 9 the app has new screens beside old ones, never both looks on one screen.
 

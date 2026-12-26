@@ -451,4 +451,39 @@
     <string name="nearby_old_no_location">No s’ha pogut saber on ets. Són els resultats del %1$s.</string>
     <string name="nearby_old_no_album">On ets ara encara no hi ha àlbum. Són els resultats del %1$s.</string>
     <string name="nearby_old_connection">No s’ha pogut buscar. Són els resultats del %1$s.</string>
+
+    <string name="settings_title">Configuració</string>
+    <string name="profile_loading">S’està obrint el teu carnet…</string>
+    <string name="profile_failed_title">El teu carnet no s’ha pogut obrir</string>
+    <string name="profile_begin">És el primer rang. Pujaràs amb les teves trobades.</string>
+    <string name="rank_now">El teu rang</string>
+    <string name="xp">%1$s XP</string>
+    <string name="xp_to_next">%1$s XP per arribar a %2$s</string>
+    <plurals name="figure_species">
+        <item quantity="one">espècie</item>
+        <item quantity="other">espècies</item>
+    </plurals>
+    <plurals name="figure_countries">
+        <item quantity="one">país</item>
+        <item quantity="other">països</item>
+    </plurals>
+    <plurals name="figure_new">
+        <item quantity="one">nova el %1$s</item>
+        <item quantity="other">noves el %1$s</item>
+    </plurals>
+    <string name="awards_title">Distincions</string>
+    <string name="awards_earned">Aconseguides</string>
+    <string name="awards_on_the_way">En camí</string>
+    <string name="award_series_rule">Deu espècies d’una mateixa sèrie</string>
+    <string name="award_seasons_rule">Un mateix lloc a cada estació</string>
+    <string name="award_groups_rule">Ocells, mamífers, rèptils, amfibis i peixos</string>
+    <string name="award_old_friends_rule">La mateixa espècie en 3 anys diferents</string>
+    <string name="xp_title">D’on ve l’experiència</string>
+    <string name="xp_new_species">Espècies noves</string>
+    <string name="xp_regional">Descobertes regionals</string>
+    <string name="xp_confirmed">Trobades confirmades</string>
+    <string name="xp_sightings">Trobades</string>
+    <string name="xp_icons">Icones</string>
+    <string name="xp_essentials_pages">Pàgines d’imprescindibles</string>
+    <string name="xp_icons_pages">Pàgines d’icones</string>
 </resources>

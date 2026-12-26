@@ -48,7 +48,7 @@ import com.wildlife.feasibility.ui.theme.AlbumShapes
 import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 
-/** Where Records, the outings and the sightings can lead. */
+/** Where Records, its pages and the profile can lead. */
 data class RecordsActions(
     val onSpecies: (taxonId: Long, name: String, regionKey: String?) -> Unit = { _, _, _ -> },
     val onSighting: (uuid: String) -> Unit = {},
@@ -65,6 +65,9 @@ data class RecordsActions(
     val onNearby: () -> Unit = {},
     val onGoal: (Goal) -> Unit = {},
     val onProfile: () -> Unit = {},
+    val onAwards: () -> Unit = {},
+    val onSettings: () -> Unit = {},
+    val onRegion: (regionKey: String) -> Unit = {},
     val onCapture: () -> Unit = {},
     val onLink: () -> Unit = {},
     val onCreateAccount: () -> Unit = {},

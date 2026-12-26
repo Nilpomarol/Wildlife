@@ -401,7 +401,7 @@ private fun CountButton(count: Count, modifier: Modifier) = Row(
 }
 
 @Composable
-private fun GoalHeader(goal: Goal, actions: RecordsActions) {
+internal fun GoalHeader(goal: Goal, actions: RecordsActions) {
     SectionHeader(
         stringResource(R.string.goal_title), action = stringResource(R.string.all), onAction = { actions.onGoal(goal) },
     )

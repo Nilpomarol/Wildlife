@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
@@ -274,6 +275,14 @@ fun ProgressDots(done: Int, total: Int, modifier: Modifier = Modifier) {
                 },
             )
         }
+    }
+}
+
+/** How much of something there is, from 0 to 1. The number next to it is what screen readers hear. */
+@Composable
+fun ProgressBar(fraction: Float, modifier: Modifier = Modifier) {
+    Box(modifier.fillMaxWidth().height(AlbumDimens.Bar).background(AlbumTheme.colors.line, CircleShape)) {
+        Box(Modifier.fillMaxWidth(fraction).height(AlbumDimens.Bar).background(AlbumTheme.colors.accent, CircleShape))
     }
 }
 

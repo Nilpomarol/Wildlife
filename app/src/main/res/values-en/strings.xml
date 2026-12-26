@@ -449,4 +449,39 @@
     <string name="nearby_old_no_location">Your location was not available. These are the results from %1$s.</string>
     <string name="nearby_old_no_album">There is no album yet where you are. These are the results from %1$s.</string>
     <string name="nearby_old_connection">The search did not work. These are the results from %1$s.</string>
+
+    <string name="settings_title">Settings</string>
+    <string name="profile_loading">Opening your card…</string>
+    <string name="profile_failed_title">Your card could not be opened</string>
+    <string name="profile_begin">The first rank. Your sightings will take you up.</string>
+    <string name="rank_now">Your rank</string>
+    <string name="xp">%1$s XP</string>
+    <string name="xp_to_next">%1$s XP to %2$s</string>
+    <plurals name="figure_species">
+        <item quantity="one">species</item>
+        <item quantity="other">species</item>
+    </plurals>
+    <plurals name="figure_countries">
+        <item quantity="one">country</item>
+        <item quantity="other">countries</item>
+    </plurals>
+    <plurals name="figure_new">
+        <item quantity="one">new in %1$s</item>
+        <item quantity="other">new in %1$s</item>
+    </plurals>
+    <string name="awards_title">Awards</string>
+    <string name="awards_earned">Earned</string>
+    <string name="awards_on_the_way">On the way</string>
+    <string name="award_series_rule">Ten species of the same series</string>
+    <string name="award_seasons_rule">The same place in every season</string>
+    <string name="award_groups_rule">Birds, mammals, reptiles, amphibians and fish</string>
+    <string name="award_old_friends_rule">The same species in 3 different years</string>
+    <string name="xp_title">Where your XP comes from</string>
+    <string name="xp_new_species">New species</string>
+    <string name="xp_regional">Regional discoveries</string>
+    <string name="xp_confirmed">Confirmed sightings</string>
+    <string name="xp_sightings">Sightings</string>
+    <string name="xp_icons">Icons</string>
+    <string name="xp_essentials_pages">Essentials pages</string>
+    <string name="xp_icons_pages">Icons pages</string>
 </resources>

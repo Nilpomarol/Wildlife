@@ -11,7 +11,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
@@ -32,6 +31,7 @@ import com.wildlife.feasibility.game.POSTER_LAYER_SPECIES
 import com.wildlife.feasibility.game.posterLayers
 import com.wildlife.feasibility.ui.album.LandMap
 import com.wildlife.feasibility.ui.album.MapWindow
+import com.wildlife.feasibility.ui.album.ProgressBar
 import com.wildlife.feasibility.ui.album.RegionPoster
 import com.wildlife.feasibility.ui.album.RegionPosterCaption
 import com.wildlife.feasibility.ui.album.SectionHeader
@@ -41,7 +41,6 @@ import com.wildlife.feasibility.ui.album.WildlifeButton
 import com.wildlife.feasibility.ui.album.dashedEdge
 import com.wildlife.feasibility.ui.album.regionName
 import com.wildlife.feasibility.ui.album.rememberSpeciesColumns
-import com.wildlife.feasibility.ui.theme.AlbumDimens
 import com.wildlife.feasibility.ui.theme.AlbumShapes
 import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.CompletedPageTheme
@@ -218,14 +217,7 @@ private fun SeriesLine(progress: SeriesProgress, onClick: () -> Unit) {
                 color = colors.inkSoft,
             )
         }
-        Box(Modifier.fillMaxWidth().height(AlbumDimens.Bar).background(colors.line, CircleShape)) {
-            Box(
-                Modifier
-                    .fillMaxWidth(progress.found.toFloat() / progress.total)
-                    .height(AlbumDimens.Bar)
-                    .background(colors.accent, CircleShape),
-            )
-        }
+        ProgressBar(progress.found.toFloat() / progress.total)
         HorizontalDivider(Modifier.padding(top = 13.dp), color = colors.line)
     }
 }

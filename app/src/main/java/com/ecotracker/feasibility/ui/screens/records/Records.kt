@@ -23,6 +23,8 @@ import com.wildlife.feasibility.ui.screens.collection.albums
 import com.wildlife.feasibility.ui.screens.collection.namedTaxa
 import com.wildlife.feasibility.ui.screens.collection.withoutNumber
 import com.wildlife.feasibility.ui.screens.map.mapArea
+import com.wildlife.feasibility.ui.screens.profile.AwardProgress
+import com.wildlife.feasibility.ui.screens.profile.awards
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
 
@@ -152,7 +154,12 @@ class Records(
     val hiddenFromMap: Set<String>,
     /** Species found in each album, for its landscape. */
     val foundIn: Map<String, Int>,
+    /** The earned ones first, then the closest. */
+    val awards: List<AwardProgress>,
+    /** How many countries they were seen in. */
+    val countries: Int,
 ) {
+    val speciesCount: Int = sightings.mapNotNull { it.card?.taxonId }.distinct().size
     val photoCount: Int = sightings.sumOf { it.observation.photoUrls.size }
     val trips: List<RecordOuting> = outings.filter(RecordOuting::isTrip)
     val closeToHome: List<RecordOuting> = outings.filter { !it.away && it.sightings.size >= CLOSE_TO_HOME_SIGHTINGS }
@@ -241,6 +248,7 @@ internal fun records(
             places = outingPlaces(outing, placeNames, hiddenFromMap),
         )
     }
+    val places = places(sightings, outings) { placeNames[it.observation.placeKey(hiddenFromMap)]?.country }
     return Records(
         sightings = sightings,
         outings = outings,
@@ -249,9 +257,12 @@ internal fun records(
             .sortedByDescending { it.observation.id }
             .take(JUST_ADDED).map { it.card!! },
         goal = goal(albums, snapshot.latestRegion()),
-        places = places(sightings, outings) { placeNames[it.observation.placeKey(hiddenFromMap)]?.country },
+        places = places,
         hiddenFromMap = hiddenFromMap,
         foundIn = albums.associate { it.regionKey to it.found },
+        awards = awards(albums, sightings, places),
+        countries = snapshot.observations
+            .mapNotNull { it.placeIds.firstOrNull(content.placeRegions::containsKey) }.distinct().size,
     )
 }
 

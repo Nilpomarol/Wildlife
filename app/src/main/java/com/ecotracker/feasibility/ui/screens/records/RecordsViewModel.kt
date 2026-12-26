@@ -9,6 +9,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.WildlifeRepository
+import com.wildlife.feasibility.game.Progress
 import com.wildlife.feasibility.ui.album.Rank
 import java.time.LocalDate
 import kotlinx.coroutines.Dispatchers
@@ -18,7 +19,7 @@ import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
 
-/** What Records, the outings and the sightings show. */
+/** What Records, its pages and the profile show. */
 @Immutable
 data class RecordsUiState(
     val loading: Boolean = true,
@@ -30,6 +31,7 @@ data class RecordsUiState(
     val syncedAtMs: Long? = null,
     val rank: Rank = Rank.Tourist,
     val rankProgress: Float = 0f,
+    val progress: Progress? = null,
     val records: Records? = null,
     val today: LocalDate = LocalDate.now(),
 ) {
@@ -60,6 +62,7 @@ class RecordsViewModel(application: Application) : AndroidViewModel(application)
                     syncedAtMs = snapshot.account?.lastSyncedAtMs,
                     rank = Rank.of(snapshot.progress.level.key),
                     rankProgress = snapshot.progress.levelFraction,
+                    progress = snapshot.progress,
                     records = records(snapshot, Catalogue.get(getApplication()), hidden, names),
                 )
             }

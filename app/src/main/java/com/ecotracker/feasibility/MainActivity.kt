@@ -54,6 +54,7 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.WildlifeRepository
+import com.wildlife.feasibility.ui.album.Rank
 import com.wildlife.feasibility.ui.navigation.WildlifeBar
 import com.wildlife.feasibility.ui.navigation.WildlifeDestination
 import com.wildlife.feasibility.ui.navigation.barRoom
@@ -72,6 +73,8 @@ import com.wildlife.feasibility.ui.screens.nearby.NearbyActions
 import com.wildlife.feasibility.ui.screens.nearby.NearbyProblem
 import com.wildlife.feasibility.ui.screens.nearby.NearbyScreen
 import com.wildlife.feasibility.ui.screens.nearby.NearbyViewModel
+import com.wildlife.feasibility.ui.screens.profile.AwardsScreen
+import com.wildlife.feasibility.ui.screens.profile.ProfileScreen
 import com.wildlife.feasibility.ui.screens.records.NotInAlbumScreen
 import com.wildlife.feasibility.ui.screens.records.NotOnMapScreen
 import com.wildlife.feasibility.ui.screens.records.OutingScreen
@@ -84,7 +87,7 @@ import com.wildlife.feasibility.ui.screens.records.RecordsScreen
 import com.wildlife.feasibility.ui.screens.records.RecordsViewModel
 import com.wildlife.feasibility.ui.screens.records.SightingScreen
 import com.wildlife.feasibility.ui.screens.records.TimelineScreen
-import com.wildlife.feasibility.ui.screens.shell.ProfileScreen
+import com.wildlife.feasibility.ui.screens.shell.ProfileScreen as OldProfileScreen
 import com.wildlife.feasibility.ui.screens.shell.ShellViewModel
 import com.wildlife.feasibility.ui.screens.species.SpeciesActions
 import com.wildlife.feasibility.ui.screens.species.SpeciesScreen
@@ -354,7 +357,13 @@ class MainActivity : ComponentActivity() {
                 )
             }
             composable(PROFILE_ROUTE) {
-                ProfileScreen(
+                val title = shellViewModel.uiState.progression?.selectedTitle?.let { Rank.of(it.key) } ?: rank.rank
+                ProfileScreen(rank, title, recordsActions)
+            }
+            composable(AWARDS_ROUTE) { AwardsScreen(recordsViewModel.uiState, recordsActions) }
+            // The previous profile, for the account, the title and the stored data, until step 8(c) builds Settings.
+            composable(SETTINGS_ROUTE) {
+                OldProfileScreen(
                     state = shellViewModel.uiState,
                     onManageAccount = ::openAccountManagement,
                     onOpenPublicProfile = { login ->
@@ -415,6 +424,9 @@ class MainActivity : ComponentActivity() {
             else collection.onOpenAlbum(goal.regionKey, goal.seriesKey)
         },
         onProfile = { navController.openProfile() },
+        onAwards = { navController.navigate(AWARDS_ROUTE) },
+        onSettings = { navController.navigate(SETTINGS_ROUTE) { launchSingleTop = true } },
+        onRegion = collection.onRegion,
         onCapture = ::openCapture,
         onLink = ::openAccountManagement,
         onCreateAccount = { openExternal(INaturalistApp.WEB_SIGNUP_URL) },
@@ -591,6 +603,8 @@ class MainActivity : ComponentActivity() {
         private const val EXTRA_DESTINATION = "wildlife_destination"
         private const val SHARED_CHECK_INTERVAL_MS = 20_000L
         private const val PROFILE_ROUTE = "profile"
+        private const val AWARDS_ROUTE = "awards"
+        private const val SETTINGS_ROUTE = "settings"
         private const val PHOTOS_ROUTE = "photos"
         private const val TIMELINE_ROUTE = "timeline"
         private const val MAP_ROUTE = "map"
@@ -615,7 +629,7 @@ class MainActivity : ComponentActivity() {
             WildlifeDestination.RECORDS.route, WildlifeDestination.NEARBY.route, "$OUTING_ROUTE/{id}", PHOTOS_ROUTE, TIMELINE_ROUTE, MAP_ROUTE,
             "$PLACE_ROUTE/{id}", NOT_ON_MAP_ROUTE, NOT_IN_ALBUM_ROUTE, WildlifeDestination.COLLECTION.route, REGIONS_ROUTE,
             "$REGION_ROUTE/{region}", ALBUM_INDEX_ROUTE, SEARCH_ROUTE,
-            SPECIES_ROUTE,
+            SPECIES_ROUTE, PROFILE_ROUTE, AWARDS_ROUTE,
         )
 
         private val LOCATION_PERMISSIONS = arrayOf(
