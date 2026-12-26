@@ -59,10 +59,9 @@ import com.wildlife.feasibility.R
 import com.wildlife.feasibility.data.SpeciesImage
 import com.wildlife.feasibility.game.posterLayers
 import com.wildlife.feasibility.ui.album.AlbumIcons
+import com.wildlife.feasibility.ui.album.AreaMap
 import com.wildlife.feasibility.ui.album.FlipCard
 import com.wildlife.feasibility.ui.album.LARGE_TEXT
-import com.wildlife.feasibility.ui.album.LandMap
-import com.wildlife.feasibility.ui.album.MapWindow
 import com.wildlife.feasibility.ui.album.MonthStrip
 import com.wildlife.feasibility.ui.album.RegionPoster
 import com.wildlife.feasibility.ui.album.SectionHeader
@@ -442,27 +441,13 @@ private fun Sightings(page: SpeciesPage, onSighting: (String) -> Unit) {
     }
 }
 
-private const val MAP_HEIGHT = 200f
-
 @Composable
 private fun SightingsMap(page: SpeciesPage) {
-    val width = LocalConfiguration.current.screenWidthDp - 2 * WildlifeSpacing.Screen.value
     SectionHeader(stringResource(R.string.species_map))
-    LandMap(
-        MapWindow.around(page.areas, width / MAP_HEIGHT),
+    AreaMap(
+        page.areas,
         pluralStringResource(R.plurals.species_map_description, page.areas.size, page.areas.size),
-        Modifier
-            .padding(horizontal = WildlifeSpacing.Screen)
-            .fillMaxWidth()
-            .height(MAP_HEIGHT.dp)
-            .clip(AlbumShapes.Panel),
-        points = page.areas,
-    )
-    Text(
         stringResource(if (page.someApproximate) R.string.species_map_approximate else R.string.region_map_note),
-        Modifier.padding(horizontal = WildlifeSpacing.Screen, vertical = WildlifeSpacing.Small),
-        style = AlbumTheme.type.small,
-        color = AlbumTheme.colors.inkSoft,
     )
 }
 

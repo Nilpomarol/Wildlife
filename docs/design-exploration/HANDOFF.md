@@ -1,7 +1,7 @@
 # Handoff — Àlbum redesign
 
 **Date:** 26 December 2026
-**Branch:** `album/step-5-outings`. It has all the work from step 0 to step 5, on top of `main` at `d082ef9`.
+**Branch:** `album/step-6-records`. It has all the work from step 0 to step 6, part (a), on top of `main` at `d082ef9`.
 
 ## Prompt for the next session
 
@@ -10,10 +10,10 @@ Copy this into a new session opened in the repository:
 ```text
 Continue the Wildlife "Àlbum" redesign, one step at a time. The design and every
 decision are closed. Steps 0 to 5 of the plan in docs/ui_architecture.md, section 11,
-are built. The next one is step 6, Records.
+and part (a) of step 6 are built. The next one is part (b) of step 6.
 
 Before changing anything
-- Run `git fetch`, `git status` and `git switch album/step-5-outings`. If that
+- Run `git fetch`, `git status` and `git switch album/step-6-records`. If that
   branch or docs/design-exploration/HANDOFF.md dated 26 December 2026 is missing, you
   do not have the work: stop and tell me. If there are uncommitted changes, tell me
   before touching them.
@@ -22,13 +22,13 @@ Before changing anything
   you need. The documents win over the prototype.
 - Run the checks in HANDOFF.md once, to know that this computer can build the app.
 
-Then tell me briefly what you found, and wait for my OK before starting step 6.
+Then tell me briefly what you found, and wait for my OK before starting.
 
-Step 6. Records
-- A new branch, `album/step-6-records`, from `album/step-5-outings`.
-- Part (a) first: home, outing and sighting. docs/style.md 10.1 to 10.3, and
-  docs/ui_architecture.md section 6.1 and section 7. Then stop for my review.
-- Part (b): photos, timeline, places and map.
+Step 6, part (b): photos, timeline, places and map
+- On the same branch, `album/step-6-records`.
+- docs/style.md section 10, and docs/ui_architecture.md section 7. It also has the page
+  for what is not in the album. It replaces the old list and the old map.
+- Then stop for my review.
 
 Rules
 - Wildlife only reads from iNaturalist: no login, no tokens, no write calls. At
@@ -58,9 +58,10 @@ Rules
 | 2. Pieces | Seen by the owner: "not bad", but the colours feel a bit too vivid | `95ec9a9`, `1c73de2`, `617240d` |
 | 3. Collection, regions and search | Built and on the owner's phone. Waiting for the owner's review | `b569189` |
 | 4. Species page | Built on `album/step-4-species`. Waiting for the owner's review | `8dbe40b` |
-| 5. Outings, without screens | Built on `album/step-5-outings`. The owner has to look at the list of their own outings | |
+| 5. Outings, without screens | Built. Tried with the owner's own sightings, and the rule without a home changed after that | |
+| 6. Records, part (a): home, outing and sighting | Built and on the owner's phone. Waiting for the owner's review | |
 
-- Collection, the regions, the whole catalogue, the search and the species page have the new look. Home, Explore, Profile and the bottom bar still have the old one.
+- Records, the outings, the sightings, Collection, the regions, the whole catalogue, the search and the species page have the new look. Explore, Profile, the bottom bar, the list of observations and the map still have the old one.
 - There is no pull request yet. The owner decides when.
 - The owner's tasks are in Node, project WLD. Step 4 is WLD-9.
 
@@ -68,13 +69,13 @@ Rules
 
 ## Not checked yet
 
-- The outing rules with the owner's own sightings. See "The list of outings" below.
+- A sighting with a note: the owner has none. Only seen with invented data.
+- The panel after sharing photos, and the pages without an account: only in pictures.
 - On the phone: the "Troba la meva regió" button, light mode (also the colour of the clock and icons at the top), no connection and the screen reader.
-- The first tap on "My map" in Home once did nothing. It then worked four times out of four. The cause is not known.
+- The first tap on "My map" in the old Home once did nothing. It then worked four times out of four. The cause is not known.
 
 ## Open points
 
-- **Rarity is still visible** in the old Home ("COMMON"). It goes away with it, in step 6.
 - **Global distribution map:** the old species page had one and the PRD mentions it, but `style.md` §10.4 does not. It is not on the new page. If the owner does not want it back, delete `ObservationDensityStore` and correct the PRD.
 - **Tasks section of `AGENTS.md`:** on the first computer there is an uncommitted section about Node. The owner has not said whether it is theirs, so it is in no commit.
 - **Explorador/a emblem:** its background disappears on the light Mediterranean page. Look at it again when the rank emblem is used (step 7).
@@ -157,9 +158,9 @@ python -m tools.catalogue verify
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug "-Proborazzi.test.record=true"
 ```
 
-On 26 December 2026: 61 tool tests, and 211 Android tests with 1 skipped.
+On 26 December 2026: 61 tool tests, and 231 Android tests with 2 skipped.
 
-- The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `species-*.png`, of the species page; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
+- The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `species-*.png`, of the species page; `records-*.png`, of the home, an outing and a sighting; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
 - Source folders are under `com/ecotracker/feasibility`, but the package is `com.wildlife.feasibility`.
 - **Another computer signs the app with another key.** The phone then refuses to update the installed app. Do not uninstall it without asking: that deletes its data. The owner can copy `%USERPROFILE%\.android\debug.keystore` from the first computer by hand; it never goes in the repository.
 - Tests that read JSON need Robolectric. In a test, create `Catalogue(context)`; `Catalogue.get(context)` keeps a database that another test may have closed.

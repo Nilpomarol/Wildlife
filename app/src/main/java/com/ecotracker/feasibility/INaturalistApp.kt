@@ -8,6 +8,7 @@ import android.net.Uri
 /** The official iNaturalist app, where observations are created. Wildlife never uploads itself. */
 object INaturalistApp {
     const val WEB_URL = "https://www.inaturalist.org"
+    const val WEB_SIGNUP_URL = "$WEB_URL/signup"
     const val WEB_UPLOAD_URL = "$WEB_URL/observations/upload"
     const val STORE_URL = "https://play.google.com/store/apps/details?id=org.inaturalist.android"
 

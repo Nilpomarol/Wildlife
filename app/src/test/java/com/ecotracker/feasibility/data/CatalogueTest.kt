@@ -6,6 +6,7 @@ import com.wildlife.feasibility.CataloguePhotoPolicy
 import com.wildlife.feasibility.game.calculateProgress
 import com.wildlife.feasibility.ui.screens.collection.albums
 import com.wildlife.feasibility.ui.screens.explore.exploreState
+import com.wildlife.feasibility.ui.screens.records.records
 import com.wildlife.feasibility.ui.screens.shell.shellState
 import com.wildlife.feasibility.ui.screens.species.NoNumber
 import com.wildlife.feasibility.ui.screens.species.speciesPage
@@ -114,10 +115,9 @@ class CatalogueTest {
         assertEquals("mine.jpg", album.icons.single { it.found }.card.photoUrl)
         assertEquals(2, shell.collectionEntries)
         assertEquals(listOf(icon), explore.nearbyCatalogueEntries.filter { it.observed }.map { it.taxonId })
-        assertEquals(1, shell.regionalProgress?.observedSpecies)
-        assertEquals(1, shell.regionalProgress?.iconsObserved)
-        assertEquals(icon, shell.latestDiscovery?.taxonId)
-        assertEquals("Mediterranean Europe", shell.latestDiscovery?.regionSeenIn)
+        val records = records(snapshot, catalogue)
+        assertEquals(album.icons.single { it.found }.card, records.sightings.single { it.first && it.card?.icon == true }.card)
+        assertEquals(listOf("Garden snail"), records.sightings.filter { it.card?.number == null && it.card != null }.map { it.name })
 
         assertEquals(listOf("Garden snail"), album.outside.map { it.card.name })
         assertNull(album.outside.single().card.number)

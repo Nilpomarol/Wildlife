@@ -1,0 +1,81 @@
+package com.wildlife.feasibility.ui.screens.records
+
+import android.app.Application
+import androidx.compose.runtime.Immutable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+import androidx.lifecycle.AndroidViewModel
+import androidx.lifecycle.viewModelScope
+import com.wildlife.feasibility.data.Catalogue
+import com.wildlife.feasibility.data.WildlifeRepository
+import com.wildlife.feasibility.ui.album.Rank
+import java.time.LocalDate
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.flow.catch
+import kotlinx.coroutines.flow.combine
+import kotlinx.coroutines.flow.flowOn
+import kotlinx.coroutines.launch
+
+/** What Records, the outings and the sightings show. */
+@Immutable
+data class RecordsUiState(
+    val loading: Boolean = true,
+    val failed: Boolean = false,
+    /** Null without a linked account. */
+    val login: String? = null,
+    /** False until everything the account has was downloaded once. */
+    val downloaded: Boolean = false,
+    val syncedAtMs: Long? = null,
+    val rank: Rank = Rank.Tourist,
+    val rankProgress: Float = 0f,
+    val records: Records? = null,
+    val today: LocalDate = LocalDate.now(),
+) {
+    val memories: List<Memory> = records?.let { memories(it, today) }.orEmpty()
+}
+
+class RecordsViewModel(application: Application) : AndroidViewModel(application) {
+    private val repository = WildlifeRepository.get(application)
+    private var loading: Job? = null
+
+    var uiState by mutableStateOf(RecordsUiState())
+        private set
+
+    init {
+        load()
+    }
+
+    /** Only needed after an error: otherwise the pages follow the stored data by themselves. */
+    fun load() {
+        loading?.cancel()
+        uiState = uiState.copy(loading = true, failed = false)
+        loading = viewModelScope.launch {
+            combine(repository.snapshot, repository.hiddenFromMap, repository.placeNames) { snapshot, hidden, names ->
+                RecordsUiState(
+                    loading = false,
+                    login = snapshot.account?.login,
+                    downloaded = snapshot.account?.lastFullSyncAtMs != null,
+                    syncedAtMs = snapshot.account?.lastSyncedAtMs,
+                    rank = Rank.of(snapshot.progress.level.key),
+                    rankProgress = snapshot.progress.levelFraction,
+                    records = records(snapshot, Catalogue.get(getApplication()), hidden, names),
+                )
+            }
+                .catch { emit(RecordsUiState(loading = false, failed = true)) }
+                .flowOn(Dispatchers.IO)
+                .collect { uiState = it }
+        }
+    }
+
+    /** The memories change with the day, also if the app was left open. */
+    fun refreshDay() {
+        val today = LocalDate.now()
+        if (uiState.today != today) uiState = uiState.copy(today = today)
+    }
+
+    fun setHiddenFromMap(uuid: String, hidden: Boolean) {
+        viewModelScope.launch { repository.setHiddenFromMap(uuid, hidden) }
+    }
+}

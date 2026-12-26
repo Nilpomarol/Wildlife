@@ -65,6 +65,7 @@ enum class RegionOnMap { Found, ToFind }
  *
  * @param regions the ones with an album: filled when something was found there, dashed when not.
  * @param points marks at the middle of an area, never at an exact place.
+ * @param zones the wide areas that iNaturalist publishes for a protected animal.
  * @param onRegion called with one of [regions]. Whatever is next to the map must also lead there.
  */
 @Composable
@@ -74,6 +75,7 @@ fun LandMap(
     modifier: Modifier = Modifier,
     regions: Map<String, RegionOnMap> = emptyMap(),
     points: List<GeoPoint> = emptyList(),
+    zones: List<GeoPoint> = emptyList(),
     onRegion: ((String) -> Unit)? = null,
 ) {
     val colors = AlbumTheme.colors
@@ -119,6 +121,12 @@ fun LandMap(
                             drawPath(it, colors.ink, style = if (state == RegionOnMap.Found) edge else dashed)
                         }
                     }
+                    zones.forEach {
+                        val at = projection.offset(it.longitude, it.latitude)
+                        val radius = maxOf(ZONE_DEGREES * projection.scale, 14.dp.toPx())
+                        drawCircle(colors.card.copy(alpha = 0.4f), radius, at)
+                        drawCircle(colors.card, radius, at, style = Stroke(AlbumDimens.Outline.toPx()))
+                    }
                     points.forEach {
                         val at = projection.offset(it.longitude, it.latitude)
                         drawCircle(colors.card, 5.dp.toPx() + AlbumDimens.Outline.toPx(), at)
@@ -128,6 +136,9 @@ fun LandMap(
             },
     )
 }
+
+/** iNaturalist moves a protected place inside a square of 0.2 degrees. */
+private const val ZONE_DEGREES = 0.2f
 
 private class Projection(private val window: MapWindow, private val size: Size) {
     /** Pixels per degree of latitude. */

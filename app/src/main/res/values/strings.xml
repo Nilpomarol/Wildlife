@@ -202,7 +202,7 @@
     <string name="species_open_source">obrir-ne la font</string>
     <string name="species_no_date">Sense data</string>
     <string name="species_no_photo">Sense foto</string>
-    <string name="species_open_sighting">obrir-la a iNaturalist</string>
+    <string name="species_open_sighting">obrir la trobada</string>
     <string name="species_months">Mesos en què l’has vista</string>
     <string name="species_map">On l’has vista</string>
     <plurals name="species_map_description">
@@ -228,4 +228,130 @@
     <string name="species_not_identified">Encara no se sap quina espècie és. Entrarà a l’àlbum quan la comunitat ho digui.</string>
     <string name="species_about">Sobre l’espècie</string>
     <string name="species_about_source">Viquipèdia en anglès, CC BY-SA. Encara no hi ha text en català.</string>
+
+    <string name="records_loading">S’estan obrint els records…</string>
+    <string name="records_failed_title">Els records no s’han pogut obrir</string>
+    <string name="open_card">El teu carnet. %1$s</string>
+    <string name="join_two">%1$s i %2$s</string>
+    <string name="unknown_place">Lloc desconegut</string>
+    <string name="memory_icon">El dia que vas trobar una icona: %1$s</string>
+    <string name="memory_latest">L’última sortida: %1$s</string>
+    <string name="memory_first">Primera trobada: %1$s</string>
+    <string name="trips">Viatges</string>
+    <string name="just_added">Acabades d’afegir</string>
+    <string name="collection">Col·lecció</string>
+    <string name="goal_title">El teu objectiu</string>
+    <string name="close_to_home">Sortides a prop de casa</string>
+    <string name="your_outings">Les teves sortides</string>
+    <string name="update">Actualitza</string>
+    <string name="updating">S’estan actualitzant les dades…</string>
+    <string name="shared_title">De camí</string>
+    <string name="shared_text">Quan l’hagis enviat i sigui pública, apareixerà aquí.</string>
+    <string name="shared_checking">S’està buscant la trobada a iNaturalist…</string>
+    <string name="shared_hide">Amaga l’avís</string>
+    <string name="open_inaturalist">Obre iNaturalist</string>
+    <string name="begin_title">El teu àlbum comença aquí</string>
+    <string name="begin_text">Enllaça iNaturalist i s’hi posaran els animals que ja has compartit, amb les teves fotos.</string>
+    <string name="begin_link">Enllaça iNaturalist</string>
+    <string name="begin_create">No tens compte? Crea’l a iNaturalist</string>
+    <string name="begin_downloading_title">S’està omplint el teu àlbum</string>
+    <string name="begin_downloading">S’estan llegint les observacions públiques de %1$s. Pots continuar mirant l’app.</string>
+    <string name="begin_stopped_title">La descàrrega s’ha aturat</string>
+    <string name="begin_stopped">El compte continua enllaçat. Només cal tornar a començar quan tinguis connexió.</string>
+    <string name="begin_empty_title">Encara no hi ha cap trobada</string>
+    <string name="begin_empty">%1$s no té observacions públiques. Quan comparteixis una foto a iNaturalist, apareixerà aquí.</string>
+    <string name="begin_first_photos">Tria les primeres fotos</string>
+    <string name="begin_other_account">Fes servir un altre compte</string>
+    <string name="meanwhile">Mentrestant</string>
+    <string name="meanwhile_albums">Fulleja els àlbums</string>
+    <string name="meanwhile_albums_text">Totes les espècies que hi pots trobar, regió per regió</string>
+    <string name="meanwhile_nearby">Mira què hi ha a prop</string>
+    <string name="meanwhile_nearby_text">Les espècies que s’han vist aquest mes on ets</string>
+    <string name="outing_first_time">Vistes per primer cop</string>
+    <string name="outing_new">Noves a l’àlbum</string>
+    <string name="outing_map">On vas ser</string>
+    <string name="outing_day">Dia %1$d</string>
+    <string name="outing_sightings">Trobades</string>
+    <string name="outing_not_in_album">No són a l’àlbum</string>
+    <string name="outing_gone_title">Aquesta sortida ja no hi és</string>
+    <string name="outing_open">obrir la sortida</string>
+    <string name="counts">%1$s de %2$s.</string>
+    <string name="counts_new">%1$s de %2$s, %3$s.</string>
+    <string name="sighting_not_identified">Encara sense espècie</string>
+    <string name="sighting_captive_reason">En captivitat: no entra a l’àlbum</string>
+    <string name="sighting_unnamed">Animal sense identificar</string>
+    <string name="sighting_first">Primera trobada</string>
+    <string name="sighting_captive">En captivitat</string>
+    <string name="sighting_time">%1$s, a les %2$s</string>
+    <string name="sighting_open_species">obrir la fitxa de l’espècie</string>
+    <string name="sighting_confirmed">Identificació confirmada per la comunitat</string>
+    <string name="sighting_waiting">Esperant que la comunitat la confirmi</string>
+    <string name="sighting_casual">iNaturalist la té com a informal, i la comunitat no la pot confirmar.</string>
+    <string name="sighting_captive_text">No entra a l’àlbum ni suma XP.</string>
+    <string name="sighting_no_photo">Aquesta trobada no té foto.</string>
+    <string name="sighting_photo">Foto %1$d de %2$d</string>
+    <string name="sighting_map_description">Mapa amb la zona on la vas veure</string>
+    <string name="sighting_map_note">Al mapa hi surt amb un marge d’uns 10 km.</string>
+    <string name="sighting_map_wide">iNaturalist només en publica una zona aproximada.</string>
+    <string name="sighting_hide">Amaga-la del mapa</string>
+    <string name="sighting_hidden_title">Amagada del teu mapa</string>
+    <string name="sighting_hidden">Només en aquest telèfon. A iNaturalist no canvia res.</string>
+    <string name="sighting_show">Torna-la a mostrar</string>
+    <string name="sighting_private_title">Sense ubicació pública</string>
+    <string name="sighting_private">A iNaturalist és privada o no s’hi va posar. No surt al mapa.</string>
+    <string name="sighting_private_no_region">A iNaturalist és privada o no s’hi va posar. No surt al mapa i, com que tampoc no se’n publica el país, no compta per a cap regió.</string>
+    <string name="sighting_place">Lloc</string>
+    <string name="sighting_outing">De la sortida</string>
+    <string name="sighting_of">La trobada %1$d de %2$d amb aquesta espècie</string>
+    <string name="sighting_open_inaturalist">Obre-la a iNaturalist</string>
+    <string name="sighting_gone_title">Aquesta trobada ja no hi és</string>
+    <string name="gone_text">Pot haver canviat a iNaturalist.</string>
+    <plurals name="memory_anniversary">
+        <item quantity="one">Avui fa %1$d any: %2$s</item>
+        <item quantity="other">Avui fa %1$d anys: %2$s</item>
+    </plurals>
+    <plurals name="memory_trip">
+        <item quantity="one">Un viatge de %1$d dia: %2$s</item>
+        <item quantity="other">Un viatge de %1$d dies: %2$s</item>
+    </plurals>
+    <plurals name="memory_long_ago">
+        <item quantity="one">Fa més de %1$d any de l’última sortida: %2$s</item>
+        <item quantity="other">Fa més de %1$d anys de l’última sortida: %2$s</item>
+    </plurals>
+    <plurals name="species_count">
+        <item quantity="one">%1$d espècie</item>
+        <item quantity="other">%1$d espècies</item>
+    </plurals>
+    <plurals name="new_count">
+        <item quantity="one">%1$d de nova</item>
+        <item quantity="other">%1$d de noves</item>
+    </plurals>
+    <plurals name="seen_first">
+        <item quantity="one">%1$d vista per primer cop</item>
+        <item quantity="other">%1$d vistes per primer cop</item>
+    </plurals>
+    <plurals name="photos_label">
+        <item quantity="one">foto</item>
+        <item quantity="other">fotos</item>
+    </plurals>
+    <plurals name="places_label">
+        <item quantity="one">lloc</item>
+        <item quantity="other">llocs</item>
+    </plurals>
+    <plurals name="outings_label">
+        <item quantity="one">sortida</item>
+        <item quantity="other">sortides</item>
+    </plurals>
+    <plurals name="goal_line">
+        <item quantity="one">Te’n falta %1$d de %2$d: %3$s</item>
+        <item quantity="other">Te’n falten %1$d de %2$d: %3$s</item>
+    </plurals>
+    <plurals name="data_age">
+        <item quantity="one">Dades de fa %1$d dia</item>
+        <item quantity="other">Dades de fa %1$d dies</item>
+    </plurals>
+    <plurals name="outing_map_description">
+        <item quantity="one">Mapa amb %1$d zona</item>
+        <item quantity="other">Mapa amb %1$d zones</item>
+    </plurals>
 </resources>

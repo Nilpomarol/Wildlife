@@ -200,7 +200,7 @@
     <string name="species_open_source">open its source</string>
     <string name="species_no_date">No date</string>
     <string name="species_no_photo">No photo</string>
-    <string name="species_open_sighting">open it on iNaturalist</string>
+    <string name="species_open_sighting">open the sighting</string>
     <string name="species_months">Months you have seen it</string>
     <string name="species_map">Where you have seen it</string>
     <plurals name="species_map_description">
@@ -226,4 +226,130 @@
     <string name="species_not_identified">Its species is not known yet. It will go into the album once the community names it.</string>
     <string name="species_about">About the species</string>
     <string name="species_about_source">Wikipedia, CC BY-SA</string>
+
+    <string name="records_loading">Opening your memories…</string>
+    <string name="records_failed_title">Your memories could not be opened</string>
+    <string name="open_card">Your card. %1$s</string>
+    <string name="join_two">%1$s and %2$s</string>
+    <string name="unknown_place">Unknown place</string>
+    <string name="memory_icon">The day you found an Icon: %1$s</string>
+    <string name="memory_latest">Your latest outing: %1$s</string>
+    <string name="memory_first">First sighting: %1$s</string>
+    <string name="trips">Trips</string>
+    <string name="just_added">Just added</string>
+    <string name="collection">Collection</string>
+    <string name="goal_title">Your goal</string>
+    <string name="close_to_home">Outings close to home</string>
+    <string name="your_outings">Your outings</string>
+    <string name="update">Update</string>
+    <string name="updating">Updating…</string>
+    <string name="shared_title">On its way</string>
+    <string name="shared_text">Once you have submitted it and it is public, it will appear here.</string>
+    <string name="shared_checking">Looking for the sighting on iNaturalist…</string>
+    <string name="shared_hide">Hide this notice</string>
+    <string name="open_inaturalist">Open iNaturalist</string>
+    <string name="begin_title">Your album starts here</string>
+    <string name="begin_text">Link iNaturalist and the animals you have already shared will go in, with your own photos.</string>
+    <string name="begin_link">Link iNaturalist</string>
+    <string name="begin_create">No account? Create one on iNaturalist</string>
+    <string name="begin_downloading_title">Your album is filling up</string>
+    <string name="begin_downloading">Reading the public observations of %1$s. You can keep looking around.</string>
+    <string name="begin_stopped_title">The download stopped</string>
+    <string name="begin_stopped">Your account is still linked. You only need to start again when you are online.</string>
+    <string name="begin_empty_title">No sightings yet</string>
+    <string name="begin_empty">%1$s has no public observations. When you share a photo on iNaturalist, it will appear here.</string>
+    <string name="begin_first_photos">Choose your first photos</string>
+    <string name="begin_other_account">Use another account</string>
+    <string name="meanwhile">In the meantime</string>
+    <string name="meanwhile_albums">Browse the albums</string>
+    <string name="meanwhile_albums_text">Every species you can find, region by region</string>
+    <string name="meanwhile_nearby">See what is nearby</string>
+    <string name="meanwhile_nearby_text">Species seen this month where you are</string>
+    <string name="outing_first_time">Seen for the first time</string>
+    <string name="outing_new">New in the album</string>
+    <string name="outing_map">Where you were</string>
+    <string name="outing_day">Day %1$d</string>
+    <string name="outing_sightings">Sightings</string>
+    <string name="outing_not_in_album">Not in the album</string>
+    <string name="outing_gone_title">This outing is gone</string>
+    <string name="outing_open">open the outing</string>
+    <string name="counts">%1$s of %2$s.</string>
+    <string name="counts_new">%1$s of %2$s, %3$s.</string>
+    <string name="sighting_not_identified">No species yet</string>
+    <string name="sighting_captive_reason">In captivity: it does not go into the album</string>
+    <string name="sighting_unnamed">Unidentified animal</string>
+    <string name="sighting_first">First sighting</string>
+    <string name="sighting_captive">In captivity</string>
+    <string name="sighting_time">%1$s, %2$s</string>
+    <string name="sighting_open_species">open the species page</string>
+    <string name="sighting_confirmed">Identification confirmed by the community</string>
+    <string name="sighting_waiting">Waiting for the community to confirm it</string>
+    <string name="sighting_casual">iNaturalist lists it as casual, so the community cannot confirm it.</string>
+    <string name="sighting_captive_text">It does not go into the album and gives no XP.</string>
+    <string name="sighting_no_photo">This sighting has no photo.</string>
+    <string name="sighting_photo">Photo %1$d of %2$d</string>
+    <string name="sighting_map_description">Map with the area where you saw it</string>
+    <string name="sighting_map_note">The map shows it within about 10 km.</string>
+    <string name="sighting_map_wide">iNaturalist publishes only an approximate area.</string>
+    <string name="sighting_hide">Hide it from the map</string>
+    <string name="sighting_hidden_title">Hidden from your map</string>
+    <string name="sighting_hidden">Only on this phone. Nothing changes on iNaturalist.</string>
+    <string name="sighting_show">Show it again</string>
+    <string name="sighting_private_title">No public location</string>
+    <string name="sighting_private">On iNaturalist it is private or was never added. It is not on the map.</string>
+    <string name="sighting_private_no_region">On iNaturalist it is private or was never added. It is not on the map and, because its country is not public either, it counts for no region.</string>
+    <string name="sighting_place">Place</string>
+    <string name="sighting_outing">From the outing</string>
+    <string name="sighting_of">Sighting %1$d of %2$d of this species</string>
+    <string name="sighting_open_inaturalist">Open it on iNaturalist</string>
+    <string name="sighting_gone_title">This sighting is gone</string>
+    <string name="gone_text">It may have changed on iNaturalist.</string>
+    <plurals name="memory_anniversary">
+        <item quantity="one">%1$d year ago today: %2$s</item>
+        <item quantity="other">%1$d years ago today: %2$s</item>
+    </plurals>
+    <plurals name="memory_trip">
+        <item quantity="one">A trip of %1$d day: %2$s</item>
+        <item quantity="other">A trip of %1$d days: %2$s</item>
+    </plurals>
+    <plurals name="memory_long_ago">
+        <item quantity="one">Over %1$d year since your last outing: %2$s</item>
+        <item quantity="other">Over %1$d years since your last outing: %2$s</item>
+    </plurals>
+    <plurals name="species_count">
+        <item quantity="one">%1$d species</item>
+        <item quantity="other">%1$d species</item>
+    </plurals>
+    <plurals name="new_count">
+        <item quantity="one">%1$d new</item>
+        <item quantity="other">%1$d new</item>
+    </plurals>
+    <plurals name="seen_first">
+        <item quantity="one">%1$d seen for the first time</item>
+        <item quantity="other">%1$d seen for the first time</item>
+    </plurals>
+    <plurals name="photos_label">
+        <item quantity="one">photo</item>
+        <item quantity="other">photos</item>
+    </plurals>
+    <plurals name="places_label">
+        <item quantity="one">place</item>
+        <item quantity="other">places</item>
+    </plurals>
+    <plurals name="outings_label">
+        <item quantity="one">outing</item>
+        <item quantity="other">outings</item>
+    </plurals>
+    <plurals name="goal_line">
+        <item quantity="one">%1$d of %2$d to go: %3$s</item>
+        <item quantity="other">%1$d of %2$d to go: %3$s</item>
+    </plurals>
+    <plurals name="data_age">
+        <item quantity="one">Data from %1$d day ago</item>
+        <item quantity="other">Data from %1$d days ago</item>
+    </plurals>
+    <plurals name="outing_map_description">
+        <item quantity="one">Map with %1$d area</item>
+        <item quantity="other">Map with %1$d areas</item>
+    </plurals>
 </resources>

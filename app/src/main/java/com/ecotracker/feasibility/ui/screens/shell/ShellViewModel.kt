@@ -7,8 +7,6 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.wildlife.feasibility.CollectionProjection
-import com.wildlife.feasibility.CollectionSpecies
-import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.LocalDataInventory
 import com.wildlife.feasibility.LocalDataManager
 import com.wildlife.feasibility.PlaceLabeler
@@ -27,37 +25,12 @@ import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.data.Snapshot
 import com.wildlife.feasibility.data.WildlifeRepository
 import com.wildlife.feasibility.game.Progress
-import com.wildlife.feasibility.game.RegionProgress
 import com.wildlife.feasibility.game.RewardType
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
 import kotlinx.coroutines.launch
-
-data class HomeHighlight(
-    val taxonId: Long?,
-    val label: String,
-    val photoUrl: String?,
-    val observedAtMs: Long?,
-    val researchGrade: Boolean,
-    val observationCount: Int,
-    val awaitingSpeciesIdentification: Boolean,
-    val scientificName: String? = null,
-    val encounterRarity: EncounterRarity? = null,
-    val regionSeenIn: String? = null,
-)
-
-data class RegionalHomeProgress(
-    val regionKey: String = "",
-    val displayName: String,
-    val observedSpecies: Int,
-    val totalSpecies: Int,
-    val essentialsObserved: Int,
-    val essentialsTotal: Int,
-    val iconsObserved: Int,
-    val iconsTotal: Int,
-)
 
 data class ShellUiState(
     val isLoading: Boolean = false,
@@ -66,7 +39,6 @@ data class ShellUiState(
     val identifiedSpecies: Int = 0,
     val observations: Int = 0,
     val totalXp: Int = 0,
-    val latestDiscovery: HomeHighlight? = null,
     val progression: ProgressionState? = null,
     val observationSyncing: Boolean = false,
     val observationSyncError: String? = null,
@@ -76,7 +48,8 @@ data class ShellUiState(
     /** Photos were shared with iNaturalist recently and no new observation has appeared yet. */
     val awaitingShared: Boolean = false,
     val localData: LocalDataInventory = LocalDataInventory(),
-    val regionalProgress: RegionalHomeProgress? = null,
+    /** The region where the phone is, if it has an album. */
+    val currentRegionKey: String? = null,
     /**
      * Every rank in the scheme, earned or not, so Profile can print the whole ladder.
      *
@@ -160,33 +133,12 @@ internal fun shellState(
 ): ShellUiState {
     val content = snapshot.content
     val collection = CollectionProjection.species(snapshot.observations, content)
-    val byRecency = compareBy<CollectionSpecies> { it.latestObservedAtMs ?: Long.MIN_VALUE }
-    val latest = collection.filter { it.photoUrl != null }.maxWithOrNull(byRecency)
-        ?: collection.maxWithOrNull(byRecency)
     return ShellUiState(
         account = snapshot.account,
         collectionEntries = collection.size,
         identifiedSpecies = collection.count { !it.awaitingSpeciesIdentification },
         observations = snapshot.observations.size,
         totalXp = snapshot.progress.xp,
-        latestDiscovery = latest?.let { species ->
-            val observation = snapshot.observations.first { it.uuid == species.latestObservationUuid }
-            val guide = content.guideOf(observation)
-            val guideTaxon = guide?.let { content.guideTaxon(it, observation) }
-            val names = guide?.let { catalogue.taxa(it.regionKey) }?.firstOrNull { it.taxonId == guideTaxon }
-            HomeHighlight(
-                taxonId = species.taxonId,
-                label = names?.commonName ?: species.label,
-                photoUrl = species.photoUrl,
-                observedAtMs = species.latestObservedAtMs,
-                researchGrade = species.bestQualityGrade == "research",
-                observationCount = species.observationCount,
-                awaitingSpeciesIdentification = species.awaitingSpeciesIdentification,
-                scientificName = names?.scientificName ?: species.scientificName,
-                encounterRarity = names?.rarity,
-                regionSeenIn = content.regionOf(observation)?.let(catalogue.regionNames::get),
-            )
-        },
         progression = snapshot.account?.let {
             ProgressionProjection.project(
                 totalXp = snapshot.progress.xp,
@@ -198,22 +150,9 @@ internal fun shellState(
         observationDataStale = snapshot.account?.lastSyncedAtMs
             ?.let { nowMs - it > STALE_AFTER_MS } ?: true,
         catalogueSpecies = catalogue.speciesCount,
-        regionalProgress = snapshot.progress.regions
-            .firstOrNull { snapshot.account != null && it.guide.regionKey == currentRegionKey }
-            ?.toHomeProgress(catalogue),
+        currentRegionKey = currentRegionKey,
     )
 }
-
-private fun RegionProgress.toHomeProgress(catalogue: Catalogue) = RegionalHomeProgress(
-    regionKey = guide.regionKey,
-    displayName = catalogue.regionNames.getValue(guide.regionKey),
-    observedSpecies = found.size,
-    totalSpecies = guide.rarity.size,
-    essentialsObserved = essentialsFound,
-    essentialsTotal = guide.essentials.size,
-    iconsObserved = iconsFound,
-    iconsTotal = guide.icons.size,
-)
 
 /** The latest rewards, in the form Profile lists them. */
 private fun Progress.recentEvents(observations: List<Observation>): List<XpEventRecord> {

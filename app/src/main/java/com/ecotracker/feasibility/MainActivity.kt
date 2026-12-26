@@ -60,7 +60,12 @@ import com.wildlife.feasibility.ui.screens.explore.ExploreViewModel
 import com.wildlife.feasibility.ui.screens.map.MapScreen
 import com.wildlife.feasibility.ui.screens.observations.ObservationsScreen
 import com.wildlife.feasibility.ui.screens.observations.ObservationsViewModel
-import com.wildlife.feasibility.ui.screens.shell.HomeScreen
+import com.wildlife.feasibility.ui.screens.records.OutingScreen
+import com.wildlife.feasibility.ui.screens.records.RecordsActions
+import com.wildlife.feasibility.ui.screens.records.RecordsActivity
+import com.wildlife.feasibility.ui.screens.records.RecordsScreen
+import com.wildlife.feasibility.ui.screens.records.RecordsViewModel
+import com.wildlife.feasibility.ui.screens.records.SightingScreen
 import com.wildlife.feasibility.ui.screens.shell.ProfileScreen
 import com.wildlife.feasibility.ui.screens.shell.ShellViewModel
 import com.wildlife.feasibility.ui.screens.species.SpeciesActions
@@ -77,6 +82,7 @@ import kotlinx.coroutines.launch
 
 class MainActivity : ComponentActivity() {
     private val shellViewModel by viewModels<ShellViewModel>()
+    private val recordsViewModel by viewModels<RecordsViewModel>()
     private val collectionViewModel by viewModels<CollectionViewModel>()
     private val exploreViewModel by viewModels<ExploreViewModel>()
     private val observationsViewModel by viewModels<ObservationsViewModel>()
@@ -128,6 +134,7 @@ class MainActivity : ComponentActivity() {
 
     override fun onResume() {
         super.onResume()
+        recordsViewModel.refreshDay()
         lifecycleScope.launch(Dispatchers.IO) {
             ObservationSyncScheduler.schedule(this@MainActivity)
             LocalDataManager(this@MainActivity).deleteOlderVersionsStorage()
@@ -211,45 +218,37 @@ class MainActivity : ComponentActivity() {
             activeRoute = currentRoute ?: WildlifeDestination.HOME.route
             WindowCompat.getInsetsController(window, window.decorView).run {
                 isAppearanceLightStatusBars = lightPage
-                // Under Collection there is still the dark bar of the previous look.
-                isAppearanceLightNavigationBars = lightPage && currentRoute != WildlifeDestination.COLLECTION.route
+                // Under Records and Collection there is still the dark bar of the previous look.
+                isAppearanceLightNavigationBars = lightPage && WildlifeDestination.entries.none { it.route == currentRoute }
             }
         }
 
         val collectionActions = remember(navController) { collectionActions(navController) }
+        val recordsActions = remember(navController) { recordsActions(navController, collectionActions) }
 
         NavHost(
             navController = navController,
             startDestination = WildlifeDestination.HOME.route,
         ) {
             composable(WildlifeDestination.HOME.route) {
-                HomeScreen(
-                    state = shellViewModel.uiState,
-                    onCapture = { startActivity(Intent(this@MainActivity, CaptureActivity::class.java)) },
-                    onCollection = { navController.openDestination(WildlifeDestination.COLLECTION) },
-                    onExplore = { navController.openDestination(WildlifeDestination.COLLECTION) },
-                    onMyMap = { navController.navigate(MAP_ROUTE) },
-                    onObservations = { openObservations(navController) },
-                    onOpenSpecies = { taxonId ->
-                        // The latest discovery may come from any region; Near me is about this one.
-                        val latest = shellViewModel.uiState.latestDiscovery
-                            ?.takeIf { it.taxonId == taxonId }
-                        navController.openSpecies(
-                            taxonId,
-                            latest?.label,
-                            shellViewModel.uiState.regionalProgress?.regionKey.takeIf { latest == null },
-                            showReference = latest == null,
-                        )
-                    },
-                    mappedObservationCount = exploreViewModel.uiState.personalMap.mappedObservationCount,
-                    nearby = exploreViewModel.uiState.nearby,
-                    onDiscoverNearby = ::beginNearbyDiscovery,
-                    onSeeAllNearby = { navController.openDestination(WildlifeDestination.EXPLORE) },
-                    onLinkAccount = ::openAccountManagement,
-                    onOpenINaturalist = ::openINaturalist,
-                    onDismissShared = shellViewModel::dismissSharedReminder,
-                    bottomBar = bottomBar,
+                val shell = shellViewModel.uiState
+                RecordsScreen(
+                    recordsViewModel.uiState,
+                    recordsActions,
+                    RecordsActivity(
+                        syncing = shell.observationSyncing,
+                        syncFailed = shell.observationSyncError != null,
+                        offline = rememberOffline().value,
+                        awaitingShared = shell.awaitingShared,
+                    ),
+                    bottomBar,
                 )
+            }
+            composable("$OUTING_ROUTE/{id}") { entry ->
+                OutingScreen(entry.arguments?.getString("id").orEmpty(), recordsViewModel.uiState, recordsActions)
+            }
+            composable("$SIGHTING_ROUTE/{id}") { entry ->
+                SightingScreen(entry.arguments?.getString("id").orEmpty(), recordsViewModel.uiState, recordsActions)
             }
             composable(WildlifeDestination.COLLECTION.route) {
                 CollectionScreen(
@@ -288,7 +287,7 @@ class MainActivity : ComponentActivity() {
                     species.uiState,
                     SpeciesActions(
                         onSeries = collectionActions.onOpenAlbum,
-                        onSighting = { openExternal("https://www.inaturalist.org/observations/$it") },
+                        onSighting = { navController.navigate("$SIGHTING_ROUTE/$it") },
                         onUrl = ::openExternal,
                         onRetry = species::retry,
                         onBack = { navController.popBackStack() },
@@ -315,7 +314,7 @@ class MainActivity : ComponentActivity() {
                         val species = exploreViewModel.uiState.nearby.species.firstOrNull { it.taxonId == taxonId }
                         navController.openSpecies(
                             taxonId, species?.commonName ?: species?.scientificName,
-                            shellViewModel.uiState.regionalProgress?.regionKey, showReference = true,
+                            shellViewModel.uiState.currentRegionKey, showReference = true,
                         )
                     },
                     onDiscoverNearby = ::beginNearbyDiscovery,
@@ -370,6 +369,37 @@ class MainActivity : ComponentActivity() {
         onLocate = ::beginFindingRegion,
         onLink = ::openAccountManagement,
         onRetry = collectionViewModel::load,
+        onBack = { navController.popBackStack() },
+    )
+
+    private fun recordsActions(navController: NavHostController, collection: CollectionActions) = RecordsActions(
+        onSpecies = { taxonId, name, regionKey -> navController.openSpecies(taxonId, name, regionKey) },
+        onSighting = { navController.navigate("$SIGHTING_ROUTE/$it") { launchSingleTop = true } },
+        onOtherSighting = {
+            navController.popBackStack()
+            navController.navigate("$SIGHTING_ROUTE/$it")
+        },
+        onOuting = { navController.navigate("$OUTING_ROUTE/$it") { launchSingleTop = true } },
+        // Their own pages come with part (b) of step 6.
+        onPhotos = { openObservations(navController) },
+        onPlaces = { navController.navigate(MAP_ROUTE) },
+        onOutings = { openObservations(navController) },
+        onCollection = { navController.openDestination(WildlifeDestination.COLLECTION) },
+        onNearby = { navController.openDestination(WildlifeDestination.EXPLORE) },
+        onGoal = { goal ->
+            if (goal.seriesKey == null) collection.onRegion(goal.regionKey)
+            else collection.onOpenAlbum(goal.regionKey, goal.seriesKey)
+        },
+        onProfile = { navController.openDestination(WildlifeDestination.PROFILE) },
+        onCapture = { startActivity(Intent(this, CaptureActivity::class.java)) },
+        onLink = ::openAccountManagement,
+        onCreateAccount = { openExternal(INaturalistApp.WEB_SIGNUP_URL) },
+        onSync = { startSync() },
+        onINaturalist = ::openINaturalist,
+        onHideShared = shellViewModel::dismissSharedReminder,
+        onHiddenFromMap = recordsViewModel::setHiddenFromMap,
+        onOpenObservation = { openExternal("https://www.inaturalist.org/observations/$it") },
+        onRetry = recordsViewModel::load,
         onBack = { navController.popBackStack() },
     )
 
@@ -576,6 +606,9 @@ class MainActivity : ComponentActivity() {
         private const val SHARED_CHECK_INTERVAL_MS = 20_000L
         const val OBSERVATIONS_ROUTE = "observations"
         private const val MAP_ROUTE = "map"
+        /** With any of its sightings, because outings are not stored. */
+        private const val OUTING_ROUTE = "outing"
+        private const val SIGHTING_ROUTE = "sighting"
         private const val REGIONS_ROUTE = "regions"
         private const val REGION_ROUTE = "region"
         private const val ALBUM_INDEX_ROUTE = "album-index"
@@ -587,7 +620,7 @@ class MainActivity : ComponentActivity() {
 
         /** The pages in the new look, which can be light. */
         private val ALBUM_ROUTES = setOf(
-            WildlifeDestination.COLLECTION.route, REGIONS_ROUTE, "$REGION_ROUTE/{region}", ALBUM_INDEX_ROUTE, SEARCH_ROUTE,
+            WildlifeDestination.HOME.route, "$OUTING_ROUTE/{id}", WildlifeDestination.COLLECTION.route, REGIONS_ROUTE, "$REGION_ROUTE/{region}", ALBUM_INDEX_ROUTE, SEARCH_ROUTE,
             SPECIES_ROUTE,
         )
 

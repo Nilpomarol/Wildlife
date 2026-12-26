@@ -106,14 +106,12 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `LandMap` | A still map from the bundled land shapes: regions that can be tapped, or points. It works offline. What can be tapped on it must also be next to it as a normal control |
 | `RankEmblem` | Rank and optional progress ring |
 | `AwardBadge` | Award and progress |
-| `CoverCard` | Photo, title and date for a trip, outing or place, in two sizes |
-| `MemoryPager` | The home memories. The user swipes; it never advances by itself |
-| `PhotoRows` | Rows of equal height that respect each photo's shape |
+| `UserPhoto` | One of the user's photos, or the drawing of its group. Asks for the large size when it fills the screen, and keeps the usual one if that is all there is |
+| `AreaMap` | `LandMap` around some areas, with the note about how exact it is. A protected place is a wide circle |
 | `PhotoMap` | The local map with photo groups; also the small map on other pages |
 | `MonthStrip` | Twelve small bars, with a text equivalent |
 | `FlipCard` | Species card with two sides; the back is also readable without turning it |
-| `SightingCard` | One sighting: photo, title and lines. Without a photo it has the group drawing and says so |
-| `GoalCard` | The current goal and three missing species |
+| `SightingCard` | One sighting, or the cover of an outing: photo, title and lines. Without a photo it has the group drawing |
 | `WildlifeButton`, `SegmentedTabs`, `FilterRow`, `IconCircle`, `SectionHeader`, `WildlifeSheet` | Controls in `style.md` §9 |
 | `WildlifeBottomBar` | Three tabs and the camera; a rail on the left in landscape. The camera opens an Activity, so it is announced as a button, not a tab |
 | `WildlifeStrip` | One line on a page with content: icon, sentence and an optional action |
@@ -121,7 +119,7 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `WildlifeLoading` | Still pale cards and one sentence |
 | `SpeciesRow` | Search result: small card, number, name with the match underlined, second line |
 
-These existing pieces lose their purpose and are deleted with the last screen that uses them: `RangerHeader`, `RecordHead`, `SpecimenPlate`, `SlipStack`, `FieldStamp`, `RecordLine`, `JournalButton`, the encounter-rarity and regional standing marks, everything in `NearbyCarousel.kt`, and the painted background.
+These existing pieces lose their purpose and are deleted with the last screen that uses them: `RangerHeader`, `RecordHead`, `FieldStamp`, `RecordLine`, `JournalButton`, the encounter-rarity and regional standing marks, and the painted background.
 
 ### Lessons from the current code that still apply
 
@@ -141,7 +139,7 @@ An outing is everything the user recorded in one visit to a place, or on consecu
 
 Its title comes from its place names, and its dates and counts from its sightings. Titles such as "Kenya and Tanzania" are possible; invented names are not.
 
-**Built on 26 December 2026** in `game/Outings.kt`: `findHome`, `findOutings` and `outingPlaces`. No screen uses them yet.
+**Built on 26 December 2026** in `game/Outings.kt`: `findHome`, `findOutings` and `outingPlaces`.
 
 **Rules agreed on 25 December 2026,** after trying them on 22 public accounts with sightings in Spain. Check them with the owner's own sightings when the screen is built:
 
@@ -275,6 +273,18 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - The first download reports how many observations it has and how many there are. iNaturalist gives the total with the first page; the repository does not pass it on yet. Nothing is saved until all of it has arrived, so an interrupted download starts again.
 - After photos are handed to iNaturalist, it shows that they are on their way until a new observation appears, the user hides it or a day passes. It never claims that the observation was submitted.
 
+**Part (a) built on 26 December 2026** in `ui/screens/records`:
+
+- `records()` turns the snapshot, the hidden sightings and the place names into everything that the home, an outing and a sighting show. `memories()` and `goal()` choose from it. They are pure functions, tested in `RecordsTest`. `RecordsViewModel` keeps one copy for the three pages.
+- **Memories:** up to three, each from a different outing, in the order of §6.6. When several outings would do, the day decides, so the page is the same until tomorrow. They only change when the user swipes. The page takes the colours of the memory's region. A region without an album has no landscape, only a plain strip.
+- **Outings are not stored,** so the `outing` route takes any of their sightings. An open page survives a sync that changes the outing.
+- **Goal:** the user cannot choose it until step 8.
+- **Just added** are the species whose first observation reached iNaturalist last, whenever they were seen.
+- An outing where no species has an album says "Seen for the first time", not "New in the album". A trip across two months shows both.
+- After 7 days without an update, one line says how old the data is and can update it.
+- **A sighting** shows the hour of the place where it was made. Its location has four cases: an area of about 10 km, the wide area of a protected animal, none, or hidden by the user, who can show it again there. Another sighting of the same species takes the place of the open one, so that back does not go through all of them.
+- Until part (b), the photo and outing counts open the old list, and the places count opens the old map. The first download shows no numbers until step 9.
+
 ### Collection and regions
 
 - Replaces both the current Collection and Explore's species guide.
@@ -289,7 +299,7 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - The photo of a card is the user's newest research-grade one, or else the newest.
 - A series shows what was found and fills its last row with missing species. The "+N" tile opens the rest. Ordered by date or by times seen, the page has only found species.
 - The map of a region shows areas of about 10 km, never exact places, and leaves out sightings the user hides from the map.
-- Sightings at sea or without a public region belong to no album. They are for `not-in-album` (step 6).
+- Sightings at sea or without a public region belong to no album. They are for `not-in-album` (step 6, part b).
 - Order and columns are kept while the app is open.
 
 ### Species
@@ -301,7 +311,7 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - A species without a number says why. A place that is hidden or approximate never gets a name.
 - The nearby count is the one of the last stored search, for as long as that search is recent. The page never searches.
 - Conservation is shown only when the source is the IUCN, and from Near Threatened to Extinct.
-- Until the sighting page exists (step 6), a sighting opens its record on iNaturalist.
+- A sighting opens its own page, which has the link to iNaturalist.
 - The old page's global distribution map is not in `style.md` §10.4, so it is not here. `ObservationDensityStore` stays until the owner decides about it.
 - A species the user has found leads with **their** photo. A missing one leads with the silhouette. The licensed reference photo appears when asked for, or directly when coming from Nearby. This replaces the current order, which puts the reference photo first.
 - Author and licence are shown with the reference photo and can be tapped.
@@ -440,12 +450,12 @@ Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `tim
 - Tabs keep their position and filters when switching.
 - The rank emblem on the three tabs opens the profile. There is no profile tab.
 - `explore` and `observations` disappear; their content is in Collection, Nearby and the outings.
-- Until step 6, `map` and `observations` are the old map and list, on pages of their own that open from Home. Until step 7, `explore` has only what is nearby, and the rank emblem is not on Collection because Profile still has its tab.
+- Until part (b) of step 6, `map` and `observations` are the old map and list, on pages of their own that open from Home. Until step 7, `explore` has only what is nearby, and the rank emblem is not on Collection because Profile still has its tab.
 - A number or control has one owner. Home may show a teaser that links to it.
 
 ## 11. Order of work
 
-**Agreed on 25 December 2026. Steps 0 to 3 are built.** What is open and what comes next is in `docs/design-exploration/HANDOFF.md`.
+**Agreed on 25 December 2026. Steps 0 to 5 and part (a) of step 6 are built.** What is open and what comes next is in `docs/design-exploration/HANDOFF.md`.
 
 Every decision in §6 is closed. Each step is one or a few small pull requests from `main`. It ends with tests, pictures in both themes and languages, the app on the owner's phone and the owner's review. Until step 9 the app has new screens beside old ones, never both looks on one screen.
 
