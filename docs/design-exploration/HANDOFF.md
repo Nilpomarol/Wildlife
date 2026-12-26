@@ -1,7 +1,7 @@
 # Handoff — Àlbum redesign
 
 **Date:** 26 December 2026
-**Branch:** `album/step-8-profile`. It has all the work from step 0 to step 8, on top of `main` at `d082ef9`.
+**Branch:** `album/step-9-rest`. It has all the work from step 0 to step 8 and the first part of step 9, on top of `main` at `d082ef9`.
 
 ## Prompt for the next session
 
@@ -10,10 +10,10 @@ Copy this into a new session opened in the repository:
 ```text
 Continue the Wildlife "Àlbum" redesign, one step at a time. The design and every
 decision are closed. Steps 0 to 8 of the plan in docs/ui_architecture.md, section 11,
-are built. The next one is step 9.
+are built, and so is the first part of step 9: first launch and linking.
 
 Before changing anything
-- Run `git fetch`, `git status` and `git switch album/step-8-profile`. If that
+- Run `git fetch`, `git status` and `git switch album/step-9-rest`. If that
   branch or docs/design-exploration/HANDOFF.md dated 26 December 2026 is missing, you
   do not have the work: stop and tell me. If there are uncommitted changes, tell me
   before touching them.
@@ -25,10 +25,10 @@ Before changing anything
 Then tell me briefly what you found, and wait for my OK before starting.
 
 Step 9: the rest
-- On a new branch from `album/step-8-profile`. See docs/style.md sections 10 and 11,
+- On the branch `album/step-9-rest`. See docs/style.md sections 10 and 11,
   and docs/ui_architecture.md sections 7, 10 and 11.
-- First launch and linking an account, sharing photos, and the celebrations. Propose
-  how to split it into small parts, and stop for my review after each one.
+- Still to do: sharing photos, and then the celebrations. Stop for my review after
+  each one.
 - Last, delete everything left of the old look.
 
 Rules
@@ -65,11 +65,12 @@ Rules
 | 7. Nearby and the new bar | Built and on the owner's phone. Waiting for the owner's review | `be66887` |
 | 8. Profile, part (a): rank, figures, goal, awards and XP | Built and on the owner's phone. Waiting for the owner's review | `1eff69e` |
 | 8. Profile, part (b): choosing the goal, and statistics | Built and on the owner's phone. Waiting for the owner's review | `457e08b` |
-| 8. Profile, part (c): settings, account and iNaturalist data | Built and on the owner's phone. Waiting for the owner's review | |
+| 8. Profile, part (c): settings, account and iNaturalist data | Built and on the owner's phone. Waiting for the owner's review | `b9e8937` |
+| 9. The rest: first launch and linking an account | Built and on the owner's phone. Waiting for the owner's review | |
 
-- Records and all its pages, Collection, the regions, the whole catalogue, the search and the species page have the new look. So do Nearby, the bar, Profile and all its pages. Linking an account, sharing photos and the celebrations still have the old one, always dark and in English. Explore, the old list of observations, the old map and the old profile are gone.
+- Records and all its pages, Collection, the regions, the whole catalogue, the search and the species page have the new look. So do Nearby, the bar, Profile and all its pages, and linking an account. Sharing photos and the celebrations still have the old one, always dark and in English. Explore, the old list of observations, the old map and the old profile are gone.
 - There is no pull request yet. The owner decides when.
-- The owner's tasks are in Node, project WLD. Step 4 is WLD-9. They have not been updated for steps 4 to 8, because the last session could not reach Node: do it at the start of the next one.
+- The owner's tasks are in Node, project WLD. Step 4 is WLD-9.
 
 **Colours:** the owner wants them a little less vivid, but only once there is a more complete app. Do not change them now; propose it later (WLD-14).
 
@@ -166,9 +167,9 @@ python -m tools.catalogue verify
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug "-Proborazzi.test.record=true"
 ```
 
-On 26 December 2026: 61 tool tests, and 227 Android tests with 2 skipped.
+On 26 December 2026: 61 tool tests, and 232 Android tests with 2 skipped.
 
-- The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `species-*.png`, of the species page; `records-*.png`, of Records and all its pages; `nearby-*.png`, of Nearby and the bar; `card-*.png`, of Profile, the awards, the goals, the statistics, Settings, the account and the data page; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
+- The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `species-*.png`, of the species page; `records-*.png`, of Records and all its pages; `nearby-*.png`, of Nearby and the bar; `card-*.png`, of Profile, the awards, the goals, the statistics, Settings, the account and the data page; `account-*.png`, of linking an account; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
 - Source folders are under `com/ecotracker/feasibility`, but the package is `com.wildlife.feasibility`.
 - **Another computer signs the app with another key.** The phone then refuses to update the installed app. Do not uninstall it without asking: that deletes its data. The owner can copy `%USERPROFILE%\.android\debug.keystore` from the first computer by hand; it never goes in the repository.
 - Tests that read JSON need Robolectric. In a test, create `Catalogue(context)`; `Catalogue.get(context)` keeps a database that another test may have closed.

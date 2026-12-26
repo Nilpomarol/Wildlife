@@ -550,4 +550,20 @@
     <string name="unlink_text">The album and XP will disappear from this phone. Linking it again brings them back, but the sightings you had hidden will show on the map again. Nothing changes on iNaturalist.</string>
     <string name="unlink_keep">Stay linked</string>
     <string name="unlink">Unlink</string>
+    <plurals name="begin_downloaded">
+        <item quantity="one">%1$s of %2$s observation by %3$s</item>
+        <item quantity="other">%1$s of %2$s observations by %3$s</item>
+    </plurals>
+    <string name="begin_keep_looking">You can keep looking around. We will tell you when it is ready.</string>
+    <string name="link_title">What is your iNaturalist username?</string>
+    <string name="link_text">Just the name. We will never ask for your password.</string>
+    <string name="link_username">Username</string>
+    <string name="link">Link</string>
+    <string name="link_searching">Looking for the account…</string>
+    <string name="link_empty">Type your username.</string>
+    <string name="link_not_found">iNaturalist has no user called “%1$s”. Check the spelling.</string>
+    <string name="link_not_reached">iNaturalist could not be reached. Check your connection and try again.</string>
+    <string name="link_public">Your public observations are read. What is private cannot be seen.</string>
+    <string name="link_read_only">Nothing is published, changed or deleted on iNaturalist.</string>
+    <string name="link_on_phone">The copy stays on this phone.</string>
 </resources>

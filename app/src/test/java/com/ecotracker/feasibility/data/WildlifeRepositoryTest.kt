@@ -180,6 +180,23 @@ class WildlifeRepositoryTest {
     }
 
     @Test
+    fun `the first download says how far it is and later ones do not`() = runBlocking {
+        (1L..450L).forEach { server.put(it, updatedAtMs = DAY) }
+        repository.linkAccount("robin")
+        val seen = mutableListOf<Download?>()
+        server.beforeResponse = { seen += repository.downloading.value }
+
+        repository.sync()
+        assertEquals(listOf(null, Download(200, 450), Download(400, 450)), seen)
+        assertNull(repository.downloading.value)
+
+        seen.clear()
+        now += 40 * DAY
+        repository.sync()
+        assertTrue(seen.size > 1 && seen.all { it == null })
+    }
+
+    @Test
     fun `later syncs fetch only what changed`() = runBlocking {
         (1L..450L).forEach { server.put(it, updatedAtMs = DAY) }
         server.put(451, updatedAtMs = 10 * DAY)

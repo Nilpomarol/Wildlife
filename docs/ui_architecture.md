@@ -114,7 +114,7 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `MonthStrip` | Twelve small bars, with a text equivalent |
 | `FlipCard` | Species card with two sides; the back is also readable without turning it |
 | `SightingCard` | One sighting, or the cover of an outing: photo, title and lines. Without a photo it has the group drawing |
-| `WildlifeButton`, `SegmentedTabs`, `FilterRow`, `IconCircle`, `SectionHeader`, `WildlifeSheet` | Controls in `style.md` §9 |
+| `WildlifeButton`, `WildlifeTextField`, `SegmentedTabs`, `FilterRow`, `IconCircle`, `SectionHeader`, `WildlifeSheet` | Controls in `style.md` §9 |
 | `WildlifeBar` | Three tabs and the camera; a rail on the left in landscape. The camera opens an Activity, so it is announced as a button, not a tab. It is drawn once, over the pages; a main page leaves it `barRoom()` |
 | `RankButton` | The emblem at the top right of the three tabs. It opens the profile |
 | `WildlifeStrip` | One line on a page with content: icon, sentence and an optional action |
@@ -286,7 +286,7 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - An outing where no species has an album says "Seen for the first time", not "New in the album". A trip across two months shows both.
 - After 7 days without an update, one line says how old the data is and can update it.
 - **A sighting** shows the hour of the place where it was made. Its location has four cases: an area of about 10 km, the wide area of a protected animal, none, or hidden by the user, who can show it again there. Another sighting of the same species takes the place of the open one, so that back does not go through all of them.
-- The counts open the photos, the map with the places and the timeline. The first download shows no numbers until step 9.
+- The counts open the photos, the map with the places and the timeline. The first download shows how many observations are here, with a bar.
 
 ### Collection and regions
 
@@ -382,7 +382,13 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - "Waiting" counts only what iNaturalist marks as needing an identification. An observation that can never be confirmed, such as a captive animal, is only in the total.
 - Rows are `ListRow`, and the options of a sheet are `ChoiceRow`, both in `ui/album/Controls.kt`.
 - Settings does not lead to the user's home or to the credits yet: neither has a design.
-- `AccountLinkScreen` asks for a username only.
+
+### First launch and linking
+
+- **Built on 26 December 2026.** `LinkScreen` asks for a username only and explains what is read. The error is about the name as it was sent, and goes away when the user types.
+- It is the only page in `AccountLinkActivity`, because Records and sharing photos both open it. It closes when the account is linked, and Records downloads the observations. A linked account is managed in `AccountScreen`.
+- `WildlifeRepository.downloading` says how many observations of the first download are here. It has no value in later updates.
+- Text is written in `WildlifeTextField`, in `ui/album/Controls.kt`: the search and the username use it.
 
 ## 8. Photography and attribution
 
@@ -468,7 +474,7 @@ One `Scaffold`, Navigation Compose and a bottom bar with **Records, Col·lecció
 | Camera | Opens `CaptureActivity` and returns to where the user was |
 | A prop (`nearby`) | What has been seen around here |
 
-Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `timeline`, `regions`, `region`, `album-index`, `search`, `link`, `data`, `not-in-album`, `not-on-map`, `settings`, `account`, `profile`, `awards`, `stats`, `goals`. They have a back button and no bottom bar. Back returns to the same scroll position.
+Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `timeline`, `regions`, `region`, `album-index`, `search`, `data`, `not-in-album`, `not-on-map`, `settings`, `account`, `profile`, `awards`, `stats`, `goals`. They have a back button and no bottom bar. Back returns to the same scroll position. Linking an account is an activity of its own, `AccountLinkActivity`.
 
 - Tabs keep their position and filters when switching.
 - The rank emblem on the three tabs opens the profile. There is no profile tab.

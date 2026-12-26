@@ -9,6 +9,9 @@ import com.wildlife.feasibility.game.nextCelebration
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.first
@@ -32,6 +35,9 @@ data class Snapshot(
     val progress: Progress,
 )
 
+/** How many observations of the first download are here already. */
+data class Download(val done: Int, val total: Int)
+
 /**
  * The single entry point to the user's iNaturalist data.
  *
@@ -54,6 +60,11 @@ class WildlifeRepository internal constructor(
 
     private val syncLock = Mutex()
     private val gameContent by lazy(loadGameContent)
+
+    private val firstDownload = MutableStateFlow<Download?>(null)
+
+    /** Only while the observations of a new account are downloaded, which can take minutes. */
+    val downloading: StateFlow<Download?> = firstDownload.asStateFlow()
 
     val account: Flow<Account?> = dao.observeAccount()
     val observations: Flow<List<Observation>> = dao.observeObservations().distinctUntilChanged()
@@ -168,7 +179,13 @@ class WildlifeRepository internal constructor(
         val known = grades.keys
         val changes = withContext(Dispatchers.IO) {
             val recent = if (fullSyncDue(account)) null else recentChanges(account.userId, known)
-            recent ?: allObservations(account.userId, known)
+            try {
+                recent ?: allObservations(account.userId, known) { done, total ->
+                    if (account.lastFullSyncAtMs == null) firstDownload.value = Download(done, total)
+                }
+            } finally {
+                firstDownload.value = null
+            }
         }
         val saved = dao.applySync(
             account.userId, changes.observations, changes.removedIds, clock(), changes.full,
@@ -189,8 +206,8 @@ class WildlifeRepository internal constructor(
         return clock() - last !in 0 until FULL_SYNC_INTERVAL_MS
     }
 
-    private fun allObservations(userId: Long, known: Set<Long>): Changes {
-        val remote = api.observations(userId)
+    private fun allObservations(userId: Long, known: Set<Long>, onPage: (Int, Int) -> Unit): Changes {
+        val remote = api.observations(userId, onPage = onPage)
         val ids = remote.items.mapTo(HashSet(), Observation::id)
         return Changes(
             remote.items,

@@ -22,6 +22,7 @@ import androidx.compose.ui.test.onFirst
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.data.Catalogue
+import com.wildlife.feasibility.data.Download
 import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.data.PlaceName
 import com.wildlife.feasibility.data.Snapshot
@@ -249,6 +250,9 @@ class RecordsScreenshotTest {
             Shot("home-begin") { Home(empty.copy(login = null)) },
             Shot("home-none") { Home(empty) },
             Shot("home-downloading") { Home(empty.copy(downloaded = false), RecordsActivity(syncing = true)) },
+            Shot("home-download-count") {
+                Home(empty.copy(downloaded = false), RecordsActivity(syncing = true, download = Download(400, 1_284)))
+            },
             Shot("home-stopped") { Home(empty.copy(downloaded = false), RecordsActivity(syncFailed = true)) },
             Shot("home-loading") { Home(RecordsUiState()) },
             Shot("home-error") { Home(RecordsUiState(loading = false, failed = true)) },

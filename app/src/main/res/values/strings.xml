@@ -556,4 +556,20 @@
     <string name="unlink_text">L’àlbum i l’XP desapareixeran d’aquest telèfon. Si el tornes a enllaçar els recuperaràs, però les trobades que havies amagat tornaran a sortir al mapa. A iNaturalist no canvia res.</string>
     <string name="unlink_keep">Continua enllaçat</string>
     <string name="unlink">Desenllaça</string>
+    <plurals name="begin_downloaded">
+        <item quantity="one">%1$s de %2$s observació de %3$s</item>
+        <item quantity="other">%1$s de %2$s observacions de %3$s</item>
+    </plurals>
+    <string name="begin_keep_looking">Pots continuar mirant l’app. T’avisarem quan sigui a punt.</string>
+    <string name="link_title">Quin és el teu usuari d’iNaturalist?</string>
+    <string name="link_text">Només el nom. No et demanarem mai la contrasenya.</string>
+    <string name="link_username">Nom d’usuari</string>
+    <string name="link">Enllaça</string>
+    <string name="link_searching">S’està buscant el compte…</string>
+    <string name="link_empty">Escriu el teu nom d’usuari.</string>
+    <string name="link_not_found">iNaturalist no té cap usuari que es digui «%1$s». Revisa com està escrit.</string>
+    <string name="link_not_reached">No s’ha pogut arribar a iNaturalist. Comprova la connexió i torna-ho a provar.</string>
+    <string name="link_public">Es llegeixen les teves observacions públiques. El que és privat no es veu.</string>
+    <string name="link_read_only">A iNaturalist no s’hi publica, canvia ni esborra res.</string>
+    <string name="link_on_phone">La còpia es queda en aquest telèfon.</string>
 </resources>

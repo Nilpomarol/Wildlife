@@ -56,11 +56,13 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.R
+import com.wildlife.feasibility.data.Download
 import com.wildlife.feasibility.game.posterLayers
 import com.wildlife.feasibility.ui.album.AlbumIcons
 import com.wildlife.feasibility.ui.album.EMBLEM
 import com.wildlife.feasibility.ui.album.IconCircle
 import com.wildlife.feasibility.ui.album.LARGE_TEXT
+import com.wildlife.feasibility.ui.album.ProgressBar
 import com.wildlife.feasibility.ui.album.RankButton
 import com.wildlife.feasibility.ui.album.RegionPoster
 import com.wildlife.feasibility.ui.album.SectionHeader
@@ -78,6 +80,7 @@ import com.wildlife.feasibility.ui.album.speciesGrid
 import com.wildlife.feasibility.ui.screens.collection.AlbumBackground
 import com.wildlife.feasibility.ui.screens.collection.appLocale
 import com.wildlife.feasibility.ui.screens.collection.text
+import com.wildlife.feasibility.ui.screens.profile.number
 import com.wildlife.feasibility.ui.theme.AlbumDimens
 import com.wildlife.feasibility.ui.theme.AlbumRegions
 import com.wildlife.feasibility.ui.theme.AlbumShapes
@@ -93,6 +96,8 @@ data class RecordsActivity(
     val offline: Boolean = false,
     /** Photos were shared with iNaturalist and have not come back yet. */
     val awaitingShared: Boolean = false,
+    /** How much of the first download is here. */
+    val download: Download? = null,
     val nowMs: Long = System.currentTimeMillis(),
 )
 
@@ -463,11 +468,22 @@ private fun Begin(state: RecordsUiState, activity: RecordsActivity, actions: Rec
                 BeginText(stringResource(R.string.begin_stopped_title), stringResource(R.string.begin_stopped))
                 WildlifeButton(stringResource(R.string.retry), actions.onSync)
             }
-            else -> BeginText(
-                stringResource(R.string.begin_downloading_title), stringResource(R.string.begin_downloading, login),
-            )
+            else -> Downloading(login, activity.download)
         }
     }
+}
+
+@Composable
+private fun Downloading(login: String, download: Download?) {
+    val title = stringResource(R.string.begin_downloading_title)
+    if (download == null || download.total == 0) {
+        BeginText(title, stringResource(R.string.begin_downloading, login))
+        return
+    }
+    val (done, total) = download
+    BeginText(title, pluralStringResource(R.plurals.begin_downloaded, total, number(done), number(total), login))
+    ProgressBar((done.toFloat() / total).coerceAtMost(1f))
+    Text(stringResource(R.string.begin_keep_looking), style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft)
 }
 
 @Composable

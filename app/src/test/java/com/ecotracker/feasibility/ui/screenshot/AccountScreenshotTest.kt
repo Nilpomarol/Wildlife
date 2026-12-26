@@ -1,19 +1,24 @@
 package com.wildlife.feasibility.ui.screenshot
 
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.test.SemanticsMatcher
+import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.junit4.createComposeRule
+import androidx.compose.ui.test.onNodeWithContentDescription
+import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
-import androidx.compose.ui.unit.Density
+import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performTextInput
+import androidx.compose.ui.semantics.SemanticsProperties
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.wildlife.feasibility.data.Account
-import com.wildlife.feasibility.ui.screens.account.AccountLinkScreen
-import com.wildlife.feasibility.ui.screens.account.AccountLinkUiState
-import com.wildlife.feasibility.ui.theme.WildlifeTheme
+import com.wildlife.feasibility.ui.screens.account.LinkProblem
+import com.wildlife.feasibility.ui.screens.account.LinkScreen
+import com.wildlife.feasibility.ui.screens.account.LinkUiState
+import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -21,48 +26,70 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Output lands in `app/build/screenshots/account-*.png`. */
+/** Pictures of the page that links an account, in `app/build/screenshots/account-*.png`. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 class AccountScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
 
-    @Test
-    @Config(sdk = [34], qualifiers = "w411dp-h891dp-xhdpi")
-    fun account() = capture(
-        "account-1-start" to { Link(AccountLinkUiState()) },
-        "account-2-not-found" to {
-            Link(
-                AccountLinkUiState(
-                    username = "naturalsit",
-                    message = "iNaturalist has no user called “naturalsit”. Check the spelling and try again.",
-                ),
-            )
-        },
-        "account-3-linked" to { Link(AccountLinkUiState(account = Account(42, "naturalist"))) },
-        "account-4-large-text" to { LargeText { Link(AccountLinkUiState()) } },
+    private val states = mapOf(
+        "start" to LinkUiState(),
+        "linking" to LinkUiState("ocell", linking = true),
+        "empty" to LinkUiState(problem = LinkProblem.EMPTY),
+        "not-found" to LinkUiState("oscell", problem = LinkProblem.NOT_FOUND),
+        "not-reached" to LinkUiState("ocell", problem = LinkProblem.NOT_REACHED),
     )
 
-    private fun capture(vararg scenes: Pair<String, @Composable () -> Unit>) {
-        var scene by mutableStateOf(scenes.first().second)
-        composeRule.setContent { WildlifeTheme { scene() } }
-        scenes.forEach { (name, content) ->
-            scene = content
-            composeRule.waitForIdle()
-            composeRule.onRoot().captureRoboImage("build/screenshots/$name.png")
-        }
+    @Test
+    @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi")
+    fun phone() = capture("", states.keys, themes = listOf(false, true))
+
+    @Test
+    @Config(sdk = [34], qualifiers = "en-w360dp-h640dp-xhdpi")
+    fun smallPhoneInEnglish() = capture("-small-en", listOf("start", "not-found"))
+
+    @Test
+    @Config(sdk = [34], qualifiers = "ca-w412dp-h1400dp-xhdpi")
+    fun veryLargeText() = capture("-very-large", listOf("start", "not-found"), 1.8f)
+
+    @Test
+    @Config(sdk = [34], qualifiers = "ca-w892dp-h412dp-land-xhdpi")
+    fun landscape() = capture("-landscape", listOf("start"))
+
+    @Test
+    @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi")
+    fun aNameIsWrittenAndSent() {
+        var state by mutableStateOf(LinkUiState())
+        var sent = 0
+        composeRule.setContent { LinkScreen(state, { state = LinkUiState(it) }, { sent++ }, {}) }
+        val field = composeRule.onNodeWithContentDescription("Nom d’usuari")
+
+        field.performTextInput("ocell")
+        assertEquals("ocell", state.username)
+        composeRule.onNodeWithText("Enllaça").performClick()
+        field.performImeAction()
+        assertEquals(2, sent)
+
+        state = state.copy(problem = LinkProblem.NOT_FOUND)
+        val message = "iNaturalist no té cap usuari que es digui «ocell». Revisa com està escrit."
+        composeRule.onNodeWithText(message).assertExists()
+        field.assert(SemanticsMatcher.expectValue(SemanticsProperties.Error, message))
     }
 
-    @Composable
-    private fun Link(state: AccountLinkUiState) = AccountLinkScreen(
-        state = state,
-        onBack = {}, onUsernameChange = {}, onLink = {}, onDone = {}, onOpenPublicProfile = {},
-        onUnlink = {},
-    )
-
-    @Composable
-    private fun LargeText(content: @Composable () -> Unit) = CompositionLocalProvider(
-        LocalDensity provides Density(LocalDensity.current.density, fontScale = 2f), content,
-    )
+    private fun capture(
+        suffix: String, names: Collection<String>, fontScale: Float = 1f, themes: List<Boolean> = listOf(false),
+    ) {
+        var shown by mutableStateOf(names.first() to false)
+        composeRule.setContent {
+            key(shown) {
+                ScaledFont(fontScale) { SystemTheme(dark = shown.second) { LinkScreen(states.getValue(shown.first), {}, {}, {}) } }
+            }
+        }
+        for (name in names) for (dark in themes) {
+            shown = name to dark
+            composeRule.waitForIdle()
+            composeRule.onRoot().captureRoboImage("build/screenshots/account-$name${if (dark) "-dark" else ""}$suffix.png")
+        }
+    }
 }

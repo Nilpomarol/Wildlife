@@ -63,15 +63,20 @@ internal class ObservationApi(
         }
     }
 
-    fun observations(userId: Long, updatedSinceMs: Long? = null): RemoteList<Observation> {
+    /** @param onPage says how many of how many are here, after each page. */
+    fun observations(
+        userId: Long,
+        updatedSinceMs: Long? = null,
+        onPage: (done: Int, total: Int) -> Unit = { _, _ -> },
+    ): RemoteList<Observation> {
         val filter = updatedSinceMs
             ?.let { mapOf("updated_since" to Instant.ofEpochMilli(it).toString()) }
             .orEmpty()
-        return allPages(userId, OBSERVATION_FIELDS, filter, Observation::id, ::parseObservation)
+        return allPages(userId, OBSERVATION_FIELDS, filter, Observation::id, onPage, ::parseObservation)
     }
 
     fun observationIds(userId: Long): RemoteList<Long> =
-        allPages(userId, "(id:!t)", emptyMap(), { it }) { it.getLong("id") }
+        allPages(userId, "(id:!t)", emptyMap(), { it }, { _, _ -> }) { it.getLong("id") }
 
     fun observationCount(userId: Long): Int {
         val root = get("observations", mapOf("user_id" to "$userId", "per_page" to "0"))
@@ -129,6 +134,7 @@ internal class ObservationApi(
         fields: String,
         filter: Map<String, String>,
         id: (T) -> Long,
+        onPage: (done: Int, total: Int) -> Unit,
         parse: (JSONObject) -> T,
     ): RemoteList<T> {
         val items = mutableListOf<T>()
@@ -153,6 +159,7 @@ internal class ObservationApi(
                 List(results.length()) { parse(results.getJSONObject(it)) }
             }
             items += page
+            onPage(items.size, total!!)
         } while (page.isNotEmpty() && items.size < total!!)
         return RemoteList(items, complete = items.size >= total!!)
     }

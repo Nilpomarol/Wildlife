@@ -1,10 +1,7 @@
 package com.wildlife.feasibility.ui.screens.collection
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
@@ -17,9 +14,6 @@ import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
-import androidx.compose.foundation.text.BasicTextField
-import androidx.compose.foundation.text.KeyboardActions
-import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
@@ -34,19 +28,15 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
-import androidx.compose.ui.focus.onFocusChanged
-import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.input.ImeAction
-import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.R
@@ -55,9 +45,9 @@ import com.wildlife.feasibility.ui.album.IconCircle
 import com.wildlife.feasibility.ui.album.SpeciesRow
 import com.wildlife.feasibility.ui.album.regionName
 import com.wildlife.feasibility.ui.album.underlined
+import com.wildlife.feasibility.ui.album.WildlifeTextField
 import com.wildlife.feasibility.ui.theme.AlbumDimens
 import com.wildlife.feasibility.ui.theme.AlbumRegions
-import com.wildlife.feasibility.ui.theme.AlbumShapes
 import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 
@@ -108,54 +98,25 @@ private fun searchIn(regionKey: String): String = stringResource(
 
 @Composable
 private fun SearchField(query: String, onQuery: (String) -> Unit, hint: String, modifier: Modifier) {
-    val colors = AlbumTheme.colors
     val keyboard = LocalSoftwareKeyboardController.current
     val focus = remember { FocusRequester() }
-    var focused by remember { mutableStateOf(false) }
     // Only when it opens, and not when the user comes back from a species.
     var opened by rememberSaveable { mutableStateOf(false) }
     LaunchedEffect(Unit) {
         if (!opened) focus.requestFocus()
         opened = true
     }
-    BasicTextField(
-        query,
-        onQuery,
-        modifier
-            .focusRequester(focus)
-            .onFocusChanged { focused = it.isFocused }
-            .semantics { contentDescription = hint },
-        textStyle = AlbumTheme.type.lead.copy(color = colors.ink),
-        singleLine = true,
-        cursorBrush = SolidColor(colors.number),
-        keyboardOptions = KeyboardOptions(
-            capitalization = KeyboardCapitalization.None,
-            autoCorrectEnabled = false,
-            imeAction = ImeAction.Search,
-        ),
-        keyboardActions = KeyboardActions(onSearch = { keyboard?.hide() }),
-        decorationBox = { field ->
-            Row(
-                Modifier
-                    .heightIn(min = AlbumDimens.ButtonHeight)
-                    .background(colors.surface, AlbumShapes.Control)
-                    .then(if (focused) Modifier.border(AlbumDimens.Outline, colors.ink, AlbumShapes.Control) else Modifier)
-                    .padding(start = 14.dp),
-                verticalAlignment = Alignment.CenterVertically,
-            ) {
-                Box(Modifier.weight(1f)) {
-                    if (query.isEmpty()) Text(hint, style = AlbumTheme.type.lead, color = colors.inkSoft, maxLines = 1)
-                    field()
-                }
-                if (query.isNotEmpty()) {
-                    IconCircle(AlbumIcons.Close, stringResource(R.string.search_clear), {
-                        onQuery("")
-                        focus.requestFocus()
-                    })
-                }
-            }
-        },
-    )
+    WildlifeTextField(
+        query, onQuery, hint, modifier.focusRequester(focus), hint,
+        imeAction = ImeAction.Search, onAction = { keyboard?.hide() },
+    ) {
+        if (query.isNotEmpty()) {
+            IconCircle(AlbumIcons.Close, stringResource(R.string.search_clear), {
+                onQuery("")
+                focus.requestFocus()
+            })
+        }
+    }
 }
 
 private fun LazyListScope.results(results: SearchResults, query: String, regionKey: String, actions: CollectionActions) {

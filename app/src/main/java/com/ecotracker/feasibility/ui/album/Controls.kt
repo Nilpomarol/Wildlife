@@ -21,25 +21,38 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.foundation.text.BasicTextField
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.drawBehind
+import androidx.compose.ui.focus.onFocusChanged
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
+import androidx.compose.ui.semantics.contentDescription
+import androidx.compose.ui.semantics.error
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
@@ -377,6 +390,61 @@ fun ChoiceRow(text: String, selected: Boolean, onSelect: () -> Unit, icon: (@Com
     icon?.invoke()
     Text(text, Modifier.weight(1f), style = if (selected) AlbumTheme.type.label else AlbumTheme.type.body)
     if (selected) Icon(AlbumIcons.Check, null)
+}
+
+/**
+ * One line to write in.
+ *
+ * @param description what it is for, which screen readers say.
+ * @param error what is wrong with the text. The caller also writes it under the field.
+ * @param end what goes inside, after the text.
+ */
+@Composable
+fun WildlifeTextField(
+    text: String,
+    onText: (String) -> Unit,
+    description: String,
+    modifier: Modifier = Modifier,
+    hint: String = "",
+    error: String? = null,
+    imeAction: ImeAction = ImeAction.Done,
+    onAction: () -> Unit = {},
+    end: @Composable () -> Unit = {},
+) {
+    val colors = AlbumTheme.colors
+    var focused by remember { mutableStateOf(false) }
+    val edge = if (error != null) colors.number else if (focused) colors.ink else null
+    BasicTextField(
+        text,
+        onText,
+        modifier
+            .onFocusChanged { focused = it.isFocused }
+            .semantics {
+                contentDescription = description
+                if (error != null) error(error)
+            },
+        textStyle = AlbumTheme.type.lead.copy(color = colors.ink),
+        singleLine = true,
+        cursorBrush = SolidColor(colors.number),
+        keyboardOptions = KeyboardOptions(KeyboardCapitalization.None, autoCorrectEnabled = false, imeAction = imeAction),
+        keyboardActions = KeyboardActions { onAction() },
+        decorationBox = { field ->
+            Row(
+                Modifier
+                    .heightIn(min = AlbumDimens.ButtonHeight)
+                    .background(colors.surface, AlbumShapes.Control)
+                    .then(if (edge != null) Modifier.border(AlbumDimens.Outline, edge, AlbumShapes.Control) else Modifier)
+                    .padding(start = 14.dp),
+                verticalAlignment = Alignment.CenterVertically,
+            ) {
+                Box(Modifier.weight(1f)) {
+                    if (text.isEmpty()) Text(hint, style = AlbumTheme.type.lead, color = colors.inkSoft, maxLines = 1)
+                    field()
+                }
+                end()
+            }
+        },
+    )
 }
 
 /** A sheet from the bottom, for a choice that does not deserve a screen. */
