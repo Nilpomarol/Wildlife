@@ -424,7 +424,7 @@ Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `tim
 
 ## 11. Order of work
 
-**Proposed on 25 December 2026. The owner asked the same day for another session to start it.**
+**Agreed on 25 December 2026. Steps 0 to 3 are built.** What is open and what comes next is in `docs/design-exploration/HANDOFF.md`.
 
 Every decision in §6 is closed. Each step is one or a few small pull requests from `main`. It ends with tests, pictures in both themes and languages, the app on the owner's phone and the owner's review. Until step 9 the app has new screens beside old ones, never both looks on one screen.
 

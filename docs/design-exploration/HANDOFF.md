@@ -1,50 +1,34 @@
-# Handoff — Àlbum design
+# Handoff — Àlbum redesign
 
-**Date:** 25 December 2026
-**Branch:** `design/album-matur`, made from `main` at `d082ef9`
+**Date:** 26 December 2026
+**Branch:** `album/step-3-collection`. It has all the work from step 0 to step 3, on top of `main` at `d082ef9`.
 
 ## Prompt for the next session
 
 Copy this into a new session opened in the repository:
 
 ```text
-Implement the Wildlife "Àlbum" redesign, one step at a time. The design and every
-decision are closed. The build plan is in docs/ui_architecture.md, section 11,
-and I want you to start it: step 0, then step 1.
+Continue the Wildlife "Àlbum" redesign, one step at a time. The design and every
+decision are closed. Steps 0 to 3 of the plan in docs/ui_architecture.md, section 11,
+are built. The next one is step 4, the species page.
 
 Before changing anything
-- Run `git fetch` and `git status`. The branch is `design/album-matur`. The design
-  work of 25 December 2026 may still be uncommitted in the main project folder. Work
-  there, not in a new worktree or clone, until it is committed. If section 11 has no
-  table of steps 0 to 10, you do not have the work: stop and tell me.
+- Run `git fetch`, `git status` and `git switch album/step-3-collection`. If that
+  branch or docs/design-exploration/HANDOFF.md dated 26 December 2026 is missing, you
+  do not have the work: stop and tell me. If there are uncommitted changes, tell me
+  before touching them.
 - Read, in this order: AGENTS.md, docs/design-exploration/HANDOFF.md,
-  docs/ui_architecture.md sections 1 to 13, docs/style.md, and the parts of
-  docs/Wildlife_prd.md, docs/progression_rules.md and docs/regional_catalogues.md
-  that you need. The documents win over the prototype.
+  docs/ui_architecture.md, docs/style.md, and the parts of docs/Wildlife_prd.md that
+  you need. The documents win over the prototype.
+- Run the checks in HANDOFF.md once, to know that this computer can build the app.
 
-Step 0. Save the design
-- Show me the list of files, then make one commit on `design/album-matur`: the
-  documents, docs/design-exploration/ and catalogues/review/*_rarity_*.
-- Leave out `.serena/`. Also leave out the new "Tasks" section in AGENTS.md until I
-  tell you that it is mine. Check that no private data goes in.
-- Ask me before pushing or opening the pull request to `main`.
+Then tell me briefly what you found, and wait for my OK before starting step 4.
 
-Step 1. Catalogue, in three small changes that I review one by one
-a) The 21 removals (list in 6.7, through catalogues/candidate_exclusions.yaml);
-   one stored number per species, never changed or reused (6.2); the series, from
-   docs/design-exploration/source/series.py; and a tool that never drops a species
-   by itself. The species order in docs/design-exploration/source/d.json is the
-   agreed first numbering, 1 to 798, 925 and 800. Compare your result with it.
-b) The agreed rarity levels, from the `suggested` column of
-   catalogues/review/<region>_rarity_review.csv, together with the bonus of 25, 75
-   and 150. Today tools/catalogue/pipeline.py (`rarity_for`) calculates the levels
-   again at each refresh, so it must stop overwriting the agreed ones. The amounts
-   are in catalogues/progression.yaml and the app reads the generated
-   GeneratedProgressionConfig.kt. Update progression_rules.md, its Catalan copy
-   and the PRD.
-c) Catalan names with their source, in the catalogue and the app: Catalan, then
-   English, then scientific. The prototype has 590 of 798, 179 of 925 and 148 of
-   800. Never invent a name. Give me the list of those still missing.
+Step 4. The species page
+- A new branch, `album/step-4-species`, from `album/step-3-collection`.
+- docs/style.md 10.4, and docs/ui_architecture.md section 7 (Species) and section 8
+  (photo credits). It replaces the old species page, which still shows the rarity.
+- I review one found and one missing species.
 
 Rules
 - Wildlife only reads from iNaturalist: no login, no tokens, no write calls. At
@@ -55,23 +39,48 @@ Rules
 - Simple solutions and small changes that are easy to review. Explain things
   briefly and in plain words.
 - Nothing is pushed or merged without asking me. The repository is public: no
-  private data, and commits use GitHub's private email address. Never push the
-  local `backup/*` branches or `rebuild/step-1` to `step-4`, `rebuild/merge-github-main`
-  and `feat/navigation-architecture`: they contain an old email address.
-- After each change: `python -m unittest discover -s tools -p "test_*.py"`, the
-  Android unit tests and the debug APK (commands in HANDOFF.md). If my phone is
-  connected, install the app on it. Say plainly what you could not check.
+  private data, and commits use GitHub's private email address: check
+  `git config user.email` before the first commit. Never push local `backup/*`
+  branches or `rebuild/step-1` to `step-4`, `rebuild/merge-github-main` and
+  `feat/navigation-architecture`: they contain an old email address.
+- After each change, run the checks in HANDOFF.md. If my phone is connected, install
+  the app on it, but never uninstall the one that is there without asking me. Say
+  plainly what you could not check.
 - Stop after each change, show me the result and wait for my OK before the next.
-
-Start by telling me what you found in the repository and the file list for step 0.
 ```
 
 ## Where things stand
 
-- **Done:** three rounds of prototypes, the direction, and the design documents.
-- **Agreed on 25 December 2026:** every remaining screen and state. The rules are in `docs/style.md`, 10.10 to 10.18 and section 14.
-- **Not started:** any app code. The app still has the previous look.
-- **Checked:** the prototype in light and dark, Catalan and English, large and small collections and two phone sizes, for layout, contrast and broken text. It has not been tried on a real phone or outdoors.
+| Step | State | Commit |
+|---|---|---|
+| 0. Design documents | Done | `57068c8`, `df309d6` |
+| 1. Catalogue: removals, numbers and series; rarity levels; Catalan names | Built, no comments from the owner yet | `194ad91`, `917bd47`, `330097d` |
+| 2. Pieces | Seen by the owner: "not bad", but the colours feel a bit too vivid | `95ec9a9`, `1c73de2`, `617240d` |
+| 3. Collection, regions and search | Built and on the owner's phone. Waiting for the owner's review | `b569189` |
+| 4. Species page | Not started. The owner said not to start it yet | |
+
+- Collection, the regions, the whole catalogue and the search have the new look. Home, the species page, Explore, Profile and the bottom bar still have the old one.
+- There is no pull request yet. The owner decides when.
+- The owner's tasks are in Node, project WLD. Step 4 is WLD-9.
+
+**Colours:** the owner wants them a little less vivid, but only once there is a more complete app. Do not change them now; propose it later (WLD-14).
+
+## Not checked yet
+
+- On the phone: the "Troba la meva regió" button, light mode (also the colour of the clock and icons at the top), no connection and the screen reader.
+- The first tap on "My map" in Home once did nothing. It then worked four times out of four. The cause is not known.
+
+## Open points
+
+- **Rarity is still visible** in the old Home ("COMMON") and the old species page. It goes away with them, in steps 6 and 4.
+- **Tasks section of `AGENTS.md`:** on the first computer there is an uncommitted section about Node. The owner has not said whether it is theirs, so it is in no commit.
+- **Explorador/a emblem:** its background disappears on the light Mediterranean page. Look at it again when the rank emblem is used (step 7).
+- **Iberian lynx:** its reference photo in the catalogue is of a stuffed animal. It will be more visible on the new species page.
+- **Catalan names:** 591 of 798, 179 of 925 and 148 of 800 species have one. The others are in `catalogues/generated/missing-catalan-names.csv`, Essentials and Icons first. Never invent one.
+- **Seven species** are no longer returned by iNaturalist under the identifier in the catalogue.
+- **`wildlife-content-manager.xlsx`** is older than the catalogue: it does not have the numbers, series, new levels and Catalan names.
+- **XP:** the simulation in `progression_rules.md` has not been repeated with the new bonus.
+- **Silhouettes:** two giraffes have a piece of coat pattern instead of an animal in PhyloPic. The prototype replaces them; nobody has checked the app.
 
 ## What the owner decided
 
@@ -87,25 +96,6 @@ Start by telling me what you found in the repository and the file list for step 
 10. Catalan first. Light, dark and follow system.
 11. No rarity on screen until its data is reliable.
 12. Capture and sync stay as they are: photos are shared with the official iNaturalist app, and Wildlife only reads.
-
-## Decisions closed on 25 December 2026
-
-| Question | Decision |
-|---|---|
-| Rarity XP: the bonus stays while the data is made reliable (decided 25 December 2026). How to fix the data? | The rule is agreed (`ui_architecture.md`, section 6.7). Decided: the levels of the three regions, the amounts (25, 75, 150) and the 21 entries that leave the catalogue. None of it is in the catalogue or the app yet; it belongs in the build plan |
-| Four new awards and the single goal | Decided on 25 December 2026 after trying them on 22 public accounts: `ui_architecture.md`, section 6.6 |
-| What separates two outings, and how is "home" found? | Decided on 25 December 2026: `ui_architecture.md`, section 6.1 |
-| How do album numbers stay the same when a catalogue changes? | Decided on 25 December 2026: one stored number per species, never reused: `ui_architecture.md`, section 6.2 |
-
-Details are in `ui_architecture.md`, section 6.
-
-## Problems to know about
-
-- **Catalan names:** the catalogue has 15 for 3,639 species. The prototype got more from iNaturalist: 592 of 800 in the Mediterranean, 185 of 931 in East Africa and 159 of 813 in the Caribbean.
-- **Silhouettes:** two giraffes have a piece of coat pattern instead of an animal in PhyloPic. The prototype replaces them. Nobody has checked whether the app shows them. Some whales and dolphins fall back to a very general shape.
-- **Notes and place names** are not in the app's data yet.
-- **Reference photos in Nearby** must show author and licence with each photo. The prototype does not.
-- **Possible missing work:** on 24 December 2026 the owner's phone had a build newer than anything on GitHub. Its code was not found on the first PC. On 25 December 2026 the local branches of the second PC were compared with GitHub: all their code is there. Its `backup/` and older `rebuild/` branches are earlier copies from before the change of commit email, so never push them.
 
 ## The prototype
 
@@ -140,16 +130,36 @@ node docs/design-exploration/source/shot.mjs "home|tab=home&th=dark|1500|1100"
 
 `tab` can be `home`, `col`, `reg`, `sp`, `mem`, `map`, `me`, `cel`, `sea`, `first`, `emp`, `off`, `sha`, `odd`, `loc`, `set`, `big`, `lan`, `kit` or `try`. Other settings: `per=mat` or `spa`, `th=light` or `dark`, `lang=ca` or `en`, `size=pixel` or `small`.
 
-## Building the app, for later
+## Checks and building
 
-- Use Android Studio's own Java: set `JAVA_HOME` to its `jbr` folder. Then `.\gradlew.bat :app:testDebugUnitTest` and `.\gradlew.bat :app:assembleDebug`.
+Python 3.13, Android Studio and its Java. `local.properties` needs the path of the Android SDK (`sdk.dir`); Android Studio writes it when it opens the project.
+
+```powershell
+python -m unittest discover -s tools -p "test_*.py"
+```
+
+```powershell
+python -m tools.catalogue verify
+```
+
+```powershell
+$env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug "-Proborazzi.test.record=true"
+```
+
+On 26 December 2026: 61 tool tests, and 210 Android tests with 1 skipped.
+
+- The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
 - Source folders are under `com/ecotracker/feasibility`, but the package is `com.wildlife.feasibility`.
-- Screens can be drawn to pictures without a phone: `.\gradlew.bat :app:testDebugUnitTest --tests "*ScreenshotTest*" "-Proborazzi.test.record=true"`. They go to `app/build/screenshots/`.
-- Tests that read JSON need Robolectric.
+- **Another computer signs the app with another key.** The phone then refuses to update the installed app. Do not uninstall it without asking: that deletes its data. The owner can copy `%USERPROFILE%\.android\debug.keystore` from the first computer by hand; it never goes in the repository.
+- Tests that read JSON need Robolectric. In a test, create `Catalogue(context)`; `Catalogue.get(context)` keeps a database that another test may have closed.
+- Call `readLandShapes(context)` before drawing a map in a test, and use the `SampleImages` rule for photos and silhouettes. An animation without end makes a picture test wait forever.
+- `app/build.gradle` stops Java from optimising `Catalogue.rows`, because it crashed the tests. If tests stop with a crash of Java itself, look there first and do not commit `app/hs_err_*.log`.
+- Some old files have Windows line endings. Keep them, or the whole file shows as changed.
 
 ## How the owner likes to work
 
 - Simple solutions and plain, short explanations.
 - One step at a time, reviewing after each. No large changes that are hard to review.
-- During the build, install the app on the phone after each step when it is connected.
+- During the build, install the app on the phone after each step when it is connected, and say where to find what is new.
+- Before taking a picture of the phone, check that Wildlife is in front, and ask first if the owner may be using it.
 - Nothing is pushed or merged without asking. The repository is public: no private data, and commits use GitHub's private email address.
