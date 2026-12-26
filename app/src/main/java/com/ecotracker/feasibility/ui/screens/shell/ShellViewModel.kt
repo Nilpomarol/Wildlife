@@ -24,6 +24,8 @@ data class ShellUiState(
     val syncFailed: Boolean = false,
     /** Photos were shared with iNaturalist recently and no new observation has appeared yet. */
     val awaitingShared: Boolean = false,
+    /** The first of those photos. */
+    val sharedPhoto: String? = null,
     /** Null until [ShellViewModel.readLocalData]. */
     val localData: LocalDataInventory? = null,
 )
@@ -40,8 +42,12 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
         viewModelScope.launch { PlaceLabeler(application).keepNamesUpToDate(repository) }
         viewModelScope.launch {
             // The account changes with each update, which is also when the wait may be over.
-            combine(repository.account, share.changes()) { _, _ -> share.isWaiting(ShareStore.REMINDER_MS) }
-                .collect { uiState = uiState.copy(awaitingShared = it) }
+            combine(repository.account, share.changes()) { _, _ -> }.collect {
+                val waiting = share.isWaiting(ShareStore.REMINDER_MS)
+                // There is no reason to keep reading the photo.
+                if (!waiting && share.photo != null) share.clear()
+                uiState = uiState.copy(awaitingShared = waiting, sharedPhoto = share.photo?.toString())
+            }
         }
     }
 

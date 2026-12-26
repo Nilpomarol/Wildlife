@@ -376,7 +376,9 @@ class MainActivity : ComponentActivity() {
     private fun recordsActivity(): RecordsActivity {
         val shell = shellViewModel.uiState
         val download by repository.downloading.collectAsState()
-        return RecordsActivity(shell.syncing, shell.syncFailed, rememberOffline().value, shell.awaitingShared, download)
+        return RecordsActivity(
+            shell.syncing, shell.syncFailed, rememberOffline().value, shell.awaitingShared, shell.sharedPhoto, download,
+        )
     }
 
     private fun collectionActions(navController: NavHostController) = CollectionActions(

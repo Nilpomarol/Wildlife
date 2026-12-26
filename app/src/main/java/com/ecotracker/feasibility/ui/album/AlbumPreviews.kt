@@ -231,6 +231,10 @@ internal fun ControlPieces() = Page {
     }
     WildlifeStrip(AlbumIcons.Offline, "Sense connexió. Pots veure tot el que ja és al telèfon.", side.padding(top = 12.dp))
     WildlifeStrip(AlbumIcons.Clock, "Dades de fa 9 dies", side.padding(top = 8.dp), action = "Per què?")
+    Column(side.padding(top = 12.dp)) {
+        FactRow(AlbumIcons.Star, "Imprescindible d’aquest àlbum")
+        FactRow(AlbumIcons.Index, "Tords, pit-rojos i papamosques: 8 de 30") {}
+    }
     WildlifeMessage(
         "Encara no hi ha cap sortida",
         "Aquí hi haurà cada visita a un lloc, amb les fotos i les espècies d’aquell dia.",

@@ -79,7 +79,7 @@ This is a migration target, not permission for an unrelated repository-wide move
 
 `WildlifeTheme` and the other files belong to the old look. Old and new have to live side by side while there are screens of both, but a screen uses only one. Step 9 deletes the old files.
 
-- **Mode:** light, dark or follow system. Follow system is the default, and the user can choose another in Settings. `AppSettings` keeps the theme and the language, and `Context.withAppSettings()` applies both to a whole activity in `attachBaseContext`. Until step 9 only `MainActivity` does it, because the other two still have the old look, which is always dark and in English.
+- **Mode:** light, dark or follow system. Follow system is the default, and the user can choose another in Settings. `AppSettings` keeps the theme and the language, and `Context.withAppSettings()` applies both to a whole activity in `attachBaseContext`. The three activities do it.
 - **`AlbumColors`** holds the roles in `style.md` §3, with one instance per theme and region. `RegionTheme(regionKey)` provides the region's page and poster colours to everything inside it. A component asks for `page` or `number`; it never checks which region or theme it is in.
 - **Material `ColorScheme`** is filled from the same roles, so standard dialogs, forms and menus match.
 - **Type, shapes, spacing, elevation and motion** follow `style.md` §5, §6 and §11.
@@ -115,6 +115,7 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `FlipCard` | Species card with two sides; the back is also readable without turning it |
 | `SightingCard` | One sighting, or the cover of an outing: photo, title and lines. Without a photo it has the group drawing |
 | `WildlifeButton`, `WildlifeTextField`, `SegmentedTabs`, `FilterRow`, `IconCircle`, `SectionHeader`, `WildlifeSheet` | Controls in `style.md` §9 |
+| `FactRow` | One line of a short list of things to know: icon and sentence, which can lead somewhere |
 | `WildlifeBar` | Three tabs and the camera; a rail on the left in landscape. The camera opens an Activity, so it is announced as a button, not a tab. It is drawn once, over the pages; a main page leaves it `barRoom()` |
 | `RankButton` | The emblem at the top right of the three tabs. It opens the profile |
 | `WildlifeStrip` | One line on a page with content: icon, sentence and an optional action |
@@ -358,7 +359,10 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 
 ### Capture and celebration
 
-- `CaptureScreen` is one step between the gallery and the official iNaturalist app. It opens the system file picker, shows the photos and whether they have date and location, and shares the original files. It stores nothing.
+- **Sharing photos built on 26 December 2026.** `CaptureScreen` is one step between the gallery and the official iNaturalist app. It first says what will happen, then opens the system file picker, shows the photos and whether they have date and location, and shares the original files. It copies no photo.
+- `ShareStore` remembers when photos were shared and the address of the first one, with Android's permission to read it, for the panel "On its way" in Records. Both go away when a new observation arrives, when the user hides the panel, after 24 hours or when the local data is deleted.
+- The panel is part of the first item of the Records list. As an item of its own, the list would keep it out of view when it appears.
+- One photo with a date and one with a location are enough, because iNaturalist takes them from any of the photos. `missing()` decides the warning.
 - Use `ACTION_OPEN_DOCUMENT`, never the Android photo picker, which removes the location.
 - Without iNaturalist installed, offer to install it or open the website. Never write through the API.
 - The celebration belongs to the app shell and can appear over any main screen. It has three contents: a summary of past sightings (once), one sighting, or several. `style.md` §10.10 decides which are a full page and which a sheet. It shows `Celebration`, which the repository derives from unseen news. Closing it marks exactly what was shown as seen.

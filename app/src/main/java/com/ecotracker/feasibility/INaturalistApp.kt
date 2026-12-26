@@ -45,12 +45,37 @@ object INaturalistApp {
 
 /** Remembers that photos were shared, so the app can look for the new observation. */
 class ShareStore(context: Context) {
+    private val resolver = context.applicationContext.contentResolver
     private val preferences = context.getSharedPreferences("wildlife_share", Context.MODE_PRIVATE)
 
-    fun save(nowMs: Long = System.currentTimeMillis()) =
-        preferences.edit().putLong(KEY_SHARED_AT, nowMs).apply()
+    /** The first of the shared photos. Only its address is kept, with permission to read it. */
+    val photo: Uri? get() = preferences.getString(KEY_PHOTO, null)?.let(Uri::parse)
 
-    fun clear() = preferences.edit().clear().apply()
+    fun save(photo: Uri? = null, nowMs: Long = System.currentTimeMillis()) {
+        val before = this.photo
+        val kept = photo?.takeIf(::keepReading)
+        if (before != null && before != kept) stopReading(before)
+        preferences.edit().putLong(KEY_SHARED_AT, nowMs).putString(KEY_PHOTO, kept?.toString()).apply()
+    }
+
+    fun clear() {
+        photo?.let(::stopReading)
+        preferences.edit().clear().apply()
+    }
+
+    /** Without this, the permission ends when the page for sharing closes. */
+    private fun keepReading(photo: Uri): Boolean = try {
+        resolver.takePersistableUriPermission(photo, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+        true
+    } catch (_: SecurityException) {
+        false
+    }
+
+    private fun stopReading(photo: Uri) = try {
+        resolver.releasePersistableUriPermission(photo, Intent.FLAG_GRANT_READ_URI_PERMISSION)
+    } catch (_: SecurityException) {
+        // The photo or its permission is already gone.
+    }
 
     fun changes() = preferences.changes()
 
@@ -64,5 +89,6 @@ class ShareStore(context: Context) {
         /** How long Home mentions it. The user may have cancelled in iNaturalist. */
         const val REMINDER_MS = 24L * 60 * 60 * 1_000
         private const val KEY_SHARED_AT = "shared_at"
+        private const val KEY_PHOTO = "photo"
     }
 }

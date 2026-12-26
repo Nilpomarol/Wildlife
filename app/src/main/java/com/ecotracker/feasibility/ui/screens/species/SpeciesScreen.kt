@@ -24,7 +24,6 @@ import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -37,7 +36,6 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
@@ -60,6 +58,7 @@ import com.wildlife.feasibility.data.SpeciesImage
 import com.wildlife.feasibility.game.posterLayers
 import com.wildlife.feasibility.ui.album.AlbumIcons
 import com.wildlife.feasibility.ui.album.AreaMap
+import com.wildlife.feasibility.ui.album.FactRow
 import com.wildlife.feasibility.ui.album.FlipCard
 import com.wildlife.feasibility.ui.album.LARGE_TEXT
 import com.wildlife.feasibility.ui.album.MonthStrip
@@ -456,43 +455,19 @@ private fun SightingsMap(page: SpeciesPage) {
 private fun Facts(page: SpeciesPage, actions: SpeciesActions) {
     val series = page.series
     Column(Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(top = WildlifeSpacing.Section)) {
-        if (page.card.icon) Fact(AlbumIcons.Star, stringResource(R.string.species_icon))
-        else if (page.essential) Fact(AlbumIcons.Star, stringResource(R.string.species_essential))
+        if (page.card.icon) FactRow(AlbumIcons.Star, stringResource(R.string.species_icon))
+        else if (page.essential) FactRow(AlbumIcons.Star, stringResource(R.string.species_essential))
         if (series != null && page.regionKey != null) {
-            Fact(
+            FactRow(
                 AlbumIcons.Index,
                 stringResource(R.string.species_series, series.name.text(), series.found, series.total),
                 stringResource(R.string.species_open_series),
             ) { actions.onSeries(page.regionKey, series.key) }
         }
-        page.noNumber?.let { Fact(AlbumIcons.Album, noNumberText(it, page.regionKey)) }
-        page.family?.let { Fact(AlbumIcons.Timeline, stringResource(R.string.species_family_line, it)) }
-        page.conservation?.let { Fact(AlbumIcons.Compass, conservationText(it)) }
+        page.noNumber?.let { FactRow(AlbumIcons.Album, noNumberText(it, page.regionKey)) }
+        page.family?.let { FactRow(AlbumIcons.Timeline, stringResource(R.string.species_family_line, it)) }
+        page.conservation?.let { FactRow(AlbumIcons.Compass, conservationText(it)) }
         HorizontalDivider(color = AlbumTheme.colors.line)
-    }
-}
-
-@Composable
-private fun Fact(icon: ImageVector, text: String, onClickLabel: String? = null, onClick: (() -> Unit)? = null) {
-    val colors = AlbumTheme.colors
-    HorizontalDivider(color = colors.line)
-    Row(
-        Modifier
-            .fillMaxWidth()
-            .then(
-                if (onClick == null) Modifier
-                else Modifier.clickable(onClickLabel = onClickLabel, role = Role.Button, onClick = onClick),
-            )
-            .heightIn(min = AlbumDimens.Target)
-            .padding(vertical = WildlifeSpacing.Card),
-        horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Card),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Icon(icon, null, Modifier.size(24.dp), tint = colors.inkSoft)
-        Text(
-            text,
-            style = AlbumTheme.type.body.copy(textDecoration = TextDecoration.Underline.takeIf { onClick != null }),
-        )
     }
 }
 

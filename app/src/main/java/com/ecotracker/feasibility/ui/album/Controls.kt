@@ -377,6 +377,35 @@ fun ListRow(
     }
 }
 
+/**
+ * One line of a short list of things to know. The list ends with a line of its own.
+ *
+ * @param onClick null when it only tells something.
+ */
+@Composable
+fun FactRow(icon: ImageVector, text: String, onClickLabel: String? = null, onClick: (() -> Unit)? = null) {
+    val colors = AlbumTheme.colors
+    HorizontalDivider(color = colors.line)
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .then(
+                if (onClick == null) Modifier
+                else Modifier.clickable(onClickLabel = onClickLabel, role = Role.Button, onClick = onClick),
+            )
+            .heightIn(min = AlbumDimens.Target)
+            .padding(vertical = WildlifeSpacing.Card),
+        horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Card),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Icon(icon, null, Modifier.size(24.dp), tint = colors.inkSoft)
+        Text(
+            text,
+            style = AlbumTheme.type.body.copy(textDecoration = TextDecoration.Underline.takeIf { onClick != null }),
+        )
+    }
+}
+
 /** One of several exclusive options on a sheet. The selected one has a tick. */
 @Composable
 fun ChoiceRow(text: String, selected: Boolean, onSelect: () -> Unit, icon: (@Composable () -> Unit)? = null) = Row(

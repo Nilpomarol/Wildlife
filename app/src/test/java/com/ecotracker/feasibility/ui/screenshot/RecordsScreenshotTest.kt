@@ -246,7 +246,12 @@ class RecordsScreenshotTest {
             Shot("sighting-private") { Sighting(108, state(all.map { it.copy(latitude = null, longitude = null) })) },
             Shot("sighting-gone") { SightingScreen("no", full, RecordsActions()) },
             Shot("home-few") { Home(state(atHome.takeLast(3))) },
-            Shot("home-shared") { Home(state(atHome.takeLast(3)), RecordsActivity(awaitingShared = true, nowMs = 9 * DAY_MS)) },
+            Shot("home-shared") {
+                Home(
+                    state(atHome.takeLast(3)),
+                    RecordsActivity(awaitingShared = true, sharedPhoto = "content://photos/1", nowMs = 9 * DAY_MS),
+                )
+            },
             Shot("home-begin") { Home(empty.copy(login = null)) },
             Shot("home-none") { Home(empty) },
             Shot("home-downloading") { Home(empty.copy(downloaded = false), RecordsActivity(syncing = true)) },

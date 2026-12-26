@@ -76,11 +76,31 @@ class SharePhotosTest {
     }
 
     @Test
+    fun `can read only the photo that is on its way`() {
+        val store = ShareStore(context)
+        val readable = { context.contentResolver.persistedUriPermissions.map { it.uri } }
+        val (first, second) = List(2) { Uri.parse("content://photos/$it") }
+
+        store.save(first)
+        store.save(first)
+        assertEquals(first, store.photo)
+        assertEquals(listOf(first), readable())
+        store.save(second)
+        assertEquals(second, store.photo)
+        assertEquals(listOf(second), readable())
+        store.clear()
+        assertNull(store.photo)
+        assertEquals(emptyList<Uri>(), readable())
+    }
+
+    @Test
     fun `picks, shares and closes when the user comes back`() {
         install("org.inaturalist.android")
         val uri = Uri.fromFile(photo("robin.jpg"))
         val controller = Robolectric.buildActivity(CaptureActivity::class.java).setup()
         val activity = controller.get()
+        assertNull("the page explains first", shadowOf(activity).nextStartedActivityForResult)
+        activity.press("choosePhotos")
         val picker = shadowOf(activity).nextStartedActivityForResult
         assertEquals(
             "the photo picker would remove the location",
@@ -96,6 +116,7 @@ class SharePhotosTest {
         assertNotNull(shared)
         assertEquals("org.inaturalist.android", shared.`package`)
         assertTrue(ShareStore(context).isWaiting(ShareStore.WATCH_MS))
+        assertEquals(uri, ShareStore(context).photo)
         assertFalse(activity.isFinishing)
         controller.pause().resume()
         assertTrue(activity.isFinishing)

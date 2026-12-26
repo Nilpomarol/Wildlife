@@ -10,7 +10,9 @@ import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.consumeWindowInsets
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -19,6 +21,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
@@ -96,6 +99,8 @@ data class RecordsActivity(
     val offline: Boolean = false,
     /** Photos were shared with iNaturalist and have not come back yet. */
     val awaitingShared: Boolean = false,
+    /** The first of them, while the phone still allows reading it. */
+    val sharedPhoto: String? = null,
     /** How much of the first download is here. */
     val download: Download? = null,
     val nowMs: Long = System.currentTimeMillis(),
@@ -140,8 +145,15 @@ private fun Page(
         actions.onSpecies(species.taxonId, species.name, regionKey)
     }
     LazyColumn(Modifier.fillMaxSize(), list, contentPadding = PaddingValues(bottom = WildlifeSpacing.Section)) {
+        // The panel is not an item of its own: the list would keep it out of view when it appears.
         item("top") {
-            Box {
+            if (activity.awaitingShared) {
+                OnItsWay(
+                    activity, actions,
+                    Modifier.statusBarsPadding().padding(horizontal = WildlifeSpacing.Screen, vertical = WildlifeSpacing.Card),
+                )
+            }
+            Box(if (activity.awaitingShared) Modifier.consumeWindowInsets(WindowInsets.statusBars) else Modifier) {
                 if (records.sightings.isEmpty()) Begin(state, activity, actions)
                 else if (state.memories.isEmpty()) PosterBand(null, 0)
                 else Memories(state.memories, records, pager, actions)
@@ -315,13 +327,12 @@ private fun PhotoName(sighting: Sighting, modifier: Modifier) {
     )
 }
 
-/** What the user may need to know before the rest: shared photos, old data or no connection. */
+/** What the user may need to know before the rest: old data or no connection. */
 @Composable
 private fun News(state: RecordsUiState, activity: RecordsActivity, actions: RecordsActions) {
     val age = state.dataAge(activity.nowMs) ?: 0
     val room = Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(top = WildlifeSpacing.Screen)
     Column {
-        if (activity.awaitingShared) OnItsWay(activity.syncing, actions, room)
         if (state.records?.sightings.isNullOrEmpty()) return@Column
         if (age >= OLD_DATA_DAYS && activity.syncing) {
             WildlifeStrip(AlbumIcons.Clock, stringResource(R.string.updating), room)
@@ -338,19 +349,23 @@ private fun News(state: RecordsUiState, activity: RecordsActivity, actions: Reco
 
 /** Sharing leaves the app, so all it knows is that nothing new has come back yet. */
 @Composable
-private fun OnItsWay(checking: Boolean, actions: RecordsActions, modifier: Modifier) = Row(
+private fun OnItsWay(activity: RecordsActivity, actions: RecordsActions, modifier: Modifier) = Row(
     modifier
         .fillMaxWidth()
         .background(AlbumTheme.colors.surface, AlbumShapes.Panel)
-        .padding(start = WildlifeSpacing.Screen),
+        .padding(start = WildlifeSpacing.Card),
+    Arrangement.spacedBy(WildlifeSpacing.Card),
 ) {
+    activity.sharedPhoto?.let {
+        UserPhoto(it, "", Modifier.padding(top = WildlifeSpacing.Card).size(SHARED_PHOTO).clip(AlbumShapes.PagePhoto))
+    }
     Column(Modifier.weight(1f).padding(top = WildlifeSpacing.Card)) {
         Text(
             stringResource(R.string.shared_title), Modifier.semantics { heading() },
             style = AlbumTheme.type.cardNameTwo,
         )
         Text(
-            stringResource(if (checking) R.string.shared_checking else R.string.shared_text),
+            stringResource(if (activity.syncing) R.string.shared_checking else R.string.shared_text),
             Modifier.padding(top = WildlifeSpacing.Micro),
             style = AlbumTheme.type.body,
             color = AlbumTheme.colors.inkSoft,
@@ -519,3 +534,4 @@ private fun Meanwhile(actions: RecordsActions) {
 
 private const val OLD_DATA_DAYS = 7
 private val SMALL_PHOTO = 88.dp
+private val SHARED_PHOTO = 64.dp

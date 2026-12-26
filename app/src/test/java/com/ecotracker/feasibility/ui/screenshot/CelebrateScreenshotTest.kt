@@ -21,12 +21,8 @@ import com.wildlife.feasibility.game.GameContent
 import com.wildlife.feasibility.game.Reward
 import com.wildlife.feasibility.game.RewardType
 import com.wildlife.feasibility.game.calculateProgress
-import com.wildlife.feasibility.ui.screens.capture.CaptureScreen
-import com.wildlife.feasibility.ui.screens.capture.CaptureUiState
-import com.wildlife.feasibility.ui.screens.capture.SharedPhotoUi
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationCard
 import com.wildlife.feasibility.ui.theme.WildlifeTheme
-import java.time.LocalDateTime
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -34,35 +30,13 @@ import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
 import org.robolectric.annotation.GraphicsMode
 
-/** Output lands in `app/build/screenshots/share-*.png` and `celebrate-*.png`. */
+/** Output lands in `app/build/screenshots/celebrate-*.png`. */
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
 @Config(sdk = [34], qualifiers = "w411dp-h891dp-xhdpi")
-class ShareAndCelebrateScreenshotTest {
+class CelebrateScreenshotTest {
     @get:Rule
     val composeRule = createComposeRule()
-
-    @Test
-    fun share() {
-        val photos = listOf(
-            SharedPhotoUi("one", LocalDateTime.of(2026, 5, 12, 9, 30), hasLocation = true),
-            SharedPhotoUi("two", LocalDateTime.of(2026, 5, 12, 9, 31), hasLocation = true),
-        )
-        capture(
-            "share-1-empty" to { Share(CaptureUiState(accountLinked = false)) },
-            "share-2-ready" to { Share(CaptureUiState(photos)) },
-            "share-3-problems" to {
-                Share(
-                    CaptureUiState(
-                        listOf(SharedPhotoUi("one", null, hasLocation = false)),
-                        accountLinked = false,
-                        message = "Some photos could not be opened.",
-                    ),
-                )
-            },
-            "share-4-large-text" to { LargeText { Share(CaptureUiState(photos)) } },
-        )
-    }
 
     @Test
     fun celebrate() {
@@ -105,13 +79,6 @@ class ShareAndCelebrateScreenshotTest {
             composeRule.onRoot().captureRoboImage("build/screenshots/$name.png")
         }
     }
-
-    @Composable
-    private fun Share(state: CaptureUiState) = CaptureScreen(
-        state = state,
-        onBack = {}, onChoosePhotos = {}, onRemovePhoto = {}, onShare = {}, onLinkAccount = {},
-        onInstallINaturalist = {}, onUseWebsite = {}, onDismissNotInstalled = {},
-    )
 
     @Composable
     private fun Celebrate(celebration: Celebration) = Box(Modifier.padding(24.dp)) {

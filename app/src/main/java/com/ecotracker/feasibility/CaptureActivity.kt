@@ -16,15 +16,16 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.lifecycleScope
 import com.wildlife.feasibility.data.WildlifeRepository
+import com.wildlife.feasibility.ui.screens.capture.CaptureActions
+import com.wildlife.feasibility.ui.screens.capture.CaptureProblem
 import com.wildlife.feasibility.ui.screens.capture.CaptureScreen
 import com.wildlife.feasibility.ui.screens.capture.CaptureUiState
 import com.wildlife.feasibility.ui.screens.capture.SharedPhotoUi
-import com.wildlife.feasibility.ui.theme.WildlifeTheme
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 
-/** Choose photos of one sighting and hand them to iNaturalist. Nothing is stored here. */
+/** Choose photos of one sighting and hand them to iNaturalist. No photo is copied. */
 class CaptureActivity : ComponentActivity() {
     private var state by mutableStateOf(CaptureUiState())
     private var shared = false
@@ -40,15 +41,13 @@ class CaptureActivity : ComponentActivity() {
         },
     ) { addPhotos(it) }
 
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(newBase.withAppSettings())
+
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge(
-            statusBarStyle = SystemBarStyle.dark(Color.TRANSPARENT),
-            navigationBarStyle = SystemBarStyle.dark(Color.rgb(8, 11, 9)),
-        )
-        if (savedInstanceState == null) {
-            choosePhotos()
-        } else {
+        val bars = SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT)
+        enableEdgeToEdge(bars, bars)
+        if (savedInstanceState != null) {
             shared = savedInstanceState.getBoolean(KEY_SHARED)
             addPhotos(savedInstanceState.getStringArrayList(KEY_PHOTOS).orEmpty().map(Uri::parse))
         }
@@ -57,25 +56,19 @@ class CaptureActivity : ComponentActivity() {
                 state = state.copy(accountLinked = it != null)
             }
         }
-        setContent {
-            WildlifeTheme {
-                CaptureScreen(
-                    state = state,
-                    onBack = ::finish,
-                    onChoosePhotos = ::choosePhotos,
-                    onRemovePhoto = { uri ->
-                        state = state.copy(photos = state.photos.filterNot { it.uri == uri })
-                    },
-                    onShare = ::share,
-                    onLinkAccount = { startActivity(Intent(this, AccountLinkActivity::class.java)) },
-                    onInstallINaturalist = { openWeb(INaturalistApp.STORE_URL) },
-                    onUseWebsite = {
-                        if (openWeb(INaturalistApp.WEB_UPLOAD_URL)) markShared()
-                    },
-                    onDismissNotInstalled = { state = state.copy(notInstalled = false) },
-                )
-            }
-        }
+        val actions = CaptureActions(
+            onBack = ::finish,
+            onChoose = ::choosePhotos,
+            onRemove = { uri ->
+                state = state.copy(photos = state.photos.filterNot { it.uri == uri }, problem = null)
+            },
+            onShare = ::share,
+            onLink = { startActivity(Intent(this, AccountLinkActivity::class.java)) },
+            onInstall = { openWeb(INaturalistApp.STORE_URL) },
+            onWebsite = { if (openWeb(INaturalistApp.WEB_UPLOAD_URL)) markShared() },
+            onCloseNotInstalled = { state = state.copy(notInstalled = false) },
+        )
+        setContent { CaptureScreen(state, actions) }
     }
 
     override fun onResume() {
@@ -93,11 +86,12 @@ class CaptureActivity : ComponentActivity() {
     private fun choosePhotos() = try {
         picker.launch(arrayOf("image/*"))
     } catch (_: ActivityNotFoundException) {
-        state = state.copy(message = "This phone has no app for choosing photos.")
+        state = state.copy(problem = CaptureProblem.NO_PICKER)
     }
 
     private fun addPhotos(uris: List<Uri>) {
         if (uris.isEmpty()) return
+        state = state.copy(opening = true, problem = null)
         lifecycleScope.launch {
             val details = withContext(Dispatchers.IO) {
                 uris.map { it to PhotoDetails.read(contentResolver, it) }
@@ -107,7 +101,8 @@ class CaptureActivity : ComponentActivity() {
             }
             state = state.copy(
                 photos = (state.photos + readable).distinctBy(SharedPhotoUi::uri),
-                message = "Some photos could not be opened.".takeIf { readable.size < uris.size },
+                opening = false,
+                problem = CaptureProblem.NOT_OPENED.takeIf { readable.size < uris.size },
             )
         }
     }
@@ -126,16 +121,13 @@ class CaptureActivity : ComponentActivity() {
         } catch (_: ActivityNotFoundException) {
             state = state.copy(notInstalled = true)
         } catch (_: SecurityException) {
-            state = state.copy(
-                photos = emptyList(),
-                message = "Android no longer lets Wildlife read these photos. Choose them again.",
-            )
+            state = state.copy(photos = emptyList(), problem = CaptureProblem.CHOOSE_AGAIN)
         }
     }
 
     private fun markShared() {
         shared = true
-        ShareStore(this).save()
+        ShareStore(this).save(state.photos.firstOrNull()?.let { Uri.parse(it.uri) })
     }
 
     private fun openWeb(url: String): Boolean {
@@ -144,7 +136,7 @@ class CaptureActivity : ComponentActivity() {
             startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
             true
         } catch (_: ActivityNotFoundException) {
-            state = state.copy(message = "This phone has no web browser.")
+            state = state.copy(problem = CaptureProblem.NO_BROWSER)
             false
         }
     }
