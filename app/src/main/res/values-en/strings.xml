@@ -478,6 +478,8 @@
     <string name="xp_title">Where your XP comes from</string>
     <string name="xp_new_species">New species</string>
     <string name="xp_regional">Regional discoveries</string>
+    <string name="xp_less_seen">Seen by fewer people</string>
+    <string name="xp_regional_text">Each new species in a region gives %1$s XP. The fewer people have seen it there on iNaturalist, the more it gives: up to %2$s.</string>
     <string name="xp_confirmed">Confirmed sightings</string>
     <string name="xp_sightings">Sightings</string>
     <string name="xp_icons">Icons</string>
@@ -599,6 +601,7 @@
     <string name="xp_one_new_species">New species</string>
     <string name="xp_one_confirmed">Confirmed sighting</string>
     <string name="xp_one_regional">New in the region</string>
+    <string name="xp_one_less_seen">Seen by fewer people</string>
     <string name="xp_one_icon">Icon</string>
     <string name="xp_one_essentials_page">Essentials page complete</string>
     <string name="xp_one_icons_page">Icons page complete</string>

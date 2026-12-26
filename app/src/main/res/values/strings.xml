@@ -480,6 +480,8 @@
     <string name="xp_title">D’on ve l’experiència</string>
     <string name="xp_new_species">Espècies noves</string>
     <string name="xp_regional">Descobertes regionals</string>
+    <string name="xp_less_seen">Vistes per menys gent</string>
+    <string name="xp_regional_text">Cada espècie nova en una regió dona %1$s XP. Com menys gent l’hi ha vist a iNaturalist, més en dona: fins a %2$s.</string>
     <string name="xp_confirmed">Trobades confirmades</string>
     <string name="xp_sightings">Trobades</string>
     <string name="xp_icons">Icones</string>
@@ -605,6 +607,7 @@
     <string name="xp_one_new_species">Espècie nova</string>
     <string name="xp_one_confirmed">Trobada confirmada</string>
     <string name="xp_one_regional">Nova a la regió</string>
+    <string name="xp_one_less_seen">Vista per menys gent</string>
     <string name="xp_one_icon">Icona</string>
     <string name="xp_one_essentials_page">Pàgina d’imprescindibles completa</string>
     <string name="xp_one_icons_page">Pàgina d’icones completa</string>

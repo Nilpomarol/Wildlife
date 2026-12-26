@@ -1,6 +1,7 @@
 package com.wildlife.feasibility.ui.screens.celebration
 
 import androidx.test.core.app.ApplicationProvider
+import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.data.Account
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.News
@@ -22,6 +23,7 @@ internal class SampleNews {
 
     /** Species of the Mediterranean album that are neither Essentials nor Icons. */
     val ordinary = catalogue.taxa(MEDITERRANEAN).map { it.taxonId } - guide.essentials.toSet() - guide.icons.toSet() - ROBIN
+    val lessSeen = ordinary.first { guide.rarity[it] == EncounterRarity.VERY_RARE }
     val essentials = guide.essentials.toList()
     val icons = guide.icons.toList()
     val longestName = catalogue.taxa(MEDITERRANEAN).filter { it.taxonId in ordinary }.maxBy { it.commonName.length }.taxonId

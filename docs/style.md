@@ -438,7 +438,7 @@ Screenshot tests hang if any animation loops forever, so a component that animat
 
 ## 13. What is never shown
 
-- **Encounter rarity**, until its data is reliable. No label, icon, colour, filter or order uses it.
+- **Encounter rarity**, until its data is reliable. No label, icon, colour, filter or order uses it. The XP is the only exception: a species that fewer people see gives more, and the app says so where it gives it.
 - A percentage of a catalogue. Use counts, series and poster layers.
 - "Similar silhouette" labels in the collection.
 - A fact, name, photo credit or achievement that is not in the data.

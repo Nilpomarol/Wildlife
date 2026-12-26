@@ -10,6 +10,7 @@ import com.wildlife.feasibility.game.RewardType
 import com.wildlife.feasibility.game.posterLayers
 import com.wildlife.feasibility.ui.album.Rank
 import com.wildlife.feasibility.ui.album.SpeciesCardModel
+import com.wildlife.feasibility.ui.screens.profile.source
 import com.wildlife.feasibility.ui.screens.profile.xpSources
 import com.wildlife.feasibility.ui.screens.records.RecordOuting
 import com.wildlife.feasibility.ui.screens.records.Records
@@ -139,7 +140,7 @@ private fun sightings(
             cards = new.bestFirst().take(NEW_CARDS),
             others = others(news, new),
             outing = records.outing(only.uuid)?.takeIf { outing -> news.all { it.first.uuid in outing } },
-            xp = xpSources(rewards),
+            xp = xpSources(rewards) { if (it == RewardType.REGIONAL_RARITY) R.string.xp_less_seen else it.source },
             totalXp = celebration.xp,
             change = albumChange(rewards, records),
             speciesFound = records.speciesCount,
@@ -187,14 +188,15 @@ private fun albumChange(rewards: List<Reward>, records: Records): AlbumChange? {
     )
 }
 
-/** Why one sighting brought XP. As in the profile, the bonus that no screen names is with its discovery. */
+/** Why one sighting brought XP. */
 @get:StringRes
 private val RewardType.reason: Int
     get() = when (this) {
         RewardType.OBSERVATION -> R.string.xp_one_sighting
         RewardType.NEW_SPECIES -> R.string.xp_one_new_species
         RewardType.RESEARCH_GRADE -> R.string.xp_one_confirmed
-        RewardType.REGIONAL_DISCOVERY, RewardType.REGIONAL_RARITY -> R.string.xp_one_regional
+        RewardType.REGIONAL_DISCOVERY -> R.string.xp_one_regional
+        RewardType.REGIONAL_RARITY -> R.string.xp_one_less_seen
         RewardType.REGIONAL_ICON -> R.string.xp_one_icon
         RewardType.ESSENTIALS_COMPLETE -> R.string.xp_one_essentials_page
         RewardType.ICONS_COMPLETE -> R.string.xp_one_icons_page

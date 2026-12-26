@@ -361,7 +361,7 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - A sighting is a new species when it earned that reward, not when it is the oldest by date.
 - `CelebrationPage` takes the time since it began as a parameter. The moments of `style.md` §11 are the `MotionStep`s of `AlbumMotion`. Turning the phone does not begin the motion again. The button does nothing but skip until it can be seen.
 - The page covers the bar, and hides what is behind from screen readers. Its button is always in view and the rest scrolls.
-- The XP has one line per reason. The rarity bonus is counted with "New in the region" and is not named, as in Profile.
+- The XP has one line per reason. The bonus of a species that fewer people see has its own, "Seen by fewer people" (owner's decision, 26 December 2026).
 - States: new, community confirmed, captive (no XP), not identified yet, no photo and large text.
 
 ### Profile, settings and account
@@ -369,7 +369,7 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - Profile owns rank, XP, awards, goal and statistics. Home shows only the emblem.
 - **Part (a) built on 26 December 2026** in `ui/screens/profile`: `ProfileScreen` and `AwardsScreen`. Both show `RecordsViewModel`'s state; `awards()` and `xpSources()` are pure functions, tested in `AwardsTest`.
 - Essentials and Icons have an award in each region with something found. A place needs a name to count for the four seasons, because without one it is the whole region.
-- The XP by source adds up to the total. The rarity bonus is counted with the regional discoveries and never named.
+- The XP by source adds up to the total. The rarity bonus is counted with the regional discoveries, with a sentence under them that explains it with the amounts of the rules.
 - **Part (b) built on 26 December 2026:** `GoalsScreen` and `StatisticsScreen`. `goalChoices()` and `statistics()` are pure functions, tested in `StatisticsTest`.
 - `GoalStore` keeps the chosen goal in its own preferences, and deleting the local data clears it. Records, Profile and Nearby follow it.
 - The goals are listed by region, first that of the latest sighting. In each: its Essentials, and up to seven series already begun. The ones with the most missing species in the last search of this month go first, and then the fullest.
@@ -503,7 +503,7 @@ Every decision in §6 is closed. Each step is one or a few small pull requests f
 
 Order: 1 before 3 because the cards need numbers, series and names; 2 before every screen; 5 before 6. Steps 4, 5 and 8 do not depend on each other.
 
-Small decisions left for their step: how the app explains the rarity bonus (9), and which species without a Catalan name are worth naming by hand (1c).
+Small decision left: which species without a Catalan name are worth naming by hand (1c).
 
 ## 12. UI definition of done
 

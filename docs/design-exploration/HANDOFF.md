@@ -29,8 +29,7 @@ Step 9: the rest
 - On the branch `album/step-9-rest`. See docs/style.md sections 10 and 11,
   and docs/ui_architecture.md sections 7, 10 and 11.
 - Everything is built and accepted.
-- Still to decide with me: how the app explains the XP bonus of species that are
-  hard to find, which no screen names.
+- The app explains the XP bonus in Profile and in the celebrations.
 - The old look is deleted. My drawings for it (`field_marks`, `nav_marks`,
   `rank_badges`, `region_marks`) are in git: `git show 5d382d1:app/src/main/assets/`.
 
@@ -72,7 +71,8 @@ Rules
 | 9. The rest, part (a): first launch and linking an account | Accepted by the owner | `8d354f1` |
 | 9. The rest, part (b): sharing photos | Accepted by the owner from pictures. On the owner's phone, not tried there yet | `d0f3add` |
 | 9. The rest, part (c): celebrations | Accepted by the owner from pictures. On the owner's phone, not tried there yet | `b97fab3` |
-| 9. The rest, part (d): deleting the old look | Accepted by the owner | `5d382d1` and the commit after it |
+| 9. The rest, part (d): deleting the old look | Accepted by the owner | `5d382d1`, `e106090` |
+| 9. The rest, part (e): explaining the extra XP | Accepted by the owner. On the owner's phone | |
 
 - Records and all its pages, Collection, the regions, the whole catalogue, the search and the species page have the new look. So do Nearby, the bar, Profile and all its pages, linking an account, sharing photos and the celebrations. The old one is deleted, with its fonts, background and tests. Explore, the old list of observations, the old map and the old profile are gone.
 - There is no pull request yet. The owner decides when.
@@ -177,7 +177,7 @@ python -m tools.catalogue verify
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug "-Proborazzi.test.record=true"
 ```
 
-On 26 December 2026: 61 tool tests, and 240 Android tests with 2 skipped.
+On 26 December 2026: 61 tool tests, and 241 Android tests with 2 skipped.
 
 - The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `species-*.png`, of the species page; `records-*.png`, of Records and all its pages; `nearby-*.png`, of Nearby and the bar; `card-*.png`, of Profile, the awards, the goals, the statistics, Settings, the account and the data page; `account-*.png`, of linking an account; `share-*.png`, of sharing photos; `celebrate-*.png`, of the celebrations; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
 - Source folders are under `com/ecotracker/feasibility`, but the package is `com.wildlife.feasibility`.

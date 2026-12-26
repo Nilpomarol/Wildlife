@@ -88,7 +88,7 @@ class AwardsTest {
     }
 
     @Test
-    fun `the XP sources add up to the total without naming the bonus`() {
+    fun `the XP sources add up to the total with the bonus in its discoveries`() {
         val progress = calculateProgress(guide.rarity.keys.take(60).map { seen("2025-05-01", it) }, content)
         assertTrue(progress.rewards.any { it.type == RewardType.REGIONAL_RARITY })
         val sources = xpSources(progress.rewards)

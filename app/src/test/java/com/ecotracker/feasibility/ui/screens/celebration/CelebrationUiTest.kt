@@ -1,7 +1,9 @@
 package com.wildlife.feasibility.ui.screens.celebration
 
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.R
+import com.wildlife.feasibility.game.GameRules
 import com.wildlife.feasibility.ui.screens.celebration.SampleNews.Companion.AFRICA
 import com.wildlife.feasibility.ui.screens.celebration.SampleNews.Companion.MEDITERRANEAN
 import com.wildlife.feasibility.ui.screens.celebration.SampleNews.Companion.ROBIN
@@ -32,6 +34,19 @@ class CelebrationUiTest {
         assertEquals(AlbumChange(MEDITERRANEAN, found = 10, newLayer = true), page.change)
         val next = sample.celebrate(ordinary(10), listOf(sample.seen(ROBIN))) as CelebrationUi.NewSpecies
         assertFalse(next.change!!.newLayer)
+    }
+
+    @Test
+    fun `the bonus of a species that fewer people see has a line of its own`() {
+        val rules = GameRules()
+        val new = sample.seen(sample.lessSeen)
+        val one = (sample.celebrate(emptyList(), listOf(new)) as CelebrationUi.NewSpecies).xp.toMap()
+        assertEquals(rules.regionalDiscovery, one[R.string.xp_one_regional])
+        assertEquals(rules.regionalRarity[EncounterRarity.VERY_RARE], one[R.string.xp_one_less_seen])
+
+        val several = sample.celebrate(emptyList(), listOf(new, sample.seen(ROBIN))) as CelebrationUi.Several
+        assertEquals(rules.regionalRarity[EncounterRarity.VERY_RARE], several.xp.toMap()[R.string.xp_less_seen])
+        assertEquals(several.totalXp, several.xp.sumOf { it.second })
     }
 
     @Test

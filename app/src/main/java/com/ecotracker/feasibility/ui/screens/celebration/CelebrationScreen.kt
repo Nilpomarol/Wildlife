@@ -239,7 +239,7 @@ private fun NewSpecies(
             Column(Modifier.graphicsLayer { alpha = AlbumMotion.NAME_APPEARS.at(elapsedMs()) }) {
                 val place = sighting.placeName ?: sighting.regionText?.text()
                 Text(listOfNotNull(stringResource(R.string.sighting_first), place).joinToString(), style = AlbumTheme.type.lead)
-                Title(sighting.title(), titleStyle().styled(sighting))
+                Title(sighting.title(), titleStyle(sighting.title()).styled(sighting))
                 XpRows(page.xp)
             }
         },
@@ -449,13 +449,16 @@ private fun Change(change: AlbumChange?, speciesFound: Int, newest: () -> Float 
     }
 }
 
-/** The largest text of the app. With large text it is already large enough one step below. */
+/** The largest text of the app. With large text or a long name it is already large enough some steps below. */
 @Composable
-private fun titleStyle(): TextStyle =
-    if (LocalDensity.current.fontScale >= LARGE_TEXT) AlbumTheme.type.pageTitle else AlbumTheme.type.celebration
+private fun titleStyle(text: String): TextStyle = when {
+    LocalDensity.current.fontScale >= LARGE_TEXT -> AlbumTheme.type.pageTitle
+    text.length > LONG_NAME -> AlbumTheme.type.pageTitleLarge
+    else -> AlbumTheme.type.celebration
+}
 
 @Composable
-private fun Title(text: String, style: TextStyle = titleStyle(), modifier: Modifier = Modifier) =
+private fun Title(text: String, style: TextStyle = titleStyle(text), modifier: Modifier = Modifier) =
     Text(text, modifier.padding(top = WildlifeSpacing.Micro).semantics { heading() }, style = style)
 
 /** Why there is XP, one reason in each line. */
@@ -576,6 +579,7 @@ private val FALL = 24.dp
 
 /** Where each layer is in the landscape, from -1 at the top to 1 at the bottom. */
 private val LAYER_HEIGHTS = listOf(-0.55f, -0.05f, 0.6f, 1f, 0.3f, 0.85f)
+private const val LONG_NAME = 22
 private const val PHOTOS_ACROSS = 4
 private const val REGIONS_ACROSS = 3
 private const val UPDATES_SHOWN = 8

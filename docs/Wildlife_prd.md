@@ -198,7 +198,7 @@ Bird songs require **Xeno-canto** (open API, CC-licensed). Birds only.
 
 **Encounter rarity** is regional and versioned: Common, Uncommon, Rare and Very Rare. It estimates encounter/photograph difficulty from reviewed evidence; raw observation count, conservation status and verification are not rarity.
 
-**Rarity is hidden (24 December 2026).** No screen shows, filters or orders by it. Its XP bonus stays active, with the levels and lower amounts agreed on 25 December 2026.
+**Rarity is hidden (24 December 2026).** No screen shows, filters or orders by it. Its XP bonus stays active, with the levels and lower amounts agreed on 25 December 2026. The app explains the bonus, and only the bonus: a species that fewer people see gives more XP. It says so in Profile and when it celebrates such a species, without the name of a level (26 December 2026).
 
 **Regional standing** is orthogonal to rarity. A region's fixed five-species Icons list is the highest standing a species can hold, and it carries game value independently of how hard the animal is to find. A species may be `Common · Regional Icon`: an elephant can be locally attainable but still carry more game value than a common warthog because it defines the regional collection fantasy. Standing is not a claim that the species is scarce or threatened.
 

@@ -26,6 +26,7 @@ import androidx.compose.foundation.lazy.rememberLazyListState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
@@ -43,6 +44,7 @@ import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.GeneratedProgressionConfig
 import com.wildlife.feasibility.ProgressionLevel
 import com.wildlife.feasibility.R
+import com.wildlife.feasibility.game.GameRules
 import com.wildlife.feasibility.ui.album.AlbumIcons
 import com.wildlife.feasibility.ui.album.Award
 import com.wildlife.feasibility.ui.album.AwardBadge
@@ -268,6 +270,14 @@ internal fun XpSources(sources: List<Pair<Int, Int>>) = Column {
                 Text(number(xp), Modifier.alignByBaseline(), style = AlbumTheme.type.cardNameTwo)
             }
             ProgressBar(xp.toFloat() / sources.first().second)
+            if (label == R.string.xp_regional) {
+                val rules = remember { GameRules() }
+                val most = rules.regionalDiscovery + rules.regionalRarity.values.max()
+                Text(
+                    stringResource(R.string.xp_regional_text, number(rules.regionalDiscovery), number(most)),
+                    style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft,
+                )
+            }
         }
     }
 }

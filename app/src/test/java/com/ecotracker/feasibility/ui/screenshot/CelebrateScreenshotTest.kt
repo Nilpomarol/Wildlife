@@ -74,6 +74,7 @@ class CelebrateScreenshotTest {
             "new-no-photo" to sample.celebrate(nine, listOf(sample.seen(ROBIN, photo = false)))!!,
             "new-no-album" to sample.celebrate(nine, listOf(sample.withoutAlbum(4_242).copy(commonName = null)))!!,
             "new-long" to sample.celebrate(ten, listOf(sample.seen(sample.longestName)))!!,
+            "new-less-seen" to sample.celebrate(nine, listOf(sample.seen(sample.lessSeen)))!!,
             "new-first" to sample.celebrate(emptyList(), listOf(sample.seen(ROBIN)))!!,
             "new-animals" to sample.celebrate(
                 sample.ordinary.take(249).map { sample.seen(it, "2026-01-05") }, listOf(sample.seen(ROBIN)),

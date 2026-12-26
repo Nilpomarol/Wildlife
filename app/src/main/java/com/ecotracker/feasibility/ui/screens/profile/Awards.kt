@@ -55,8 +55,8 @@ private val RecordPlace.seasons: Int
 private val List<Sighting>.years: Int get() = distinctBy { it.day!!.year }.size
 
 /**
- * The XP by what earned it, the most first. It adds up to the total, so the bonus that no screen
- * names is counted with the discoveries it belongs to.
+ * The XP by what earned it, the most first. It adds up to the total. The bonus of species that fewer
+ * people see is counted with the discoveries it belongs to, unless [nameOf] tells them apart.
  */
 internal fun xpSources(
     rewards: List<Reward>, nameOf: (RewardType) -> Int = { it.source },
@@ -64,7 +64,7 @@ internal fun xpSources(
     rewards.groupBy { nameOf(it.type) }.map { (source, own) -> source to own.sumOf(Reward::xp) }.sortedByDescending { it.second }
 
 @get:StringRes
-private val RewardType.source: Int
+internal val RewardType.source: Int
     get() = when (this) {
         RewardType.OBSERVATION -> R.string.xp_sightings
         RewardType.NEW_SPECIES -> R.string.xp_new_species
