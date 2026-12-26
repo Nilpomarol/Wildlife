@@ -37,6 +37,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalConfiguration
+import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.core.content.ContextCompat
 import androidx.core.location.LocationManagerCompat
 import androidx.core.view.WindowCompat
@@ -54,11 +55,15 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.WildlifeRepository
+import com.wildlife.feasibility.game.Celebration
 import com.wildlife.feasibility.ui.navigation.WildlifeBar
 import com.wildlife.feasibility.ui.navigation.WildlifeDestination
 import com.wildlife.feasibility.ui.navigation.barRoom
 import com.wildlife.feasibility.ui.rememberOffline
-import com.wildlife.feasibility.ui.screens.celebration.CelebrationDialog
+import com.wildlife.feasibility.ui.screens.celebration.Celebrate
+import com.wildlife.feasibility.ui.screens.celebration.CelebrationActions
+import com.wildlife.feasibility.ui.screens.celebration.CelebrationUi
+import com.wildlife.feasibility.ui.screens.celebration.celebrationUi
 import com.wildlife.feasibility.ui.screens.collection.AlbumIndexScreen
 import com.wildlife.feasibility.ui.screens.collection.CollectionActions
 import com.wildlife.feasibility.ui.screens.collection.CollectionScreen
@@ -211,28 +216,26 @@ class MainActivity : ComponentActivity() {
         val tab = if (currentRoute == null) WildlifeDestination.RECORDS
         else WildlifeDestination.entries.firstOrNull { it.route == currentRoute }
 
-        val celebration by repository.celebration.collectAsState(initial = null)
-        celebration?.let { shown ->
-            val dismiss: () -> Unit = {
-                lifecycleScope.launch { repository.celebrationSeen(shown) }
-            }
-            CelebrationDialog(
-                celebration = shown,
-                onDismiss = dismiss,
-                onOpenCollection = {
-                    dismiss()
-                    navController.openDestination(WildlifeDestination.COLLECTION)
-                },
-            )
-        }
-
         LaunchedEffect(requestedDestination) {
             if (requestedDestination != WildlifeDestination.RECORDS) {
                 navController.openDestination(requestedDestination)
             }
         }
 
-        val lightPage = !isSystemInDarkTheme()
+        val collectionActions = remember(navController) { collectionActions(navController) }
+        val recordsActions = remember(navController) { recordsActions(navController, collectionActions) }
+        val settingsActions = remember(navController) { settingsActions(navController) }
+
+        val celebration by repository.celebration.collectAsState(initial = null)
+        // Hides it at once, before it is stored as seen.
+        var closed by remember { mutableStateOf<Celebration?>(null) }
+        val records = recordsViewModel.uiState.records
+        val news = remember(celebration, records) {
+            celebration?.let { shown -> records?.let { celebrationUi(shown, it) } }
+        }?.takeIf { tab != null && celebration != closed }
+        val covered = news is CelebrationUi.Page
+
+        val lightPage = !isSystemInDarkTheme() && !covered
         val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
         LaunchedEffect(currentRoute, lightPage, landscape) {
             WindowCompat.getInsetsController(window, window.decorView).run {
@@ -246,11 +249,8 @@ class MainActivity : ComponentActivity() {
             if (tab == WildlifeDestination.NEARBY) refreshLocationContext()
         }
 
-        val collectionActions = remember(navController) { collectionActions(navController) }
-        val recordsActions = remember(navController) { recordsActions(navController, collectionActions) }
-        val settingsActions = remember(navController) { settingsActions(navController) }
-
-        Box {
+        // Screen readers must not reach the page behind.
+        Box(if (covered) Modifier.clearAndSetSemantics {} else Modifier) {
             Pages(navController, collectionActions, recordsActions, settingsActions)
             // It stays still while the main pages change, and it is out of their colours.
             AnimatedVisibility(tab != null, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.align(Alignment.BottomCenter)) {
@@ -261,7 +261,41 @@ class MainActivity : ComponentActivity() {
                 }
             }
         }
+        if (news != null) {
+            val close = {
+                closed = celebration
+                celebration?.let { lifecycleScope.launch { repository.celebrationSeen(it) } }
+                Unit
+            }
+            Celebrate(news, celebrationActions(navController, collectionActions, recordsActions, close))
+        }
     }
+
+    private fun celebrationActions(
+        navController: NavHostController, collection: CollectionActions, records: RecordsActions, close: () -> Unit,
+    ) = CelebrationActions(
+        onDone = close,
+        onRecords = {
+            close()
+            navController.openDestination(WildlifeDestination.RECORDS)
+        },
+        onCollection = {
+            close()
+            records.onCollection()
+        },
+        onAlbum = { regionKey, seriesKey ->
+            close()
+            collection.onOpenAlbum(regionKey, seriesKey)
+        },
+        onSpecies = { taxonId, name, regionKey ->
+            close()
+            records.onSpecies(taxonId, name, regionKey)
+        },
+        onSighting = {
+            close()
+            records.onSighting(it)
+        },
+    )
 
     @Composable
     private fun Pages(

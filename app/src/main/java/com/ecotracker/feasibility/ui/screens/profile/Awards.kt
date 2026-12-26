@@ -58,8 +58,10 @@ private val List<Sighting>.years: Int get() = distinctBy { it.day!!.year }.size
  * The XP by what earned it, the most first. It adds up to the total, so the bonus that no screen
  * names is counted with the discoveries it belongs to.
  */
-internal fun xpSources(rewards: List<Reward>): List<Pair<Int, Int>> =
-    rewards.groupBy { it.type.source }.map { (source, own) -> source to own.sumOf(Reward::xp) }.sortedByDescending { it.second }
+internal fun xpSources(
+    rewards: List<Reward>, nameOf: (RewardType) -> Int = { it.source },
+): List<Pair<Int, Int>> =
+    rewards.groupBy { nameOf(it.type) }.map { (source, own) -> source to own.sumOf(Reward::xp) }.sortedByDescending { it.second }
 
 @get:StringRes
 private val RewardType.source: Int

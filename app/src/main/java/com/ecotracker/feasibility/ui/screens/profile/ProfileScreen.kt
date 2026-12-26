@@ -177,7 +177,7 @@ private fun RankHeader(state: RecordsUiState) = Column(
 
 /** A light ring, because the sky of one emblem is almost the colour of the page. */
 @Composable
-private fun Modifier.onCard() = background(AlbumTheme.colors.card, CircleShape).padding(3.dp)
+internal fun Modifier.onCard() = background(AlbumTheme.colors.card, CircleShape).padding(3.dp)
 
 /** Every rank, the ones still to come in grey. It opens at the one the user has. */
 @Composable

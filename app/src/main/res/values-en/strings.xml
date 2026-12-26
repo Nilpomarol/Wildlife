@@ -593,4 +593,74 @@
     <string name="share_not_opened">Some photos could not be opened.</string>
     <string name="share_choose_again">Android no longer allows reading these photos. Choose them again.</string>
     <string name="share_no_browser">This phone has no web browser.</string>
+    <string name="xp_gain">+%1$s XP</string>
+    <string name="xp_total">Total</string>
+    <string name="xp_one_sighting">Sighting</string>
+    <string name="xp_one_new_species">New species</string>
+    <string name="xp_one_confirmed">Confirmed sighting</string>
+    <string name="xp_one_regional">New in the region</string>
+    <string name="xp_one_icon">Icon</string>
+    <string name="xp_one_essentials_page">Essentials page complete</string>
+    <string name="xp_one_icons_page">Icons page complete</string>
+    <string name="celebration_past">What you had already found</string>
+    <string name="celebration_past_since">%1$s since %2$s</string>
+    <string name="celebration_past_countries">%1$s in %2$d countries since %3$s</string>
+    <string name="celebration_past_open">Open your memories</string>
+    <string name="celebration_add">Add it to the album</string>
+    <string name="celebration_open_collection">Open the collection</string>
+    <string name="celebration_news">News</string>
+    <plurals name="celebration_news_count">
+        <item quantity="one">%1$d update</item>
+        <item quantity="other">%1$d updates</item>
+    </plurals>
+    <plurals name="celebration_new_species">
+        <item quantity="one">%1$d new species</item>
+        <item quantity="other">%1$d new species</item>
+    </plurals>
+    <plurals name="celebration_more_species">
+        <item quantity="one">%1$d more new species</item>
+        <item quantity="other">%1$d more new species</item>
+    </plurals>
+    <plurals name="celebration_more_sightings">
+        <item quantity="one">%1$d other sighting</item>
+        <item quantity="other">%1$d other sightings</item>
+    </plurals>
+    <plurals name="celebration_more_confirmed">
+        <item quantity="one">%1$d sighting confirmed by the community</item>
+        <item quantity="other">%1$d sightings confirmed by the community</item>
+    </plurals>
+    <plurals name="celebration_more_captive">
+        <item quantity="one">%1$d captive animal</item>
+        <item quantity="other">%1$d captive animals</item>
+    </plurals>
+    <plurals name="celebration_more_unidentified">
+        <item quantity="one">%1$d animal with no species yet</item>
+        <item quantity="other">%1$d animals with no species yet</item>
+    </plurals>
+    <plurals name="celebration_more_news">
+        <item quantity="one">And %1$d more update</item>
+        <item quantity="other">And %1$d more updates</item>
+    </plurals>
+    <plurals name="celebration_region">
+        <item quantity="one">%1$s: %2$d species.</item>
+        <item quantity="other">%1$s: %2$d species.</item>
+    </plurals>
+    <plurals name="celebration_species_found">
+        <item quantity="one">You have found %1$d species.</item>
+        <item quantity="other">You have found %1$d species.</item>
+    </plurals>
+    <string name="celebration_layer">The landscape now has %1$s.</string>
+    <string name="celebration_essentials">%1$s: %2$d of %2$d Essentials.</string>
+    <string name="celebration_icons">%1$s: %2$d of %2$d Icons.</string>
+    <string name="celebration_page_complete">You have completed the page.</string>
+    <string name="celebration_sighting">New sighting</string>
+    <string name="celebration_confirmed">Confirmed by the community</string>
+    <string name="celebration_confirmed_text">Other people see the same species as you.</string>
+    <string name="celebration_unidentified_text">It will go into the album once its species is known.</string>
+    <string name="celebration_no_xp_text">You already have all the XP that this species gives in one week.</string>
+    <plurals name="celebration_times">
+        <item quantity="one">You have found this species %1$d time.</item>
+        <item quantity="other">You have now found this species %1$d times.</item>
+    </plurals>
+    <string name="celebration_open_sighting">Open the sighting</string>
 </resources>

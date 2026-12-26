@@ -56,6 +56,22 @@ object AlbumMotion {
     const val CARD_TURN_MS = 550
     /** The map going closer or further. */
     const val MAP_MOVE_MS = 250
+
+    /** A celebration appearing. The rest is only for a new species. */
+    val PAGE_APPEARS = MotionStep(0, 250)
+    val CARD_LANDS = MotionStep(100, 500)
+    val PHOTO_FILLS = MotionStep(950, 800)
+    val NAME_APPEARS = MotionStep(1_700, 400)
+    val CHANGE_APPEARS = MotionStep(2_300, 400)
+    val LAYER_RISES = MotionStep(2_700, 1_000)
+}
+
+/** One part of a longer motion: when it begins and how long it takes. */
+class MotionStep(private val startMs: Int, private val durationMs: Int) {
+    val endMs: Int get() = startMs + durationMs
+
+    /** How much of it is done, from 0 to 1, [elapsedMs] after the whole motion began. */
+    fun at(elapsedMs: Float): Float = ((elapsedMs - startMs) / durationMs).coerceIn(0f, 1f)
 }
 
 internal val AlbumMaterialShapes = Shapes(

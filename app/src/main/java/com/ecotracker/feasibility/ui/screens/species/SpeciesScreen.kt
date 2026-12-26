@@ -7,7 +7,6 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
@@ -43,9 +42,7 @@ import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
-import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.intl.LocaleList
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
@@ -61,6 +58,8 @@ import com.wildlife.feasibility.ui.album.AreaMap
 import com.wildlife.feasibility.ui.album.FactRow
 import com.wildlife.feasibility.ui.album.FlipCard
 import com.wildlife.feasibility.ui.album.LARGE_TEXT
+import com.wildlife.feasibility.ui.album.LargeCard
+import com.wildlife.feasibility.ui.album.largeCard
 import com.wildlife.feasibility.ui.album.MonthStrip
 import com.wildlife.feasibility.ui.album.RegionPoster
 import com.wildlife.feasibility.ui.album.SectionHeader
@@ -71,8 +70,6 @@ import com.wildlife.feasibility.ui.album.WildlifeButton
 import com.wildlife.feasibility.ui.album.WildlifeLoading
 import com.wildlife.feasibility.ui.album.WildlifeMessage
 import com.wildlife.feasibility.ui.album.WildlifeStrip
-import com.wildlife.feasibility.ui.album.dashedEdge
-import com.wildlife.feasibility.ui.album.speciesDescription
 import com.wildlife.feasibility.ui.screens.collection.AlbumBackground
 import com.wildlife.feasibility.ui.screens.collection.BackOverPicture
 import com.wildlife.feasibility.ui.screens.collection.appLocale
@@ -233,78 +230,13 @@ private fun CardOnPoster(page: SpeciesPage, reference: Boolean, onReferenceFaile
     }
 }
 
-/** The colours of the large card, which depend on what it holds. */
-@Composable
-private fun Modifier.pageCard(card: SpeciesCardModel): Modifier {
-    val colors = AlbumTheme.colors
-    return if (card.found) {
-        background(if (card.icon) colors.iconCard else colors.card, AlbumShapes.Page)
-    } else {
-        background(colors.slot, AlbumShapes.Page)
-            .dashedEdge(colors.dashLarge, AlbumShapes.Page, AlbumDimens.DashLarge)
-    }
-}
-
 @Composable
 private fun Front(
     page: SpeciesPage,
     reference: Boolean,
     onReferenceFailed: () -> Unit,
     modifier: Modifier = Modifier,
-) {
-    val colors = AlbumTheme.colors
-    val card = page.card
-    val gold = card.found && card.icon
-    Column(modifier.pageCard(card).padding(AlbumDimens.PageCardBorder)) {
-        Picture(page, reference, onReferenceFailed)
-        val description = speciesDescription(card)
-        Row(
-            Modifier.padding(start = 5.dp, top = 11.dp, end = 5.dp, bottom = WildlifeSpacing.Micro),
-            horizontalArrangement = Arrangement.spacedBy(9.dp),
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            if (card.number != null) {
-                Text(
-                    card.number.toString(),
-                    style = AlbumTheme.type.cardNumberLarge,
-                    color = when {
-                        gold -> colors.iconCardNumber
-                        card.found -> colors.cardNumber
-                        else -> colors.number
-                    },
-                )
-            }
-            Column {
-                Text(
-                    card.name,
-                    Modifier.semantics {
-                        heading()
-                        contentDescription = description
-                    },
-                    style = AlbumTheme.type.cardNameLarge.copy(
-                        fontStyle = if (card.nameIsScientific) FontStyle.Italic else FontStyle.Normal,
-                    ),
-                    color = when {
-                        gold -> colors.onIconCard
-                        card.found -> colors.onCard
-                        else -> colors.ink
-                    },
-                )
-                if (page.scientificName != null) {
-                    Text(
-                        page.scientificName,
-                        style = AlbumTheme.type.body.copy(fontStyle = FontStyle.Italic),
-                        color = when {
-                            gold -> colors.onIconCardSoft
-                            card.found -> colors.onCardSoft
-                            else -> colors.inkSoft
-                        },
-                    )
-                }
-            }
-        }
-    }
-}
+) = LargeCard(page.card, page.scientificName, modifier) { Picture(page, reference, onReferenceFailed) }
 
 /** The user's photo, the silhouette, or the reference photo when it is asked for. */
 @Composable
@@ -357,7 +289,7 @@ private fun Back(page: SpeciesPage) {
         page.family?.let { stringResource(R.string.species_family) to it },
     )
     Column(
-        Modifier.fillMaxHeight().pageCard(page.card).padding(horizontal = 20.dp, vertical = WildlifeSpacing.Screen),
+        Modifier.fillMaxHeight().largeCard(page.card).padding(horizontal = 20.dp, vertical = WildlifeSpacing.Screen),
         verticalArrangement = Arrangement.SpaceEvenly,
     ) {
         rows.forEachIndexed { i, (label, value) ->

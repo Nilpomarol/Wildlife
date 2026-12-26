@@ -334,6 +334,7 @@ It says what happened in this order: the photo, the name, the XP and its reasons
 | Another sighting of a species, a community confirmation, or an animal not identified yet | A bottom sheet over the current screen: photo, what happened, one sentence, XP, **Done**, and a link to the sighting |
 
 - Only the first form has the long motion. The other pages fade in within 250ms.
+- The card of a new species takes up to 28% of the height of the phone, so that its name, its XP and what changed fit under it. The strip of the landscape shows the height where the new layer is.
 - An unidentified animal says that it will enter the album once its species is known.
 
 ### 10.11 Search

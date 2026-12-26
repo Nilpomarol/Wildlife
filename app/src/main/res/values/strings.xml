@@ -599,4 +599,74 @@
     <string name="share_not_opened">Algunes fotos no s’han pogut obrir.</string>
     <string name="share_choose_again">Android ja no deixa llegir aquestes fotos. Torna-les a triar.</string>
     <string name="share_no_browser">Aquest telèfon no té cap navegador.</string>
+    <string name="xp_gain">+%1$s XP</string>
+    <string name="xp_total">Total</string>
+    <string name="xp_one_sighting">Trobada</string>
+    <string name="xp_one_new_species">Espècie nova</string>
+    <string name="xp_one_confirmed">Trobada confirmada</string>
+    <string name="xp_one_regional">Nova a la regió</string>
+    <string name="xp_one_icon">Icona</string>
+    <string name="xp_one_essentials_page">Pàgina d’imprescindibles completa</string>
+    <string name="xp_one_icons_page">Pàgina d’icones completa</string>
+    <string name="celebration_past">El que ja havies trobat</string>
+    <string name="celebration_past_since">%1$s des del %2$s</string>
+    <string name="celebration_past_countries">%1$s en %2$d països des del %3$s</string>
+    <string name="celebration_past_open">Obre els records</string>
+    <string name="celebration_add">Afegeix-la a l’àlbum</string>
+    <string name="celebration_open_collection">Obre la col·lecció</string>
+    <string name="celebration_news">Novetats</string>
+    <plurals name="celebration_news_count">
+        <item quantity="one">%1$d novetat</item>
+        <item quantity="other">%1$d novetats</item>
+    </plurals>
+    <plurals name="celebration_new_species">
+        <item quantity="one">%1$d espècie nova</item>
+        <item quantity="other">%1$d espècies noves</item>
+    </plurals>
+    <plurals name="celebration_more_species">
+        <item quantity="one">%1$d espècie nova més</item>
+        <item quantity="other">%1$d espècies noves més</item>
+    </plurals>
+    <plurals name="celebration_more_sightings">
+        <item quantity="one">%1$d altra trobada</item>
+        <item quantity="other">%1$d altres trobades</item>
+    </plurals>
+    <plurals name="celebration_more_confirmed">
+        <item quantity="one">%1$d trobada confirmada per la comunitat</item>
+        <item quantity="other">%1$d trobades confirmades per la comunitat</item>
+    </plurals>
+    <plurals name="celebration_more_captive">
+        <item quantity="one">%1$d animal en captivitat</item>
+        <item quantity="other">%1$d animals en captivitat</item>
+    </plurals>
+    <plurals name="celebration_more_unidentified">
+        <item quantity="one">%1$d animal encara sense espècie</item>
+        <item quantity="other">%1$d animals encara sense espècie</item>
+    </plurals>
+    <plurals name="celebration_more_news">
+        <item quantity="one">I %1$d novetat més</item>
+        <item quantity="other">I %1$d novetats més</item>
+    </plurals>
+    <plurals name="celebration_region">
+        <item quantity="one">%1$s: %2$d espècie.</item>
+        <item quantity="other">%1$s: %2$d espècies.</item>
+    </plurals>
+    <plurals name="celebration_species_found">
+        <item quantity="one">Ja has trobat %1$d espècie.</item>
+        <item quantity="other">Ja has trobat %1$d espècies.</item>
+    </plurals>
+    <string name="celebration_layer">El paisatge ja té %1$s.</string>
+    <string name="celebration_essentials">%1$s: %2$d de %2$d imprescindibles.</string>
+    <string name="celebration_icons">%1$s: %2$d de %2$d icones.</string>
+    <string name="celebration_page_complete">Has completat la pàgina.</string>
+    <string name="celebration_sighting">Nova trobada</string>
+    <string name="celebration_confirmed">Confirmada per la comunitat</string>
+    <string name="celebration_confirmed_text">Altres persones hi han vist la mateixa espècie que tu.</string>
+    <string name="celebration_unidentified_text">Entrarà a l’àlbum quan se sàpiga quina espècie és.</string>
+    <string name="celebration_no_xp_text">Ja has sumat tot l’XP que aquesta espècie dona en una setmana.</string>
+    <plurals name="celebration_times">
+        <item quantity="one">Has trobat aquesta espècie %1$d cop.</item>
+        <item quantity="other">Ja has trobat aquesta espècie %1$d cops.</item>
+    </plurals>
+    <string name="celebration_open_sighting">Obre la trobada</string>
 </resources>

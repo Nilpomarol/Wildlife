@@ -82,7 +82,7 @@ Wildlife does not take, keep or upload photos. It connects the phone's gallery t
 - Two moments: *your observation is now public* and *the community confirmed it* (Research Grade).
 - They apply to every new public observation, however it was created.
 - What was observed before linking is one summary, never a series of celebrations.
-- News found by a background sync waits until the app is next opened. Several pieces of news share one dialog.
+- News found by a background sync waits until the app is next opened. Several pieces of news share one page or one sheet.
 
 **Fallbacks:** without the iNaturalist app, offer the Play Store or the website, where photos must be chosen again.
 

@@ -103,7 +103,7 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `ProgressDots` | 2 to 12 steps; above that, the count alone |
 | `ProgressBar` | A filled part of a line. The number is always next to it |
 | `ProgressLine` | A name, its count and a bar, for the series of a region and the goals to choose from |
-| `RegionPoster` | `regionKey` and layers reached, 0 to 6. Its shapes are read once and kept |
+| `RegionPoster` | `regionKey` and layers reached, 0 to 6. Its shapes are read once and kept. `newest` is how much of the newest layer has risen into place |
 | `RegionCard` | A region's poster, name and one line, always in that region's colours |
 | `LandMap` | A still map from the bundled land shapes: regions that can be tapped, or points. It works offline. What can be tapped on it must also be next to it as a normal control |
 | `RankEmblem` | Rank and optional progress ring |
@@ -115,6 +115,7 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `FlipCard` | Species card with two sides; the back is also readable without turning it |
 | `SightingCard` | One sighting, or the cover of an outing: photo, title and lines. Without a photo it has the group drawing |
 | `WildlifeButton`, `WildlifeTextField`, `SegmentedTabs`, `FilterRow`, `IconCircle`, `SectionHeader`, `WildlifeSheet` | Controls in `style.md` §9 |
+| `LargeCard` | One species as large as the screen allows: a picture in a slot, its number and its names. Used by the species page and the celebration of a new species |
 | `FactRow` | One line of a short list of things to know: icon and sentence, which can lead somewhere |
 | `WildlifeBar` | Three tabs and the camera; a rail on the left in landscape. The camera opens an Activity, so it is announced as a button, not a tab. It is drawn once, over the pages; a main page leaves it `barRoom()` |
 | `RankButton` | The emblem at the top right of the three tabs. It opens the profile |
@@ -366,6 +367,11 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - Use `ACTION_OPEN_DOCUMENT`, never the Android photo picker, which removes the location.
 - Without iNaturalist installed, offer to install it or open the website. Never write through the API.
 - The celebration belongs to the app shell and can appear over any main screen. It has three contents: a summary of past sightings (once), one sighting, or several. `style.md` §10.10 decides which are a full page and which a sheet. It shows `Celebration`, which the repository derives from unseen news. Closing it marks exactly what was shown as seen.
+- **Celebrations built on 26 December 2026.** `celebrationUi()` turns a `Celebration` and the `Records` into one of five forms: three pages (`NewSpecies`, `Several`, `Past`) and two sheets (`Update`, `Updates`). It is null until `Records` has the same sightings, so the two never disagree. It appears only over a main page: on any other it waits.
+- A sighting is a new species when it earned that reward, not when it is the oldest by date.
+- `CelebrationPage` takes the time since it began as a parameter. The moments of `style.md` §11 are the `MotionStep`s of `AlbumMotion`. Turning the phone does not begin the motion again. The button does nothing but skip until it can be seen.
+- The page covers the bar, and hides what is behind from screen readers. Its button is always in view and the rest scrolls.
+- The XP has one line per reason. The rarity bonus is counted with "New in the region" and is not named, as in Profile.
 - States: new, community confirmed, captive (no XP), not identified yet, no photo and large text.
 
 ### Profile, settings and account

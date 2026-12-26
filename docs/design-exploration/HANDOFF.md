@@ -28,8 +28,10 @@ Then tell me briefly what you found, and wait for my OK before starting.
 Step 9: the rest
 - On the branch `album/step-9-rest`. See docs/style.md sections 10 and 11,
   and docs/ui_architecture.md sections 7, 10 and 11.
-- Still to do: the celebrations. Stop for my review after them.
-- Last, delete everything left of the old look.
+- Everything is built and accepted.
+- Still to decide with me: how the app explains the XP bonus of species that are
+  hard to find, which no screen names.
+- Last, after my OK, delete everything left of the old look.
 
 Rules
 - Wildlife only reads from iNaturalist: no login, no tokens, no write calls. At
@@ -67,9 +69,10 @@ Rules
 | 8. Profile, part (b): choosing the goal, and statistics | Built and on the owner's phone. Waiting for the owner's review | `457e08b` |
 | 8. Profile, part (c): settings, account and iNaturalist data | Built and on the owner's phone. Waiting for the owner's review | `b9e8937` |
 | 9. The rest, part (a): first launch and linking an account | Accepted by the owner | `8d354f1` |
-| 9. The rest, part (b): sharing photos | Accepted by the owner from pictures. Not on the phone yet | |
+| 9. The rest, part (b): sharing photos | Accepted by the owner from pictures. Not on the phone yet | `d0f3add` |
+| 9. The rest, part (c): celebrations | Accepted by the owner from pictures. Not on the phone yet | |
 
-- Records and all its pages, Collection, the regions, the whole catalogue, the search and the species page have the new look. So do Nearby, the bar, Profile and all its pages, linking an account and sharing photos. Only the celebrations still have the old one, always dark and in English. Explore, the old list of observations, the old map and the old profile are gone.
+- Records and all its pages, Collection, the regions, the whole catalogue, the search and the species page have the new look. So do Nearby, the bar, Profile and all its pages, linking an account, sharing photos and the celebrations. No screen has the old one, but its code (`ui/components`, `WildlifeTheme` and what only they use) is still there. Explore, the old list of observations, the old map and the old profile are gone.
 - There is no pull request yet. The owner decides when.
 - The owner's tasks are in Node, project WLD. Step 4 is WLD-9.
 
@@ -79,6 +82,7 @@ Rules
 
 - A sighting with a note: the owner has none. Only seen with invented data.
 - Sharing photos on a phone: choosing them, opening iNaturalist, coming back, and the first photo in the panel "On its way". Only in tests and pictures.
+- The celebrations on a phone: the motion, reduced motion, going back, and the screen reader. Only in tests and pictures.
 - The pages without an account: only in pictures.
 - Nearby without permission, location, album or connection, or with nothing new, and the bar in landscape: only in pictures.
 - On the phone: the "Troba la meva regió" button, light mode (also the colour of the clock and icons at the top), no connection and the screen reader.
@@ -169,9 +173,9 @@ python -m tools.catalogue verify
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug "-Proborazzi.test.record=true"
 ```
 
-On 26 December 2026: 61 tool tests, and 238 Android tests with 2 skipped.
+On 26 December 2026: 61 tool tests, and 251 Android tests with 2 skipped.
 
-- The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `species-*.png`, of the species page; `records-*.png`, of Records and all its pages; `nearby-*.png`, of Nearby and the bar; `card-*.png`, of Profile, the awards, the goals, the statistics, Settings, the account and the data page; `account-*.png`, of linking an account; `share-*.png`, of sharing photos; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
+- The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `species-*.png`, of the species page; `records-*.png`, of Records and all its pages; `nearby-*.png`, of Nearby and the bar; `card-*.png`, of Profile, the awards, the goals, the statistics, Settings, the account and the data page; `account-*.png`, of linking an account; `share-*.png`, of sharing photos; `celebrate-*.png`, of the celebrations; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
 - Source folders are under `com/ecotracker/feasibility`, but the package is `com.wildlife.feasibility`.
 - **Another computer signs the app with another key.** The phone then refuses to update the installed app. Do not uninstall it without asking: that deletes its data. The owner can copy `%USERPROFILE%\.android\debug.keystore` from the first computer by hand; it never goes in the repository.
 - Tests that read JSON need Robolectric. In a test, create `Catalogue(context)`; `Catalogue.get(context)` keeps a database that another test may have closed.

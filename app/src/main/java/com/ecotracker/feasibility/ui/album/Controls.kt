@@ -29,6 +29,7 @@ import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
+import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -476,12 +477,19 @@ fun WildlifeTextField(
     )
 }
 
-/** A sheet from the bottom, for a choice that does not deserve a screen. */
+/**
+ * A sheet from the bottom, for a choice that does not deserve a screen.
+ *
+ * @param opensFully true when it ends in a button that must be in view.
+ */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun WildlifeSheet(title: String, onDismiss: () -> Unit, content: @Composable ColumnScope.() -> Unit) {
+fun WildlifeSheet(
+    title: String, onDismiss: () -> Unit, opensFully: Boolean = false, content: @Composable ColumnScope.() -> Unit,
+) {
     ModalBottomSheet(
         onDismissRequest = onDismiss,
+        sheetState = rememberModalBottomSheetState(skipPartiallyExpanded = opensFully),
         shape = AlbumShapes.Sheet,
         containerColor = AlbumTheme.colors.surface,
         contentColor = AlbumTheme.colors.ink,

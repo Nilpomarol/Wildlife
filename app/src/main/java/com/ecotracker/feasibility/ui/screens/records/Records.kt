@@ -155,13 +155,14 @@ class Records(
     /** The most visited first. */
     val places: List<RecordPlace>,
     val hiddenFromMap: Set<String>,
-    /** Species found in each album, for its landscape. */
-    val foundIn: Map<String, Int>,
+    val albums: List<Album>,
     /** The earned ones first, then the closest. */
     val awards: List<AwardProgress>,
     /** How many countries they were seen in. */
     val countries: Int,
 ) {
+    /** Species found in each album, for its landscape. */
+    val foundIn: Map<String, Int> = albums.associate { it.regionKey to it.found }
     val speciesCount: Int = sightings.mapNotNull { it.card?.taxonId }.distinct().size
     val photoCount: Int = sightings.sumOf { it.observation.photoUrls.size }
     val trips: List<RecordOuting> = outings.filter(RecordOuting::isTrip)
@@ -264,7 +265,7 @@ internal fun records(
         goals = goals(albums, snapshot.latestRegion()),
         places = places,
         hiddenFromMap = hiddenFromMap,
-        foundIn = albums.associate { it.regionKey to it.found },
+        albums = albums,
         awards = awards(albums, sightings, places),
         countries = snapshot.observations
             .mapNotNull { it.placeIds.firstOrNull(content.placeRegions::containsKey) }.distinct().size,

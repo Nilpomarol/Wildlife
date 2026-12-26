@@ -15,6 +15,7 @@ import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.graphics.drawscope.translate
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.res.pluralStringResource
@@ -22,6 +23,7 @@ import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.game.posterLayers
 import com.wildlife.feasibility.game.speciesToNextLayer
@@ -38,6 +40,7 @@ import com.wildlife.feasibility.ui.theme.AlbumTheme
  *
  * @param layers how many of the six are reached: see `posterLayers`.
  * @param decorative true when the text next to it already says where the region stands.
+ * @param newest how much of the newest layer has risen into place, from 0 to 1.
  */
 @Composable
 fun RegionPoster(
@@ -45,6 +48,7 @@ fun RegionPoster(
     layers: Int,
     modifier: Modifier = Modifier,
     decorative: Boolean = false,
+    newest: () -> Float = { 1f },
 ) {
     val colors = AlbumTheme.colors
     val context = LocalContext.current
@@ -57,7 +61,7 @@ fun RegionPoster(
             .fillMaxSize()
             .clipToBounds()
             .then(if (description == null) Modifier else Modifier.semantics { contentDescription = description }),
-    ) { drawPoster(scene, layers, colors) }
+    ) { drawPoster(scene, layers, colors, newest()) }
 }
 
 /** Says what fills in the next layer. It never shows a percentage. */
@@ -80,31 +84,35 @@ fun regionName(regionKey: String): String = when (regionKey) {
     else -> regionKey
 }
 
-private fun DrawScope.drawPoster(scene: PosterScene, layers: Int, colors: AlbumColors) {
+private fun DrawScope.drawPoster(scene: PosterScene, layers: Int, colors: AlbumColors, newest: Float) {
     val poster = colors.poster
     val scale = maxOf(size.width / ART_WIDTH, size.height / ART_HEIGHT)
     val hidden = size.height - ART_HEIGHT * scale
     // Low pictures leave out the sky. In landscape that would leave only ground: the sun goes there.
     val top = if (size.height < ART_HEIGHT * scale * 0.4f) hidden * 0.4f else hidden
-    if (layers >= 1) drawRect(poster.sky)
+    if (layers >= 1) drawRect(poster.sky, alpha = if (layers == 1) newest else 1f)
     withTransform({
         translate((size.width - ART_WIDTH * scale) / 2, top)
         scale(scale, scale, pivot = Offset.Zero)
     }) {
         val toCome = Stroke(1.3f, pathEffect = PathEffect.dashPathEffect(floatArrayOf(5f, 4f)))
+        fun reached(position: Int, path: Path, color: Color) {
+            val risen = if (position == layers) newest else 1f
+            translate(top = (1 - risen) * RISE.toPx() / scale) { drawPath(path, color, alpha = risen) }
+        }
         fun layer(position: Int, paths: List<Path>, color: Color) = paths.forEach { path ->
-            if (layers >= position) drawPath(path, color) else {
+            if (layers >= position) reached(position, path, color) else {
                 drawPath(path, colors.ink.copy(alpha = 0.075f))
                 drawPath(path, colors.ink.copy(alpha = 0.5f), style = toCome)
             }
         }
         layer(1, listOf(scene.sun), poster.sun)
         layer(2, listOf(scene.horizon), poster.horizon)
-        if (layers >= 2 && scene.snow != null) drawPath(scene.snow, poster.snow)
+        if (layers >= 2 && scene.snow != null) reached(2, scene.snow, poster.snow)
         layer(3, listOf(scene.land), poster.land)
-        if (layers >= 3) drawPath(scene.landBand, poster.landBand)
+        if (layers >= 3) reached(3, scene.landBand, poster.landBand)
         layer(4, listOf(scene.front), poster.front)
-        if (layers >= 4 && scene.frontAccent != null) drawPath(scene.frontAccent, poster.frontAccent)
+        if (layers >= 4 && scene.frontAccent != null) reached(4, scene.frontAccent, poster.frontAccent)
         layer(5, scene.trees, poster.trees)
         layer(6, scene.animals, poster.animals)
     }
@@ -112,6 +120,9 @@ private fun DrawScope.drawPoster(scene: PosterScene, layers: Int, colors: AlbumC
 
 private const val ART_WIDTH = 412f
 private const val ART_HEIGHT = 300f
+
+/** From how far below the newest layer comes. */
+private val RISE = 30.dp
 
 /** The shapes of one landscape, parsed once. */
 private class PosterScene(

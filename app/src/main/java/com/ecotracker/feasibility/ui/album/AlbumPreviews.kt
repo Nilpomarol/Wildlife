@@ -12,6 +12,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.systemBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
@@ -128,6 +129,12 @@ internal fun CardPieces() = Page {
         .map { if (it.found) it.copy(line = "24 des. 2024") else it }
         .chunked(rememberSpeciesColumns(2).count)
         .forEach { Cards(it, rememberSpeciesColumns(2)) }
+    SectionHeader("La gran")
+    species.first { it.found }.let {
+        LargeCard(it, "Erithacus rubecula", Modifier.padding(horizontal = WildlifeSpacing.Screen).width(240.dp)) {
+            UserPhoto(it.photoUrl, it.group, Modifier.fillMaxWidth().height(200.dp))
+        }
+    }
     SectionHeader("De cinc en cinc")
     Five(species.drop(1).take(5))
     CompletedPageTheme {

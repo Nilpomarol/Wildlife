@@ -130,9 +130,10 @@ internal fun speciesDescription(species: SpeciesCardModel): String = stringResou
 
 /** The card without its name, for a row that has it on the side. */
 @Composable
-internal fun SpeciesThumbnail(species: SpeciesCardModel, modifier: Modifier = Modifier) {
-    val size = SpeciesCardSize.Three
-    Box(modifier.cardFrame(species, size).padding(4.dp)) { Picture(species, size, Modifier.fillMaxWidth()) }
+internal fun SpeciesThumbnail(
+    species: SpeciesCardModel, modifier: Modifier = Modifier, size: SpeciesCardSize = SpeciesCardSize.Three,
+) {
+    Box(modifier.cardFrame(species, size).padding(minOf(size.border, 4.dp))) { Picture(species, size, Modifier.fillMaxWidth()) }
 }
 
 /** The last space of a series, which stands for [count] species still to find. */
