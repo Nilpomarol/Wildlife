@@ -21,7 +21,6 @@ import coil.size.Dimension
 import coil.size.Size
 import coil.transform.Transformation
 import com.wildlife.feasibility.data.SpeciesImages
-import com.wildlife.feasibility.ui.art.SvgOrigin
 import com.wildlife.feasibility.ui.art.rememberSvgAssetPath
 import com.wildlife.feasibility.ui.art.withFittedPath
 import com.wildlife.feasibility.ui.theme.AlbumDimens
@@ -74,7 +73,7 @@ fun SpeciesSilhouette(
 private fun GroupSilhouette(group: String, modifier: Modifier, color: Color) {
     val path = rememberSvgAssetPath("taxon-glyphs/$group.svg")
     Canvas(modifier) {
-        withFittedPath(path, SvgOrigin.POTRACE) { shape, scale ->
+        withFittedPath(path) { shape, scale ->
             drawPath(shape, color, alpha = PALE)
             // The line is twice as wide because only its inner half is drawn.
             clipPath(shape) {

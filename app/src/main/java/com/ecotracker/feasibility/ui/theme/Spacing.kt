@@ -9,5 +9,4 @@ object WildlifeSpacing {
     val Screen = 16.dp
     val Section = 24.dp
     val Large = 32.dp
-    val Grid = 7.dp
 }

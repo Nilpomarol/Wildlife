@@ -1,6 +1,6 @@
 # Wildlife UI Style Guide
 
-**Status:** Agreed by the product owner on 24 December 2026. The shared pieces are built; every screen still has the previous look.
+**Status:** Agreed by the product owner on 24 December 2026. Every screen has it since 26 December 2026.
 **Style name:** Àlbum
 **Reference:** [`design-exploration/wildlife-album-matur.html`](design-exploration/wildlife-album-matur.html), with the **Softer** setting and the **Front page** home
 **Implementation contract:** [`ui_architecture.md`](ui_architecture.md)
@@ -13,7 +13,7 @@
 - The prototype loads photos and silhouettes from the internet. Open it online.
 - A screen or state that is not in §10 needs a drawing and the owner's agreement first. See §15.
 
-**The previous look.** Until a screen is converted it keeps the look it has now, called Ranger's Journal in the code. Do not mix the two on one screen and do not build anything new in the old one. Its rules are in git: `git show d082ef9:docs/style.md`. The images in `docs/assets/` and `docs/reference/` belong to it and are no longer references.
+**The previous look**, called Ranger's Journal in the code, is deleted. Its rules are in git: `git show d082ef9:docs/style.md`. The images in `docs/assets/` and `docs/reference/` belong to it and are no longer references.
 
 ## 2. Direction
 

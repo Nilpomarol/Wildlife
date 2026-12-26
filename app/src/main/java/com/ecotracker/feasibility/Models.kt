@@ -56,24 +56,3 @@ data class NearbySpecies(
     }
 }
 
-data class CollectionSpecies(
-    val key: String,
-    val taxonId: Long?,
-    val label: String,
-    val observationCount: Int,
-    val latestObservationUuid: String,
-    /** Null when none of the sightings has a date. */
-    val latestObservedAtMs: Long?,
-    val bestQualityGrade: String,
-    val awaitingSpeciesIdentification: Boolean,
-    val photoUrl: String?,
-    val silhouetteUrl: String? = null,
-    val silhouetteFallbackUrl: String? = null,
-    val silhouetteMatchRank: String? = null,
-    val regionalEssential: Boolean = false,
-    val regionalIcon: Boolean = false,
-    val scientificName: String? = null,
-    val encounterRarity: EncounterRarity? = null,
-    /** Normalized taxonomic group key: mammals, birds, reptiles, amphibians, fish; null if unknown. */
-    val taxonGroup: String? = null,
-)

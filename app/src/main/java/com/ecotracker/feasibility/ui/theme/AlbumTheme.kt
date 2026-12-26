@@ -26,10 +26,7 @@ object AlbumTheme {
         @Composable @ReadOnlyComposable get() = LocalAlbumType.current
 }
 
-/**
- * The look of every new screen: `docs/style.md`. [WildlifeTheme] is the previous one. One screen
- * uses only one of them.
- */
+/** The look of every screen: `docs/style.md`. */
 @Composable
 fun AlbumTheme(
     regionKey: String? = null,

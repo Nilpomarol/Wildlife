@@ -31,7 +31,8 @@ Step 9: the rest
 - Everything is built and accepted.
 - Still to decide with me: how the app explains the XP bonus of species that are
   hard to find, which no screen names.
-- Last, after my OK, delete everything left of the old look.
+- The old look is deleted. My drawings for it are still in `app/src/main/assets`
+  (`field_marks`, `nav_marks`, `rank_badges`, `region_marks`), unused: I decide.
 
 Rules
 - Wildlife only reads from iNaturalist: no login, no tokens, no write calls. At
@@ -69,10 +70,11 @@ Rules
 | 8. Profile, part (b): choosing the goal, and statistics | Built and on the owner's phone. Waiting for the owner's review | `457e08b` |
 | 8. Profile, part (c): settings, account and iNaturalist data | Built and on the owner's phone. Waiting for the owner's review | `b9e8937` |
 | 9. The rest, part (a): first launch and linking an account | Accepted by the owner | `8d354f1` |
-| 9. The rest, part (b): sharing photos | Accepted by the owner from pictures. Not on the phone yet | `d0f3add` |
-| 9. The rest, part (c): celebrations | Accepted by the owner from pictures. Not on the phone yet | |
+| 9. The rest, part (b): sharing photos | Accepted by the owner from pictures. On the owner's phone, not tried there yet | `d0f3add` |
+| 9. The rest, part (c): celebrations | Accepted by the owner from pictures. On the owner's phone, not tried there yet | `b97fab3` |
+| 9. The rest, part (d): deleting the old look | Accepted by the owner | |
 
-- Records and all its pages, Collection, the regions, the whole catalogue, the search and the species page have the new look. So do Nearby, the bar, Profile and all its pages, linking an account, sharing photos and the celebrations. No screen has the old one, but its code (`ui/components`, `WildlifeTheme` and what only they use) is still there. Explore, the old list of observations, the old map and the old profile are gone.
+- Records and all its pages, Collection, the regions, the whole catalogue, the search and the species page have the new look. So do Nearby, the bar, Profile and all its pages, linking an account, sharing photos and the celebrations. The old one is deleted, with its fonts, background and tests. Explore, the old list of observations, the old map and the old profile are gone.
 - There is no pull request yet. The owner decides when.
 - The owner's tasks are in Node, project WLD. Step 4 is WLD-9.
 
@@ -90,6 +92,8 @@ Rules
 
 ## Open points
 
+- **Pictures in `README.md`:** `docs/screenshots` still shows the old look. New ones have to come from the finished app.
+- **Pictures in `docs/assets` and `docs/reference`:** they show the old look too, and nothing uses them.
 - **MapLibre:** the design said that the map would use it. It was replaced by the map that the app already draws for the other pages, which was simpler. The owner has to confirm it.
 - **Global distribution map:** the old species page had one and the PRD mentions it, but `style.md` §10.4 does not. It is not on the new page. If the owner does not want it back, delete `ObservationDensityStore` and correct the PRD.
 - **Tasks section of `AGENTS.md`:** on the first computer there is an uncommitted section about Node. The owner has not said whether it is theirs, so it is in no commit.
@@ -173,7 +177,7 @@ python -m tools.catalogue verify
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug "-Proborazzi.test.record=true"
 ```
 
-On 26 December 2026: 61 tool tests, and 251 Android tests with 2 skipped.
+On 26 December 2026: 61 tool tests, and 240 Android tests with 2 skipped.
 
 - The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `species-*.png`, of the species page; `records-*.png`, of Records and all its pages; `nearby-*.png`, of Nearby and the bar; `card-*.png`, of Profile, the awards, the goals, the statistics, Settings, the account and the data page; `account-*.png`, of linking an account; `share-*.png`, of sharing photos; `celebrate-*.png`, of the celebrations; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
 - Source folders are under `com/ecotracker/feasibility`, but the package is `com.wildlife.feasibility`.

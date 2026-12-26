@@ -102,7 +102,6 @@ import com.wildlife.feasibility.ui.screens.species.SpeciesActions
 import com.wildlife.feasibility.ui.screens.species.SpeciesScreen
 import com.wildlife.feasibility.ui.screens.species.SpeciesViewModel
 import com.wildlife.feasibility.ui.theme.AlbumTheme
-import com.wildlife.feasibility.ui.theme.WildlifeTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
@@ -149,9 +148,7 @@ class MainActivity : ComponentActivity() {
         )
         requestedDestination = destinationFrom(intent)
         setContent {
-            WildlifeTheme {
-                WildlifeShell(requestedDestination)
-            }
+            WildlifeShell(requestedDestination)
         }
         lifecycleScope.launch {
             repeatOnLifecycle(Lifecycle.State.RESUMED) { syncWhileVisible() }

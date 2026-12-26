@@ -1,18 +1,16 @@
 # Wildlife UI Architecture
 
-**Status:** Design agreed on 24 December 2026. The shared pieces are built; no screen uses them yet
+**Status:** Design agreed on 24 December 2026. Every screen uses it since 26 December 2026
 **Visual system:** Àlbum
 **Platform:** Android phones, Kotlin, Jetpack Compose, Material 3
 **Source of visual truth:** [`style.md`](style.md)
 
 ## 1. Decision
 
-The app moves from the current look, called Ranger's Journal in the code, to **Àlbum**.
+The app has one look, **Àlbum**. The previous one, called Ranger's Journal in the code, was deleted on 26 December 2026.
 
-- New and converted screens use Àlbum. Nothing new is built in the old look.
-- Screens are converted one at a time and each step leaves a working app. The data layer rebuilt in December 2026 stays.
-- A screen uses one look only. When its replacement works, the old one is deleted.
-- Because the navigation changes too, the new look stays on its own branch until Records, Collection, Species and Nearby are ready. Users never get half of each.
+- Screens were converted one at a time. The data layer rebuilt in December 2026 stayed.
+- The new look stays on its own branches until the owner merges them. Users never get half of each.
 
 ## 2. Authority and references
 
@@ -53,13 +51,9 @@ com.wildlife.feasibility
 ├── data          iNaturalist, Room, guides, repository
 ├── game          regions, XP and levels; no Android code
 ├── ui
-│   ├── theme
-│   │   ├── Color.kt
-│   │   ├── Type.kt
-│   │   ├── Shape.kt
-│   │   ├── Spacing.kt
-│   │   └── WildlifeTheme.kt
-│   ├── components
+│   ├── theme          AlbumTheme, AlbumColor, AlbumType, AlbumShape, Spacing
+│   ├── album          shared components
+│   ├── art            the drawings in assets/
 │   ├── navigation
 │   └── screens
 │       ├── records        home, outings, sightings, places, photos
@@ -75,9 +69,7 @@ This is a migration target, not permission for an unrelated repository-wide move
 
 ## 4. Theme contract
 
-`AlbumTheme` owns every visual value of the new look. Raw colours, fonts, corners and spacing appear only in `ui/theme`, in the files that start with `Album`. General spacing is still `WildlifeSpacing`.
-
-`WildlifeTheme` and the other files belong to the old look. Old and new have to live side by side while there are screens of both, but a screen uses only one. Step 9 deletes the old files.
+`AlbumTheme` owns every visual value of the new look. Raw colours, fonts, corners and spacing appear only in `ui/theme`, in the files that start with `Album`. General spacing is `WildlifeSpacing`. Each screen wraps itself in `AlbumTheme`; nothing around the app does it.
 
 - **Mode:** light, dark or follow system. Follow system is the default, and the user can choose another in Settings. `AppSettings` keeps the theme and the language, and `Context.withAppSettings()` applies both to a whole activity in `attachBaseContext`. The three activities do it.
 - **`AlbumColors`** holds the roles in `style.md` §3, with one instance per theme and region. `RegionTheme(regionKey)` provides the region's page and poster colours to everything inside it. A component asks for `page` or `number`; it never checks which region or theme it is in.
@@ -86,11 +78,9 @@ This is a migration target, not permission for an unrelated repository-wide move
 - `AlwaysDark` wraps the sighting page, `CelebrationTheme` the celebration and `CompletedPageTheme` a finished page of Essentials or Icons.
 - **Texts** are in `res/values` (Catalan, the default) and `res/values-en`.
 
-Region accents, level accents, rarity colours and axis colours from the old look go away with the last screen that uses them.
-
 ## 5. Components
 
-Look in `ui/album` before creating anything. A pattern used on two screens is one component with parameters. `ui/components` has the pieces of the old look.
+Look in `ui/album` before creating anything. A pattern used on two screens is one component with parameters.
 
 **Built on 25 December 2026:** `SpeciesCard`, `SpeciesSilhouette`, `SpeciesGrid`, `SeriesHeader`, `SpeciesRow`, `ProgressDots`, `RegionPoster`, `RegionCard`, `LandMap`, `RankEmblem`, `AwardBadge`, the controls, `WildlifeStrip`, `WildlifeMessage` and `WildlifeLoading`. `FlipCard`, `MonthStrip` and `SightingCard` came with the species page, `PhotoMap` with the map, and `WildlifeBar` and `RankButton` with Nearby, on 26 December 2026. The others come with the first screen that needs them. `AlbumPreviews.kt` shows every piece, and `AlbumPiecesScreenshotTest` makes the pictures.
 
@@ -493,7 +483,7 @@ Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `tim
 
 ## 11. Order of work
 
-**Agreed on 25 December 2026. Steps 0 to 8 are built.** What is open and what comes next is in `docs/design-exploration/HANDOFF.md`.
+**Agreed on 25 December 2026. Steps 0 to 9 are built.** What is open and what comes next is in `docs/design-exploration/HANDOFF.md`.
 
 Every decision in §6 is closed. Each step is one or a few small pull requests from `main`. It ends with tests, pictures in both themes and languages, the app on the owner's phone and the owner's review. Until step 9 the app has new screens beside old ones, never both looks on one screen.
 
@@ -519,7 +509,7 @@ Small decisions left for their step: how the app explains the rarity bonus (9), 
 
 A screen is complete only when:
 
-- It uses `WildlifeTheme`, shared tokens and shared components.
+- It uses `AlbumTheme`, shared tokens and shared components.
 - It has no invented biological, personal or progression data, and shows no rarity.
 - Reference images have an approved source, author and licence, or a silhouette is used.
 - Loading, empty, offline, error and unlinked states work.
@@ -540,7 +530,7 @@ A screen is complete only when:
 
 ## 14. History of the previous look
 
-These notes describe how the current app was built. Where they disagree with the sections above, the sections above are right.
+These notes describe how the app was built before Àlbum. Where they disagree with the sections above, the sections above are right.
 
 - **Screens connected — December 2026:** every screen reads `WildlifeRepository.snapshot` and Coil loads every image. This replaces, in the notes below: background and full-region image downloads, `MediaPrefetchStatus`, runtime image repair, “Find another reference image”, bio-code verification, the stored XP ledger, Profile's quality-change list and manual refreshes between screens. Their code is deleted.
 - **Gate 1 passed — 21 August 2026:** the product owner accepted the core field loop after one week of testing. Closed beta still measures reliability; implementation work may now proceed past feasibility.
