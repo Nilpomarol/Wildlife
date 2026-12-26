@@ -3,13 +3,13 @@ package com.wildlife.feasibility.ui.screens.species
 import androidx.compose.runtime.Immutable
 import com.wildlife.feasibility.CataloguePhotoPolicy
 import com.wildlife.feasibility.CatalogueText
-import com.wildlife.feasibility.PlaceKeys
-import com.wildlife.feasibility.PlaceRequest
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.Observation
+import com.wildlife.feasibility.data.PlaceName
 import com.wildlife.feasibility.data.Snapshot
 import com.wildlife.feasibility.data.SpeciesImage
 import com.wildlife.feasibility.data.SpeciesInfo
+import com.wildlife.feasibility.data.placeKey
 import com.wildlife.feasibility.game.GameContent
 import com.wildlife.feasibility.taxonGroupForClass
 import com.wildlife.feasibility.ui.album.GeoPoint
@@ -28,8 +28,8 @@ data class SpeciesSighting(
     val day: LocalDate?,
     val photoUrl: String?,
     /** Null when the place is hidden or approximate, because its name would be wrong. */
-    val place: PlaceRequest?,
-    /** The name the phone gives to [place], when it knows one. */
+    val placeKey: String?,
+    /** The name the phone gives to that place, when it knows one. */
     val placeName: String?,
 )
 
@@ -113,7 +113,7 @@ internal fun speciesPage(
     snapshot: Snapshot,
     catalogue: Catalogue,
     hiddenFromMap: Set<String> = emptySet(),
-    placeNames: Map<String, String> = emptyMap(),
+    placeNames: Map<String, PlaceName> = emptyMap(),
     nearby: ReportedNearby? = null,
 ): SpeciesPage {
     val content = snapshot.content
@@ -163,7 +163,7 @@ internal fun speciesPage(
         elsewhere = everywhere.size - own.size,
         areas = map.cells.map { GeoPoint(it.longitude.toFloat(), it.latitude.toFloat()) },
         someApproximate = map.cells.any { it.obscuredCount > 0 },
-        placeCount = map.cells.size.takeIf { sightings.isNotEmpty() && sightings.all { it.place != null } },
+        placeCount = map.cells.size.takeIf { sightings.isNotEmpty() && sightings.all { it.placeKey != null } },
         family = info?.family,
         summary = info?.summary,
         wikipediaUrl = info?.wikipediaUrl,
@@ -201,16 +201,13 @@ internal fun speciesRegion(
     return current?.takeIf { it in choices } ?: choices.firstOrNull()
 }
 
-private fun Observation.toSighting(hiddenFromMap: Set<String>, placeNames: Map<String, String>): SpeciesSighting {
-    val latitude = latitude
-    val longitude = longitude
-    val place = if (latitude == null || longitude == null || obscured || uuid in hiddenFromMap) null
-    else PlaceRequest(latitude, longitude)
+private fun Observation.toSighting(hiddenFromMap: Set<String>, placeNames: Map<String, PlaceName>): SpeciesSighting {
+    val placeKey = placeKey(hiddenFromMap)
     return SpeciesSighting(
         uuid = uuid,
         day = observedOn?.let(LocalDate::parse),
         photoUrl = photoUrl,
-        place = place,
-        placeName = place?.let { placeNames[PlaceKeys.of(it.latitude, it.longitude)] },
+        placeKey = placeKey,
+        placeName = placeNames[placeKey]?.label,
     )
 }

@@ -353,6 +353,30 @@ class WildlifeRepositoryTest {
     }
 
     @Test
+    fun `place names are found once, and never for hidden or approximate places`() = runBlocking {
+        fun at(id: Long, latitude: Double?) = testObservation(id).copy(latitude = latitude, longitude = 2.0)
+        val sightings = listOf(
+            at(1, 41.001), at(2, 41.002), at(3, 42.0), at(4, null), at(5, 43.0).copy(obscured = true), at(6, 44.0),
+        )
+        val asked = mutableListOf<String>()
+        suspend fun find(language: String, offlineAt: String? = null) = repository.findPlaceNames(
+            sightings, setOf("uuid-6"), language,
+        ) { key, _, _ ->
+            if (key == offlineAt) throw IOException("offline")
+            asked += key
+            PlaceName(key, language, null, null, null, null)
+        }
+
+        assertTrue(runCatching { find("ca", offlineAt = "42.00,2.00") }.exceptionOrNull() is IOException)
+        assertEquals("what was found before the failure stays", setOf("41.00,2.00"), repository.placeNames.first().keys)
+        find("ca")
+        find("ca")
+        assertEquals(listOf("41.00,2.00", "42.00,2.00"), asked)
+        find("en")
+        assertEquals(4, asked.size)
+    }
+
+    @Test
     fun `stores the details the game needs`() = runBlocking {
         server.put(1, updatedAtMs = DAY) {
             put("observed_on", "2026-05-02")
@@ -360,6 +384,7 @@ class WildlifeRepositoryTest {
             put("location", "41.5,-2.25")
             put("obscured", true)
             put("captive", true)
+            put("description", "Cantava <b>molt</b> fort")
             put("place_ids", JSONArray(listOf(6774, 67952)))
             put("taxon", taxon(20, "Canis lupus signatus", "subspecies", 5, speciesId = 10))
             put(
@@ -367,7 +392,10 @@ class WildlifeRepositoryTest {
                 JSONArray(
                     listOf(
                         JSONObject().put("url", "https://example.test/photos/9/square.jpg")
-                            .put("license_code", "cc-by").put("attribution", "(c) Robin"),
+                            .put("license_code", "cc-by").put("attribution", "(c) Robin")
+                            .put("original_dimensions", JSONObject().put("width", 1500).put("height", 1000)),
+                        JSONObject().put("url", "https://example.test/photos/10/square.jpg"),
+                        JSONObject().put("url", "https://example.test/photos/11/square.jpg"),
                     ),
                 ),
             )
@@ -390,6 +418,10 @@ class WildlifeRepositoryTest {
             assertEquals("a subspecies counts as its species", 10L, speciesId)
             assertEquals("https://example.test/photos/9/medium.jpg", photoUrl)
             assertEquals("cc-by", photoLicence)
+            assertEquals("Cantava <b>molt</b> fort", note)
+            assertEquals("the time there, not on this phone", "10:00", observedTime)
+            assertEquals(1.5f, photoRatio)
+            assertEquals((9..11).map { "https://example.test/photos/$it/medium.jpg" }, photoUrls)
         }
         assertNull("a genus is not yet a species", observation(2).speciesId)
         assertEquals(30L, observation(2).taxonId)
@@ -397,6 +429,8 @@ class WildlifeRepositoryTest {
             assertNull(latitude)
             assertNull(scientificName)
             assertNull(observedOn)
+            assertNull(observedTime)
+            assertEquals(emptyList<String>(), photoUrls)
             assertFalse(captive)
         }
     }

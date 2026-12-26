@@ -186,7 +186,7 @@ private fun MessageBanner(message: String) {
 
 private fun publicMeta(observation: PublicObservationUi): String = buildList {
     add(dateMedium(observation.observedAtMs))
-    observation.place?.let { add(if (observation.location?.obscured == true) "$it area" else it) }
+    observation.place?.let(::add)
 }.joinToString(" · ")
 
 private fun dateMedium(ms: Long?) = if (ms == null) "Date unknown" else DateFormat.getDateInstance(DateFormat.MEDIUM).format(Date(ms))

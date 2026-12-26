@@ -1,8 +1,9 @@
 package com.wildlife.feasibility.ui.screens.observations
 
-import com.wildlife.feasibility.PlaceKeys
 import com.wildlife.feasibility.data.Account
 import com.wildlife.feasibility.data.Observation
+import com.wildlife.feasibility.data.PlaceName
+import com.wildlife.feasibility.data.placeKey
 import com.wildlife.feasibility.game.GameContent
 
 /** A resolved coordinate for a record, plus whether the public source obscured it. */
@@ -43,7 +44,7 @@ internal object ObservationsProjection {
         content: GameContent,
         regionNames: Map<String, String>,
         account: Account?,
-        placeNames: Map<String, String> = emptyMap(),
+        placeNames: Map<String, PlaceName> = emptyMap(),
     ): ObservationsUiState = ObservationsUiState(
         account = account,
         publicObservations = observations
@@ -59,7 +60,7 @@ internal object ObservationsProjection {
                     qualityGrade = observation.qualityGrade,
                     photoUrl = observation.photoUrl,
                     location = location,
-                    place = location?.let { placeNames[PlaceKeys.of(it.latitude, it.longitude)] },
+                    place = placeNames[observation.placeKey()]?.label,
                     regionalContext = regionalContext(observation, content, regionNames),
                 )
             },

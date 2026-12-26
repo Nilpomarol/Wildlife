@@ -10,6 +10,8 @@ import com.wildlife.feasibility.urlWithParameters
 import java.net.URLEncoder
 import java.time.Instant
 import java.time.OffsetDateTime
+import java.time.format.DateTimeFormatter
+import java.util.Locale
 import org.json.JSONException
 import org.json.JSONObject
 
@@ -157,7 +159,8 @@ internal class ObservationApi(
 
     private fun parseObservation(raw: JSONObject): Observation {
         val taxon = raw.optJSONObject("taxon")
-        val photo = raw.optJSONArray("photos")?.optJSONObject(0)
+        val photos = raw.objects("photos")
+        val photo = photos.firstOrNull()
         val location = raw.text("location")?.split(',')?.mapNotNull(String::toDoubleOrNull)
             ?.takeIf { it.size == 2 }
         val places = raw.optJSONArray("place_ids")
@@ -181,11 +184,21 @@ internal class ObservationApi(
             scientificName = taxon?.text("name"),
             commonName = taxon?.catalanOrEnglishName(),
             iconicTaxon = taxon?.text("iconic_taxon_name"),
-            photoUrl = photo?.text("url")?.replace("/square.", "/medium."),
+            photoUrl = photo?.mediumUrl(),
             photoLicence = photo?.text("license_code"),
             photoAttribution = photo?.text("attribution"),
+            note = raw.text("description"),
+            observedTime = raw.text("time_observed_at")
+                ?.let { runCatching { OffsetDateTime.parse(it) }.getOrNull() }
+                ?.format(DateTimeFormatter.ofPattern("HH:mm", Locale.ROOT)),
+            photoRatio = photo?.optJSONObject("original_dimensions")?.let { size ->
+                (size.optDouble("width") / size.optDouble("height")).toFloat().takeIf { it.isFinite() && it > 0 }
+            },
+            otherPhotoUrls = photos.drop(1).mapNotNull { it.mediumUrl() },
         )
     }
+
+    private fun JSONObject.mediumUrl(): String? = text("url")?.replace("/square.", "/medium.")
 
     private fun get(path: String, parameters: Map<String, String>): JSONObject =
         http.getJson(urlWithParameters("https://api.inaturalist.org/v2/$path", parameters), policy)
@@ -211,10 +224,10 @@ internal class ObservationApi(
         const val NAME_FIELDS = "preferred_common_name:!t,english_common_name:!t"
         const val OBSERVATION_FIELDS =
             "(id:!t,uuid:!t,observed_on:!t,time_observed_at:!t,created_at:!t,updated_at:!t," +
-                "quality_grade:!t,captive:!t,location:!t,obscured:!t,place_ids:!t," +
+                "quality_grade:!t,captive:!t,description:!t,location:!t,obscured:!t,place_ids:!t," +
                 "taxon:(id:!t,name:!t,rank:!t,rank_level:!t,min_species_taxon_id:!t," +
                 "$NAME_FIELDS,iconic_taxon_name:!t)," +
-                "photos:(url:!t,license_code:!t,attribution:!t))"
+                "photos:(url:!t,license_code:!t,attribution:!t,original_dimensions:(width:!t,height:!t)))"
         const val SPECIES_FIELDS =
             "(id:!t,name:!t,iconic_taxon_name:!t,wikipedia_summary:!t," +
                 "wikipedia_url:!t,ancestors:(rank:!t,name:!t)," +

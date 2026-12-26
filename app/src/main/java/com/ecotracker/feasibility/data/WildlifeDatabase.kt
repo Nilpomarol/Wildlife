@@ -20,6 +20,7 @@ import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
 import java.time.LocalDate
 import java.time.ZoneId
+import java.util.Locale
 import kotlinx.coroutines.flow.Flow
 
 /** The iNaturalist account being followed. The table holds at most one row. */
@@ -62,12 +63,45 @@ data class Observation(
     val photoUrl: String?,
     val photoLicence: String?,
     val photoAttribution: String?,
+    /** What the user wrote about it, exactly as iNaturalist has it. */
+    val note: String? = null,
+    /** The clock where it was seen, as `HH:mm`. [observedAtMs] would give the time on this phone. */
+    val observedTime: String? = null,
+    /** Width by height of the first photo, so that its space is known before it is downloaded. */
+    val photoRatio: Float? = null,
+    /** The photos after the first. */
+    val otherPhotoUrls: List<String> = emptyList(),
 ) {
+    val photoUrls: List<String> get() = listOfNotNull(photoUrl) + otherPhotoUrls
+
     /** The day it was seen, as midnight on this phone, for sorting and showing dates. */
     val observedDateMs: Long?
         get() = observedOn?.let {
             LocalDate.parse(it).atStartOfDay(ZoneId.systemDefault()).toInstant().toEpochMilli()
         }
+}
+
+/** False when the public place is private, or moved on purpose to protect the animal. */
+val Observation.hasExactPlace: Boolean get() = latitude != null && longitude != null && !obscured
+
+/**
+ * The key of the name of the place in [PlaceName]. Null when the place is not exact or the user
+ * hides it, because then it must not be named. About 1 km, so that few names have to be found.
+ */
+fun Observation.placeKey(hiddenFromMap: Set<String> = emptySet()): String? =
+    if (!hasExactPlace || uuid in hiddenFromMap) null else "%.2f,%.2f".format(Locale.ROOT, latitude, longitude)
+
+/** The names the phone gives to a place, from small to large. All null when it knows none. */
+@Entity(tableName = "place_name")
+data class PlaceName(
+    @PrimaryKey val key: String,
+    val language: String,
+    val locality: String?,
+    val district: String?,
+    val region: String?,
+    val country: String?,
+) {
+    val label: String? get() = locality ?: district ?: region ?: country
 }
 
 enum class NewsType { PUBLIC, RESEARCH_GRADE }
@@ -103,13 +137,19 @@ data class HiddenFromMap(@PrimaryKey val observationId: Long)
 
 data class ObservationGrade(val id: Long, val qualityGrade: String)
 
-class PlaceIdsConverter {
+class ListConverters {
     @TypeConverter
     fun toText(ids: List<Long>): String = ids.joinToString(",")
 
     @TypeConverter
     fun fromText(text: String): List<Long> =
         if (text.isEmpty()) emptyList() else text.split(',').map(String::toLong)
+
+    @TypeConverter
+    fun urlsToText(urls: List<String>): String = urls.joinToString(" ")
+
+    @TypeConverter
+    fun urlsFromText(text: String): List<String> = if (text.isEmpty()) emptyList() else text.split(' ')
 }
 
 @Dao
@@ -140,6 +180,15 @@ interface WildlifeDao {
 
     @Query("DELETE FROM species")
     suspend fun deleteAllSpecies()
+
+    @Query("SELECT * FROM place_name")
+    fun observePlaceNames(): Flow<List<PlaceName>>
+
+    @Upsert
+    suspend fun savePlaceNames(names: List<PlaceName>)
+
+    @Query("DELETE FROM place_name")
+    suspend fun deletePlaceNames()
 
     @Query("SELECT id, qualityGrade FROM observation")
     suspend fun grades(): List<ObservationGrade>
@@ -188,6 +237,8 @@ interface WildlifeDao {
     @Transaction
     suspend fun clear() {
         deleteAllObservations()
+        // They say where the user has been.
+        deletePlaceNames()
         deleteAccount()
     }
 
@@ -244,10 +295,11 @@ private fun newsIn(observations: List<Observation>, gradesBefore: Map<Long, Stri
         News::class,
         HiddenFromMap::class,
         DownloadedSpecies::class,
+        PlaceName::class,
     ],
-    version = 3,
+    version = 4,
 )
-@TypeConverters(PlaceIdsConverter::class)
+@TypeConverters(ListConverters::class)
 abstract class WildlifeDatabase : RoomDatabase() {
     abstract fun dao(): WildlifeDao
 
@@ -256,8 +308,23 @@ abstract class WildlifeDatabase : RoomDatabase() {
 
         fun open(context: Context): WildlifeDatabase =
             Room.databaseBuilder(context.applicationContext, WildlifeDatabase::class.java, NAME)
-                .addMigrations(ADD_MAP_AND_SPECIES, ASK_NAMES_AGAIN)
+                .addMigrations(ADD_MAP_AND_SPECIES, ASK_NAMES_AGAIN, ADD_NOTES_AND_PLACES)
                 .build()
+
+        /** The next sync downloads everything again, now with the notes, times and all the photos. */
+        private val ADD_NOTES_AND_PLACES = object : Migration(3, 4) {
+            override fun migrate(db: SupportSQLiteDatabase) {
+                db.execSQL("ALTER TABLE observation ADD COLUMN note TEXT")
+                db.execSQL("ALTER TABLE observation ADD COLUMN observedTime TEXT")
+                db.execSQL("ALTER TABLE observation ADD COLUMN photoRatio REAL")
+                db.execSQL("ALTER TABLE observation ADD COLUMN otherPhotoUrls TEXT NOT NULL DEFAULT ''")
+                db.execSQL(
+                    "CREATE TABLE place_name (`key` TEXT NOT NULL PRIMARY KEY, language TEXT NOT NULL, " +
+                        "locality TEXT, district TEXT, region TEXT, country TEXT)",
+                )
+                db.execSQL("UPDATE account SET lastFullSyncAtMs = NULL")
+            }
+        }
 
         /** Names were stored in English. The next sync downloads everything again, in Catalan. */
         private val ASK_NAMES_AGAIN = object : Migration(2, 3) {

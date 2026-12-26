@@ -1,7 +1,7 @@
 # Handoff — Àlbum redesign
 
 **Date:** 26 December 2026
-**Branch:** `album/step-3-collection`. It has all the work from step 0 to step 3, on top of `main` at `d082ef9`.
+**Branch:** `album/step-5-outings`. It has all the work from step 0 to step 5, on top of `main` at `d082ef9`.
 
 ## Prompt for the next session
 
@@ -9,11 +9,11 @@ Copy this into a new session opened in the repository:
 
 ```text
 Continue the Wildlife "Àlbum" redesign, one step at a time. The design and every
-decision are closed. Steps 0 to 3 of the plan in docs/ui_architecture.md, section 11,
-are built. The next one is step 4, the species page.
+decision are closed. Steps 0 to 5 of the plan in docs/ui_architecture.md, section 11,
+are built. The next one is step 6, Records.
 
 Before changing anything
-- Run `git fetch`, `git status` and `git switch album/step-3-collection`. If that
+- Run `git fetch`, `git status` and `git switch album/step-5-outings`. If that
   branch or docs/design-exploration/HANDOFF.md dated 26 December 2026 is missing, you
   do not have the work: stop and tell me. If there are uncommitted changes, tell me
   before touching them.
@@ -22,13 +22,13 @@ Before changing anything
   you need. The documents win over the prototype.
 - Run the checks in HANDOFF.md once, to know that this computer can build the app.
 
-Then tell me briefly what you found, and wait for my OK before starting step 4.
+Then tell me briefly what you found, and wait for my OK before starting step 6.
 
-Step 4. The species page
-- A new branch, `album/step-4-species`, from `album/step-3-collection`.
-- docs/style.md 10.4, and docs/ui_architecture.md section 7 (Species) and section 8
-  (photo credits). It replaces the old species page, which still shows the rarity.
-- I review one found and one missing species.
+Step 6. Records
+- A new branch, `album/step-6-records`, from `album/step-5-outings`.
+- Part (a) first: home, outing and sighting. docs/style.md 10.1 to 10.3, and
+  docs/ui_architecture.md section 6.1 and section 7. Then stop for my review.
+- Part (b): photos, timeline, places and map.
 
 Rules
 - Wildlife only reads from iNaturalist: no login, no tokens, no write calls. At
@@ -57,7 +57,8 @@ Rules
 | 1. Catalogue: removals, numbers and series; rarity levels; Catalan names | Built, no comments from the owner yet | `194ad91`, `917bd47`, `330097d` |
 | 2. Pieces | Seen by the owner: "not bad", but the colours feel a bit too vivid | `95ec9a9`, `1c73de2`, `617240d` |
 | 3. Collection, regions and search | Built and on the owner's phone. Waiting for the owner's review | `b569189` |
-| 4. Species page | Built on `album/step-4-species`. Waiting for the owner's review | |
+| 4. Species page | Built on `album/step-4-species`. Waiting for the owner's review | `8dbe40b` |
+| 5. Outings, without screens | Built on `album/step-5-outings`. The owner has to look at the list of their own outings | |
 
 - Collection, the regions, the whole catalogue, the search and the species page have the new look. Home, Explore, Profile and the bottom bar still have the old one.
 - There is no pull request yet. The owner decides when.
@@ -67,6 +68,7 @@ Rules
 
 ## Not checked yet
 
+- The outing rules with the owner's own sightings. See "The list of outings" below.
 - On the phone: the "Troba la meva regió" button, light mode (also the colour of the clock and icons at the top), no connection and the screen reader.
 - The first tap on "My map" in Home once did nothing. It then worked four times out of four. The cause is not known.
 
@@ -130,6 +132,14 @@ node docs/design-exploration/source/shot.mjs "home|tab=home&th=dark|1500|1100"
 ```
 
 `tab` can be `home`, `col`, `reg`, `sp`, `mem`, `map`, `me`, `cel`, `sea`, `first`, `emp`, `off`, `sha`, `odd`, `loc`, `set`, `big`, `lan`, `kit` or `try`. Other settings: `per=mat` or `spa`, `th=light` or `dark`, `lang=ca` or `en`, `size=pixel` or `small`.
+
+## The list of outings
+
+It needs the app with the owner's sightings, on a phone connected by USB, and the app opened for a few minutes so that it finds the place names. It is private: never commit it or the database.
+
+1. Copy `databases/wildlife.db` and `wildlife.db-wal` from the phone with `adb exec-out run-as com.wildlife.feasibility cat databases/<file>`. Without the `-wal` file, the newest data is missing.
+2. Set `WILDLIFE_DATABASE` to the path of the copied `wildlife.db` and run the tests with `--tests "*OutingListTest*"`.
+3. Read `app/build/outings.txt`.
 
 ## Checks and building
 

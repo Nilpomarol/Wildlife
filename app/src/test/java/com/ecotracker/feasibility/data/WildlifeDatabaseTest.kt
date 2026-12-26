@@ -19,7 +19,7 @@ class WildlifeDatabaseTest {
 
     /** Room itself checks that the upgraded tables match the ones it would create today. */
     @Test
-    fun `upgrading keeps the account and its observations, and asks for their names again`() = runBlocking {
+    fun `upgrading keeps the account and its observations, and asks for them again`() = runBlocking {
         createVersion1().use { old ->
             old.execSQL("INSERT INTO account (userId, login, lastFullSyncAtMs, historySeen) VALUES (1, 'robin', 5, 1)")
             old.execSQL(
@@ -35,6 +35,9 @@ class WildlifeDatabaseTest {
         assertEquals(listOf(7L), dao.observeObservations().first().map(Observation::id))
         dao.hideFromMap("seven")
         assertEquals(listOf("seven"), dao.observeHiddenFromMap().first())
+        dao.savePlaceNames(listOf(PlaceName("41.38,2.16", "ca", "Barcelona", null, null, null)))
+        dao.clear()
+        assertEquals("they say where the user has been", emptyList<PlaceName>(), dao.observePlaceNames().first())
         database.close()
     }
 

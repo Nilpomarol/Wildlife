@@ -10,7 +10,6 @@ import androidx.lifecycle.SavedStateHandle
 import androidx.lifecycle.viewModelScope
 import com.wildlife.feasibility.NearbyCachePolicy
 import com.wildlife.feasibility.NearbyDiscoveryStore
-import com.wildlife.feasibility.PlaceLabeler
 import com.wildlife.feasibility.RegionContextStore
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.WildlifeRepository
@@ -18,7 +17,6 @@ import java.time.LocalDate
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
@@ -42,8 +40,6 @@ class SpeciesViewModel(
     private val label: String? = arguments[LABEL]
     private val requestedRegion: String? = arguments[REGION]
     private val repository = WildlifeRepository.get(application)
-    private val placeLabeler = PlaceLabeler(application)
-    private val placeNames = MutableStateFlow(placeLabeler.snapshot())
     private var loading: Job? = null
     private var updating: Job? = null
 
@@ -64,7 +60,7 @@ class SpeciesViewModel(
         uiState = uiState.copy(failed = false)
         loading = viewModelScope.launch {
             combine(
-                repository.species(taxonId), repository.snapshot, repository.hiddenFromMap, placeNames,
+                repository.species(taxonId), repository.snapshot, repository.hiddenFromMap, repository.placeNames,
             ) { info, snapshot, hidden, names ->
                 val catalogue = Catalogue.get(getApplication())
                 speciesPage(
@@ -83,12 +79,7 @@ class SpeciesViewModel(
             }
                 .flowOn(Dispatchers.IO)
                 .catch { uiState = uiState.copy(failed = true) }
-                .collect { page ->
-                    uiState = uiState.copy(regionKey = page.regionKey, page = page)
-                    placeLabeler.ensureResolved(page.sightings.mapNotNull(SpeciesSighting::place)) {
-                        placeNames.value = it
-                    }
-                }
+                .collect { page -> uiState = uiState.copy(regionKey = page.regionKey, page = page) }
         }
     }
 

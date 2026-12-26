@@ -141,18 +141,29 @@ An outing is everything the user recorded in one visit to a place, or on consecu
 
 Its title comes from its place names, and its dates and counts from its sightings. Titles such as "Kenya and Tanzania" are possible; invented names are not.
 
+**Built on 26 December 2026** in `game/Outings.kt`: `findHome`, `findOutings` and `outingPlaces`. No screen uses them yet.
+
 **Rules agreed on 25 December 2026,** after trying them on 22 public accounts with sightings in Spain. Check them with the owner's own sightings when the screen is built:
 
 - **Home** is the area 25 km around where the user has sightings in the most different months, once there are 3 months. It was found for 17 of 22. For 14 of them, half of the sightings gave the same home; for 3 it was too early. The phone calculates it and it never leaves the phone. Settings lets the user choose another place or have none.
 - **Near home** (up to 50 km), an outing is one day, with every sighting within 10 km of another.
 - **Away**, sightings belong to the same outing while the next is at most 2 days later and there is none near home in between. From two days on it is called a trip. No distance limit, so Kenya and Tanzania stay together.
-- **Without a home**, every outing follows the rule for near home.
+- **Without a home**, days in a row, at most 2 apart, are one trip if they have places more than 50 km from each other. All the others follow the rule for near home. The owner decided this on 26 December 2026: with someone who mostly records on trips, home is not known and each trip was split into many outings.
 - **Hidden locations** (iNaturalist moves them on purpose) join the outing of that day and never decide the home or split an outing.
 - **On Records**, trips first. "Outings close to home" shows those with 3 sightings or more, or all of them if there are none: 1,221 of 1,741 have fewer.
 
 Changing the numbers changes little: 121 trips with 50 km, 126 with 30 and 114 with 75; 121 with 2 days, 118 with 3 and 112 with 4.
 
-The app has no place name from iNaturalist. `PlaceLabeler` asks the phone for one, may get nothing, and forgets the answers when the app closes. Outings and places need names that are stored and a readable fallback.
+Decided while building them:
+
+- The same month of two years counts as two months for the home.
+- A sighting near home splits an outing only if it is known to be in between. On the same day, that needs the times.
+- A day with only hidden locations is an outing of its own, even next to a trip.
+- Sightings without a date are in no outing.
+
+**Place names.** iNaturalist gives none. `PlaceLabeler` asks the phone while the app is open, and the table `place_name` keeps the answers, also when there is none. It has one name for about 1 km, in the language of the app. Approximate and user-hidden places are never asked for. The names are deleted with the account.
+
+An outing takes its towns if they are one or two, or else its districts, regions or countries. Without names, it can only say the region of its sightings.
 
 ### 6.2 Series and album numbers
 
@@ -176,9 +187,10 @@ Because of retired numbers, the highest number can be greater than the number of
 
 | Field | For | Today |
 |---|---|---|
-| Observation text (`description`) | The user's note on a sighting | Not downloaded |
-| All photos | Several photos per sighting | Downloaded |
-| Time and place | Sighting page, outings | Time and public coordinates downloaded; no place name |
+| Observation text (`description`) | The user's note on a sighting | Stored in `Observation.note` since 26 December 2026; no screen shows it yet |
+| All photos | Several photos per sighting | Stored since 26 December 2026, with the proportions of the first |
+| Local time | When it was seen, by the clock there | Stored in `Observation.observedTime`; the exact moment would show the time on this phone |
+| Time and place | Sighting page, outings | Time and public coordinates downloaded; place names from the phone |
 
 Reading one more public field keeps the app read-only. The user's text is shown as it is and never translated or summarised.
 

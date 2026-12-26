@@ -12,9 +12,9 @@ import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.wildlife.feasibility.PlaceKeys
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.Observation
+import com.wildlife.feasibility.data.PlaceName
 import com.wildlife.feasibility.data.Snapshot
 import com.wildlife.feasibility.data.testObservation
 import com.wildlife.feasibility.game.calculateProgress
@@ -64,9 +64,8 @@ class SpeciesScreenshotTest {
         val page = speciesPage(
             taxonId, "Cargol bover", region, null, catalogue.species(taxonId).takeIf { described },
             Snapshot(null, all, content, calculateProgress(all, content)), catalogue,
-            placeNames = mapOf(
-                PlaceKeys.of(41.4, 41.4 - 39.2) to "Sant Cugat del Vallès", PlaceKeys.of(42.3, 42.3 - 39.2) to "Roses",
-            ),
+            placeNames = mapOf("41.40,2.20" to "Sant Cugat del Vallès", "42.30,3.10" to "Roses")
+                .mapValues { (key, name) -> PlaceName(key, "ca", name, null, null, null) },
             nearby = nearby,
         )
         return SpeciesUiState(page.regionKey, page)

@@ -2,9 +2,9 @@ package com.wildlife.feasibility.ui.screens.species
 
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
-import com.wildlife.feasibility.PlaceKeys
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.Observation
+import com.wildlife.feasibility.data.PlaceName
 import com.wildlife.feasibility.data.Snapshot
 import com.wildlife.feasibility.data.SpeciesInfo
 import com.wildlife.feasibility.data.testObservation
@@ -34,7 +34,7 @@ class SpeciesPageTest {
         current: String? = null,
         info: SpeciesInfo? = catalogue.species(taxonId),
         hidden: Set<String> = emptySet(),
-        names: Map<String, String> = emptyMap(),
+        names: Map<String, PlaceName> = emptyMap(),
     ) = speciesPage(taxonId, "Label", requested, current, info, snapshot(sightings.toList()), catalogue, hidden, names)
 
     @Test
@@ -43,7 +43,7 @@ class SpeciesPageTest {
             testObservation(2, ROBIN, SPAIN).copy(observedOn = "2026-05-12", photoUrl = "new.jpg"),
             testObservation(1, ROBIN, SPAIN).copy(observedOn = "2024-01-02", latitude = 41.38, longitude = 2.16),
         )
-        val page = page(ROBIN, *sightings.toTypedArray(), names = mapOf(PlaceKeys.of(41.38, 2.16) to "Barcelona"))
+        val page = page(ROBIN, *sightings.toTypedArray(), names = BARCELONA)
         val album = albums(snapshot(sightings), catalogue).first { it.regionKey == MEDITERRANEAN }
 
         assertEquals(album.entries.first { it.taxonId == ROBIN }.card, page.card)
@@ -85,17 +85,16 @@ class SpeciesPageTest {
     @Test
     fun `places that iNaturalist or the user hides have no name`() {
         val seen = testObservation(1, ROBIN, SPAIN).copy(latitude = 41.38, longitude = 2.16)
-        val names = mapOf(PlaceKeys.of(41.38, 2.16) to "Barcelona")
-        val open = page(ROBIN, seen, names = names)
+        val open = page(ROBIN, seen, names = BARCELONA)
         assertEquals("Barcelona" to 1, open.first?.placeName to open.placeCount)
 
-        val obscured = page(ROBIN, seen.copy(obscured = true), names = names)
-        assertNull(obscured.first?.place)
+        val obscured = page(ROBIN, seen.copy(obscured = true), names = BARCELONA)
+        assertNull(obscured.first?.placeKey)
         assertNull(obscured.placeCount)
         assertTrue(obscured.someApproximate)
         assertEquals(1, obscured.areas.size)
 
-        val hidden = page(ROBIN, seen, hidden = setOf(seen.uuid), names = names)
+        val hidden = page(ROBIN, seen, hidden = setOf(seen.uuid), names = BARCELONA)
         assertNull(hidden.first?.placeName)
         assertTrue(hidden.areas.isEmpty())
     }
@@ -129,6 +128,7 @@ class SpeciesPageTest {
     }
 
     private companion object {
+        val BARCELONA = mapOf("41.38,2.16" to PlaceName("41.38,2.16", "ca", "Barcelona", null, null, null))
         const val ROBIN = 13094L
         const val HOOPOE = 20969L
         const val LYNX = 41975L

@@ -7,6 +7,7 @@ import com.wildlife.feasibility.game.Progress
 import com.wildlife.feasibility.game.calculateProgress
 import com.wildlife.feasibility.game.nextCelebration
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.distinctUntilChanged
@@ -65,6 +66,36 @@ class WildlifeRepository internal constructor(
     /** UUIDs of the observations the user keeps off their own map. */
     val hiddenFromMap: Flow<Set<String>> =
         dao.observeHiddenFromMap().map(List<String>::toSet).distinctUntilChanged()
+
+    /** The names of places by [placeKey]. */
+    val placeNames: Flow<Map<String, PlaceName>> =
+        dao.observePlaceNames().map { names -> names.associateBy(PlaceName::key) }.distinctUntilChanged()
+
+    /**
+     * Stores the names that are missing or in another language. What [find] knows nothing about is
+     * stored too, so that it is not asked again. If [find] fails, what it found before stays.
+     */
+    suspend fun findPlaceNames(
+        observations: List<Observation>,
+        hiddenFromMap: Set<String>,
+        language: String,
+        find: (key: String, latitude: Double, longitude: Double) -> PlaceName,
+    ) = withContext(Dispatchers.IO) {
+        val known = placeNames.first().filterValues { it.language == language }.keys
+        observations.filter { observation -> observation.placeKey(hiddenFromMap).let { it != null && it !in known } }
+            .distinctBy { it.placeKey() }
+            // Saved in groups, because every screen with names is drawn again after each.
+            .chunked(PLACE_NAMES_AT_ONCE)
+            .forEach { group ->
+                ensureActive()
+                val names = mutableListOf<PlaceName>()
+                try {
+                    group.forEach { names += find(it.placeKey()!!, it.latitude!!, it.longitude!!) }
+                } finally {
+                    dao.savePlaceNames(names)
+                }
+            }
+    }
 
     /** What to celebrate now, if anything. It stays until [celebrationSeen]. */
     val celebration: Flow<Celebration?> =
@@ -200,6 +231,7 @@ class WildlifeRepository internal constructor(
         }
 
         private const val FULL_SYNC_INTERVAL_MS = 30L * 24 * 60 * 60 * 1_000
+        private const val PLACE_NAMES_AT_ONCE = 20
         private const val SPECIES_REFRESH_MS = 30L * 24 * 60 * 60 * 1_000
         /** iNaturalist's search index can lag, so recent updates may appear out of order. */
         private const val UPDATE_OVERLAP_MS = 60L * 60 * 1_000

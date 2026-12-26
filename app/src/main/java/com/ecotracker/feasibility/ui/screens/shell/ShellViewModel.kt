@@ -11,6 +11,7 @@ import com.wildlife.feasibility.CollectionSpecies
 import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.LocalDataInventory
 import com.wildlife.feasibility.LocalDataManager
+import com.wildlife.feasibility.PlaceLabeler
 import com.wildlife.feasibility.ProgressionLevel
 import com.wildlife.feasibility.ProgressionProjection
 import com.wildlife.feasibility.ProgressionRules
@@ -97,6 +98,7 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
     init {
         val repository = WildlifeRepository.get(application)
         val region = RegionContextStore(application)
+        viewModelScope.launch { PlaceLabeler(application).keepNamesUpToDate(repository) }
         viewModelScope.launch {
             combine(
                 repository.snapshot,

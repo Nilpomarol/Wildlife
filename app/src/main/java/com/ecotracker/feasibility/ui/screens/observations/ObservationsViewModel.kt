@@ -7,24 +7,17 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.wildlife.feasibility.ObservationSync
-import com.wildlife.feasibility.PlaceLabeler
-import com.wildlife.feasibility.PlaceRequest
 import com.wildlife.feasibility.data.Catalogue
-import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.data.WildlifeRepository
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.flowOn
-import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.launch
 
 /** Lists the user's public observations. New ones are created in iNaturalist. */
 class ObservationsViewModel(application: Application) : AndroidViewModel(application) {
-    private val placeLabeler by lazy { PlaceLabeler(application) }
-    private val placeNames = MutableStateFlow<Map<String, String>>(emptyMap())
     private var syncing = false
     private var message: String? = null
 
@@ -33,10 +26,8 @@ class ObservationsViewModel(application: Application) : AndroidViewModel(applica
 
     init {
         viewModelScope.launch {
-            combine(
-                WildlifeRepository.get(application).snapshot.onEach { findPlaces(it.observations) },
-                placeNames,
-            ) { snapshot, places ->
+            val repository = WildlifeRepository.get(application)
+            combine(repository.snapshot, repository.placeNames) { snapshot, places ->
                 ObservationsProjection.build(
                     snapshot.observations, snapshot.content, Catalogue.get(application).regionNames,
                     snapshot.account, places,
@@ -68,15 +59,5 @@ class ObservationsViewModel(application: Application) : AndroidViewModel(applica
         this.syncing = syncing
         this.message = message
         uiState = uiState.copy(syncing = syncing, message = message)
-    }
-
-    /** Looks up place names in the background; the list shows them as they arrive. */
-    private fun findPlaces(observations: List<Observation>) {
-        val requests = observations.mapNotNull { observation ->
-            observation.latitude?.let { latitude ->
-                observation.longitude?.let { PlaceRequest(latitude, it) }
-            }
-        }
-        if (requests.isNotEmpty()) placeLabeler.ensureResolved(requests) { placeNames.value = it }
     }
 }
