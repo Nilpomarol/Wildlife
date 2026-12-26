@@ -22,6 +22,7 @@ import androidx.compose.ui.semantics.liveRegion
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.Hyphens
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.ui.album.AlbumIcons
@@ -77,7 +78,9 @@ private fun Form(state: LinkUiState, onUsername: (String) -> Unit, onLink: () ->
         LinkProblem.NOT_REACHED -> stringResource(R.string.link_not_reached)
     }
     val label = stringResource(R.string.link_username)
-    Text(stringResource(R.string.link_title), Modifier.semantics { heading() }, style = AlbumTheme.type.pageTitle)
+    // It would split the name of iNaturalist.
+    val title = AlbumTheme.type.pageTitle.copy(hyphens = Hyphens.None)
+    Text(stringResource(R.string.link_title), Modifier.semantics { heading() }, style = title)
     Text(stringResource(R.string.link_text), style = AlbumTheme.type.lead)
     // The field says its name to screen readers by itself.
     Text(label, Modifier.padding(top = WildlifeSpacing.Small).clearAndSetSemantics {}, style = AlbumTheme.type.label)

@@ -8,7 +8,6 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.test.core.app.ApplicationProvider
-import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.ui.album.ArtPieces
 import com.wildlife.feasibility.ui.album.CardPieces
 import com.wildlife.feasibility.ui.album.ControlPieces
@@ -64,7 +63,7 @@ class AlbumPiecesScreenshotTest {
         for (page in pages) for (dark in listOf(false, true)) {
             shown = page to dark
             composeRule.waitForIdle()
-            composeRule.onRoot().captureRoboImage(
+            composeRule.onRoot().capturePage(
                 "build/screenshots/album-${page.first}-${if (dark) "dark" else "light"}$suffix.png",
             )
         }

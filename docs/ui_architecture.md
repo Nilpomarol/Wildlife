@@ -118,6 +118,8 @@ These existing pieces lose their purpose and are deleted with the last screen th
 
 ### Lessons from the current code that still apply
 
+- `capturePage` takes the picture of a page and fails when something that can be tapped has no name or is smaller than 48dp, or when a text is cut.
+- A button that floats over a page needs `traversalIndex`, as in `BackOverPicture`: a screen reader would reach it last.
 - Any endless animation keeps the Compose test clock busy and hangs screenshot tests. Components take the progress as a parameter.
 - Bundled marks are drawn from their SVG path, not through an image loader, so they work offline and in screenshots. Use `TaxonSilhouette` for group drawings.
 - A menu's `Popup` needs its own `Box` with its control, or it opens at the edge of the row. Keep it mounted until its exit animation ends.

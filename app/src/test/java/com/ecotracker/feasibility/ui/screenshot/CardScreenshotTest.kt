@@ -1,10 +1,13 @@
 package com.wildlife.feasibility.ui.screenshot
 
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.assertCountEquals
@@ -24,7 +27,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
-import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.LocalDataInventory
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.ThemeChoice
@@ -127,7 +129,7 @@ class CardScreenshotTest {
 
     /** What a sheet has inside, because a picture of the page leaves the sheet out. */
     private fun sheet(name: String, title: Int, content: @Composable () -> Unit) = Shot(name) {
-        AlbumTheme(null) { AlbumBackground { WildlifeSheetContent(stringResource(title)) { content() } } }
+        AlbumTheme(null) { AlbumBackground { WildlifeSheetContent(stringResource(title), Modifier.verticalScroll(rememberScrollState())) { content() } } }
     }
 
     /** The last search of this month, with every fifth species still to find. */
@@ -279,7 +281,7 @@ class CardScreenshotTest {
         for (shot in shots) for (dark in themes) {
             shown = shot to dark
             composeRule.waitForIdle()
-            composeRule.onRoot().captureRoboImage("build/screenshots/card-${shot.name}${if (dark) "-dark" else ""}$suffix.png")
+            composeRule.onRoot().capturePage("build/screenshots/card-${shot.name}${if (dark) "-dark" else ""}$suffix.png")
         }
     }
 

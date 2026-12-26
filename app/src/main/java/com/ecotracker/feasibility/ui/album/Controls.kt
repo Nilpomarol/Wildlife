@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.sizeIn
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
@@ -173,7 +174,7 @@ fun FilterRow(
             val color = if (i == selected) colors.ink else colors.inkSoft
             Row(
                 Modifier
-                    .heightIn(min = AlbumDimens.Target)
+                    .sizeIn(minWidth = AlbumDimens.Target, minHeight = AlbumDimens.Target)
                     .clip(AlbumShapes.Control)
                     .then(
                         if (i != selected) Modifier
@@ -181,7 +182,7 @@ fun FilterRow(
                     )
                     .selectable(i == selected, role = Role.Tab, onClick = { onSelect(i) })
                     .padding(horizontal = WildlifeSpacing.Card),
-                horizontalArrangement = Arrangement.spacedBy(6.dp),
+                horizontalArrangement = Arrangement.spacedBy(6.dp, Alignment.CenterHorizontally),
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 if (option.group != null) {
@@ -243,8 +244,9 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, action: String? 
         if (action != null) {
             Row(
                 Modifier
-                    .heightIn(min = AlbumDimens.Target)
+                    .sizeIn(minWidth = AlbumDimens.Target, minHeight = AlbumDimens.Target)
                     .clickable(role = Role.Button, onClick = onAction),
+                horizontalArrangement = Arrangement.End,
                 verticalAlignment = Alignment.CenterVertically,
             ) {
                 Text(action, style = AlbumTheme.type.label, color = AlbumTheme.colors.inkSoft)
@@ -259,7 +261,7 @@ fun SectionHeader(title: String, modifier: Modifier = Modifier, action: String? 
 fun TextLink(text: String, onClick: () -> Unit, modifier: Modifier = Modifier) {
     Box(
         modifier
-            .heightIn(min = AlbumDimens.Target)
+            .sizeIn(minWidth = AlbumDimens.Target, minHeight = AlbumDimens.Target)
             .clickable(role = Role.Button, onClick = onClick)
             .padding(horizontal = WildlifeSpacing.Small),
         contentAlignment = Alignment.Center,

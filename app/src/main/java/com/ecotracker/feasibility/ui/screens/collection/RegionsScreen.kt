@@ -21,7 +21,9 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
+import androidx.compose.ui.semantics.isTraversalGroup
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.semantics.traversalIndex
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.ui.album.AlbumIcons
@@ -141,9 +143,17 @@ private fun LazyListScope.regionCards(albums: List<Album>, onRegion: (String) ->
         )
     }
 
-/** The back button of a page that starts with a picture. It stays while the page scrolls. */
+/** The back button of a page that starts with a picture. It stays while the page scrolls. Screen readers find it first. */
 @Composable
-internal fun BackOverPicture(onBack: () -> Unit) = Box(Modifier.statusBarsPadding().padding(WildlifeSpacing.Small)) {
+internal fun BackOverPicture(onBack: () -> Unit) = Box(
+    Modifier
+        .statusBarsPadding()
+        .padding(WildlifeSpacing.Small)
+        .semantics {
+            isTraversalGroup = true
+            traversalIndex = -1f
+        },
+) {
     IconCircle(AlbumIcons.Back, stringResource(R.string.back), onBack, floating = true)
 }
 

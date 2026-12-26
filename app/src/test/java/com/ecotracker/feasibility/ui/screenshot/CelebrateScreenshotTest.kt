@@ -15,7 +15,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
-import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.ui.screens.celebration.Celebrate
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationActions
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationPage
@@ -118,7 +117,7 @@ class CelebrateScreenshotTest {
         for (moment in listOf(300, 1_300, 1_900, 3_000)) {
             at = moment.toFloat()
             composeRule.waitForIdle()
-            composeRule.onRoot().captureRoboImage("build/screenshots/celebrate-motion-$moment.png")
+            composeRule.onRoot().capturePage("build/screenshots/celebrate-motion-$moment.png")
         }
     }
 
@@ -146,7 +145,7 @@ class CelebrateScreenshotTest {
             composeRule.waitForIdle()
             // The sheet has a window of its own.
             composeRule.onAllNodes(isRoot()).onLast()
-                .captureRoboImage("build/screenshots/celebrate-${entry.key}${if (dark) "-dark" else ""}$suffix.png")
+                .capturePage("build/screenshots/celebrate-${entry.key}${if (dark) "-dark" else ""}$suffix.png")
         }
     }
 

@@ -20,7 +20,6 @@ import androidx.compose.ui.test.swipe
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.onFirst
 import androidx.test.core.app.ApplicationProvider
-import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.Download
 import com.wildlife.feasibility.data.Observation
@@ -226,9 +225,9 @@ class RecordsScreenshotTest {
     fun thePhotosChangeTheirView() {
         composeRule.setContent { PhotosScreen(full, RecordsActions()) }
         composeRule.onNodeWithText("Totes").performClick()
-        composeRule.onRoot().captureRoboImage("build/screenshots/records-photos-all.png")
+        composeRule.onRoot().capturePage("build/screenshots/records-photos-all.png")
         composeRule.onNodeWithText("Anys").performClick()
-        composeRule.onRoot().captureRoboImage("build/screenshots/records-photos-years.png")
+        composeRule.onRoot().capturePage("build/screenshots/records-photos-years.png")
         composeRule.onNodeWithText("2026").assertIsDisplayed()
     }
 
@@ -311,7 +310,7 @@ class RecordsScreenshotTest {
         for (shot in shots) for (dark in themes) {
             shown = shot to dark
             composeRule.waitForIdle()
-            composeRule.onRoot().captureRoboImage("build/screenshots/records-${shot.name}${if (dark) "-dark" else ""}$suffix.png")
+            composeRule.onRoot().capturePage("build/screenshots/records-${shot.name}${if (dark) "-dark" else ""}$suffix.png")
         }
     }
 

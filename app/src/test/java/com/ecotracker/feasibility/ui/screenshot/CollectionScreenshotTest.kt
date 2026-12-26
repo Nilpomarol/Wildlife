@@ -13,7 +13,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.test.core.app.ApplicationProvider
-import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.OpenAlbum
 import com.wildlife.feasibility.OpenAlbumReason
 import com.wildlife.feasibility.data.Catalogue
@@ -185,7 +184,7 @@ class CollectionScreenshotTest {
             composeRule.waitForIdle()
             shot.tap?.let { composeRule.onNodeWithText(it, useUnmergedTree = true).performClick() }
             composeRule.waitForIdle()
-            composeRule.onRoot().captureRoboImage(
+            composeRule.onRoot().capturePage(
                 "build/screenshots/collection-${shot.name}${if (dark) "-dark" else ""}$suffix.png",
             )
         }

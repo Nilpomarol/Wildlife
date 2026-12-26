@@ -14,7 +14,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.semantics.SemanticsProperties
-import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.ui.screens.account.LinkProblem
 import com.wildlife.feasibility.ui.screens.account.LinkScreen
 import com.wildlife.feasibility.ui.screens.account.LinkUiState
@@ -89,7 +88,7 @@ class AccountScreenshotTest {
         for (name in names) for (dark in themes) {
             shown = name to dark
             composeRule.waitForIdle()
-            composeRule.onRoot().captureRoboImage("build/screenshots/account-$name${if (dark) "-dark" else ""}$suffix.png")
+            composeRule.onRoot().capturePage("build/screenshots/account-$name${if (dark) "-dark" else ""}$suffix.png")
         }
     }
 }

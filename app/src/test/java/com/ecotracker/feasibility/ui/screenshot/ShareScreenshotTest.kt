@@ -13,7 +13,6 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onLast
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
-import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.ui.screens.capture.CaptureActions
 import com.wildlife.feasibility.ui.screens.capture.CaptureProblem
@@ -128,7 +127,7 @@ class ShareScreenshotTest {
             composeRule.waitForIdle()
             // A sheet is a window of its own, over the page.
             composeRule.onAllNodes(isRoot()).onLast()
-                .captureRoboImage("build/screenshots/share-$name${if (dark) "-dark" else ""}$suffix.png")
+                .capturePage("build/screenshots/share-$name${if (dark) "-dark" else ""}$suffix.png")
         }
     }
 }

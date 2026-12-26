@@ -1,7 +1,7 @@
 # Handoff — Àlbum redesign
 
 **Date:** 26 December 2026
-**Branch:** `album/step-9-rest`. It has all the work from step 0 to step 8 and the first two parts of step 9, on top of `main` at `d082ef9`.
+**Branch:** `album/step-9-rest`. It has all the work from step 0 to step 9, on top of `main` at `d082ef9`.
 
 ## Prompt for the next session
 
@@ -9,9 +9,8 @@ Copy this into a new session opened in the repository:
 
 ```text
 Continue the Wildlife "Àlbum" redesign, one step at a time. The design and every
-decision are closed. Steps 0 to 8 of the plan in docs/ui_architecture.md, section 11,
-are built, and so are the first two parts of step 9: first launch and linking, and
-sharing photos.
+decision are closed. Steps 0 to 9 of the plan in docs/ui_architecture.md, section 11,
+are built. Step 10, the final check, is under way.
 
 Before changing anything
 - Run `git fetch`, `git status` and `git switch album/step-9-rest`. If that
@@ -32,6 +31,10 @@ Step 9: the rest
 - The app explains the XP bonus in Profile and in the celebrations.
 - The old look is deleted. My drawings for it (`field_marks`, `nav_marks`,
   `rank_badges`, `region_marks`) are in git: `git show 5d382d1:app/src/main/assets/`.
+
+Step 10: final check
+- The checks on an emulator are done, see "Not checked yet" for the rest.
+- I still have to use the app normally for a few days. Fix what I find.
 
 Rules
 - Wildlife only reads from iNaturalist: no login, no tokens, no write calls. At
@@ -72,7 +75,8 @@ Rules
 | 9. The rest, part (b): sharing photos | Accepted by the owner from pictures. On the owner's phone, not tried there yet | `d0f3add` |
 | 9. The rest, part (c): celebrations | Accepted by the owner from pictures. On the owner's phone, not tried there yet | `b97fab3` |
 | 9. The rest, part (d): deleting the old look | Accepted by the owner | `5d382d1`, `e106090` |
-| 9. The rest, part (e): explaining the extra XP | Accepted by the owner. On the owner's phone | |
+| 9. The rest, part (e): explaining the extra XP | Accepted by the owner. On the owner's phone | `6b0954b` |
+| 10. Final check | Fixes accepted by the owner. A few days of normal use are left | |
 
 - Records and all its pages, Collection, the regions, the whole catalogue, the search and the species page have the new look. So do Nearby, the bar, Profile and all its pages, linking an account, sharing photos and the celebrations. The old one is deleted, with its fonts, background and tests. Explore, the old list of observations, the old map and the old profile are gone.
 - There is no pull request yet. The owner decides when.
@@ -82,13 +86,14 @@ Rules
 
 ## Not checked yet
 
+Step 10 was checked on an emulator, with invented sightings and no connection: Memories, Collection, Nearby, Profile, Settings and Share on a small screen with text at double size; the main pages in landscape, light and dark; first launch, and linking without a connection. The release build opens, without an account. What is left:
+
+- TalkBack: every page is tested for names, and on an emulator it starts in the right place on the celebration, an outing and Profile. Nobody has moved through a whole page with it or listened to it.
+- On a phone: sharing photos (choosing them, opening iNaturalist, coming back, and the first photo in the panel "On its way"), and the motion of the celebrations, also with reduced motion.
+- On a phone: Nearby with a real location, and the "Troba la meva regió" button.
+- On a phone: changing the theme and the language in Settings, unlinking and deleting. The last two only have tests of their buttons.
+- The release build with an account.
 - A sighting with a note: the owner has none. Only seen with invented data.
-- Sharing photos on a phone: choosing them, opening iNaturalist, coming back, and the first photo in the panel "On its way". Only in tests and pictures.
-- The celebrations on a phone: the motion, reduced motion, going back, and the screen reader. Only in tests and pictures.
-- The pages without an account: only in pictures.
-- Nearby without permission, location, album or connection, or with nothing new, and the bar in landscape: only in pictures.
-- On the phone: the "Troba la meva regió" button, light mode (also the colour of the clock and icons at the top), no connection and the screen reader.
-- On the phone: changing the theme and the language in Settings, unlinking and deleting. The last two only have tests of their buttons.
 
 ## Open points
 

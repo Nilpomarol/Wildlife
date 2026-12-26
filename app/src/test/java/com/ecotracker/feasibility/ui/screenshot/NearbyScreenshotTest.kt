@@ -20,7 +20,6 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
-import com.github.takahirom.roborazzi.captureRoboImage
 import com.wildlife.feasibility.CachedNearbyDiscovery
 import com.wildlife.feasibility.NearbySpecies
 import com.wildlife.feasibility.data.Catalogue
@@ -139,7 +138,7 @@ class NearbyScreenshotTest {
             for (dark in listOf(false, true)) {
                 shown = state to dark
                 composeRule.waitForIdle()
-                composeRule.onRoot().captureRoboImage("build/screenshots/nearby-$name${if (dark) "-dark" else ""}$suffix.png")
+                composeRule.onRoot().capturePage("build/screenshots/nearby-$name${if (dark) "-dark" else ""}$suffix.png")
             }
         }
     }
