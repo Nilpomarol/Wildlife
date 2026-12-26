@@ -15,7 +15,7 @@ import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.unit.dp
 import com.github.takahirom.roborazzi.captureRoboImage
-import com.wildlife.feasibility.ProgressionRules
+import com.wildlife.feasibility.GeneratedProgressionConfig
 import com.wildlife.feasibility.ui.art.RankBadgeArt
 import com.wildlife.feasibility.ui.theme.FieldLabelStyle
 import com.wildlife.feasibility.ui.theme.WildlifeTheme
@@ -44,7 +44,7 @@ class RankBadgeTest {
                     Modifier.fillMaxSize().background(Color(0xFF0E1209)).padding(14.dp),
                     verticalArrangement = Arrangement.spacedBy(20.dp),
                 ) {
-                    ProgressionRules.levels.chunked(4).forEach { row ->
+                    GeneratedProgressionConfig.levels.chunked(4).forEach { row ->
                         Row(
                             horizontalArrangement = Arrangement.spacedBy(14.dp),
                             verticalAlignment = Alignment.Bottom,
@@ -67,7 +67,7 @@ class RankBadgeTest {
                     }
                     // The size they actually appear at in the header.
                     Row(horizontalArrangement = Arrangement.spacedBy(10.dp)) {
-                        ProgressionRules.levels.forEach { level ->
+                        GeneratedProgressionConfig.levels.forEach { level ->
                             RankBadgeArt(
                                 levelKey = level.key,
                                 color = levelAccent(level.key),

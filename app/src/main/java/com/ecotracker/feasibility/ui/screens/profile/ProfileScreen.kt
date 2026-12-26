@@ -48,6 +48,7 @@ import com.wildlife.feasibility.ui.album.Award
 import com.wildlife.feasibility.ui.album.AwardBadge
 import com.wildlife.feasibility.ui.album.IconCircle
 import com.wildlife.feasibility.ui.album.LARGE_TEXT
+import com.wildlife.feasibility.ui.album.ListRow
 import com.wildlife.feasibility.ui.album.ProgressBar
 import com.wildlife.feasibility.ui.album.Rank
 import com.wildlife.feasibility.ui.album.RankEmblem
@@ -75,13 +76,9 @@ import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 import java.text.NumberFormat
 
-/**
- * The user's card: `docs/style.md` §10.9.
- *
- * @param title the rank whose name the user wears, which can be an earlier one.
- */
+/** The user's card: `docs/style.md` §10.9. */
 @Composable
-fun ProfileScreen(state: RecordsUiState, title: Rank, actions: RecordsActions) = AlbumTheme {
+fun ProfileScreen(state: RecordsUiState, actions: RecordsActions, nowMs: Long = System.currentTimeMillis()) = AlbumTheme {
     AlbumBackground {
         Column(Modifier.statusBarsPadding()) {
             Row(
@@ -97,17 +94,17 @@ fun ProfileScreen(state: RecordsUiState, title: Rank, actions: RecordsActions) =
                     action = stringResource(R.string.retry), onAction = actions.onRetry,
                 )
                 state.records == null -> WildlifeLoading(stringResource(R.string.profile_loading))
-                else -> Card(state, state.records, title, actions)
+                else -> Card(state, state.records, actions, nowMs)
             }
         }
     }
 }
 
 @Composable
-private fun Card(state: RecordsUiState, records: Records, title: Rank, actions: RecordsActions) {
+private fun Card(state: RecordsUiState, records: Records, actions: RecordsActions, nowMs: Long) {
     val columns = rememberSpeciesColumns(3)
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageEnd()) {
-        item("rank") { RankHeader(state, title) }
+        item("rank") { RankHeader(state) }
         if (state.login == null) {
             item("link") {
                 WildlifeButton(
@@ -142,18 +139,24 @@ private fun Card(state: RecordsUiState, records: Records, title: Rank, actions: 
                 Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(top = WildlifeSpacing.Section), secondary = true,
             )
         }
+        item("data") {
+            ListRow(
+                stringResource(R.string.data_title), ageText(state.dataAge(nowMs)),
+                Modifier.padding(top = WildlifeSpacing.Screen), onClick = actions.onData,
+            )
+        }
     }
 }
 
 @Composable
-private fun RankHeader(state: RecordsUiState, title: Rank) = Column(
+private fun RankHeader(state: RecordsUiState) = Column(
     Modifier.fillMaxWidth().padding(horizontal = WildlifeSpacing.Screen),
     horizontalAlignment = Alignment.CenterHorizontally,
     verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Micro),
 ) {
     RankEmblem(state.rank, Modifier.size(216.dp).onCard(), state.rankProgress)
     Text(
-        stringResource(title.title), Modifier.padding(top = WildlifeSpacing.Small).semantics { heading() },
+        stringResource(state.title.title), Modifier.padding(top = WildlifeSpacing.Small).semantics { heading() },
         style = AlbumTheme.type.pageTitleLarge, textAlign = TextAlign.Center,
     )
     val progress = state.progress

@@ -79,7 +79,7 @@ This is a migration target, not permission for an unrelated repository-wide move
 
 `WildlifeTheme` and the other files belong to the old look. Old and new have to live side by side while there are screens of both, but a screen uses only one. Step 9 deletes the old files.
 
-- **Mode:** light, dark or follow system. Follow system is the default and the only one until Settings lets the user choose (step 8).
+- **Mode:** light, dark or follow system. Follow system is the default, and the user can choose another in Settings. `AppSettings` keeps the theme and the language, and `Context.withAppSettings()` applies both to a whole activity in `attachBaseContext`. Until step 9 only `MainActivity` does it, because the other two still have the old look, which is always dark and in English.
 - **`AlbumColors`** holds the roles in `style.md` §3, with one instance per theme and region. `RegionTheme(regionKey)` provides the region's page and poster colours to everything inside it. A component asks for `page` or `number`; it never checks which region or theme it is in.
 - **Material `ColorScheme`** is filled from the same roles, so standard dialogs, forms and menus match.
 - **Type, shapes, spacing, elevation and motion** follow `style.md` §5, §6 and §11.
@@ -328,8 +328,8 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - Community confirmation is a sentence with an icon, not a stamp.
 - **Place:** the sightings to which the phone gives the same name in the same country, or only their region when it knows no name. Sightings with an approximate place are in none. Like an outing, a place is never stored, and any of its sightings leads to it.
 - **Photos:** by year (the best 7), by outing (the best 9 of a trip and 5 of the others) or all. By year and by outing, photos that would not fill the last row stay out. From 8 outings on, the ones with fewer than 5 sightings are only in the timeline and in all the photos.
-- `not-in-album` opens from the end of an outing, and `not-on-map` from the map. The data page and Settings will also lead there (step 8).
-- One place shows when the data was last updated and allows a retry: see `style.md` §10.14. Until step 8 it is Profile, which has a button to check for updates.
+- `not-in-album` opens from the end of an outing, and `not-on-map` from the map. Settings leads to both, and the data page to the first.
+- One place shows when the data was last updated and allows a retry: see `style.md` §10.14. It is `DataScreen`, opened from Profile, Settings, the account page and the line of Records.
 
 ### Map
 
@@ -370,13 +370,18 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - **Part (a) built on 26 December 2026** in `ui/screens/profile`: `ProfileScreen` and `AwardsScreen`. Both show `RecordsViewModel`'s state; `awards()` and `xpSources()` are pure functions, tested in `AwardsTest`.
 - Essentials and Icons have an award in each region with something found. A place needs a name to count for the four seasons, because without one it is the whole region.
 - The XP by source adds up to the total. The rarity bonus is counted with the regional discoveries and never named.
-- Until part (c), the settings button opens the previous profile, which has the account, the title and the stored data.
 - **Part (b) built on 26 December 2026:** `GoalsScreen` and `StatisticsScreen`. `goalChoices()` and `statistics()` are pure functions, tested in `StatisticsTest`.
 - `GoalStore` keeps the chosen goal in its own preferences, and deleting the local data clears it. Records, Profile and Nearby follow it.
 - The goals are listed by region, first that of the latest sighting. In each: its Essentials, and up to seven series already begun. The ones with the most missing species in the last search of this month go first, and then the fullest.
 - Statistics count neither captive animals nor sightings without a species. A sighting without a date is not in the chart or in the table.
-- An earned rank can be chosen as the user's title, in Settings.
-- Settings holds theme, language, account, stored data, the privacy-safe report and deletion. Deleting asks for confirmation and removes only Wildlife's data from the phone.
+- **Part (c) built on 26 December 2026:** `SettingsScreen`, `AccountScreen` and `DataScreen`. The previous profile is gone.
+- An earned rank can be chosen as the user's title, in Settings. `wornTitle()` ignores one that is no longer reached.
+- Settings holds theme, language, account, stored data, the privacy-safe report and deletion. Deleting asks for confirmation and removes only Wildlife's data from the phone. The theme and the language stay, because they say nothing about the user.
+- Unlinking or deleting first stops an update that is running. Unlinking also forgets which sightings were hidden from the map, and its question says so.
+- The data is up to date during the first day after an update. Later, its age is said in days.
+- "Waiting" counts only what iNaturalist marks as needing an identification. An observation that can never be confirmed, such as a captive animal, is only in the total.
+- Rows are `ListRow`, and the options of a sheet are `ChoiceRow`, both in `ui/album/Controls.kt`.
+- Settings does not lead to the user's home or to the credits yet: neither has a design.
 - `AccountLinkScreen` asks for a username only.
 
 ## 8. Photography and attribution
@@ -472,7 +477,7 @@ Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `tim
 
 ## 11. Order of work
 
-**Agreed on 25 December 2026. Steps 0 to 7 and parts (a) and (b) of step 8 are built.** What is open and what comes next is in `docs/design-exploration/HANDOFF.md`.
+**Agreed on 25 December 2026. Steps 0 to 8 are built.** What is open and what comes next is in `docs/design-exploration/HANDOFF.md`.
 
 Every decision in §6 is closed. Each step is one or a few small pull requests from `main`. It ends with tests, pictures in both themes and languages, the app on the owner's phone and the owner's review. Until step 9 the app has new screens beside old ones, never both looks on one screen.
 

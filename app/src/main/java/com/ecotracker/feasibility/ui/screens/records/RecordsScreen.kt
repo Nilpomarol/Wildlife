@@ -85,7 +85,6 @@ import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.RegionTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 import java.text.NumberFormat
-import java.util.concurrent.TimeUnit
 
 /** What the app is doing now, which is not stored. */
 data class RecordsActivity(
@@ -314,7 +313,7 @@ private fun PhotoName(sighting: Sighting, modifier: Modifier) {
 /** What the user may need to know before the rest: shared photos, old data or no connection. */
 @Composable
 private fun News(state: RecordsUiState, activity: RecordsActivity, actions: RecordsActions) {
-    val age = state.syncedAtMs?.let { TimeUnit.MILLISECONDS.toDays(activity.nowMs - it).toInt() } ?: 0
+    val age = state.dataAge(activity.nowMs) ?: 0
     val room = Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(top = WildlifeSpacing.Screen)
     Column {
         if (activity.awaitingShared) OnItsWay(activity.syncing, actions, room)
@@ -324,7 +323,7 @@ private fun News(state: RecordsUiState, activity: RecordsActivity, actions: Reco
         } else if (age >= OLD_DATA_DAYS) {
             WildlifeStrip(
                 AlbumIcons.Clock, pluralStringResource(R.plurals.data_age, age, age), room,
-                stringResource(R.string.update), actions.onSync,
+                stringResource(R.string.data_why), actions.onData,
             )
         } else if (activity.offline) {
             WildlifeStrip(AlbumIcons.Offline, stringResource(R.string.album_offline), room)
@@ -458,7 +457,7 @@ private fun Begin(state: RecordsUiState, activity: RecordsActivity, actions: Rec
             state.downloaded -> {
                 BeginText(stringResource(R.string.begin_empty_title), stringResource(R.string.begin_empty, login))
                 WildlifeButton(stringResource(R.string.begin_first_photos), actions.onCapture)
-                TextLink(stringResource(R.string.begin_other_account), actions.onLink, link)
+                TextLink(stringResource(R.string.begin_other_account), actions.onAccount, link)
             }
             activity.syncFailed && !activity.syncing -> {
                 BeginText(stringResource(R.string.begin_stopped_title), stringResource(R.string.begin_stopped))

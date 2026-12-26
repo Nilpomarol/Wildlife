@@ -54,7 +54,6 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.WildlifeRepository
-import com.wildlife.feasibility.ui.album.Rank
 import com.wildlife.feasibility.ui.navigation.WildlifeBar
 import com.wildlife.feasibility.ui.navigation.WildlifeDestination
 import com.wildlife.feasibility.ui.navigation.barRoom
@@ -73,9 +72,13 @@ import com.wildlife.feasibility.ui.screens.nearby.NearbyActions
 import com.wildlife.feasibility.ui.screens.nearby.NearbyProblem
 import com.wildlife.feasibility.ui.screens.nearby.NearbyScreen
 import com.wildlife.feasibility.ui.screens.nearby.NearbyViewModel
+import com.wildlife.feasibility.ui.screens.profile.AccountScreen
 import com.wildlife.feasibility.ui.screens.profile.AwardsScreen
+import com.wildlife.feasibility.ui.screens.profile.DataScreen
 import com.wildlife.feasibility.ui.screens.profile.GoalsScreen
 import com.wildlife.feasibility.ui.screens.profile.ProfileScreen
+import com.wildlife.feasibility.ui.screens.profile.SettingsActions
+import com.wildlife.feasibility.ui.screens.profile.SettingsScreen
 import com.wildlife.feasibility.ui.screens.profile.StatisticsScreen
 import com.wildlife.feasibility.ui.screens.records.NotInAlbumScreen
 import com.wildlife.feasibility.ui.screens.records.NotOnMapScreen
@@ -89,7 +92,6 @@ import com.wildlife.feasibility.ui.screens.records.RecordsScreen
 import com.wildlife.feasibility.ui.screens.records.RecordsViewModel
 import com.wildlife.feasibility.ui.screens.records.SightingScreen
 import com.wildlife.feasibility.ui.screens.records.TimelineScreen
-import com.wildlife.feasibility.ui.screens.shell.ProfileScreen as OldProfileScreen
 import com.wildlife.feasibility.ui.screens.shell.ShellViewModel
 import com.wildlife.feasibility.ui.screens.species.SpeciesActions
 import com.wildlife.feasibility.ui.screens.species.SpeciesScreen
@@ -99,6 +101,7 @@ import com.wildlife.feasibility.ui.theme.WildlifeTheme
 import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancelAndJoin
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
@@ -113,6 +116,7 @@ class MainActivity : ComponentActivity() {
     private var nearbyKm = NEARBY_KM
     private var syncJob: Job? = null
     private val repository by lazy { WildlifeRepository.get(this) }
+    private val settings by lazy { AppSettings(this) }
     private val locationPermissionLauncher = registerForActivityResult(
         ActivityResultContracts.RequestMultiplePermissions(),
     ) { grants ->
@@ -125,6 +129,8 @@ class MainActivity : ComponentActivity() {
             nearbyViewModel.failed(NearbyProblem.DENIED)
         }
     }
+
+    override fun attachBaseContext(newBase: Context) = super.attachBaseContext(newBase.withAppSettings())
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -226,7 +232,7 @@ class MainActivity : ComponentActivity() {
             }
         }
 
-        val lightPage = currentRoute in ALBUM_ROUTES && !isSystemInDarkTheme()
+        val lightPage = !isSystemInDarkTheme()
         val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
         LaunchedEffect(currentRoute, lightPage, landscape) {
             WindowCompat.getInsetsController(window, window.decorView).run {
@@ -242,9 +248,10 @@ class MainActivity : ComponentActivity() {
 
         val collectionActions = remember(navController) { collectionActions(navController) }
         val recordsActions = remember(navController) { recordsActions(navController, collectionActions) }
+        val settingsActions = remember(navController) { settingsActions(navController) }
 
         Box {
-            Pages(navController, collectionActions, recordsActions)
+            Pages(navController, collectionActions, recordsActions, settingsActions)
             // It stays still while the main pages change, and it is out of their colours.
             AnimatedVisibility(tab != null, enter = fadeIn(), exit = fadeOut(), modifier = Modifier.align(Alignment.BottomCenter)) {
                 val selected = remember { mutableStateOf(tab ?: WildlifeDestination.RECORDS) }
@@ -261,6 +268,7 @@ class MainActivity : ComponentActivity() {
         navController: NavHostController,
         collectionActions: CollectionActions,
         recordsActions: RecordsActions,
+        settingsActions: SettingsActions,
     ) {
         val rank = recordsViewModel.uiState
         NavHost(
@@ -268,17 +276,7 @@ class MainActivity : ComponentActivity() {
             startDestination = WildlifeDestination.RECORDS.route,
         ) {
             mainPage(WildlifeDestination.RECORDS) {
-                val shell = shellViewModel.uiState
-                RecordsScreen(
-                    recordsViewModel.uiState,
-                    recordsActions,
-                    RecordsActivity(
-                        syncing = shell.observationSyncing,
-                        syncFailed = shell.observationSyncError != null,
-                        offline = rememberOffline().value,
-                        awaitingShared = shell.awaitingShared,
-                    ),
-                )
+                RecordsScreen(recordsViewModel.uiState, recordsActions, recordsActivity())
             }
             composable("$OUTING_ROUTE/{id}") { entry ->
                 OutingScreen(entry.arguments?.getString("id").orEmpty(), recordsViewModel.uiState, recordsActions)
@@ -358,29 +356,26 @@ class MainActivity : ComponentActivity() {
                     rank.rankProgress,
                 )
             }
-            composable(PROFILE_ROUTE) {
-                val title = shellViewModel.uiState.progression?.selectedTitle?.let { Rank.of(it.key) } ?: rank.rank
-                ProfileScreen(rank, title, recordsActions)
-            }
+            composable(PROFILE_ROUTE) { ProfileScreen(recordsViewModel.uiState, recordsActions) }
             composable(AWARDS_ROUTE) { AwardsScreen(recordsViewModel.uiState, recordsActions) }
             composable(STATISTICS_ROUTE) { StatisticsScreen(recordsViewModel.uiState, recordsActions) }
             composable(GOALS_ROUTE) { GoalsScreen(recordsViewModel.uiState, nearbyViewModel.uiState.results, recordsActions) }
-            // The previous profile, for the account, the title and the stored data, until step 8(c) builds Settings.
             composable(SETTINGS_ROUTE) {
-                OldProfileScreen(
-                    state = shellViewModel.uiState,
-                    onManageAccount = ::openAccountManagement,
-                    onOpenPublicProfile = { login ->
-                        openExternal("https://www.inaturalist.org/people/$login")
-                    },
-                    onSelectProgressionTitle = shellViewModel::selectProgressionTitle,
-                    onSync = { startSync() },
-                    onCopyTestReport = ::copyTestReport,
-                    onDeleteLocalData = ::deleteLocalData,
-                    onBack = { navController.popBackStack() },
+                LaunchedEffect(Unit) { shellViewModel.readLocalData() }
+                SettingsScreen(
+                    recordsViewModel.uiState, settings.theme, settings.language, shellViewModel.uiState.localData,
+                    recordsActions, settingsActions,
                 )
             }
+            composable(ACCOUNT_ROUTE) { AccountScreen(recordsViewModel.uiState, recordsActions, settingsActions) }
+            composable(DATA_ROUTE) { DataScreen(recordsViewModel.uiState, recordsActivity(), recordsActions) }
         }
+    }
+
+    @Composable
+    private fun recordsActivity(): RecordsActivity {
+        val shell = shellViewModel.uiState
+        return RecordsActivity(shell.syncing, shell.syncFailed, rememberOffline().value, shell.awaitingShared)
     }
 
     private fun collectionActions(navController: NavHostController) = CollectionActions(
@@ -436,6 +431,8 @@ class MainActivity : ComponentActivity() {
         onAwards = { navController.navigate(AWARDS_ROUTE) },
         onStatistics = { navController.navigate(STATISTICS_ROUTE) { launchSingleTop = true } },
         onSettings = { navController.navigate(SETTINGS_ROUTE) { launchSingleTop = true } },
+        onAccount = { navController.navigate(ACCOUNT_ROUTE) { launchSingleTop = true } },
+        onData = { navController.navigate(DATA_ROUTE) { launchSingleTop = true } },
         onRegion = collection.onRegion,
         onCapture = ::openCapture,
         onLink = ::openAccountManagement,
@@ -447,6 +444,28 @@ class MainActivity : ComponentActivity() {
         onOpenObservation = { openExternal("https://www.inaturalist.org/observations/$it") },
         onRetry = recordsViewModel::load,
         onBack = { navController.popBackStack() },
+    )
+
+    private fun settingsActions(navController: NavHostController) = SettingsActions(
+        onTheme = {
+            settings.theme = it
+            recreate()
+        },
+        onLanguage = {
+            settings.language = it
+            recreate()
+        },
+        onTitle = recordsViewModel::chooseTitle,
+        onCopyReport = ::copyTestReport,
+        onDelete = {
+            navController.popBackStack(WildlifeDestination.RECORDS.route, inclusive = false)
+            deleteLocalData()
+        },
+        onPublicProfile = { recordsViewModel.uiState.login?.let { openExternal("https://www.inaturalist.org/people/$it") } },
+        onUnlink = {
+            navController.popBackStack(WildlifeDestination.RECORDS.route, inclusive = false)
+            unlinkAccount()
+        },
     )
 
     private fun NavHostController.openDestination(destination: WildlifeDestination) {
@@ -505,16 +524,16 @@ class MainActivity : ComponentActivity() {
         ?: lifecycleScope.launch { syncObservations() }.also { syncJob = it }
 
     private suspend fun syncObservations() {
-        shellViewModel.observationSyncStarted()
+        shellViewModel.syncStarted()
+        var failed = false
         try {
             ObservationSync.run(this)
-            shellViewModel.observationSyncSucceeded()
         } catch (error: CancellationException) {
             throw error
-        } catch (error: Exception) {
-            shellViewModel.observationSyncFailed(
-                error.message ?: "Could not update public iNaturalist observations.",
-            )
+        } catch (_: Exception) {
+            failed = true
+        } finally {
+            shellViewModel.syncEnded(failed)
         }
     }
 
@@ -527,28 +546,31 @@ class MainActivity : ComponentActivity() {
         startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(url)))
     }
 
-    private fun copyTestReport(report: String) {
+    private fun copyTestReport() {
+        val report = shellViewModel.uiState.localData?.privacySafeTestReport(shellViewModel.uiState.syncFailed) ?: return
         val clipboard = getSystemService(CLIPBOARD_SERVICE) as ClipboardManager
         clipboard.setPrimaryClip(ClipData.newPlainText("Wildlife test report", report))
-        Toast.makeText(this, "Privacy-safe test report copied.", Toast.LENGTH_SHORT).show()
+        toast(R.string.settings_report_copied)
+    }
+
+    private fun unlinkAccount() {
+        lifecycleScope.launch {
+            syncJob?.cancelAndJoin()
+            ObservationSyncScheduler.cancel(this@MainActivity)
+            repository.unlinkAccount()
+        }
     }
 
     private fun deleteLocalData() {
-        if (syncJob?.isActive == true) {
-            Toast.makeText(this, "Wait for the current update to finish, then try again.", Toast.LENGTH_LONG).show()
-            return
-        }
         lifecycleScope.launch {
+            syncJob?.cancelAndJoin()
             val result = runCatching { LocalDataManager(this@MainActivity).clearAllLocalData() }
             nearbyViewModel.forget()
-            val message = if (result.isSuccess) {
-                "Wildlife local data deleted. iNaturalist was not changed."
-            } else {
-                "Some local data could not be deleted. Try again before continuing the test."
-            }
-            Toast.makeText(this@MainActivity, message, Toast.LENGTH_LONG).show()
+            toast(if (result.isSuccess) R.string.delete_done else R.string.delete_failed)
         }
     }
+
+    private fun toast(text: Int) = Toast.makeText(this, text, Toast.LENGTH_LONG).show()
 
     private fun searchNearby(radiusKm: Int) {
         nearbyKm = radiusKm
@@ -617,6 +639,8 @@ class MainActivity : ComponentActivity() {
         private const val STATISTICS_ROUTE = "stats"
         private const val GOALS_ROUTE = "goals"
         private const val SETTINGS_ROUTE = "settings"
+        private const val ACCOUNT_ROUTE = "account"
+        private const val DATA_ROUTE = "data"
         private const val PHOTOS_ROUTE = "photos"
         private const val TIMELINE_ROUTE = "timeline"
         private const val MAP_ROUTE = "map"
@@ -635,14 +659,6 @@ class MainActivity : ComponentActivity() {
         private const val SHOW_REFERENCE = "reference"
         private const val SPECIES_ROUTE = "$SPECIES/{${SpeciesViewModel.TAXON}}?$SHOW_REFERENCE={$SHOW_REFERENCE}" +
             "&${SpeciesViewModel.LABEL}={${SpeciesViewModel.LABEL}}&${SpeciesViewModel.REGION}={${SpeciesViewModel.REGION}}"
-
-        /** The pages in the new look, which can be light. */
-        private val ALBUM_ROUTES = setOf(
-            WildlifeDestination.RECORDS.route, WildlifeDestination.NEARBY.route, "$OUTING_ROUTE/{id}", PHOTOS_ROUTE, TIMELINE_ROUTE, MAP_ROUTE,
-            "$PLACE_ROUTE/{id}", NOT_ON_MAP_ROUTE, NOT_IN_ALBUM_ROUTE, WildlifeDestination.COLLECTION.route, REGIONS_ROUTE,
-            "$REGION_ROUTE/{region}", ALBUM_INDEX_ROUTE, SEARCH_ROUTE,
-            SPECIES_ROUTE, PROFILE_ROUTE, AWARDS_ROUTE, STATISTICS_ROUTE, GOALS_ROUTE,
-        )
 
         private val LOCATION_PERMISSIONS = arrayOf(
             Manifest.permission.ACCESS_COARSE_LOCATION,

@@ -60,6 +60,7 @@ import com.wildlife.feasibility.OpenAlbumReason
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.game.posterLayers
 import com.wildlife.feasibility.ui.album.AlbumIcons
+import com.wildlife.feasibility.ui.album.ChoiceRow
 import com.wildlife.feasibility.ui.album.FilterOption
 import com.wildlife.feasibility.ui.album.FilterRow
 import com.wildlife.feasibility.ui.album.IconCircle
@@ -479,21 +480,7 @@ internal fun AlbumOptionsContent(
         AlbumOrder.NEWEST to R.string.album_order_newest,
         AlbumOrder.MOST_SEEN to R.string.album_order_most_seen,
         AlbumOrder.NAME to R.string.album_order_name,
-    ).forEach { (option, name) ->
-        Row(
-            Modifier
-                .fillMaxWidth()
-                .heightIn(min = AlbumDimens.Target)
-                .selectable(option == order, role = Role.RadioButton) { onOrder(option) },
-            verticalAlignment = Alignment.CenterVertically,
-        ) {
-            Text(
-                stringResource(name), Modifier.weight(1f),
-                style = if (option == order) AlbumTheme.type.label else AlbumTheme.type.body,
-            )
-            if (option == order) Icon(AlbumIcons.Check, null)
-        }
-    }
+    ).forEach { (option, name) -> ChoiceRow(stringResource(name), option == order, { onOrder(option) }) }
     Text(
         stringResource(R.string.album_columns),
         Modifier.padding(top = WildlifeSpacing.Card, bottom = WildlifeSpacing.Small),

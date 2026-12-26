@@ -6,6 +6,7 @@ import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
@@ -24,6 +25,9 @@ import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import com.github.takahirom.roborazzi.captureRoboImage
+import com.wildlife.feasibility.LocalDataInventory
+import com.wildlife.feasibility.R
+import com.wildlife.feasibility.ThemeChoice
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.data.PlaceName
@@ -31,15 +35,25 @@ import com.wildlife.feasibility.data.Snapshot
 import com.wildlife.feasibility.data.testObservation
 import com.wildlife.feasibility.game.calculateProgress
 import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.WildlifeSheetContent
+import com.wildlife.feasibility.ui.screens.collection.AlbumBackground
+import com.wildlife.feasibility.ui.screens.profile.AccountScreen
 import com.wildlife.feasibility.ui.screens.profile.AwardsScreen
+import com.wildlife.feasibility.ui.screens.profile.Confirmation
+import com.wildlife.feasibility.ui.screens.profile.DataScreen
 import com.wildlife.feasibility.ui.screens.nearby.NearbyResults
 import com.wildlife.feasibility.ui.screens.nearby.Reported
 import com.wildlife.feasibility.ui.screens.profile.GoalsScreen
 import com.wildlife.feasibility.ui.screens.profile.ProfileScreen
+import com.wildlife.feasibility.ui.screens.profile.SettingsActions
+import com.wildlife.feasibility.ui.screens.profile.SettingsScreen
 import com.wildlife.feasibility.ui.screens.profile.StatisticsScreen
+import com.wildlife.feasibility.ui.screens.profile.TitleChoices
 import com.wildlife.feasibility.ui.screens.records.RecordsActions
+import com.wildlife.feasibility.ui.screens.records.RecordsActivity
 import com.wildlife.feasibility.ui.screens.records.RecordsUiState
 import com.wildlife.feasibility.ui.screens.records.records
+import com.wildlife.feasibility.ui.theme.AlbumTheme
 import java.time.LocalDate
 import org.junit.Assert.assertEquals
 import org.junit.Rule
@@ -66,7 +80,7 @@ class CardScreenshotTest {
         val newestFirst = sightings.sortedByDescending(Observation::observedOn)
         val progress = calculateProgress(newestFirst, content)
         return RecordsUiState(
-            loading = false, login = login, downloaded = true, today = LocalDate.of(2026, 12, 26),
+            loading = false, login = login, downloaded = true, syncedAtMs = NOW_MS - 1, today = LocalDate.of(2026, 12, 26),
             rank = Rank.of(progress.level.key), rankProgress = progress.levelFraction, progress = progress,
             records = records(
                 Snapshot(null, newestFirst, content, progress), catalogue,
@@ -102,7 +116,19 @@ class CardScreenshotTest {
     private class Shot(val name: String, val content: @Composable () -> Unit)
 
     private fun profile(name: String, title: Rank? = null, state: () -> RecordsUiState) =
-        Shot(name) { state().let { ProfileScreen(it, title ?: it.rank, RecordsActions()) } }
+        Shot(name) { state().let { ProfileScreen(it.copy(title = title ?: it.rank), RecordsActions(), NOW_MS) } }
+
+    private fun settings(name: String, localData: LocalDataInventory? = phoneData, state: () -> RecordsUiState) = Shot(name) {
+        SettingsScreen(state(), ThemeChoice.SYSTEM, null, localData, RecordsActions(), SettingsActions(), NOW_MS)
+    }
+
+    private fun data(name: String, activity: RecordsActivity = RecordsActivity(nowMs = NOW_MS), state: () -> RecordsUiState) =
+        Shot(name) { DataScreen(state(), activity, RecordsActions()) }
+
+    /** What a sheet has inside, because a picture of the page leaves the sheet out. */
+    private fun sheet(name: String, title: Int, content: @Composable () -> Unit) = Shot(name) {
+        AlbumTheme(null) { AlbumBackground { WildlifeSheetContent(stringResource(title)) { content() } } }
+    }
 
     /** The last search of this month, with every fifth species still to find. */
     private val nearby by lazy {
@@ -114,6 +140,12 @@ class CardScreenshotTest {
     private val main = listOf(
         profile("profile", Rank.Naturalist) { full }, Shot("awards") { AwardsScreen(full, RecordsActions()) },
         Shot("statistics") { StatisticsScreen(full, RecordsActions()) }, Shot("goals") { GoalsScreen(full, nearby, RecordsActions()) },
+        settings("settings") { full }, data("data") { full },
+        Shot("account") { AccountScreen(full, RecordsActions(), SettingsActions(), NOW_MS) },
+        sheet("sheet-title", R.string.settings_choose_title) { TitleChoices(Rank.LegendaryRanger, Rank.Naturalist) {} },
+        sheet("sheet-delete", R.string.delete_question) {
+            Confirmation(R.string.delete_text, R.string.delete_keep, R.string.delete_all, {}, {})
+        },
     )
 
     @Test
@@ -128,6 +160,12 @@ class CardScreenshotTest {
             profile("none") { none }, profile("not-linked") { none.copy(login = null) }, profile("few") { few },
             profile("loading") { RecordsUiState() }, profile("failed") { RecordsUiState(loading = false, failed = true) },
             Shot("statistics-few") { StatisticsScreen(few, RecordsActions()) }, Shot("goals-few") { GoalsScreen(few, null, RecordsActions()) },
+            settings("settings-not-linked") { none.copy(login = null) },
+            settings("settings-failed", null) { RecordsUiState(loading = false, failed = true) },
+            data("data-old") { few.copy(syncedAtMs = NOW_MS - 3 * DAY_MS) },
+            data("data-failed", RecordsActivity(syncFailed = true, nowMs = NOW_MS)) { few.copy(syncedAtMs = NOW_MS - 9 * DAY_MS) },
+            data("data-updating", RecordsActivity(syncing = true, nowMs = NOW_MS)) { few },
+            data("data-never", RecordsActivity(syncFailed = true, nowMs = NOW_MS)) { none.copy(syncedAtMs = null) },
             Shot("awards-none") { AwardsScreen(none, RecordsActions()) },
         ),
         themes = listOf(false),
@@ -151,11 +189,11 @@ class CardScreenshotTest {
         val opened = mutableListOf<String>()
         composeRule.setContent {
             ProfileScreen(
-                full, full.rank,
+                full,
                 RecordsActions(
                     onSettings = { opened += "settings" }, onBack = { opened += "back" }, onPlaces = { opened += "places" },
                     onAwards = { opened += "awards" }, onRegion = { opened += it }, onGoal = { opened += "goal" },
-                    onGoals = { opened += "goals" }, onStatistics = { opened += "statistics" },
+                    onGoals = { opened += "goals" }, onStatistics = { opened += "statistics" }, onData = { opened += "data" },
                 ),
             )
         }
@@ -173,7 +211,9 @@ class CardScreenshotTest {
         composeRule.onAllNodesWithText("Pàgina d’icones").onFirst().performClick()
         page.performScrollToNode(hasText("Totes les estadístiques"))
         composeRule.onNodeWithText("Totes les estadístiques").performClick()
-        assertEquals(listOf("settings", "back", "places", "statistics", "goals", "goal", "awards", "mediterranean_europe", "statistics"), opened)
+        page.performScrollToNode(hasText("Dades d’iNaturalist"))
+        composeRule.onNodeWithText("Dades d’iNaturalist").performClick()
+        assertEquals(listOf("settings", "back", "places", "statistics", "goals", "goal", "awards", "mediterranean_europe", "statistics", "data"), opened)
     }
 
     @Test
@@ -196,6 +236,41 @@ class CardScreenshotTest {
         composeRule.onNodeWithText("Gener de 2024", substring = true).assertExists()
     }
 
+    @Test
+    @Config(sdk = [34], qualifiers = "ca-w412dp-h2100dp-xhdpi")
+    fun settingsAreChangedAndNothingIsDeletedByMistake() {
+        val done = mutableListOf<Any?>()
+        val actions = RecordsActions(
+            onAccount = { done += "account" }, onData = { done += "data" }, onNotInAlbum = { done += "not in album" },
+            onNotOnMap = { done += "not on map" }, onSync = { done += "sync" },
+        )
+        val settings = SettingsActions(
+            onTheme = { done += it }, onLanguage = { done += it }, onTitle = { done += it },
+            onCopyReport = { done += "report" }, onDelete = { done += "delete" }, onUnlink = { done += "unlink" },
+        )
+        var page by mutableStateOf(0)
+        composeRule.setContent {
+            when (page) {
+                0 -> SettingsScreen(full, ThemeChoice.SYSTEM, "ca", phoneData, actions, settings, NOW_MS)
+                1 -> AccountScreen(full, actions, settings, NOW_MS)
+                else -> DataScreen(full, RecordsActivity(nowMs = NOW_MS), actions)
+            }
+        }
+        fun press(vararg texts: String) = texts.forEach { composeRule.onNodeWithText(it).performClick() }
+
+        press("Fosc", "Idioma", "Com el telèfon", "Títol", "Explorador/a", "Compte", "Actualització", "No són a l’àlbum", "Fora del mapa")
+        press("Copia l’informe de prova", "Esborra les dades de Wildlife", "Conserva-les")
+        assertEquals(
+            listOf(ThemeChoice.DARK, null, Rank.Explorer, "account", "data", "not in album", "not on map", "report"), done,
+        )
+        press("Esborra les dades de Wildlife", "Esborra-ho tot")
+        page = 1
+        press("Desenllaça el compte", "Continua enllaçat", "Desenllaça el compte", "Desenllaça")
+        page = 2
+        press("Actualitza ara", "No són a l’àlbum")
+        assertEquals(listOf("delete", "unlink", "sync", "not in album"), done.drop(8))
+    }
+
     private fun capture(suffix: String, shots: List<Shot>, fontScale: Float = 1f, themes: List<Boolean> = listOf(false, true)) {
         var shown by mutableStateOf(shots.first() to false)
         composeRule.setContent {
@@ -210,6 +285,11 @@ class CardScreenshotTest {
 
     private companion object {
         const val SPAIN = 6774L
+        const val DAY_MS = 24L * 60 * 60 * 1_000
+        const val NOW_MS = 1_798_300_000_000L
+        val phoneData = LocalDataInventory(
+            appVersionName = "1.0", imageCacheBytes = 84L * 1024 * 1024, imageCacheCapacityBytes = 250L * 1024 * 1024,
+        )
         const val KENYA = 7042L
     }
 }

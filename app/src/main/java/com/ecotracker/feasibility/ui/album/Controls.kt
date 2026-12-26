@@ -15,9 +15,11 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
@@ -37,6 +39,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
@@ -317,6 +320,65 @@ fun ProgressLine(
     }
 }
 
+/**
+ * A plain row with a line under it: a name, and what it has now. With large text the second goes below.
+ *
+ * @param onClick null when the row only tells something.
+ */
+@Composable
+fun ListRow(
+    title: String,
+    detail: String = "",
+    modifier: Modifier = Modifier,
+    detailStyle: TextStyle = AlbumTheme.type.body,
+    onClick: (() -> Unit)? = null,
+) {
+    val colors = AlbumTheme.colors
+    val under = LocalDensity.current.fontScale >= LARGE_TEXT
+    Column(
+        modifier
+            .fillMaxWidth()
+            .then(
+                if (onClick != null) Modifier.clickable(role = Role.Button, onClick = onClick)
+                else Modifier.semantics(mergeDescendants = true) {},
+            )
+            .padding(horizontal = WildlifeSpacing.Screen),
+    ) {
+        Row(
+            Modifier.heightIn(min = AlbumDimens.ButtonHeight).padding(vertical = WildlifeSpacing.Small),
+            Arrangement.spacedBy(WildlifeSpacing.Small), Alignment.CenterVertically,
+        ) {
+            Column(Modifier.weight(1f)) {
+                Text(title, style = AlbumTheme.type.label, color = colors.ink)
+                if (under && detail.isNotEmpty()) Text(detail, style = detailStyle, color = colors.inkSoft)
+            }
+            if (!under && detail.isNotEmpty()) {
+                Text(
+                    detail, Modifier.widthIn(max = 200.dp), style = detailStyle, color = colors.inkSoft,
+                    textAlign = TextAlign.End,
+                )
+            }
+            if (onClick != null) Icon(AlbumIcons.Next, null, Modifier.size(20.dp), tint = colors.inkSoft)
+        }
+        HorizontalDivider(color = colors.line)
+    }
+}
+
+/** One of several exclusive options on a sheet. The selected one has a tick. */
+@Composable
+fun ChoiceRow(text: String, selected: Boolean, onSelect: () -> Unit, icon: (@Composable () -> Unit)? = null) = Row(
+    Modifier
+        .fillMaxWidth()
+        .heightIn(min = AlbumDimens.Target)
+        .selectable(selected, role = Role.RadioButton, onClick = onSelect)
+        .padding(vertical = if (icon == null) 0.dp else WildlifeSpacing.Micro),
+    Arrangement.spacedBy(WildlifeSpacing.Card), Alignment.CenterVertically,
+) {
+    icon?.invoke()
+    Text(text, Modifier.weight(1f), style = if (selected) AlbumTheme.type.label else AlbumTheme.type.body)
+    if (selected) Icon(AlbumIcons.Check, null)
+}
+
 /** A sheet from the bottom, for a choice that does not deserve a screen. */
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -328,7 +390,7 @@ fun WildlifeSheet(title: String, onDismiss: () -> Unit, content: @Composable Col
         contentColor = AlbumTheme.colors.ink,
         scrimColor = AlbumFixedColors.Scrim,
         dragHandle = null,
-    ) { WildlifeSheetContent(title, content = content) }
+    ) { WildlifeSheetContent(title, Modifier.verticalScroll(rememberScrollState()), content) }
 }
 
 /** What is inside [WildlifeSheet], on its own for previews. */

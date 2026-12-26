@@ -6,6 +6,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
@@ -71,6 +72,9 @@ data class RecordsActions(
     val onAwards: () -> Unit = {},
     val onStatistics: () -> Unit = {},
     val onSettings: () -> Unit = {},
+    val onAccount: () -> Unit = {},
+    /** The page that explains how recent the data is. */
+    val onData: () -> Unit = {},
     val onRegion: (regionKey: String) -> Unit = {},
     val onCapture: () -> Unit = {},
     val onLink: () -> Unit = {},
@@ -133,12 +137,23 @@ internal fun RecordsPage(
     actions: RecordsActions,
     regionKey: String? = state.records?.latestRegion,
     content: @Composable (Records) -> Unit,
+) = PlainPage(title, actions.onBack, regionKey) {
+    if (state.records != null) content(state.records)
+    else if (state.loading) WildlifeLoading(stringResource(R.string.records_loading))
+}
+
+/** The same page when it does not need the sightings. */
+@Composable
+internal fun PlainPage(
+    title: String,
+    onBack: () -> Unit,
+    regionKey: String? = null,
+    content: @Composable ColumnScope.() -> Unit,
 ) = AlbumTheme(regionKey) {
     AlbumBackground {
         Column(Modifier.statusBarsPadding()) {
-            PageBar(title, AlbumIcons.Back, stringResource(R.string.back), actions.onBack)
-            if (state.records != null) content(state.records)
-            else if (state.loading) WildlifeLoading(stringResource(R.string.records_loading))
+            PageBar(title, AlbumIcons.Back, stringResource(R.string.back), onBack)
+            content()
         }
     }
 }

@@ -243,7 +243,6 @@
     <string name="goal_title">El teu objectiu</string>
     <string name="close_to_home">Sortides a prop de casa</string>
     <string name="your_outings">Les teves sortides</string>
-    <string name="update">Actualitza</string>
     <string name="updating">S’estan actualitzant les dades…</string>
     <string name="shared_title">De camí</string>
     <string name="shared_text">Quan l’hagis enviat i sigui pública, apareixerà aquí.</string>
@@ -500,4 +499,61 @@
     <string name="statistics_months">Quan trobes què</string>
     <string name="statistics_months_text">Espècies diferents vistes cada mes, sumant tots els anys.</string>
     <string name="statistics_regulars">Les teves de sempre</string>
+    <string name="data_title">Dades d’iNaturalist</string>
+    <string name="data_why">Per què?</string>
+    <string name="data_up_to_date">Tot està al dia</string>
+    <string name="data_none">Encara no hi ha dades</string>
+    <string name="data_never">Encara no s’ha pogut fer cap actualització.</string>
+    <string name="data_last">Última actualització: %1$s.</string>
+    <string name="data_failed">No s’ha pogut arribar a iNaturalist</string>
+    <string name="data_failed_text">%1$s Tot el que ja tenies continua aquí.</string>
+    <string name="data_age_none">Pendent</string>
+    <string name="data_age_today">Al dia</string>
+    <plurals name="data_age_short">
+        <item quantity="one">De fa %1$d dia</item>
+        <item quantity="other">De fa %1$d dies</item>
+    </plurals>
+    <string name="data_public">Observacions públiques</string>
+    <string name="data_confirmed">Confirmades per la comunitat</string>
+    <string name="data_waiting">Esperant confirmació</string>
+    <string name="data_text">Es comprova cada vegada que obres l’app. Només es llegeix el que és públic i no s’hi canvia res.</string>
+    <string name="update_now">Actualitza ara</string>
+    <string name="updating_text">Pots continuar fent servir l’app.</string>
+    <string name="settings_look">Aspecte</string>
+    <string name="theme_system">Sistema</string>
+    <string name="theme_light">Clar</string>
+    <string name="theme_dark">Fosc</string>
+    <string name="settings_language">Idioma</string>
+    <string name="language_system">Com el telèfon</string>
+    <string name="language_catalan" translatable="false">Català</string>
+    <string name="language_english" translatable="false">English</string>
+    <string name="settings_worn_title">Títol</string>
+    <string name="settings_choose_title">Tria el teu títol</string>
+    <string name="settings_choose_title_text">Pots portar qualsevol rang que ja hagis assolit.</string>
+    <string name="inaturalist" translatable="false">iNaturalist</string>
+    <string name="settings_account">Compte</string>
+    <string name="settings_no_account">Cap</string>
+    <string name="settings_updates">Actualització</string>
+    <string name="settings_phone">En aquest telèfon</string>
+    <string name="settings_images">Imatges desades</string>
+    <string name="settings_megabytes">%1$s MB de %2$s</string>
+    <string name="settings_copy_report">Copia l’informe de prova</string>
+    <string name="settings_report_text">L’informe no porta el teu nom, ni llocs, ni espècies.</string>
+    <string name="settings_report_copied">S’ha copiat l’informe.</string>
+    <string name="settings_delete">Esborra les dades de Wildlife</string>
+    <string name="settings_app" translatable="false">Wildlife</string>
+    <string name="settings_version">Versió</string>
+    <string name="delete_question">Vols esborrar les dades de Wildlife?</string>
+    <string name="delete_text">S’esborraran d’aquest telèfon el compte enllaçat, la còpia de les trobades, el títol, l’objectiu, el que has amagat del mapa i les imatges. No es pot desfer. A iNaturalist no canvia res.</string>
+    <string name="delete_keep">Conserva-les</string>
+    <string name="delete_all">Esborra-ho tot</string>
+    <string name="delete_done">S’han esborrat les dades. A iNaturalist no ha canviat res.</string>
+    <string name="delete_failed">No s’han pogut esborrar totes les dades. Torna-ho a provar.</string>
+    <string name="account_text">És el compte que segueix aquest àlbum, encara que canviï de nom.</string>
+    <string name="account_public_profile">Perfil públic a iNaturalist</string>
+    <string name="account_unlink">Desenllaça el compte</string>
+    <string name="unlink_question">Vols desenllaçar %1$s?</string>
+    <string name="unlink_text">L’àlbum i l’XP desapareixeran d’aquest telèfon. Si el tornes a enllaçar els recuperaràs, però les trobades que havies amagat tornaran a sortir al mapa. A iNaturalist no canvia res.</string>
+    <string name="unlink_keep">Continua enllaçat</string>
+    <string name="unlink">Desenllaça</string>
 </resources>

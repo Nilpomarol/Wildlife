@@ -13,15 +13,17 @@ import kotlinx.coroutines.flow.combine
 /** Asks the phone's [Geocoder] for the names of the places where the user saw something. */
 class PlaceLabeler(private val context: Context) {
     /**
-     * Finds the names that are still missing, now and each time the sightings change. Without a
-     * connection it tries again every minute.
+     * Finds the names that are still missing, now and each time the sightings or the language change.
+     * Without a connection it tries again every minute.
      */
     suspend fun keepNamesUpToDate(repository: WildlifeRepository) {
         if (!Geocoder.isPresent()) return
-        val language = context.getString(R.string.language)
-        val geocoder = Geocoder(context, Locale.forLanguageTag(language))
-        combine(repository.observations, repository.hiddenFromMap, ::Pair)
+        combine(repository.observations, repository.hiddenFromMap, AppSettings(context).changes()) { observations, hidden, _ ->
+            observations to hidden
+        }
             .collectLatest { (observations, hidden) ->
+                val language = context.withAppSettings().getString(R.string.language)
+                val geocoder = Geocoder(context, Locale.forLanguageTag(language))
                 while (true) {
                     try {
                         repository.findPlaceNames(observations, hidden, language) { key, latitude, longitude ->

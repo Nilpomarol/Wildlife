@@ -1,8 +1,5 @@
 package com.wildlife.feasibility
 
-import com.wildlife.feasibility.data.Observation
-import com.wildlife.feasibility.game.GameContent
-
 /**
  * Maps a Linnaean class to the app's normalized, filterable group key.
  *
@@ -80,40 +77,3 @@ data class CollectionSpecies(
     /** Normalized taxonomic group key: mammals, birds, reptiles, amphibians, fish; null if unknown. */
     val taxonGroup: String? = null,
 )
-
-object CollectionProjection {
-    /**
-     * One entry per species, or per broader group while a sighting is not identified further.
-     * Expects the newest sighting first. Captive and cultivated organisms are not collected.
-     */
-    fun species(observations: List<Observation>, content: GameContent): List<CollectionSpecies> =
-        observations
-            .filterNot(Observation::captive)
-            .groupBy { content.collectionTaxon(it)?.let { id -> "taxon:$id" } ?: "observation:${it.uuid}" }
-            .map { (key, sightings) ->
-                val latest = sightings.first()
-                // A subspecies carries its own name, so prefer a sighting named after the species.
-                val named = sightings.firstOrNull { it.taxonId == it.speciesId } ?: latest
-                CollectionSpecies(
-                    key = key,
-                    taxonId = content.collectionTaxon(latest),
-                    label = named.commonName ?: named.scientificName ?: "Unidentified",
-                    observationCount = sightings.size,
-                    latestObservationUuid = latest.uuid,
-                    latestObservedAtMs = latest.observedDateMs,
-                    bestQualityGrade = sightings.map(Observation::qualityGrade).maxBy(::qualityRank),
-                    awaitingSpeciesIdentification = latest.speciesId == null,
-                    photoUrl = sightings.firstNotNullOfOrNull(Observation::photoUrl),
-                    scientificName = named.scientificName,
-                    taxonGroup = taxonGroupForClass(named.iconicTaxon),
-                )
-            }
-            .sortedBy { it.label.lowercase() }
-
-    private fun qualityRank(value: String): Int = when (value) {
-        "research" -> 3
-        "needs_id" -> 2
-        "casual" -> 1
-        else -> 0
-    }
-}
