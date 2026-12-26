@@ -76,6 +76,8 @@ Screens that belong to no region use the Mediterranean set.
 
 `accent` on the light Mediterranean page has a contrast of 4.3, so small text there uses `number`.
 
+`heat` has four steps, from a few to many, for the table of groups by month. Light: `#F3DFBD`, `#DFAB87`, `#9F4A2A`, `#5F2814`. Dark: `#5D3340`, `#8A4A35`, `#D99440`, `#FBD77C`. The number is always written on top, in `ink` on the first two and in `onButton` on the others.
+
 ### 3.3 Poster colours
 
 | Layer | Mediterranean light | Mediterranean dark | East Africa light | East Africa dark | Caribbean light | Caribbean dark |

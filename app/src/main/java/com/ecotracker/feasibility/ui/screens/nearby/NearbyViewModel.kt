@@ -8,6 +8,7 @@ import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.wildlife.feasibility.CachedNearbyDiscovery
+import com.wildlife.feasibility.GoalStore
 import com.wildlife.feasibility.INaturalistClient
 import com.wildlife.feasibility.NearbyCachePolicy
 import com.wildlife.feasibility.NearbyDiscoveryStore
@@ -60,11 +61,13 @@ class NearbyViewModel(application: Application) : AndroidViewModel(application) 
         uiState = uiState.copy(loading = true, failed = false)
         loading = viewModelScope.launch {
             last.compareAndSet(null, withContext(Dispatchers.IO) { store.load() })
-            combine(WildlifeRepository.get(getApplication()).snapshot, last) { snapshot, last ->
+            combine(
+                WildlifeRepository.get(getApplication()).snapshot, last, GoalStore(getApplication()).chosen,
+            ) { snapshot, last, chosenGoal ->
                 val catalogue = Catalogue.get(getApplication())
                 val albums = albums(snapshot, catalogue)
                 last?.let { albums.firstOrNull { album -> album.regionKey == it.regionKey } }
-                    ?.let { nearbyResults(last, it, goal(albums, snapshot.latestRegion()), catalogue.images) }
+                    ?.let { nearbyResults(last, it, goal(albums, snapshot.latestRegion(), chosenGoal), catalogue.images) }
             }
                 .flowOn(Dispatchers.IO)
                 .catch { uiState = uiState.copy(loading = false, failed = true) }

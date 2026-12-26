@@ -74,7 +74,9 @@ import com.wildlife.feasibility.ui.screens.nearby.NearbyProblem
 import com.wildlife.feasibility.ui.screens.nearby.NearbyScreen
 import com.wildlife.feasibility.ui.screens.nearby.NearbyViewModel
 import com.wildlife.feasibility.ui.screens.profile.AwardsScreen
+import com.wildlife.feasibility.ui.screens.profile.GoalsScreen
 import com.wildlife.feasibility.ui.screens.profile.ProfileScreen
+import com.wildlife.feasibility.ui.screens.profile.StatisticsScreen
 import com.wildlife.feasibility.ui.screens.records.NotInAlbumScreen
 import com.wildlife.feasibility.ui.screens.records.NotOnMapScreen
 import com.wildlife.feasibility.ui.screens.records.OutingScreen
@@ -361,6 +363,8 @@ class MainActivity : ComponentActivity() {
                 ProfileScreen(rank, title, recordsActions)
             }
             composable(AWARDS_ROUTE) { AwardsScreen(recordsViewModel.uiState, recordsActions) }
+            composable(STATISTICS_ROUTE) { StatisticsScreen(recordsViewModel.uiState, recordsActions) }
+            composable(GOALS_ROUTE) { GoalsScreen(recordsViewModel.uiState, nearbyViewModel.uiState.results, recordsActions) }
             // The previous profile, for the account, the title and the stored data, until step 8(c) builds Settings.
             composable(SETTINGS_ROUTE) {
                 OldProfileScreen(
@@ -423,8 +427,14 @@ class MainActivity : ComponentActivity() {
             if (goal.seriesKey == null) collection.onRegion(goal.regionKey)
             else collection.onOpenAlbum(goal.regionKey, goal.seriesKey)
         },
+        onGoals = { navController.navigate(GOALS_ROUTE) { launchSingleTop = true } },
+        onChooseGoal = { goal ->
+            recordsViewModel.chooseGoal(goal)
+            navController.popBackStack(GOALS_ROUTE, inclusive = true)
+        },
         onProfile = { navController.openProfile() },
         onAwards = { navController.navigate(AWARDS_ROUTE) },
+        onStatistics = { navController.navigate(STATISTICS_ROUTE) { launchSingleTop = true } },
         onSettings = { navController.navigate(SETTINGS_ROUTE) { launchSingleTop = true } },
         onRegion = collection.onRegion,
         onCapture = ::openCapture,
@@ -604,6 +614,8 @@ class MainActivity : ComponentActivity() {
         private const val SHARED_CHECK_INTERVAL_MS = 20_000L
         private const val PROFILE_ROUTE = "profile"
         private const val AWARDS_ROUTE = "awards"
+        private const val STATISTICS_ROUTE = "stats"
+        private const val GOALS_ROUTE = "goals"
         private const val SETTINGS_ROUTE = "settings"
         private const val PHOTOS_ROUTE = "photos"
         private const val TIMELINE_ROUTE = "timeline"
@@ -629,7 +641,7 @@ class MainActivity : ComponentActivity() {
             WildlifeDestination.RECORDS.route, WildlifeDestination.NEARBY.route, "$OUTING_ROUTE/{id}", PHOTOS_ROUTE, TIMELINE_ROUTE, MAP_ROUTE,
             "$PLACE_ROUTE/{id}", NOT_ON_MAP_ROUTE, NOT_IN_ALBUM_ROUTE, WildlifeDestination.COLLECTION.route, REGIONS_ROUTE,
             "$REGION_ROUTE/{region}", ALBUM_INDEX_ROUTE, SEARCH_ROUTE,
-            SPECIES_ROUTE, PROFILE_ROUTE, AWARDS_ROUTE,
+            SPECIES_ROUTE, PROFILE_ROUTE, AWARDS_ROUTE, STATISTICS_ROUTE, GOALS_ROUTE,
         )
 
         private val LOCATION_PERMISSIONS = arrayOf(

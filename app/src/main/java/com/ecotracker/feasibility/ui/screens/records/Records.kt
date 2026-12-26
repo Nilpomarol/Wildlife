@@ -2,6 +2,7 @@ package com.wildlife.feasibility.ui.screens.records
 
 import androidx.compose.runtime.Immutable
 import com.wildlife.feasibility.CatalogueText
+import com.wildlife.feasibility.ChosenGoal
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.data.PlaceName
@@ -149,6 +150,8 @@ class Records(
     /** The species that entered the album last, whenever they were seen. */
     val justAdded: List<SpeciesCardModel>,
     val goal: Goal?,
+    /** Everything that can be the goal, first in the region of the latest sighting. */
+    val goals: List<Goal>,
     /** The most visited first. */
     val places: List<RecordPlace>,
     val hiddenFromMap: Set<String>,
@@ -205,6 +208,7 @@ internal fun records(
     catalogue: Catalogue,
     hiddenFromMap: Set<String> = emptySet(),
     placeNames: Map<String, PlaceName> = emptyMap(),
+    chosenGoal: ChosenGoal? = null,
 ): Records {
     val content = snapshot.content
     val albums = albums(snapshot, catalogue, hiddenFromMap)
@@ -256,7 +260,8 @@ internal fun records(
             .map { own -> own.minBy { it.observation.id } }
             .sortedByDescending { it.observation.id }
             .take(JUST_ADDED).map { it.card!! },
-        goal = goal(albums, snapshot.latestRegion()),
+        goal = goal(albums, snapshot.latestRegion(), chosenGoal),
+        goals = goals(albums, snapshot.latestRegion()),
         places = places,
         hiddenFromMap = hiddenFromMap,
         foundIn = albums.associate { it.regionKey to it.found },
@@ -286,17 +291,29 @@ internal fun Snapshot.latestRegion(): String? =
     observations.firstNotNullOfOrNull { if (it.captive || it.speciesId == null) null else content.guideOf(it)?.regionKey }
 
 /**
- * The Essentials of the region of the latest sighting. Once they are complete, the fullest of its
- * larger series.
+ * The one the user chose, until it is complete. Otherwise, the Essentials of the region of the latest
+ * sighting. Once they are complete, the fullest of its larger series.
  */
-// ponytail: the user cannot choose a goal until step 8, which adds the page to change it.
-internal fun goal(albums: List<Album>, latestRegion: String?): Goal? {
+internal fun goal(albums: List<Album>, latestRegion: String?, chosen: ChosenGoal?): Goal? {
+    albums.firstOrNull { it.regionKey == chosen?.regionKey }?.goal(chosen?.seriesKey)?.takeIf { it.missing.isNotEmpty() }
+        ?.let { return it }
     val album = albums.firstOrNull { it.regionKey == latestRegion } ?: return null
-    if (album.essentials.any { !it.found }) return Goal(album.regionKey, null, null, album.essentials)
+    if (album.essentials.any { !it.found }) return album.goal(null)
     return album.series.filter { it.total >= GOAL_SERIES_SPECIES && it.found < it.total }
         .maxByOrNull { it.found.toFloat() / it.total }
-        ?.let { Goal(album.regionKey, it.series.name, it.series.key, it.entries) }
+        ?.let { album.goal(it.series.key) }
 }
+
+/** The Essentials and every series that is begun but not complete, the fullest first. */
+private fun goals(albums: List<Album>, latestRegion: String?): List<Goal> =
+    albums.filter { it.found > 0 }.sortedByDescending { it.regionKey == latestRegion }.flatMap { album ->
+        val series = album.series.filter { it.found in 1..<it.total }.sortedByDescending { it.found.toFloat() / it.total }
+        (listOf(null) + series.map { it.series.key }).mapNotNull(album::goal).filter { it.missing.isNotEmpty() }
+    }
+
+private fun Album.goal(seriesKey: String?): Goal? =
+    if (seriesKey == null) Goal(regionKey, null, null, essentials)
+    else series.firstOrNull { it.series.key == seriesKey }?.let { Goal(regionKey, it.series.name, seriesKey, it.entries) }
 
 /**
  * Up to three memories for [today], in the order of `docs/ui_architecture.md` §6.6. Where several

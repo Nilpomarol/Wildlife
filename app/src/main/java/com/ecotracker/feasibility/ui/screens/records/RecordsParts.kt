@@ -64,8 +64,12 @@ data class RecordsActions(
     val onCollection: () -> Unit = {},
     val onNearby: () -> Unit = {},
     val onGoal: (Goal) -> Unit = {},
+    /** The page to choose another one. */
+    val onGoals: () -> Unit = {},
+    val onChooseGoal: (Goal) -> Unit = {},
     val onProfile: () -> Unit = {},
     val onAwards: () -> Unit = {},
+    val onStatistics: () -> Unit = {},
     val onSettings: () -> Unit = {},
     val onRegion: (regionKey: String) -> Unit = {},
     val onCapture: () -> Unit = {},
@@ -127,8 +131,9 @@ internal fun RecordsPage(
     title: String,
     state: RecordsUiState,
     actions: RecordsActions,
+    regionKey: String? = state.records?.latestRegion,
     content: @Composable (Records) -> Unit,
-) = AlbumTheme(state.records?.latestRegion) {
+) = AlbumTheme(regionKey) {
     AlbumBackground {
         Column(Modifier.statusBarsPadding()) {
             PageBar(title, AlbumIcons.Back, stringResource(R.string.back), actions.onBack)

@@ -403,16 +403,26 @@ private fun CountButton(count: Count, modifier: Modifier) = Row(
 @Composable
 internal fun GoalHeader(goal: Goal, actions: RecordsActions) {
     SectionHeader(
-        stringResource(R.string.goal_title), action = stringResource(R.string.all), onAction = { actions.onGoal(goal) },
+        stringResource(R.string.goal_title), action = stringResource(R.string.goal_change), onAction = actions.onGoals,
     )
-    Text(
-        pluralStringResource(
-            R.plurals.goal_line, goal.missing.size, goal.missing.size, goal.entries.size,
-            goal.series?.text() ?: stringResource(R.string.essentials),
-        ),
-        Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(bottom = WildlifeSpacing.Card),
-        style = AlbumTheme.type.body,
-    )
+    Row(
+        Modifier
+            .fillMaxWidth()
+            .clickable(role = Role.Button) { actions.onGoal(goal) }
+            .heightIn(min = AlbumDimens.Target)
+            .padding(horizontal = WildlifeSpacing.Screen),
+        horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Micro),
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Text(
+            pluralStringResource(
+                R.plurals.goal_line, goal.missing.size, goal.missing.size, goal.entries.size,
+                goal.series?.text() ?: stringResource(R.string.essentials),
+            ),
+            Modifier.weight(1f, fill = false), style = AlbumTheme.type.body,
+        )
+        Icon(AlbumIcons.Next, null, Modifier.size(20.dp))
+    }
 }
 
 /** The usual page, all still to come: `docs/style.md` §10.12. */

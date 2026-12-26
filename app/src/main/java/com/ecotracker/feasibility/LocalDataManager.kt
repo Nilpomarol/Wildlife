@@ -75,6 +75,7 @@ class LocalDataManager(context: Context) {
             ProgressionStore(appContext).clear(),
             NearbyDiscoveryStore(appContext).clear(),
             RegionContextStore(appContext).clear(),
+            GoalStore(appContext).clear(),
         )
         ObservationDensityStore(appContext).clear()
         appContext.imageLoader.memoryCache?.clear()

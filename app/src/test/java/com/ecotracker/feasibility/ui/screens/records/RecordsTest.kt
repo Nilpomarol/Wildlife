@@ -2,6 +2,7 @@ package com.wildlife.feasibility.ui.screens.records
 
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.wildlife.feasibility.ChosenGoal
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.data.PlaceName
@@ -23,12 +24,13 @@ class RecordsTest {
     private val catalogue = Catalogue(ApplicationProvider.getApplicationContext())
     private val content = catalogue.gameContent()
 
-    private fun records(vararg sightings: Observation, hide: Set<String> = emptySet()): Records {
+    private fun records(vararg sightings: Observation, hide: Set<String> = emptySet(), chosen: ChosenGoal? = null): Records {
         val newestFirst = sightings.sortedByDescending(Observation::observedOn)
         return records(
             Snapshot(null, newestFirst, content, calculateProgress(newestFirst, content)), catalogue, hide,
             placeNames = mapOf("41.40,2.20" to "Barcelona", "37.00,-6.40" to "Doñana")
                 .mapValues { (key, name) -> PlaceName(key, "ca", name, null, null, null) },
+            chosenGoal = chosen,
         )
     }
 
@@ -136,6 +138,18 @@ class RecordsTest {
     }
 
     @Test
+    fun `a chosen goal stays until it is complete, also in another region`() {
+        val album = catalogue.taxa(MEDITERRANEAN).groupBy { it.seriesKey }.entries.first { it.value.size in 2..20 }
+        val chosen = ChosenGoal(MEDITERRANEAN, album.key)
+        fun goal(vararg seen: Observation) = records(*seen, chosen = chosen).goal!!
+
+        val begun = seen("2025-05-01", album.value.first().taxonId)
+        assertEquals(album.key, goal(begun).seriesKey)
+        assertEquals("a trip does not change it", album.key, goal(seen("2025-06-01").copy(placeIds = listOf(KENYA)), begun).seriesKey)
+        assertNull("complete", goal(*album.value.map { seen("2025-05-01", it.taxonId) }.toTypedArray()).seriesKey)
+    }
+
+    @Test
     fun `photos fill rows of about the same height`() {
         assertEquals(listOf(0..1, 2..4, 5..5), photoRows(listOf(1.5f, 1.5f, 0.7f, 0.7f, 1.5f, 1f), 2.5f))
         assertEquals(emptyList<IntRange>(), photoRows(emptyList(), 2.5f))
@@ -158,5 +172,6 @@ class RecordsTest {
         const val LYNX = 41975L
         const val IBEX = 42350L
         const val SPAIN = 6774L
+        const val KENYA = 7042L
     }
 }

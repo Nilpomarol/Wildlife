@@ -7,6 +7,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
+import com.wildlife.feasibility.ChosenGoal
+import com.wildlife.feasibility.GoalStore
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.WildlifeRepository
 import com.wildlife.feasibility.game.Progress
@@ -40,6 +42,7 @@ data class RecordsUiState(
 
 class RecordsViewModel(application: Application) : AndroidViewModel(application) {
     private val repository = WildlifeRepository.get(application)
+    private val goalStore = GoalStore(application)
     private var loading: Job? = null
 
     var uiState by mutableStateOf(RecordsUiState())
@@ -54,7 +57,9 @@ class RecordsViewModel(application: Application) : AndroidViewModel(application)
         loading?.cancel()
         uiState = uiState.copy(loading = true, failed = false)
         loading = viewModelScope.launch {
-            combine(repository.snapshot, repository.hiddenFromMap, repository.placeNames) { snapshot, hidden, names ->
+            combine(
+                repository.snapshot, repository.hiddenFromMap, repository.placeNames, goalStore.chosen,
+            ) { snapshot, hidden, names, chosenGoal ->
                 RecordsUiState(
                     loading = false,
                     login = snapshot.account?.login,
@@ -63,7 +68,7 @@ class RecordsViewModel(application: Application) : AndroidViewModel(application)
                     rank = Rank.of(snapshot.progress.level.key),
                     rankProgress = snapshot.progress.levelFraction,
                     progress = snapshot.progress,
-                    records = records(snapshot, Catalogue.get(getApplication()), hidden, names),
+                    records = records(snapshot, Catalogue.get(getApplication()), hidden, names, chosenGoal),
                 )
             }
                 .catch { emit(RecordsUiState(loading = false, failed = true)) }
@@ -77,6 +82,8 @@ class RecordsViewModel(application: Application) : AndroidViewModel(application)
         val today = LocalDate.now()
         if (uiState.today != today) uiState = uiState.copy(today = today)
     }
+
+    fun chooseGoal(goal: Goal) = goalStore.choose(ChosenGoal(goal.regionKey, goal.seriesKey))
 
     fun setHiddenFromMap(uuid: String, hidden: Boolean) {
         viewModelScope.launch { repository.setHiddenFromMap(uuid, hidden) }

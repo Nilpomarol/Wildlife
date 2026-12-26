@@ -102,6 +102,7 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `SeriesHeader` | Name, dots and count of a series, of the Essentials and of the Icons. The cards under it are `SpeciesCardRow`, which can end with the "+N to find" tile |
 | `ProgressDots` | 2 to 12 steps; above that, the count alone |
 | `ProgressBar` | A filled part of a line. The number is always next to it |
+| `ProgressLine` | A name, its count and a bar, for the series of a region and the goals to choose from |
 | `RegionPoster` | `regionKey` and layers reached, 0 to 6. Its shapes are read once and kept |
 | `RegionCard` | A region's poster, name and one line, always in that region's colours |
 | `LandMap` | A still map from the bundled land shapes: regions that can be tapped, or points. It works offline. What can be tapped on it must also be next to it as a normal control |
@@ -280,7 +281,7 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - `records()` turns the snapshot, the hidden sightings and the place names into everything that the home, an outing and a sighting show. `memories()` and `goal()` choose from it. They are pure functions, tested in `RecordsTest`. `RecordsViewModel` keeps one copy for the three pages.
 - **Memories:** up to three, each from a different outing, in the order of §6.6. When several outings would do, the day decides, so the page is the same until tomorrow. They only change when the user swipes. The page takes the colours of the memory's region. A region without an album has no landscape, only a plain strip.
 - **Outings are not stored,** so the `outing` route takes any of their sightings. An open page survives a sync that changes the outing.
-- **Goal:** the user cannot choose it until step 8.
+- **Goal:** "Canvia" opens the page to choose another one. Its line opens the page or the series to complete.
 - **Just added** are the species whose first observation reached iNaturalist last, whenever they were seen.
 - An outing where no species has an album says "Seen for the first time", not "New in the album". A trip across two months shows both.
 - After 7 days without an update, one line says how old the data is and can update it.
@@ -369,7 +370,11 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - **Part (a) built on 26 December 2026** in `ui/screens/profile`: `ProfileScreen` and `AwardsScreen`. Both show `RecordsViewModel`'s state; `awards()` and `xpSources()` are pure functions, tested in `AwardsTest`.
 - Essentials and Icons have an award in each region with something found. A place needs a name to count for the four seasons, because without one it is the whole region.
 - The XP by source adds up to the total. The rarity bonus is counted with the regional discoveries and never named.
-- Until part (c), the settings button opens the previous profile, which has the account, the title and the stored data. Until part (b), the goal cannot be chosen and there are no statistics.
+- Until part (c), the settings button opens the previous profile, which has the account, the title and the stored data.
+- **Part (b) built on 26 December 2026:** `GoalsScreen` and `StatisticsScreen`. `goalChoices()` and `statistics()` are pure functions, tested in `StatisticsTest`.
+- `GoalStore` keeps the chosen goal in its own preferences, and deleting the local data clears it. Records, Profile and Nearby follow it.
+- The goals are listed by region, first that of the latest sighting. In each: its Essentials, and up to seven series already begun. The ones with the most missing species in the last search of this month go first, and then the fullest.
+- Statistics count neither captive animals nor sightings without a species. A sighting without a date is not in the chart or in the table.
 - An earned rank can be chosen as the user's title, in Settings.
 - Settings holds theme, language, account, stored data, the privacy-safe report and deletion. Deleting asks for confirmation and removes only Wildlife's data from the phone.
 - `AccountLinkScreen` asks for a username only.
@@ -467,7 +472,7 @@ Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `tim
 
 ## 11. Order of work
 
-**Agreed on 25 December 2026. Steps 0 to 7 and part (a) of step 8 are built.** What is open and what comes next is in `docs/design-exploration/HANDOFF.md`.
+**Agreed on 25 December 2026. Steps 0 to 7 and parts (a) and (b) of step 8 are built.** What is open and what comes next is in `docs/design-exploration/HANDOFF.md`.
 
 Every decision in §6 is closed. Each step is one or a few small pull requests from `main`. It ends with tests, pictures in both themes and languages, the app on the owner's phone and the owner's review. Until step 9 the app has new screens beside old ones, never both looks on one screen.
 

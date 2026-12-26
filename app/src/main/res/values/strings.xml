@@ -486,4 +486,18 @@
     <string name="xp_icons">Icones</string>
     <string name="xp_essentials_pages">Pàgines d’imprescindibles</string>
     <string name="xp_icons_pages">Pàgines d’icones</string>
+    <string name="goal_change">Canvia</string>
+    <string name="goals_title">Tria un objectiu</string>
+    <string name="goals_text">Un sol objectiu alhora i sense data límit. A prop te’n mostrarà primer les espècies.</string>
+    <plurals name="goal_nearby">
+        <item quantity="one">%1$d a prop aquest mes</item>
+        <item quantity="other">%1$d a prop aquest mes</item>
+    </plurals>
+    <string name="statistics_title">Estadístiques</string>
+    <string name="statistics_all">Totes les estadístiques</string>
+    <string name="statistics_growth">Espècies trobades</string>
+    <string name="statistics_growth_spoken">Espècies trobades en acabar cada any</string>
+    <string name="statistics_months">Quan trobes què</string>
+    <string name="statistics_months_text">Espècies diferents vistes cada mes, sumant tots els anys.</string>
+    <string name="statistics_regulars">Les teves de sempre</string>
 </resources>

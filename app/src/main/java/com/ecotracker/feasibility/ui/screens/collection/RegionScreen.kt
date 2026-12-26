@@ -12,7 +12,6 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
@@ -31,7 +30,7 @@ import com.wildlife.feasibility.game.POSTER_LAYER_SPECIES
 import com.wildlife.feasibility.game.posterLayers
 import com.wildlife.feasibility.ui.album.LandMap
 import com.wildlife.feasibility.ui.album.MapWindow
-import com.wildlife.feasibility.ui.album.ProgressBar
+import com.wildlife.feasibility.ui.album.ProgressLine
 import com.wildlife.feasibility.ui.album.RegionPoster
 import com.wildlife.feasibility.ui.album.RegionPosterCaption
 import com.wildlife.feasibility.ui.album.SectionHeader
@@ -198,26 +197,6 @@ private fun SpecialPageContent(title: String, entries: List<AlbumEntry>, album: 
     }
 
 @Composable
-private fun SeriesLine(progress: SeriesProgress, onClick: () -> Unit) {
-    val colors = AlbumTheme.colors
-    Column(
-        Modifier
-            .fillMaxWidth()
-            .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = WildlifeSpacing.Screen),
-    ) {
-        Row(
-            Modifier.padding(top = 13.dp, bottom = WildlifeSpacing.Micro),
-            horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Card),
-        ) {
-            Text(progress.series.name.text(), Modifier.weight(1f), style = AlbumTheme.type.label)
-            Text(
-                stringResource(R.string.count_of, progress.found, progress.total),
-                style = AlbumTheme.type.small,
-                color = colors.inkSoft,
-            )
-        }
-        ProgressBar(progress.found.toFloat() / progress.total)
-        HorizontalDivider(Modifier.padding(top = 13.dp), color = colors.line)
-    }
-}
+private fun SeriesLine(progress: SeriesProgress, onClick: () -> Unit) = ProgressLine(
+    progress.series.name.text(), progress.found, progress.total, Modifier.clickable(role = Role.Button, onClick = onClick),
+)

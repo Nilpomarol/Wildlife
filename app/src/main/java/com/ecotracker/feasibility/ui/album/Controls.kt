@@ -20,6 +20,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.ExperimentalMaterial3Api
+import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.ModalBottomSheet
 import androidx.compose.material3.Text
@@ -32,6 +33,7 @@ import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
@@ -39,6 +41,7 @@ import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
+import com.wildlife.feasibility.R
 import com.wildlife.feasibility.ui.art.TaxonSilhouette
 import com.wildlife.feasibility.ui.theme.AlbumDimens
 import com.wildlife.feasibility.ui.theme.AlbumFixedColors
@@ -283,6 +286,34 @@ fun ProgressDots(done: Int, total: Int, modifier: Modifier = Modifier) {
 fun ProgressBar(fraction: Float, modifier: Modifier = Modifier) {
     Box(modifier.fillMaxWidth().height(AlbumDimens.Bar).background(AlbumTheme.colors.line, CircleShape)) {
         Box(Modifier.fillMaxWidth(fraction).height(AlbumDimens.Bar).background(AlbumTheme.colors.accent, CircleShape))
+    }
+}
+
+/**
+ * One line of a list of things to complete, such as a series.
+ *
+ * @param checked marks the one the user has chosen.
+ * @param note a small text under the bar.
+ */
+@Composable
+fun ProgressLine(
+    title: String, done: Int, total: Int, modifier: Modifier = Modifier, checked: Boolean = false, note: String? = null,
+) {
+    val colors = AlbumTheme.colors
+    Column(modifier.fillMaxWidth().padding(horizontal = WildlifeSpacing.Screen)) {
+        Row(
+            Modifier.padding(top = 13.dp, bottom = WildlifeSpacing.Micro),
+            horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Card),
+        ) {
+            Row(Modifier.weight(1f), Arrangement.spacedBy(WildlifeSpacing.Small), Alignment.CenterVertically) {
+                Text(title, Modifier.weight(1f, fill = false), style = AlbumTheme.type.label)
+                if (checked) Icon(AlbumIcons.Check, null, Modifier.size(20.dp))
+            }
+            Text(stringResource(R.string.count_of, done, total), style = AlbumTheme.type.small, color = colors.inkSoft)
+        }
+        ProgressBar(done.toFloat() / total)
+        if (note != null) Text(note, Modifier.padding(top = WildlifeSpacing.Micro), style = AlbumTheme.type.small)
+        HorizontalDivider(Modifier.padding(top = 13.dp), color = colors.line)
     }
 }
 

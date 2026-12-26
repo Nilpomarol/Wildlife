@@ -59,7 +59,6 @@ import com.wildlife.feasibility.ui.album.regionName
 import com.wildlife.feasibility.ui.album.rememberSpeciesColumns
 import com.wildlife.feasibility.ui.album.speciesGrid
 import com.wildlife.feasibility.ui.screens.collection.AlbumBackground
-import com.wildlife.feasibility.ui.screens.collection.PageBar
 import com.wildlife.feasibility.ui.screens.collection.appLocale
 import com.wildlife.feasibility.ui.screens.collection.pageEnd
 import com.wildlife.feasibility.ui.screens.collection.text
@@ -67,6 +66,7 @@ import com.wildlife.feasibility.ui.screens.records.GoalHeader
 import com.wildlife.feasibility.ui.screens.records.GroupHeader
 import com.wildlife.feasibility.ui.screens.records.Records
 import com.wildlife.feasibility.ui.screens.records.RecordsActions
+import com.wildlife.feasibility.ui.screens.records.RecordsPage
 import com.wildlife.feasibility.ui.screens.records.RecordsUiState
 import com.wildlife.feasibility.ui.screens.records.title
 import com.wildlife.feasibility.ui.theme.AlbumDimens
@@ -135,6 +135,12 @@ private fun Card(state: RecordsUiState, records: Records, title: Rank, actions: 
         awardGrid("awards", records.awards.take(FIRST_AWARDS), columns.count, actions)
         if (state.progress != null) {
             item("xp") { XpSources(xpSources(state.progress.rewards)) }
+        }
+        item("statistics") {
+            WildlifeButton(
+                stringResource(R.string.statistics_all), actions.onStatistics,
+                Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(top = WildlifeSpacing.Section), secondary = true,
+            )
         }
     }
 }
@@ -209,17 +215,16 @@ private fun Ranks(current: Rank) = LazyRow(
     }
 }
 
-private class Figure(val number: Int, val label: String, val onClick: (() -> Unit)? = null)
+private class Figure(val number: Int, val label: String, val onClick: () -> Unit)
 
 @Composable
 private fun Figures(state: RecordsUiState, records: Records, actions: RecordsActions) {
     val year = state.today.year
     val new = records.years.firstOrNull { it.year == year }?.new ?: 0
-    // ponytail: species and new ones open the statistics from step 8(b), which adds that page.
     val figures = listOf(
-        Figure(records.speciesCount, pluralStringResource(R.plurals.figure_species, records.speciesCount)),
+        Figure(records.speciesCount, pluralStringResource(R.plurals.figure_species, records.speciesCount), actions.onStatistics),
         Figure(records.countries, pluralStringResource(R.plurals.figure_countries, records.countries), actions.onPlaces),
-        Figure(new, pluralStringResource(R.plurals.figure_new, new, year.toString())),
+        Figure(new, pluralStringResource(R.plurals.figure_new, new, year.toString()), actions.onStatistics),
     )
     val room = Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(top = WildlifeSpacing.Section)
     if (LocalDensity.current.fontScale >= LARGE_TEXT) {
@@ -236,8 +241,7 @@ private fun FigurePanel(figure: Figure, modifier: Modifier) = Column(
     modifier
         .clip(AlbumShapes.Panel)
         .background(AlbumTheme.colors.surface)
-        .then(if (figure.onClick == null) Modifier else Modifier.clickable(role = Role.Button, onClick = figure.onClick))
-        .semantics(mergeDescendants = true) {}
+        .clickable(role = Role.Button, onClick = figure.onClick)
         .padding(WildlifeSpacing.Card),
     verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Micro),
 ) {
@@ -246,7 +250,7 @@ private fun FigurePanel(figure: Figure, modifier: Modifier) = Column(
 }
 
 @Composable
-private fun XpSources(sources: List<Pair<Int, Int>>) = Column {
+internal fun XpSources(sources: List<Pair<Int, Int>>) = Column {
     SectionHeader(stringResource(R.string.xp_title))
     sources.forEach { (label, xp) ->
         Column(
@@ -267,23 +271,18 @@ private fun XpSources(sources: List<Pair<Int, Int>>) = Column {
 
 /** Every award, first the ones the user has. */
 @Composable
-fun AwardsScreen(state: RecordsUiState, actions: RecordsActions) = AlbumTheme {
-    AlbumBackground {
-        Column(Modifier.statusBarsPadding()) {
-            PageBar(stringResource(R.string.awards_title), AlbumIcons.Back, stringResource(R.string.back), actions.onBack)
-            val records = state.records ?: return@Column
-            val columns = rememberSpeciesColumns(3).count
-            val (earned, onTheWay) = records.awards.partition(AwardProgress::earned)
-            LazyColumn(Modifier.fillMaxSize(), contentPadding = pageEnd()) {
-                for ((title, own) in listOf(R.string.awards_earned to earned, R.string.awards_on_the_way to onTheWay)) {
-                    if (own.isEmpty()) continue
-                    item(title) { GroupHeader(stringResource(title), own.size.toString()) }
-                    awardGrid(title.toString(), own, columns, actions)
-                }
+fun AwardsScreen(state: RecordsUiState, actions: RecordsActions) =
+    RecordsPage(stringResource(R.string.awards_title), state, actions, regionKey = null) { records ->
+        val columns = rememberSpeciesColumns(3).count
+        val (earned, onTheWay) = records.awards.partition(AwardProgress::earned)
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = pageEnd()) {
+            for ((title, own) in listOf(R.string.awards_earned to earned, R.string.awards_on_the_way to onTheWay)) {
+                if (own.isEmpty()) continue
+                item(title) { GroupHeader(stringResource(title), own.size.toString()) }
+                awardGrid(title.toString(), own, columns, actions)
             }
         }
     }
-}
 
 /** The pages of Essentials and Icons open their region. */
 private fun LazyListScope.awardGrid(key: String, awards: List<AwardProgress>, columns: Int, actions: RecordsActions) =
@@ -315,6 +314,6 @@ private fun AwardProgress.detail(): String = when (award) {
 }
 
 @Composable
-private fun number(value: Int): String = NumberFormat.getIntegerInstance(appLocale()).format(value)
+internal fun number(value: Int): String = NumberFormat.getIntegerInstance(appLocale()).format(value)
 
 private const val FIRST_AWARDS = 6

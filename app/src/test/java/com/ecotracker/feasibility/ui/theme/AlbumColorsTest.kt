@@ -17,7 +17,13 @@ class AlbumColorsTest {
             }
         } + listOf("sighting" to SightingColors, "celebration" to CelebrationColors)
 
-        val tooFaint = pages.flatMap { (name, colors) -> colors.texts().map { (text, pair) -> "$name $text" to pair } }
+        // Only the statistics use it, and they belong to no region.
+        val heat = listOf(false, true).map { dark ->
+            val colors = albumColors(null, dark)
+            colors.heat.mapIndexed { i, step -> "heat $i dark=$dark" to ((if (i < 2) colors.ink else colors.onButton) to step) }
+        }.flatten()
+
+        val tooFaint = pages.flatMap { (name, colors) -> colors.texts().map { (text, pair) -> "$name $text" to pair } }.plus(heat)
             .map { (name, pair) -> name to contrast(pair.first, pair.second) }
             .filter { (_, contrast) -> contrast < 4.5f }
         assertTrue(tooFaint.toString(), tooFaint.isEmpty())

@@ -48,6 +48,8 @@ data class AlbumColors(
     val mapSea: Color,
     val mapLand: Color,
     val mapLandLine: Color,
+    /** From a few to many, behind a number: `ink` on the first two and `onButton` on the others. */
+    val heat: List<Color>,
     val poster: PosterColors,
 ) {
     /** The edge of anything still to come, and nothing else. */
@@ -130,6 +132,7 @@ private val MediterraneanLight = AlbumColors(
     mapSea = Color(0xFF3B7F7C),
     mapLand = Color(0xFFF6E1AB),
     mapLandLine = Color(0xFFCDB27A),
+    heat = listOf(Color(0xFFF3DFBD), Color(0xFFDFAB87), Color(0xFF9F4A2A), Color(0xFF5F2814)),
     poster = PosterColors(
         sky = Color(0xFFF8E4B2),
         sun = Color(0xFFD15A35),
@@ -167,6 +170,7 @@ private val MediterraneanDark = MediterraneanLight.copy(
     mapSea = Color(0xFF1D4648),
     mapLand = Color(0xFF4C3549),
     mapLandLine = Color(0xFF7A5070),
+    heat = listOf(Color(0xFF5D3340), Color(0xFF8A4A35), Color(0xFFD99440), Color(0xFFFBD77C)),
     poster = PosterColors(
         sky = Color(0xFF4B2E42),
         sun = Color(0xFFB55C3B),

@@ -1,7 +1,7 @@
 # Handoff — Àlbum redesign
 
 **Date:** 26 December 2026
-**Branch:** `album/step-8-profile`. It has all the work from step 0 to part (a) of step 8, on top of `main` at `d082ef9`.
+**Branch:** `album/step-8-profile`. It has all the work from step 0 to part (b) of step 8, on top of `main` at `d082ef9`.
 
 ## Prompt for the next session
 
@@ -10,7 +10,7 @@ Copy this into a new session opened in the repository:
 ```text
 Continue the Wildlife "Àlbum" redesign, one step at a time. The design and every
 decision are closed. Steps 0 to 7 of the plan in docs/ui_architecture.md, section 11,
-and part (a) of step 8 are built. The next one is part (b) of step 8.
+and parts (a) and (b) of step 8 are built. The next one is part (c) of step 8.
 
 Before changing anything
 - Run `git fetch`, `git status` and `git switch album/step-8-profile`. If that
@@ -27,9 +27,9 @@ Then tell me briefly what you found, and wait for my OK before starting.
 Step 8: Profile
 - On `album/step-8-profile`. See docs/style.md section 10, and docs/ui_architecture.md
   sections 7, 10 and 11.
-- (b) Choosing the goal, and statistics. (c) Settings and the iNaturalist data page,
+- (c) Settings and the iNaturalist data page,
   and then delete the previous profile.
-- Stop for my review after each part.
+- Then stop for my review.
 
 Rules
 - Wildlife only reads from iNaturalist: no login, no tokens, no write calls. At
@@ -63,9 +63,10 @@ Rules
 | 6. Records, part (a): home, outing and sighting | Built and on the owner's phone. Waiting for the owner's review | `c688a7e` |
 | 6. Records, part (b): photos, timeline, places, map, not in the album, not on the map | Built and on the owner's phone. Waiting for the owner's review | `be66887` |
 | 7. Nearby and the new bar | Built and on the owner's phone. Waiting for the owner's review | `be66887` |
-| 8. Profile, part (a): rank, figures, goal, awards and XP | Built and on the owner's phone. Waiting for the owner's review | |
+| 8. Profile, part (a): rank, figures, goal, awards and XP | Built and on the owner's phone. Waiting for the owner's review | `1eff69e` |
+| 8. Profile, part (b): choosing the goal, and statistics | Built and on the owner's phone. Waiting for the owner's review | |
 
-- Records and all its pages, Collection, the regions, the whole catalogue, the search and the species page have the new look. So do Nearby, the bar, Profile and the awards. Settings, sharing and the account pages still have the old one. Explore, the old list of observations and the old map are gone.
+- Records and all its pages, Collection, the regions, the whole catalogue, the search and the species page have the new look. So do Nearby, the bar, Profile, the awards, the goals and the statistics. Settings, sharing and the account pages still have the old one. Explore, the old list of observations and the old map are gone.
 - There is no pull request yet. The owner decides when.
 - The owner's tasks are in Node, project WLD. Step 4 is WLD-9. They have not been updated for steps 4 to 7: do it at the start of the next session, which will have Node connected.
 
@@ -163,9 +164,9 @@ python -m tools.catalogue verify
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug "-Proborazzi.test.record=true"
 ```
 
-On 26 December 2026: 61 tool tests, and 226 Android tests with 2 skipped.
+On 26 December 2026: 61 tool tests, and 233 Android tests with 2 skipped.
 
-- The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `species-*.png`, of the species page; `records-*.png`, of Records and all its pages; `nearby-*.png`, of Nearby and the bar; `card-*.png`, of Profile and the awards; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
+- The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `species-*.png`, of the species page; `records-*.png`, of Records and all its pages; `nearby-*.png`, of Nearby and the bar; `card-*.png`, of Profile, the awards, the goals and the statistics; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
 - Source folders are under `com/ecotracker/feasibility`, but the package is `com.wildlife.feasibility`.
 - **Another computer signs the app with another key.** The phone then refuses to update the installed app. Do not uninstall it without asking: that deletes its data. The owner can copy `%USERPROFILE%\.android\debug.keystore` from the first computer by hand; it never goes in the repository.
 - Tests that read JSON need Robolectric. In a test, create `Catalogue(context)`; `Catalogue.get(context)` keeps a database that another test may have closed.

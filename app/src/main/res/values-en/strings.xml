@@ -484,4 +484,18 @@
     <string name="xp_icons">Icons</string>
     <string name="xp_essentials_pages">Essentials pages</string>
     <string name="xp_icons_pages">Icons pages</string>
+    <string name="goal_change">Change</string>
+    <string name="goals_title">Choose a goal</string>
+    <string name="goals_text">One goal at a time, with no deadline. Nearby will show its species first.</string>
+    <plurals name="goal_nearby">
+        <item quantity="one">%1$d nearby this month</item>
+        <item quantity="other">%1$d nearby this month</item>
+    </plurals>
+    <string name="statistics_title">Statistics</string>
+    <string name="statistics_all">All statistics</string>
+    <string name="statistics_growth">Species found</string>
+    <string name="statistics_growth_spoken">Species found by the end of each year</string>
+    <string name="statistics_months">When you find what</string>
+    <string name="statistics_months_text">Different species seen each month, all years together.</string>
+    <string name="statistics_regulars">Your regulars</string>
 </resources>

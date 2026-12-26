@@ -67,7 +67,7 @@ class NearbyScreenshotTest {
         val reported = (taxa.filterIndexed { i, _ -> i % 40 == 3 } + taxa.filter { it % 7 == 0L }.take(5))
             .mapIndexed { i, id -> NearbySpecies(id, null, "", null, 900 / (i + 1)) }
         val answer = CachedNearbyDiscovery(41.39, 2.17, 25, 12, 1_766_100_000_000, reported, "mediterranean_europe")
-        val goal = goal(albums, "mediterranean_europe")!!
+        val goal = goal(albums, "mediterranean_europe", null)!!
         val inGoal = goal.missing.take(2).mapIndexed { i, it -> NearbySpecies(it.taxonId, null, "", null, 6 - i) }
         NearbyUiState(
             loading = false,
