@@ -430,12 +430,13 @@ It is a game, so this is the most playful place of the app. One thing happens at
 - **The background** is a deep version of the colour of the region, with a soft light behind the picture. Rays open only behind an Icon, an Essential, a finished list and a new rank.
 - **The stamp.** An Icon, an Essential or a rare species first arrives as any other. After a silence a stamp falls on its corner, the card shakes and takes its coloured frame. The stamp has the name and, if it is rare, its diamonds. In the carousel, small stamps fall on its Icons and Essentials at the same time. The phone vibrates briefly.
 - **The XP** is one large total. Its reasons are small pills with an icon, and the total grows with each one.
-- **What changed** is one panel: the region, "11 of 798" and a bar that fills up. With several pages, each one adds only its own, so the bar goes on where the page before left it. Outside every region with a catalogue it says how many species the user has. An award or the goal, when reached, is a panel under it, also in the sheets.
-- **An award that is new, gets all its stars or is of a region** has its own page, in its colour or the one of the region. The badge lands as it was and changes before its star falls on it with the stamp's shake:
+- **What changed** is one panel: the region, "11 of 798" and a bar that fills up. With several pages, each one adds only its own, so the bar goes on where the page before left it. Outside every region with a catalogue it says how many species the user has. The goal, when reached, is a panel under it, also in the sheets.
+- **Every earned award or star** has its own page after the sightings and any finished list, in its colour or the one of the region, completed badges and regions first. The badge lands as it was and changes before its star falls on it with the stamp's shake:
   - **New:** the colour opens from the middle, and there is confetti.
+  - **Second star:** the star falls straight onto the badge, with confetti.
   - **All the stars:** a light runs around the edge and leaves it gold. Then come rays and gold confetti.
   - **A region:** the layers of its landscape get their colours one by one, from the sky to the front, and then the edge changes.
-  Under it go the name, what was counted and how far the next star is. Only the best one has a page: all the stars first, then a region. The others are panels, as is a second star.
+  Under it go the name, what was counted and how far the next star is.
 - The button of a page only says **Continue**. It leads to the next page, or back to where the user was.
 - An unidentified animal says that it will enter the region once its species is known.
 

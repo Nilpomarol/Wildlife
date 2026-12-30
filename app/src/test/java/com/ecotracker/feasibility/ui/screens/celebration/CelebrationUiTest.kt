@@ -37,9 +37,11 @@ class CelebrationUiTest {
         )
         assertEquals(MEDITERRANEAN, page.region?.regionKey)
         assertEquals(9 to 10, page.region?.let { it.before to it.found })
-        // The tenth species at one place and in one year. Only one of the two has a page.
-        assertEquals(listOf(Award.GreatYear), page.reached.map { (it as Reached.AwardEarned).award.award })
-        assertEquals(Award.FavouriteSpot to 0, (steps[1] as CelebrationUi.NewAward).let { it.award.award to it.from })
+        // The tenth species at one place and in one year: both badges follow the sighting on their own pages.
+        assertEquals(
+            listOf(Award.FavouriteSpot to 0, Award.GreatYear to 0),
+            steps.drop(1).map { (it as CelebrationUi.NewAward).let { award -> award.award.award to award.from } },
+        )
     }
 
     @Test
@@ -65,10 +67,10 @@ class CelebrationUiTest {
         assertTrue(list.cards.all { it.found })
         assertFalse(list.icons)
         assertEquals(GameRules().essentialsComplete, list.xp)
-        // It was also the goal, and both are said only there.
-        assertEquals(listOf(Award.Region), list.reached.filterIsInstance<Reached.AwardEarned>().map { it.award.award })
-        assertEquals(1, list.reached.filterIsInstance<Reached.GoalReached>().size)
-        assertTrue((new as CelebrationUi.NewSpecies).reached.none { it in list.reached })
+        // It was also the goal, said on the list page, and the region badge follows after it.
+        assertEquals(MEDITERRANEAN, list.goal?.regionKey)
+        assertNull((new as CelebrationUi.NewSpecies).goal)
+        assertTrue(steps.drop(2).any { it is CelebrationUi.NewAward && it.award.award == Award.Region })
         assertTrue(new.xp.none { it.first == R.string.xp_icons })
     }
 
@@ -86,29 +88,38 @@ class CelebrationUiTest {
     }
 
     @Test
-    fun `the last star has the page before a new award, and a second one has none`() {
+    fun `every earned badge and star gets a page after the sighting, with completed badges first`() {
         fun awards(before: List<Observation>, new: List<Observation>) =
-            sample.steps(before, new)!!.filterIsInstance<CelebrationUi.NewAward>().map { it.award.award to it.award.stars }
+            sample.steps(before, new)!!.filterIsInstance<CelebrationUi.NewAward>().map { it.award.award to (it.from to it.award.stars) }
         val months = (1..12).map { sample.seen(ROBIN, "2025-%02d-15".format(it)) }
-        assertEquals(listOf(Award.AllYear to 3), awards(months.drop(1), months.take(1) + sample.seen(sample.ordinary[0], "2025-01-16")))
-        assertTrue(awards(months.take(7), months.subList(7, 8)).none { it.first == Award.AllYear })
+        assertEquals(
+            Award.AllYear to (2 to 3),
+            awards(months.drop(1), months.take(1) + sample.seen(sample.ordinary[0], "2025-01-16")).first(),
+        )
+        assertEquals(listOf(Award.AllYear to (1 to 2)), awards(months.take(7), months.subList(7, 8)))
     }
 
     @Test
     fun `an award and a chosen series are celebrated the day they are reached`() {
         val robin = { year: Int -> sample.seen(ROBIN, "$year-05-01") }
         val (first, second, third) = listOf(robin(2023), robin(2024), robin(2025))
-        val friends = sample.celebrate(listOf(first, second), listOf(third)) as CelebrationUi.Update
-        assertEquals(listOf(Award.OldFriends), friends.reached.filterIsInstance<Reached.AwardEarned>().map { it.award.award })
-        val again = sample.celebrate(listOf(first, second, third), listOf(robin(2026))) as CelebrationUi.Update
-        assertEquals(emptyList<Reached>(), again.reached)
+        val steps = sample.steps(listOf(first, second), listOf(third))!!
+        assertTrue(steps[0] is CelebrationUi.Update)
+        assertEquals(Award.OldFriends to (1 to 2), (steps[1] as CelebrationUi.NewAward).let { it.award.award to (it.from to it.award.stars) })
+        val again = sample.steps(listOf(first, second, third), listOf(robin(2026)))!!
+        assertEquals(1, again.size)
+        assertTrue(again.single() is CelebrationUi.Update)
 
         val (series, species) = sample.smallSeries
         val goal = ChosenGoal(MEDITERRANEAN, series)
-        fun goals(found: Int) = (sample.steps(species.take(found - 1).map { sample.seen(it) }, listOf(sample.seen(species[found - 1])), goal = goal)!!
-            .first() as CelebrationUi.NewSpecies).reached.filterIsInstance<Reached.GoalReached>()
-        assertEquals(emptyList<Reached>(), goals(species.size - 1))
-        assertEquals(series, goals(species.size).single().goal.seriesKey)
+        fun goalReached(found: Int) = (sample.steps(species.take(found - 1).map { sample.seen(it) }, listOf(sample.seen(species[found - 1])), goal = goal)!!
+            .first() as CelebrationUi.NewSpecies).goal
+        assertNull(goalReached(species.size - 1))
+        assertEquals(series, goalReached(species.size)?.seriesKey)
+        // Also in a sheet, when the last one was already known from outside the region.
+        val before = species.dropLast(1).map { sample.seen(it) } + sample.withoutAlbum(species.last())
+        val sheet = sample.steps(before, listOf(sample.seen(species.last())), goal = goal)!!.first() as CelebrationUi.Update
+        assertEquals(series, sheet.goal?.seriesKey)
     }
 
     @Test

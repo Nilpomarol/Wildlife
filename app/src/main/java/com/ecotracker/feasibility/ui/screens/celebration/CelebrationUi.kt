@@ -56,7 +56,7 @@ sealed interface CelebrationUi {
         val region: RegionChange?,
         /** In the whole collection, for a sighting that changes no region. */
         val speciesFound: Int,
-        val reached: List<Reached>,
+        val goal: Goal? = null,
     ) : Page
 
     /** Several things at once, with at least one new species. */
@@ -70,15 +70,15 @@ sealed interface CelebrationUi {
         val xp: List<Pair<Int, Int>>,
         val region: RegionChange?,
         val speciesFound: Int,
-        val reached: List<Reached>,
+        val goal: Goal? = null,
     ) : Page
 
     /** The Essentials or the Icons of a region, all found. After what completed them. */
     data class ListComplete(
-        val regionKey: String, val icons: Boolean, val cards: List<SpeciesCardModel>, val xp: Int, val reached: List<Reached>,
+        val regionKey: String, val icons: Boolean, val cards: List<SpeciesCardModel>, val xp: Int, val goal: Goal? = null,
     ) : Page
 
-    /** An award that is new, has all its stars or is of a region. The best one of all that was reached. */
+    /** An award that gained one or more stars. Shown in sequence after the sightings and finished lists. */
     data class NewAward(val award: AwardProgress, val from: Int) : Page
 
     /** Always the last one. */
@@ -90,10 +90,10 @@ sealed interface CelebrationUi {
         val xp: List<Pair<Int, Int>>,
         /** How many times the species was found. */
         val times: Int,
-        val reached: List<Reached>,
+        val goal: Goal? = null,
     ) : Sheet
 
-    data class Updates(val news: List<SightingNews>, val reached: List<Reached>) : Sheet
+    data class Updates(val news: List<SightingNews>, val goal: Goal? = null) : Sheet
 }
 
 /** @param isNew true when it has just become public, false when the community confirmed it. */
@@ -104,14 +104,6 @@ data class SightingNews(val sighting: Sighting, val isNew: Boolean, val xp: Int)
 @Immutable
 data class RegionChange(val regionKey: String, val before: Int, val found: Int, val total: Int)
 
-/** Something that took more than one sighting. */
-@Immutable
-sealed interface Reached {
-    /** One star more than [from], or several at once. */
-    data class AwardEarned(val award: AwardProgress, val from: Int = award.stars - 1) : Reached
-    data class GoalReached(val goal: Goal) : Reached
-}
-
 /** The steps, one after another. Null while [records] do not have yet the sightings to celebrate. */
 internal fun celebrationUi(celebration: Celebration, records: Records): List<CelebrationUi>? = when (celebration) {
     is Celebration.History -> listOf(past(celebration, records)).takeIf { records.sightings.size == celebration.observationCount }
@@ -121,16 +113,13 @@ internal fun celebrationUi(celebration: Celebration, records: Records): List<Cel
             byId[own.observation.id]?.takeIf { it.observation == own.observation }?.let { it to own }
         }
         if (news.size < celebration.sightings.size) null else {
-            val all = reached(news, records)
-            // The page of a finished list says it, unless it was the last star.
-            val inLists = lists(celebration, records, all).flatMap { it.reached }.toSet()
-            val best = all.filterIsInstance<Reached.AwardEarned>()
-                .filter { it.isComplete || it !in inLists && (it.from == 0 || it.award.regionKey != null) }
-                .maxByOrNull { (if (it.isComplete) 2 else 0) + if (it.award.regionKey != null) 1 else 0 }
-            val reached = all - setOfNotNull(best)
-            val lists = lists(celebration, records, reached)
-            sightings(news, records, reached - inLists) + lists +
-                listOfNotNull(best?.let { CelebrationUi.NewAward(it.award, it.from) }, newRank(celebration))
+            val (goal, earnedAwards) = milestones(news, records)
+            val lists = lists(celebration, records, goal)
+            val sightingGoal = goal.takeUnless { g -> lists.any { it.goal == g } }
+            val awardPages = earnedAwards
+                .sortedByDescending { (if (it.isComplete) 4 else 0) + (if (it.award.regionKey != null) 2 else 0) + if (it.from == 0) 1 else 0 }
+                .map { CelebrationUi.NewAward(it.award, it.from) }
+            sightings(news, records, sightingGoal) + lists + awardPages + listOfNotNull(newRank(celebration))
         }
     }
 }
@@ -146,16 +135,16 @@ private fun past(celebration: Celebration.History, records: Records) = Celebrati
     progress = celebration.progress,
 )
 
-/** A few new Icons and Essentials by themselves, and then the rest together. What they [reached] goes with the last ones. */
+/** A few new Icons and Essentials by themselves, and then the rest together. A completed [goal] goes with the last ones. */
 private fun sightings(
-    news: List<Pair<Sighting, CelebratedSighting>>, records: Records, reached: List<Reached>,
+    news: List<Pair<Sighting, CelebratedSighting>>, records: Records, goal: Goal?,
 ): List<CelebrationUi> {
     val marked = news.filter { (sighting, own) -> own.isNewSpecies && sighting.card?.run { icon || essential } == true }
         .associateBy { it.first }
     val alone = marked.keys.toList().markedFirst().take(OWN_PAGES).map(marked::getValue)
     val steps = alone.map(::listOf) + listOf(news - alone.toSet()).filter { it.isNotEmpty() }
     return steps.mapIndexed { i, step ->
-        together(step, steps.drop(i + 1).flatten(), records, if (i == steps.lastIndex) reached else emptyList())
+        together(step, steps.drop(i + 1).flatten(), records, if (i == steps.lastIndex) goal else null)
     }
 }
 
@@ -165,7 +154,7 @@ private fun List<Sighting>.markedFirst() = bestFirst().sortedBy { if (it.card?.i
 /** @param later what the next steps celebrate, which this one does not count yet. */
 private fun together(
     news: List<Pair<Sighting, CelebratedSighting>>, later: List<Pair<Sighting, CelebratedSighting>>, records: Records,
-    reached: List<Reached>,
+    goal: Goal?,
 ): CelebrationUi {
     val rewards = news.flatMap { it.second.ownRewards }
     val new = news.filter { it.second.isNewSpecies }.map { it.first }
@@ -174,7 +163,7 @@ private fun together(
     val (only, own) = news.first()
     return when {
         news.size == 1 && new.isNotEmpty() -> CelebrationUi.NewSpecies(
-            only, xpSources(rewards) { it.reason }, region, speciesFound, reached,
+            only, xpSources(rewards) { it.reason }, region, speciesFound, goal,
         )
         new.isNotEmpty() -> CelebrationUi.Several(
             cards = new.markedFirst().mapNotNull(Sighting::card).distinctBy(SpeciesCardModel::taxonId),
@@ -183,12 +172,12 @@ private fun together(
             xp = xpSources(rewards) { if (it == RewardType.REGIONAL_RARITY) R.string.xp_less_seen else it.source },
             region = region,
             speciesFound = speciesFound,
-            reached = reached,
+            goal = goal,
         )
         news.size == 1 -> CelebrationUi.Update(
-            only.news(own), xpSources(rewards) { it.reason }, records.sameSpecies(only).size, reached,
+            only.news(own), xpSources(rewards) { it.reason }, records.sameSpecies(only).size, goal,
         )
-        else -> CelebrationUi.Updates(news.map { (sighting, own) -> sighting.news(own) }, reached)
+        else -> CelebrationUi.Updates(news.map { (sighting, own) -> sighting.news(own) }, goal)
     }
 }
 
@@ -219,23 +208,22 @@ private fun regionChange(rewards: List<Reward>, later: List<Reward>, records: Re
     return RegionChange(album.regionKey, found - new, found, album.total)
 }
 
-private fun lists(celebration: Celebration.Sightings, records: Records, reached: List<Reached>): List<CelebrationUi.ListComplete> =
+private fun lists(celebration: Celebration.Sightings, records: Records, goal: Goal?): List<CelebrationUi.ListComplete> =
     celebration.sightings.flatMap(CelebratedSighting::rewards).filter { it.type in LISTS }.mapNotNull { reward ->
         val album = records.albums.firstOrNull { it.regionKey == reward.regionKey } ?: return@mapNotNull null
         val icons = reward.type == RewardType.ICONS_COMPLETE
         CelebrationUi.ListComplete(
             album.regionKey, icons, (if (icons) album.icons else album.essentials).map(AlbumEntry::card), reward.xp,
-            reached.filter {
-                when (it) {
-                    is Reached.AwardEarned -> it.award.regionKey == album.regionKey
-                    is Reached.GoalReached -> !icons && it.goal.seriesKey == null && it.goal.regionKey == album.regionKey
-                }
-            },
+            goal?.takeIf { !icons && it.seriesKey == null && it.regionKey == album.regionKey },
         )
     }
 
-/** The awards and the goal that were not there without the celebrated sightings. */
-private fun reached(news: List<Pair<Sighting, CelebratedSighting>>, records: Records): List<Reached> {
+private data class EarnedAward(val award: AwardProgress, val from: Int) {
+    val isComplete: Boolean get() = award.stars == AWARD_STARS
+}
+
+/** The goal and awards that were not there without the celebrated sightings. */
+private fun milestones(news: List<Pair<Sighting, CelebratedSighting>>, records: Records): Pair<Goal?, List<EarnedAward>> {
     val new = news.filter { it.second.isNew }.mapTo(HashSet()) { it.first }
     val confirmed = news.filterNot { it.second.isNew }.mapTo(HashSet()) { it.first }
     val discovered = news.filter { (_, own) -> own.rewards.any { it.type == RewardType.REGIONAL_DISCOVERY } }
@@ -251,11 +239,11 @@ private fun reached(news: List<Pair<Sighting, CelebratedSighting>>, records: Rec
         val now = records.albums.first { it.regionKey == before.regionKey }.entries.filter(AlbumEntry::found).mapTo(HashSet(), AlbumEntry::taxonId)
         before.entries.all { it.taxonId in now }
     }
-    return listOfNotNull(goal?.let(Reached::GoalReached)) +
-        records.awards.map { Reached.AwardEarned(it, stars[it.award to it.regionKey] ?: 0) }.filter { it.award.stars > it.from }
+    val earnedAwards = records.awards
+        .map { EarnedAward(it, stars[it.award to it.regionKey] ?: 0) }
+        .filter { it.award.stars > it.from }
+    return goal to earnedAwards
 }
-
-private val Reached.AwardEarned.isComplete: Boolean get() = award.stars == AWARD_STARS
 
 private fun Album.without(taxa: Set<Long?>): Album {
     fun List<AlbumEntry>.without() = map { if (it.taxonId in taxa) it.copy(card = it.card.copy(found = false)) else it }

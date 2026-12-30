@@ -38,7 +38,10 @@ class CelebrationTrialTest {
             listOf(CelebrationTrial.AWARD, CelebrationTrial.AWARD_COMPLETE, CelebrationTrial.REGION_STAR, CelebrationTrial.REGION_COMPLETE).map(::award),
         )
         assertTrue(trials[CelebrationTrial.RANK]!!.last() is CelebrationUi.NewRank)
-        assertEquals(2, new(CelebrationTrial.REACHED).reached.size)
+        val reached = trials[CelebrationTrial.REACHED]!!
+        assertEquals(2, reached.size)
+        assertTrue((reached[0] as CelebrationUi.NewSpecies).goal != null)
+        assertTrue(reached[1] is CelebrationUi.NewAward)
         assertEquals(10, trials[CelebrationTrial.LIST_COMPLETE]!!.filterIsInstance<CelebrationUi.ListComplete>().single().cards.size)
         assertNull(new(CelebrationTrial.OUTSIDE).region)
         assertNull(new(CelebrationTrial.NO_PHOTO).sighting.photoUrl)

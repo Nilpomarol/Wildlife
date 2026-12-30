@@ -21,7 +21,6 @@ import com.wildlife.feasibility.ui.screens.celebration.Celebrate
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationActions
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationPage
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationUi
-import com.wildlife.feasibility.ui.screens.celebration.Reached
 import com.wildlife.feasibility.ui.screens.celebration.SampleNews
 import com.wildlife.feasibility.ui.screens.celebration.SampleNews.Companion.LYNX
 import com.wildlife.feasibility.ui.screens.celebration.SampleNews.Companion.MEDITERRANEAN
@@ -76,6 +75,7 @@ class CelebrateScreenshotTest {
 
     private val awards = mapOf(
         "award" to CelebrationUi.NewAward(AwardProgress(Award.Snakes, Award.Snakes.steps(1)), 0),
+        "award-star" to CelebrationUi.NewAward(AwardProgress(Award.AllYear, Award.AllYear.steps(8)), 1),
         "award-complete" to CelebrationUi.NewAward(AwardProgress(Award.BirdsOfPrey, Award.BirdsOfPrey.steps(20)), 2),
         "award-region" to CelebrationUi.NewAward(AwardProgress(Award.Region, List(3) { AwardStep(1, 1) }, MEDITERRANEAN), 2),
     )
@@ -87,9 +87,7 @@ class CelebrateScreenshotTest {
         pages + mapOf(
             "new-essential" to essentials[0],
             "new-reached" to (newSpecies as CelebrationUi.NewSpecies).copy(
-                reached = listOf(
-                    Reached.GoalReached(Goal(MEDITERRANEAN, null, null, emptyList())), Reached.AwardEarned(AwardProgress(Award.AllYear, Award.AllYear.steps(8))),
-                ),
+                goal = Goal(MEDITERRANEAN, null, null, emptyList()),
             ),
             "new-no-photo" to sample.celebrate(nine, listOf(sample.seen(ROBIN, photo = false)))!!,
             "new-no-region" to sample.celebrate(nine, listOf(sample.withoutAlbum(4_242).copy(commonName = null)))!!,

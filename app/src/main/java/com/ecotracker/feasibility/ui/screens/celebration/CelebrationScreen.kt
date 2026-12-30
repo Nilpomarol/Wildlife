@@ -74,7 +74,6 @@ import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.ui.album.AlbumIcons
 import com.wildlife.feasibility.ui.album.AWARD_STARS
-import com.wildlife.feasibility.ui.album.AwardEmblem
 import com.wildlife.feasibility.ui.album.Carousel
 import com.wildlife.feasibility.ui.album.ChangingAward
 import com.wildlife.feasibility.ui.album.Diamonds
@@ -107,6 +106,7 @@ import com.wildlife.feasibility.ui.screens.profile.detail
 import com.wildlife.feasibility.ui.screens.profile.number
 import com.wildlife.feasibility.ui.screens.profile.onCard
 import com.wildlife.feasibility.ui.screens.profile.title
+import com.wildlife.feasibility.ui.screens.records.Goal
 import com.wildlife.feasibility.ui.screens.records.dates
 import com.wildlife.feasibility.ui.screens.records.title
 import com.wildlife.feasibility.ui.theme.AlbumColors
@@ -211,14 +211,20 @@ private class Motion(
 
 internal fun CelebrationUi.Page.score(): CelebrationScore = when (this) {
     is CelebrationUi.NewSpecies -> CelebrationScore(
-        cards = 1, photoMs = AlbumMotion.PHOTO_MS, stamp = sighting.card?.isMarked == true, reasons = xp.size, panels = 1 + reached.size,
+        cards = 1, photoMs = AlbumMotion.PHOTO_MS, stamp = sighting.card?.isMarked == true, reasons = xp.size, panels = 1 + if (goal != null) 1 else 0,
     )
     is CelebrationUi.Several -> CelebrationScore(
-        cards = minOf(cards.size, CARDS_AT_ONCE), stamp = cards.any { it.icon || it.essential }, reasons = xp.size, panels = 1 + reached.size,
+        cards = minOf(cards.size, CARDS_AT_ONCE), stamp = cards.any { it.icon || it.essential }, reasons = xp.size, panels = 1 + if (goal != null) 1 else 0,
     )
-    is CelebrationUi.ListComplete -> CelebrationScore(cards = cards.size, panels = reached.size)
+    is CelebrationUi.ListComplete -> CelebrationScore(cards = cards.size, panels = if (goal != null) 1 else 0)
     is CelebrationUi.NewAward -> CelebrationScore(
-        cards = 1, photoMs = if (award.regionKey != null) AlbumMotion.REGION_MS else AlbumMotion.RING_MS, stamp = true,
+        cards = 1,
+        photoMs = when {
+            award.regionKey != null -> AlbumMotion.REGION_MS
+            from == 0 || award.next == null -> AlbumMotion.RING_MS
+            else -> 0
+        },
+        stamp = true,
         panels = if (award.next == null) 0 else 1,
     )
     is CelebrationUi.NewRank -> CelebrationScore(cards = 1, photoMs = AlbumMotion.RING_MS, stamp = true, panels = 1)
@@ -339,7 +345,7 @@ private fun NewSpecies(page: CelebrationUi.NewSpecies, motion: Motion) {
         pieces = FEW_PIECES,
     ) {
         Experience(page.xp, motion)
-        Panels(page.region, page.speciesFound, page.reached, motion)
+        Panels(page.region, page.speciesFound, page.goal, motion)
     }
 }
 
@@ -441,7 +447,7 @@ private fun Several(page: CelebrationUi.Several, motion: Motion) = Frame(
             page.others.forEach { (text, count) -> Pill(otherIcon(text), pluralStringResource(text, count, count)) }
         }
     }
-    Panels(page.region, page.speciesFound, page.reached, motion)
+    Panels(page.region, page.speciesFound, page.goal, motion)
 }
 
 /** All of them on a gold page, dealt one after another. */
@@ -463,7 +469,7 @@ private fun ListComplete(page: CelebrationUi.ListComplete, motion: Motion) = Fra
     rays = motion.score.burst,
 ) {
     Experience(listOf(R.string.xp_icons to page.xp), motion)
-    page.reached.forEachIndexed { i, it -> ReachedPanel(it, Side, motion.panel(i)) }
+    page.goal?.let { GoalPanel(it, Side, motion.panel(0)) }
 }
 
 /** The badge lands as it was, changes, and then its star falls on it. The last star brings the gold. */
@@ -482,7 +488,7 @@ private fun NewAward(page: CelebrationUi.NewAward, motion: Motion) {
         picture = {
             ChangingAward(
                 award.award, from, award.stars, award.regionKey,
-                change = { eased(score.photo!!.at(elapsedMs())) },
+                change = { score.photo?.let { eased(it.at(elapsedMs())) } ?: 1f },
                 newStars = { falling(score.stamp!!.at(elapsedMs())) },
                 Modifier.padding(vertical = WildlifeSpacing.Card).size(if (LocalConfiguration.current.screenHeightDp < 700) 170.dp else 230.dp)
                     .lands(score.cards.first(), elapsedMs).shakes(score.shake!!, elapsedMs).clearAndSetSemantics {},
@@ -632,16 +638,16 @@ private fun Pills(modifier: Modifier = Modifier, pills: @Composable () -> Unit) 
     modifier, Arrangement.spacedBy(WildlifeSpacing.Small, Alignment.CenterHorizontally), Arrangement.spacedBy(WildlifeSpacing.Small),
 ) { pills() }
 
-/** What changed: how far the region is, and what was reached with it. */
+/** What changed: how far the region is, and whether the goal was reached. */
 @Composable
-private fun Panels(region: RegionChange?, speciesFound: Int, reached: List<Reached>, motion: Motion) {
+private fun Panels(region: RegionChange?, speciesFound: Int, goal: Goal?, motion: Motion) {
     if (region != null) RegionPanel(region, motion.panel(0)) else {
         Panel(Side, motion.panel(0)) {
             Icon(AlbumIcons.Paw, null, tint = AlbumTheme.colors.number)
             Text(pluralStringResource(R.plurals.celebration_species_found, speciesFound, speciesFound), style = AlbumTheme.type.body)
         }
     }
-    reached.forEachIndexed { i, it -> ReachedPanel(it, Side, motion.panel(i + 1)) }
+    goal?.let { GoalPanel(it, Side, motion.panel(1)) }
 }
 
 /** The bar fills up, and then the new ones are added to the count. */
@@ -665,28 +671,14 @@ private fun RegionPanel(region: RegionChange, done: () -> Float) = Panel(Side, d
     }
 }
 
-/** An award, whose new star lights up, or the goal. In a sheet it does not move. */
+/** The user's goal, once every species in it is found. */
 @Composable
-internal fun ReachedPanel(reached: Reached, modifier: Modifier = Modifier, done: () -> Float = { 1f }) = Panel(modifier, done) {
-    val (kind, name, detail) = when (reached) {
-        is Reached.AwardEarned -> Triple(
-            if (reached.award.stars > 1) R.string.celebration_star else R.string.celebration_award, reached.award.title(), reached.award.detail(),
-        )
-        is Reached.GoalReached -> Triple(
-            R.string.celebration_goal, reached.goal.series?.text() ?: stringResource(R.string.essentials), regionName(reached.goal.regionKey),
-        )
-    }
-    if (reached is Reached.AwardEarned) {
-        AwardEmblem(
-            reached.award.award, reached.award.stars, Modifier.size(80.dp), reached.award.regionKey,
-            from = reached.from, newStars = { eased(((done() - 0.4f) / 0.6f).coerceIn(0f, 1f)) },
-        )
-    }
-    else Icon(AlbumIcons.Star, null, Modifier.size(52.dp).padding(WildlifeSpacing.Small), tint = AlbumTheme.colors.number)
+internal fun GoalPanel(goal: Goal, modifier: Modifier = Modifier, done: () -> Float = { 1f }) = Panel(modifier, done) {
+    Icon(AlbumIcons.Star, null, Modifier.size(52.dp).padding(WildlifeSpacing.Small), tint = AlbumTheme.colors.number)
     Column(Modifier.weight(1f)) {
-        Text(stringResource(kind), style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft)
-        Text(name, style = AlbumTheme.type.cardNameTwo)
-        if (detail != null) Text(detail, style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft)
+        Text(stringResource(R.string.celebration_goal), style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft)
+        Text(goal.series?.text() ?: stringResource(R.string.essentials), style = AlbumTheme.type.cardNameTwo)
+        Text(regionName(goal.regionKey), style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft)
     }
 }
 

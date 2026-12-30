@@ -140,12 +140,10 @@ internal fun celebrationTrial(trial: CelebrationTrial, snapshot: Snapshot, recor
             val steps = region.steps.mapIndexed { i, step -> step.copy(done = if (i < stars) step.total else step.total / 2) }
             listOf(CelebrationUi.NewAward(region.copy(steps = steps), from = stars - 1))
         }
-        CelebrationTrial.REACHED -> plainlyNew()?.map { step ->
-            if (step !is CelebrationUi.NewSpecies) step else step.copy(
-                reached = listOf(
-                    Reached.GoalReached(Goal(guide.regionKey, null, null, emptyList())),
-                    Reached.AwardEarned(AwardProgress(Award.AllYear, Award.AllYear.steps(8))),
-                ),
+        CelebrationTrial.REACHED -> plainlyNew()?.filterIsInstance<CelebrationUi.NewSpecies>()?.firstOrNull()?.let { step ->
+            listOf(
+                step.copy(goal = Goal(guide.regionKey, null, null, emptyList())),
+                CelebrationUi.NewAward(AwardProgress(Award.AllYear, Award.AllYear.steps(8)), from = 1),
             )
         }
         CelebrationTrial.PAST -> show(own, emptyList(), historySeen = false)

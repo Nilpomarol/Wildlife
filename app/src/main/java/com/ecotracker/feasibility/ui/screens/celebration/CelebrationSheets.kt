@@ -100,7 +100,7 @@ private fun Update(update: CelebrationUi.Update) = Column(verticalArrangement = 
         update.xp.isEmpty() -> R.string.celebration_no_xp_text
         else -> null
     }?.let { Text(stringResource(it), style = AlbumTheme.type.body) }
-    update.reached.forEach { ReachedPanel(it) }
+    update.goal?.let { GoalPanel(it) }
 }
 
 /** What happened, with its XP on the right, or under it with large text. */
@@ -157,7 +157,7 @@ private fun Updates(updates: CelebrationUi.Updates, onSighting: (uuid: String) -
     Row(Modifier.semantics(mergeDescendants = true) {}) {
         WithXp(updates.news.sumOf(SightingNews::xp)) { Text(stringResource(R.string.xp_total), style = AlbumTheme.type.label) }
     }
-    updates.reached.forEach { ReachedPanel(it, Modifier.padding(top = WildlifeSpacing.Small)) }
+    updates.goal?.let { GoalPanel(it, Modifier.padding(top = WildlifeSpacing.Small)) }
 }
 
 private const val UPDATES_SHOWN = 8
