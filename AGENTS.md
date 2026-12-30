@@ -2,6 +2,10 @@
 
 These instructions apply to every agent and contributor working in this repository.
 
+## Tasks
+
+Work in this repository is tracked in Node. Begin with `list_tasks` from the `node` MCP server when the owner asks for work, accepts some or has it deployed, and follow that server's instructions. If the tool is not listed, search for it once; if there is none, carry on without it.
+
 ## Product constraints
 
 - Wildlife has no iNaturalist OAuth permission. Keep the integration read-only and use the documented handoff to the official iNaturalist app.
