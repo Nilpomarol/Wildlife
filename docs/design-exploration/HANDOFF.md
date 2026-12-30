@@ -1,12 +1,12 @@
 # Handoff — Wildlife after the Àlbum redesign
 
 **Date:** 30 December 2026
-**Branch:** `main`. It has all the work, at version 0.1.2 (`versionCode` 3).
+**Branch:** `album/rank-emblems`, at version 0.1.3 (`versionCode` 4). `main` is at 0.1.2.
 
 ## Where things stand
 
 - The Àlbum redesign is finished: every step of the plan in `docs/ui_architecture.md`, section 11, is built and accepted, and the old look is deleted. Every screen was then polished with the owner.
-- Maps work offline, badges have three stars, and five regions have a catalogue: Mediterranean Europe, Temperate Europe, East Africa, Southern Africa and the Caribbean.
+- Maps work offline, badges have three stars, and nine regions have a catalogue: Mediterranean Europe, Temperate Europe, Boreal Europe, East Africa, Southern Africa, Siberia and Boreal Asia, Temperate East Asia, Temperate / Boreal North America and the Caribbean.
 - There are two apps, which can be on the same phone: "Wildlife dev" (`com.wildlife.feasibility`, the debug build) and "Wildlife" (`com.wildlife.app`, the release build, for testers).
 - What is pending is in Node, project WLD. Most of it is the regions that are left.
 - The documents to follow are `AGENTS.md`, `docs/style.md` and `docs/ui_architecture.md`. They win over this page and over the prototype.
@@ -112,7 +112,7 @@ python -m tools.catalogue verify
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug "-Proborazzi.test.record=true"
 ```
 
-On 30 December 2026: 310 Android tests with 2 skipped, and 65 tool tests.
+On 30 December 2026: 316 Android tests with 2 skipped, and 67 tool tests.
 
 The app for testers is `.\gradlew.bat assembleRelease`. A new version needs higher numbers in `app/build.gradle`.
 
