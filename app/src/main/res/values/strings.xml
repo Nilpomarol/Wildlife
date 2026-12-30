@@ -40,6 +40,8 @@
     <string name="rank_field_ranger">Guarda de camp</string>
     <string name="rank_master_ranger">Guarda major</string>
     <string name="rank_legendary_ranger">Guarda de llegenda</string>
+    <!-- For screen readers. On the page it is "Rastrejador/a II". -->
+    <string name="rank_level">%1$s, nivell %2$d</string>
     <string name="rank_not_reached">%1$s, encara per assolir</string>
 
     <string name="award_old_friends">Vells coneguts</string>
@@ -599,6 +601,7 @@
     <string name="celebration_new_title">Espècie nova!</string>
     <string name="celebration_list">Llista completa!</string>
     <string name="celebration_rank">Nou rang!</string>
+    <string name="celebration_level">Nou nivell</string>
     <string name="celebration_rank_before">Abans: %1$s</string>
     <string name="celebration_award">Nova insígnia</string>
     <string name="celebration_goal">Objectiu aconseguit</string>
@@ -733,6 +736,7 @@
     <string name="award_see">Mira %1$s</string>
     <string name="award_open">veure com s’aconsegueix</string>
     <string name="ranks_title">Tots els rangs</string>
+    <string name="ranks_levels">Cada rang té tres nivells, menys l’últim.</string>
     <string name="ranks_open">veure tots els rangs</string>
     <string name="name_title">El teu nom</string>
     <string name="name_open">canviar el nom</string>
@@ -764,7 +768,7 @@
     <string name="trial_many">Moltes Icones i Imprescindibles alhora</string>
     <string name="trial_past">Final de la primera baixada</string>
     <string name="trial_rank">Nou rang</string>
-    <string name="trial_reached">Premi i objectiu aconseguits</string>
+    <string name="trial_reached">Premi, objectiu i nivell aconseguits</string>
     <string name="trial_another">Una altra observació</string>
     <string name="trial_confirmed">Confirmada per la comunitat</string>
     <string name="trial_unidentified">Animal sense identificar</string>

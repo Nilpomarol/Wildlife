@@ -1,6 +1,5 @@
 package com.wildlife.feasibility.ui.screens.profile
 
-import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -19,7 +18,6 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -42,6 +40,7 @@ import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.GeneratedProgressionConfig
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.game.Progress
+import com.wildlife.feasibility.game.steps
 import com.wildlife.feasibility.ui.album.AlbumIcons
 import com.wildlife.feasibility.ui.album.Carousel
 import com.wildlife.feasibility.ui.album.DoorButton
@@ -50,6 +49,9 @@ import com.wildlife.feasibility.ui.album.LARGE_TEXT
 import com.wildlife.feasibility.ui.album.NumberStrip
 import com.wildlife.feasibility.ui.album.ProgressBar
 import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.RankLevel
+import com.wildlife.feasibility.ui.album.spoken
+import com.wildlife.feasibility.ui.album.title
 import com.wildlife.feasibility.ui.album.RankEmblem
 import com.wildlife.feasibility.ui.album.SectionHeader
 import com.wildlife.feasibility.ui.album.SpeciesCard
@@ -196,7 +198,7 @@ private fun RankCard(state: RecordsUiState, records: Records, actions: RecordsAc
                 // The text next to it says the same.
                 RankEmblem(
                     state.rank,
-                    Modifier.size(if (LocalDensity.current.fontScale >= LARGE_TEXT) 88.dp else 120.dp).onCard().clearAndSetSemantics {},
+                    Modifier.size(if (LocalDensity.current.fontScale >= LARGE_TEXT) 88.dp else 120.dp).clearAndSetSemantics {},
                 )
                 Column(Modifier.weight(1f)) {
                     if (state.name != null) {
@@ -216,8 +218,9 @@ private fun RankCard(state: RecordsUiState, records: Records, actions: RecordsAc
                     }
                     Row(Modifier.padding(bottom = WildlifeSpacing.Small), verticalAlignment = Alignment.CenterVertically) {
                         val alone = state.name == null
+                        val spoken = state.rank.spoken()
                         Text(
-                            stringResource(state.rank.title), Modifier.weight(1f, fill = false),
+                            state.rank.title(), Modifier.weight(1f, fill = false).semantics { contentDescription = spoken },
                             style = if (alone) AlbumTheme.type.memoryTitle else AlbumTheme.type.cardNameTwo,
                             color = if (alone) AlbumTheme.colors.ink else AlbumTheme.colors.number,
                         )
@@ -262,18 +265,17 @@ private fun RankCard(state: RecordsUiState, records: Records, actions: RecordsAc
     }
 }
 
-/** The XP so far, and the rank it leads to. */
+/** The XP so far, and the level it leads to. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
 internal fun Experience(progress: Progress, fraction: Float) {
     val xp = stringResource(R.string.xp, number(progress.xp))
-    val next = progress.nextLevel
+    val next = progress.nextStep?.let(RankLevel::of)
     if (next == null) {
         Text(xp, style = AlbumTheme.type.label)
         return
     }
-    val name = stringResource(Rank.of(next.key).title)
-    val left = stringResource(R.string.xp_to_next, number(progress.xpToNextLevel ?: 0), name.lowercase(appLocale()))
+    val left = stringResource(R.string.xp_to_next, number(progress.xpToNextStep ?: 0), next.spoken().lowercase(appLocale()))
     Column(
         Modifier.clearAndSetSemantics { contentDescription = "$xp. $left" },
         Arrangement.spacedBy(WildlifeSpacing.Micro),
@@ -281,37 +283,43 @@ internal fun Experience(progress: Progress, fraction: Float) {
         ProgressBar(fraction)
         FlowRow(Modifier.fillMaxWidth(), Arrangement.SpaceBetween) {
             Text(xp, Modifier.padding(end = WildlifeSpacing.Small), style = AlbumTheme.type.small)
-            Text(name, style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft)
+            Text(next.title(), style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft)
         }
     }
 }
 
-/** A light ring, because the sky of one emblem is almost the colour of the page. */
+/**
+ * Every rank and where it begins, the ones still to come in grey. The current one has the XP of its level, and
+ * the ones before it have the frame of their last one.
+ */
 @Composable
-internal fun Modifier.onCard() = background(AlbumTheme.colors.card, CircleShape).padding(3.dp)
-
-/** Every rank and its XP, the ones still to come in grey. */
-@Composable
-internal fun Ranks(current: Rank) = Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
+internal fun Ranks(current: RankLevel) = Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
     val colors = AlbumTheme.colors
-    GeneratedProgressionConfig.levels.forEach { level ->
-        val rank = Rank.of(level.key)
-        val reached = rank <= current
+    Text(stringResource(R.string.ranks_levels), Modifier.padding(bottom = WildlifeSpacing.Micro), style = AlbumTheme.type.body)
+    val steps = GeneratedProgressionConfig.levels.steps().groupBy { Rank.of(it.level.key) }
+    steps.forEach { (rank, levels) ->
+        val reached = rank <= current.rank
+        val isCurrent = rank == current.rank
         Row(
             Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
             Arrangement.spacedBy(WildlifeSpacing.Card), Alignment.CenterVertically,
         ) {
-            RankEmblem(rank, Modifier.size(56.dp).then(if (reached) Modifier.onCard() else Modifier).clearAndSetSemantics {}, reached = reached)
+            RankEmblem(
+                if (isCurrent) current else RankLevel(rank, if (reached) rank.levels else 1),
+                Modifier.size(56.dp).clearAndSetSemantics {}, reached = reached,
+            )
             Column(Modifier.weight(1f)) {
+                val spoken = if (isCurrent) current.spoken() else stringResource(rank.title)
                 Text(
-                    stringResource(rank.title), style = if (rank == current) AlbumTheme.type.label else AlbumTheme.type.body,
+                    if (isCurrent) current.title() else stringResource(rank.title), Modifier.semantics { contentDescription = spoken },
+                    style = if (isCurrent) AlbumTheme.type.label else AlbumTheme.type.body,
                     color = if (reached) colors.ink else colors.inkSoft,
                 )
                 Text(
-                    stringResource(R.string.xp, number(level.thresholdXp)), style = AlbumTheme.type.small, color = colors.inkSoft,
+                    stringResource(R.string.xp, number(levels[if (isCurrent) current.level - 1 else 0].thresholdXp)), style = AlbumTheme.type.small, color = colors.inkSoft,
                 )
             }
-            if (rank == current) Text(stringResource(R.string.rank_now), style = AlbumTheme.type.small)
+            if (isCurrent) Text(stringResource(R.string.rank_now), style = AlbumTheme.type.small)
             if (reached) Icon(AlbumIcons.Check, null)
         }
     }

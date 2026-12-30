@@ -37,6 +37,7 @@ import com.wildlife.feasibility.data.testObservation
 import com.wildlife.feasibility.game.calculateProgress
 import com.wildlife.feasibility.ui.album.PageDots
 import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.RankLevel
 import com.wildlife.feasibility.ui.screens.collection.Locating
 import com.wildlife.feasibility.ui.screens.nearby.nearbyResults
 import com.wildlife.feasibility.ui.screens.profile.DataScreen
@@ -113,7 +114,7 @@ class RecordsScreenshotTest {
         val newestFirst = sightings.sortedByDescending(Observation::observedOn)
         val content = catalogue.gameContent()
         return RecordsUiState(
-            loading = false, login = "ocell", downloaded = true, syncedAtMs = 0, rank = Rank.Tracker, rankProgress = 0.6f,
+            loading = false, login = "ocell", downloaded = true, syncedAtMs = 0, rank = RankLevel(Rank.Tracker, 3), rankProgress = 0.6f,
             today = LocalDate.of(2026, 12, 26),
             records = records(
                 Snapshot(null, newestFirst, content, calculateProgress(newestFirst, content)), catalogue, hidden,

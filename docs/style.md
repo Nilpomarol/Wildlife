@@ -111,7 +111,7 @@ The frame of an **Icon** is gold: `#D99A1C` in light mode, `#F8C64E` in dark mod
 
 - Text needs a contrast of at least 4.5 on every page colour, in both themes. The tables above meet it.
 - Colour never carries meaning alone. Found and missing also differ by photo or silhouette and by solid or dashed edge; an Icon and an Essential are also named on their page and to screen readers.
-- Gold means a completed page, an Icon, or the main action in dark mode. Do not use it as decoration.
+- Gold means a completed page, an Icon, an award with all its stars, one of the last two ranks, or the main action in dark mode. Do not use it as decoration.
 
 ## 4. Themes
 
@@ -240,7 +240,21 @@ A caption says how many species are missing for the next layer. The poster never
 
 ### 8.2 Rank emblem
 
-One small round landscape that gains something at each rank: sun and ground, hill, tree, mountains, tent, eagle, sunrays. Where progress is shown, a ring around it fills towards the next rank. Colours are those in `art.js` at 85% saturation. Ranks not reached are grey.
+A round emblem with a drawing for each rank, chosen by the owner on 30 December 2026 instead of the small landscapes. First come the tools, then a trace, then the animals. The field is one flat colour, and the metals of the edge only go up.
+
+| Rank | Drawing | Edge |
+|---|---|---|
+| Turista | Binoculars | Stone |
+| Explorador/a | Compass | Leaf green |
+| Naturalista | Swallow | Teal |
+| Rastrejador/a | Paw print | Bronze |
+| Guarda de camp | Owl | Silver |
+| Guarda major | Stag | Gold |
+| Guarda de llegenda | Golden eagle | Bright gold, with rays |
+
+**Each rank has three levels**, and the last one only one. The frame says which: **I** is plain, **II** has a laurel, and **III** has the laurel, a star and an inner ring. It is never dashed, because a dashed line is something still to come. The frame is too quiet to be the only sign, so the name says it too: "Rastrejador/a II". Screen readers hear "Rastrejador/a, nivell 2".
+
+Where progress is shown, a ring around it fills towards the next level. Ranks not reached are grey, with the plain frame. The animals are ones that can be in an album. The colours are `RankColors`.
 
 ### 8.3 Awards
 
@@ -401,9 +415,9 @@ Agreed on 27 December 2026. Species seen nearby this month that the user does no
 
 ### 10.9 Carnet (Profile)
 
-- **One card on top:** the emblem (120dp) at the left, and at its right the name, the rank and a bar with the XP and the next rank. Three numbers that open their pages close it. Until the first sighting it says how to begin.
+- **One card on top:** the emblem (120dp) at the left, and at its right the name, the rank with its level and a bar with the XP and the next level. Three numbers that open their pages close it. Until the first sighting it says how to begin.
 - **The name** is the iNaturalist username until the user writes another one. It stays on the phone. Tapping it opens a sheet with one field; an empty one goes back.
-- **All the ranks** are on a sheet that opens from the emblem: each with its XP, the ones still to come in grey. There is no other title to wear: the card always says the real rank.
+- **All the ranks** are on a sheet that opens from the emblem: each with its XP, the ones still to come in grey. The ones behind have the frame of their last level, and the current one the frame and the XP of its own. There is no other title to wear: the card always says the real rank.
 - **Two filled buttons** under the card: statistics and iNaturalist, with how recent the data is.
 - **The goal** has the same bar as on the home, with its count, and its missing species slide sideways: six, and then "Show all".
 - **Awards** slide sideways too, the ones with the most stars first and then the closest to the next.
@@ -422,7 +436,8 @@ It is a game, so this is the most playful place of the app. One thing happens at
 | A new Icon or Essential, with other things | Its own full page, as above, one after another, for **three at most**, the Icons first. The rest comes after them, in the form that it has by itself |
 | Several things at once, with at least one new species | Full page: how many, a carousel with **all** of them that have no page of their own, the Icons and Essentials first, the XP, what else there was as pills, and the region |
 | A list of Essentials or Icons is complete | Its own full page, after the previous one, on gold: all the cards of the list, dealt one by one, and its XP |
-| A new rank | Its own full page, always the last, on aubergine: the ring of the old emblem fills up and the new emblem comes out of it. Under it, the rank before and the way to the next one |
+| A new rank | Its own full page, always the last, on aubergine: the ring of the old emblem fills up and the new emblem comes out of it. Under it, the rank before and the way to the next level |
+| A new level of the same rank | No page: one panel with the emblem and "New level", on the last page or sheet about the sightings |
 | Everything found before linking | Full page, shown once: how many species, some of them in a carousel, the regions with their count, and the rank with its bar |
 | Several updates with no new species | A bottom sheet with a row for each: photo, name, icon of its state, what happened and XP. A row opens its observation. Then the total |
 | Another sighting of a species, a community confirmation, or an animal not identified yet | A bottom sheet: a wide photo, name with the XP, day and place, its state and how many times it was seen as pills, **Done**, and **Open the observation** as a second button |
@@ -430,7 +445,7 @@ It is a game, so this is the most playful place of the app. One thing happens at
 - **The background** is a deep version of the colour of the region, with a soft light behind the picture. Rays open only behind an Icon, an Essential, a finished list and a new rank.
 - **The stamp.** An Icon, an Essential or a rare species first arrives as any other. After a silence a stamp falls on its corner, the card shakes and takes its coloured frame. The stamp has the name and, if it is rare, its diamonds. In the carousel, small stamps fall on its Icons and Essentials at the same time. The phone vibrates briefly.
 - **The XP** is one large total. Its reasons are small pills with an icon, and the total grows with each one.
-- **What changed** is one panel: the region, "11 of 798" and a bar that fills up. With several pages, each one adds only its own, so the bar goes on where the page before left it. Outside every region with a catalogue it says how many species the user has. The goal, when reached, is a panel under it, also in the sheets.
+- **What changed** is one panel: the region, "11 of 798" and a bar that fills up. With several pages, each one adds only its own, so the bar goes on where the page before left it. Outside every region with a catalogue it says how many species the user has. The goal, when reached, is a panel under it, and so is a new level of the rank, also in the sheets.
 - **Every earned award or star** has its own page after the sightings and any finished list, in its colour or the one of the region, completed badges and regions first. The badge lands as it was and changes before its star falls on it with the stamp's shake:
   - **New:** the colour opens from the middle, and there is confetti.
   - **Second star:** the star falls straight onto the badge, with confetti.

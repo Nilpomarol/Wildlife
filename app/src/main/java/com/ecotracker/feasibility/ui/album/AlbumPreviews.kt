@@ -31,6 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.R
+import com.wildlife.feasibility.game.RANK_STEPS
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.game.posterLayers
 import com.wildlife.feasibility.ui.theme.AlbumDimens
@@ -106,15 +107,21 @@ internal fun ArtPieces() = Page {
         Row(Modifier.padding(horizontal = WildlifeSpacing.Screen, vertical = WildlifeSpacing.Micro)) {
             ranks.forEach { rank ->
                 Column(Modifier.weight(1f), horizontalAlignment = Alignment.CenterHorizontally) {
-                    RankEmblem(rank, Modifier.size(72.dp))
+                    RankEmblem(RankLevel(rank), Modifier.size(72.dp))
                     Text(stringResource(rank.title), style = AlbumTheme.type.credit)
                 }
             }
-            if (row == 1) RankEmblem(Rank.Tracker, Modifier.weight(1f).padding(horizontal = 8.dp), progress = 0.6f)
+            if (row == 1) RankEmblem(RankLevel(Rank.Tracker, 2), Modifier.weight(1f).padding(horizontal = 8.dp), progress = 0.6f)
+        }
+    }
+    // The other two levels, and the ranks still to come.
+    for (level in 2..RANK_STEPS) {
+        Row(Modifier.padding(horizontal = WildlifeSpacing.Screen)) {
+            Rank.entries.forEach { RankEmblem(RankLevel(it, level.coerceAtMost(it.levels)), Modifier.weight(1f).padding(2.dp)) }
         }
     }
     Row(Modifier.padding(horizontal = WildlifeSpacing.Screen)) {
-        Rank.entries.forEach { RankEmblem(it, Modifier.weight(1f).padding(2.dp), reached = it <= Rank.Tracker) }
+        Rank.entries.forEach { RankEmblem(RankLevel(it), Modifier.weight(1f).padding(2.dp), reached = false) }
     }
     SectionHeader("Insígnies")
     Award.entries.chunked(3).forEach { awards ->
@@ -235,7 +242,7 @@ internal fun ControlPieces() = Page {
     var tab by remember { mutableIntStateOf(0) }
     var filter by remember { mutableIntStateOf(1) }
     val side = Modifier.padding(horizontal = WildlifeSpacing.Screen)
-    MainPageTitle("Aquesta setmana fa 2 anys", Rank.Tracker, 0.6f, {}, Notice(AlbumIcons.Clock, "Dades de fa 9 dies"))
+    MainPageTitle("Aquesta setmana fa 2 anys", RankLevel(Rank.Tracker, 2), 0.6f, {}, Notice(AlbumIcons.Clock, "Dades de fa 9 dies"))
     SectionHeader("Acabades d’afegir", action = "Col·lecció")
     FilterRow(
         listOf(

@@ -54,6 +54,7 @@ import com.wildlife.feasibility.ui.album.IconTabs
 import com.wildlife.feasibility.ui.album.LARGE_TEXT
 import com.wildlife.feasibility.ui.album.Notice
 import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.RankLevel
 import com.wildlife.feasibility.ui.album.RankButton
 import com.wildlife.feasibility.ui.album.RestCard
 import com.wildlife.feasibility.ui.album.SectionHeader
@@ -93,7 +94,7 @@ fun CollectionScreen(
     locating: Locating = Locating.IDLE,
     jump: AlbumJump? = null,
     onJumped: () -> Unit = {},
-    rank: Rank = Rank.Tourist,
+    rank: RankLevel = RankLevel(Rank.Tourist),
     rankProgress: Float = 0f,
     notice: Notice? = null,
     chosenColumns: Int = 3,

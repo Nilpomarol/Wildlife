@@ -41,6 +41,7 @@ import com.wildlife.feasibility.game.calculateProgress
 import com.wildlife.feasibility.ui.album.AWARD_STARS
 import com.wildlife.feasibility.ui.album.Award
 import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.RankLevel
 import com.wildlife.feasibility.ui.album.WildlifeSheetContent
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationTrial
 import com.wildlife.feasibility.ui.screens.collection.AlbumBackground
@@ -92,7 +93,7 @@ class CardScreenshotTest {
         val progress = calculateProgress(newestFirst, content)
         return RecordsUiState(
             loading = false, login = login, downloaded = true, syncedAtMs = NOW_MS - 1, today = LocalDate.of(2026, 12, 26),
-            rank = Rank.of(progress.level.key), rankProgress = progress.levelFraction, progress = progress,
+            rank = RankLevel.of(progress.step), rankProgress = progress.stepFraction, progress = progress,
             records = records(
                 Snapshot(null, newestFirst, content, progress), catalogue,
                 placeNames = mapOf("41.40,2.20" to PlaceName("41.40,2.20", "ca", "Sant Cugat del Vallès", null, null, null)),
@@ -155,7 +156,7 @@ class CardScreenshotTest {
         Shot("statistics") { StatisticsScreen(full, RecordsActions()) }, Shot("goals") { GoalsScreen(full, nearby, RecordsActions()) },
         Shot("once") { SeenOnceScreen(full, RecordsActions()) }, settings("settings") { full }, data("data") { full },
         Shot("credits") { CreditsScreen({}, {}) },
-        sheet("sheet-ranks", R.string.ranks_title) { Ranks(Rank.Tracker) },
+        sheet("sheet-ranks", R.string.ranks_title) { Ranks(RankLevel(Rank.Tracker, 2)) },
         sheet("sheet-name", R.string.name_title) { NameForm("Nora", "ocell") {} },
         sheet("sheet-award", R.string.award_land_birds) { AwardExplained(full.award(Award.LandBirds), RecordsActions()) },
         sheet("sheet-award-year", R.string.award_all_year) { AwardExplained(few.award(Award.AllYear), RecordsActions()) },

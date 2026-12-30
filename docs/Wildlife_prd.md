@@ -210,7 +210,7 @@ A separate `Legendary` prestige tier was specified alongside this and shipped in
 
 ### 7.2 Progression
 
-- Levels: Tourist → Legendary Ranger. Unlocks strictly cosmetic.
+- Ranks: Tourist → Legendary Ranger, with three levels in each one but the last. Unlocks strictly cosmetic.
 - Streaks: consecutive days and consecutive weekends with at least one observation.
 - Awards: badges with three stars, which give no XP. Fourteen count species by kind of animal, one for each region counts 25 species, its Essentials and its Icons, nine are about how and when one goes out, and four about what is hard to get. The finished lists give their own XP.
 - One goal at a time, chosen by the user, with no deadline and no XP. Nearby shows its species first. Until the user chooses, it is the Essentials page of the region of the latest sighting.

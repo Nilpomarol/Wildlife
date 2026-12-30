@@ -81,9 +81,11 @@ import com.wildlife.feasibility.ui.album.LARGE_TEXT
 import com.wildlife.feasibility.ui.album.LargeCard
 import com.wildlife.feasibility.ui.album.Pill
 import com.wildlife.feasibility.ui.album.ProgressBar
-import com.wildlife.feasibility.ui.album.Rank
 import com.wildlife.feasibility.ui.album.RankEmblem
+import com.wildlife.feasibility.ui.album.RankLevel
 import com.wildlife.feasibility.ui.album.RegionCard
+import com.wildlife.feasibility.ui.album.spoken
+import com.wildlife.feasibility.ui.album.title
 import com.wildlife.feasibility.ui.album.SectionHeader
 import com.wildlife.feasibility.ui.album.SpeciesCard
 import com.wildlife.feasibility.ui.album.SpeciesCardModel
@@ -104,7 +106,6 @@ import com.wildlife.feasibility.ui.screens.collection.text
 import com.wildlife.feasibility.ui.screens.profile.Experience
 import com.wildlife.feasibility.ui.screens.profile.detail
 import com.wildlife.feasibility.ui.screens.profile.number
-import com.wildlife.feasibility.ui.screens.profile.onCard
 import com.wildlife.feasibility.ui.screens.profile.title
 import com.wildlife.feasibility.ui.screens.records.Goal
 import com.wildlife.feasibility.ui.screens.records.dates
@@ -211,10 +212,10 @@ private class Motion(
 
 internal fun CelebrationUi.Page.score(): CelebrationScore = when (this) {
     is CelebrationUi.NewSpecies -> CelebrationScore(
-        cards = 1, photoMs = AlbumMotion.PHOTO_MS, stamp = sighting.card?.isMarked == true, reasons = xp.size, panels = 1 + if (goal != null) 1 else 0,
+        cards = 1, photoMs = AlbumMotion.PHOTO_MS, stamp = sighting.card?.isMarked == true, reasons = xp.size, panels = 1 + listOfNotNull(goal, level).size,
     )
     is CelebrationUi.Several -> CelebrationScore(
-        cards = minOf(cards.size, CARDS_AT_ONCE), stamp = cards.any { it.icon || it.essential }, reasons = xp.size, panels = 1 + if (goal != null) 1 else 0,
+        cards = minOf(cards.size, CARDS_AT_ONCE), stamp = cards.any { it.icon || it.essential }, reasons = xp.size, panels = 1 + listOfNotNull(goal, level).size,
     )
     is CelebrationUi.ListComplete -> CelebrationScore(cards = cards.size, panels = if (goal != null) 1 else 0)
     is CelebrationUi.NewAward -> CelebrationScore(
@@ -345,7 +346,7 @@ private fun NewSpecies(page: CelebrationUi.NewSpecies, motion: Motion) {
         pieces = FEW_PIECES,
     ) {
         Experience(page.xp, motion)
-        Panels(page.region, page.speciesFound, page.goal, motion)
+        Panels(page.region, page.speciesFound, page.goal, page.level, motion)
     }
 }
 
@@ -447,7 +448,7 @@ private fun Several(page: CelebrationUi.Several, motion: Motion) = Frame(
             page.others.forEach { (text, count) -> Pill(otherIcon(text), pluralStringResource(text, count, count)) }
         }
     }
-    Panels(page.region, page.speciesFound, page.goal, motion)
+    Panels(page.region, page.speciesFound, page.goal, page.level, motion)
 }
 
 /** All of them on a gold page, dealt one after another. */
@@ -535,7 +536,7 @@ private fun NewRank(page: CelebrationUi.NewRank, motion: Motion) {
             Box(Modifier.pops(score.cards.first(), elapsedMs).transforms(score, elapsedMs)) {
                 RankEmblem(
                     if (changed) page.to else page.from,
-                    Modifier.size(if (LocalConfiguration.current.screenHeightDp < 700) 170.dp else 230.dp).onCard().clearAndSetSemantics {},
+                    Modifier.size(if (LocalConfiguration.current.screenHeightDp < 700) 170.dp else 230.dp).clearAndSetSemantics {},
                     progress = if (changed) null else 0.5f + 0.5f * score.photo!!.at(elapsedMs()),
                 )
             }
@@ -543,11 +544,15 @@ private fun NewRank(page: CelebrationUi.NewRank, motion: Motion) {
         rays = score.stampBurst, pieces = 0,
     ) {
         Column(Side.pops(score.total, elapsedMs), horizontalAlignment = Alignment.CenterHorizontally) {
-            Text(stringResource(page.to.title), style = largest(), color = AlbumTheme.colors.number, textAlign = TextAlign.Center)
-            Text(stringResource(R.string.celebration_rank_before, stringResource(page.from.title)), style = AlbumTheme.type.lead)
+            Text(stringResource(page.to.rank.title), style = largest(), color = AlbumTheme.colors.number, textAlign = TextAlign.Center)
+            val before = stringResource(R.string.celebration_rank_before, page.from.spoken())
+            Text(
+                stringResource(R.string.celebration_rank_before, page.from.title()),
+                Modifier.semantics { contentDescription = before }, style = AlbumTheme.type.lead,
+            )
         }
         Panel(Side, motion.panel(0)) {
-            Box(Modifier.weight(1f)) { Experience(page.progress, page.progress.levelFraction * eased(motion.panel(0)())) }
+            Box(Modifier.weight(1f)) { Experience(page.progress, page.progress.stepFraction * eased(motion.panel(0)())) }
         }
     }
 }
@@ -577,13 +582,14 @@ private fun Past(page: CelebrationUi.Past, motion: Motion, actions: CelebrationA
                 )
             }
         }
-        val rank = Rank.of(page.progress.level.key)
+        val rank = RankLevel.of(page.progress.step)
+        val spoken = rank.spoken()
         Panel(Side, motion.panel(2)) {
-            RankEmblem(rank, Modifier.size(72.dp).onCard().clearAndSetSemantics {})
+            RankEmblem(rank, Modifier.size(72.dp).clearAndSetSemantics {})
             Column(Modifier.weight(1f), Arrangement.spacedBy(WildlifeSpacing.Micro)) {
                 Text(stringResource(R.string.rank_now), style = AlbumTheme.type.small)
-                Text(stringResource(rank.title), style = AlbumTheme.type.cardNameLarge)
-                Experience(page.progress, page.progress.levelFraction * eased(motion.panel(2)()))
+                Text(rank.title(), Modifier.semantics { contentDescription = spoken }, style = AlbumTheme.type.cardNameLarge)
+                Experience(page.progress, page.progress.stepFraction * eased(motion.panel(2)()))
             }
         }
         Text(
@@ -638,9 +644,9 @@ private fun Pills(modifier: Modifier = Modifier, pills: @Composable () -> Unit) 
     modifier, Arrangement.spacedBy(WildlifeSpacing.Small, Alignment.CenterHorizontally), Arrangement.spacedBy(WildlifeSpacing.Small),
 ) { pills() }
 
-/** What changed: how far the region is, and whether the goal was reached. */
+/** What changed: how far the region is, and whether the goal or a new level was reached. */
 @Composable
-private fun Panels(region: RegionChange?, speciesFound: Int, goal: Goal?, motion: Motion) {
+private fun Panels(region: RegionChange?, speciesFound: Int, goal: Goal?, level: RankLevel?, motion: Motion) {
     if (region != null) RegionPanel(region, motion.panel(0)) else {
         Panel(Side, motion.panel(0)) {
             Icon(AlbumIcons.Paw, null, tint = AlbumTheme.colors.number)
@@ -648,6 +654,7 @@ private fun Panels(region: RegionChange?, speciesFound: Int, goal: Goal?, motion
         }
     }
     goal?.let { GoalPanel(it, Side, motion.panel(1)) }
+    level?.let { LevelPanel(it, Side, motion.panel(if (goal == null) 1 else 2)) }
 }
 
 /** The bar fills up, and then the new ones are added to the count. */
@@ -679,6 +686,17 @@ internal fun GoalPanel(goal: Goal, modifier: Modifier = Modifier, done: () -> Fl
         Text(stringResource(R.string.celebration_goal), style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft)
         Text(goal.series?.text() ?: stringResource(R.string.essentials), style = AlbumTheme.type.cardNameTwo)
         Text(regionName(goal.regionKey), style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft)
+    }
+}
+
+/** A new level of the same rank. A new rank has its own page. */
+@Composable
+internal fun LevelPanel(level: RankLevel, modifier: Modifier = Modifier, done: () -> Float = { 1f }) = Panel(modifier, done) {
+    val spoken = level.spoken()
+    RankEmblem(level, Modifier.size(52.dp).clearAndSetSemantics {})
+    Column(Modifier.weight(1f)) {
+        Text(stringResource(R.string.celebration_level), style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft)
+        Text(level.title(), Modifier.semantics { contentDescription = spoken }, style = AlbumTheme.type.cardNameTwo)
     }
 }
 

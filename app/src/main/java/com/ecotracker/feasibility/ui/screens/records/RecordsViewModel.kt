@@ -16,6 +16,7 @@ import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.WildlifeRepository
 import com.wildlife.feasibility.game.Progress
 import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.RankLevel
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationTrial
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationUi
 import com.wildlife.feasibility.ui.screens.celebration.celebrationTrial
@@ -42,7 +43,8 @@ data class RecordsUiState(
     /** False until everything the account has was downloaded once. */
     val downloaded: Boolean = false,
     val syncedAtMs: Long? = null,
-    val rank: Rank = Rank.Tourist,
+    val rank: RankLevel = RankLevel(Rank.Tourist),
+    /** Towards the next level of the rank. */
     val rankProgress: Float = 0f,
     val progress: Progress? = null,
     val records: Records? = null,
@@ -99,8 +101,8 @@ class RecordsViewModel(application: Application) : AndroidViewModel(application)
                     name = snapshot.account?.let { profileStore.name(it.userId) ?: it.login },
                     downloaded = snapshot.account?.lastFullSyncAtMs != null,
                     syncedAtMs = snapshot.account?.lastSyncedAtMs,
-                    rank = Rank.of(snapshot.progress.level.key),
-                    rankProgress = snapshot.progress.levelFraction,
+                    rank = RankLevel.of(snapshot.progress.step),
+                    rankProgress = snapshot.progress.stepFraction,
                     progress = snapshot.progress,
                     records = records(snapshot, Catalogue.get(getApplication()), hidden, names, chosenGoal),
                 )

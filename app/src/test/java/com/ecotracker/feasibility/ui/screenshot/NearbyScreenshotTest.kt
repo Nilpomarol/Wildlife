@@ -27,6 +27,7 @@ import com.wildlife.feasibility.data.Snapshot
 import com.wildlife.feasibility.data.testObservation
 import com.wildlife.feasibility.game.calculateProgress
 import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.RankLevel
 import com.wildlife.feasibility.ui.navigation.WildlifeBar
 import com.wildlife.feasibility.ui.navigation.WildlifeDestination
 import com.wildlife.feasibility.ui.navigation.barRoom
@@ -79,7 +80,7 @@ class NearbyScreenshotTest {
     @Composable
     private fun Page(state: NearbyUiState, actions: NearbyActions = NearbyActions(), onTab: (WildlifeDestination) -> Unit = {}, onCapture: () -> Unit = {}) =
         Box(Modifier.fillMaxSize()) {
-            Box(Modifier.padding(barRoom())) { NearbyScreen(state, actions, Rank.Naturalist, 0.4f) }
+            Box(Modifier.padding(barRoom())) { NearbyScreen(state, actions, RankLevel(Rank.Naturalist), 0.4f) }
             AlbumTheme(null) { WildlifeBar(WildlifeDestination.NEARBY, onTab, onCapture, Modifier.align(Alignment.BottomCenter)) }
         }
 

@@ -9,6 +9,7 @@ import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.game.GameRules
 import com.wildlife.feasibility.ui.album.Award
 import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.RankLevel
 import com.wildlife.feasibility.ui.screens.celebration.SampleNews.Companion.AFRICA
 import com.wildlife.feasibility.ui.screens.celebration.SampleNews.Companion.MEDITERRANEAN
 import com.wildlife.feasibility.ui.screens.celebration.SampleNews.Companion.ROBIN
@@ -82,9 +83,21 @@ class CelebrationUiTest {
             sample.steps(seen.take(n - 1), listOf(seen[n - 1]))!!.also { steps -> assertTrue(steps.dropLast(1).none { it is CelebrationUi.NewRank }) }
                 .last() as? CelebrationUi.NewRank
         }
-        assertEquals(Rank.Tourist to Rank.Explorer, ranks.first().let { it.from to it.to })
-        assertEquals("each one once", ranks.map { it.to }.distinct(), ranks.map { it.to })
-        assertTrue(ranks.all { it.progress.xp >= levels[it.to.ordinal].thresholdXp })
+        assertEquals(Rank.Tourist to Rank.Explorer, ranks.first().let { it.from.rank to it.to.rank })
+        assertEquals("each one once", ranks.map { it.to.rank }.distinct(), ranks.map { it.to.rank })
+        assertTrue(ranks.all { it.progress.xp >= levels[it.to.rank.ordinal].thresholdXp })
+    }
+
+    @Test
+    fun `a new level of the same rank is said with the sighting, never next to a new rank`() {
+        val seen = sample.ordinary.take(60).map { sample.seen(it, "2026-01-05") }
+        val steps = seen.indices.map { n -> sample.steps(seen.take(n), listOf(seen[n]))!! }
+        val levels = steps.map { (it.first() as CelebrationUi.NewSpecies).level }
+
+        assertEquals("210 XP", RankLevel(Rank.Tourist, 2), levels.first())
+        assertEquals("each one once", levels.filterNotNull().distinct(), levels.filterNotNull())
+        assertTrue(levels.filterNotNull().all { it.level > 1 })
+        steps.zip(levels).forEach { (pages, level) -> assertTrue(level == null || pages.none { it is CelebrationUi.NewRank }) }
     }
 
     @Test

@@ -32,20 +32,38 @@ data class RegionProgress(val guide: RegionGuide, val found: Set<Long>) {
     val iconsFound: Int get() = guide.icons.count(found::contains)
 }
 
+/**
+ * One of the three levels of a rank. The code calls it a step, because a [ProgressionLevel] is the rank.
+ *
+ * @param step from 1.
+ */
+data class RankStep(val level: ProgressionLevel, val step: Int, val thresholdXp: Int)
+
+/** Every rank in its steps, at equal parts of its XP. The last rank leads nowhere, so it has only one. */
+fun List<ProgressionLevel>.steps(): List<RankStep> = flatMapIndexed { i, level ->
+    val span = getOrNull(i + 1)?.let { it.thresholdXp - level.thresholdXp }
+        ?: return@flatMapIndexed listOf(RankStep(level, 1, level.thresholdXp))
+    List(RANK_STEPS) { RankStep(level, it + 1, level.thresholdXp + span * it / RANK_STEPS) }
+}
+
+const val RANK_STEPS = 3
+
 data class Progress(
     val xp: Int,
-    val level: ProgressionLevel,
-    /** Null at the highest level. */
-    val nextLevel: ProgressionLevel?,
+    val step: RankStep,
+    /** The next one, of this rank or of the one after it. Null at the end. */
+    val nextStep: RankStep?,
     val speciesCount: Int,
     val regions: List<RegionProgress>,
     /** Oldest upload first. Adds up to [xp]. */
     val rewards: List<Reward>,
 ) {
-    val xpToNextLevel: Int? get() = nextLevel?.let { it.thresholdXp - xp }
-    val levelFraction: Float
-        get() = nextLevel?.let {
-            (xp - level.thresholdXp).toFloat() / (it.thresholdXp - level.thresholdXp)
+    /** The rank. */
+    val level: ProgressionLevel get() = step.level
+    val xpToNextStep: Int? get() = nextStep?.let { it.thresholdXp - xp }
+    val stepFraction: Float
+        get() = nextStep?.let {
+            (xp - step.thresholdXp).toFloat() / (it.thresholdXp - step.thresholdXp)
         } ?: 1f
 }
 
@@ -120,11 +138,12 @@ fun calculateProgress(
     }
 
     val xp = rewards.sumOf(Reward::xp)
-    val level = rules.levels.indexOfLast { xp >= it.thresholdXp }
+    val steps = rules.levels.steps()
+    val step = steps.indexOfLast { xp >= it.thresholdXp }
     return Progress(
         xp = xp,
-        level = rules.levels[level],
-        nextLevel = rules.levels.getOrNull(level + 1),
+        step = steps[step],
+        nextStep = steps.getOrNull(step + 1),
         speciesCount = species.size,
         regions = content.guides.map { RegionProgress(it, foundByRegion.getValue(it.regionKey)) },
         rewards = rewards,

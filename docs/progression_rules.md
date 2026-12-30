@@ -108,9 +108,20 @@ The user's level is the highest threshold less than or equal to total XP.
 
 The milestone column is explanatory only. Levels are calculated from XP, not species count.
 
+**Three levels in each rank** (owner's decision, 30 December 2026). What this table calls a level is called a rank in the app, and each one is divided into three levels, I, II and III, at equal thirds of the XP up to the next rank, rounded down. Legendary Ranger has only one. The thresholds of the table do not change.
+
+| Rank | I | II | III |
+|---|---:|---:|---:|
+| Tourist | 0 | 166 | 333 |
+| Explorer | 500 | 1,166 | 1,833 |
+| Naturalist | 2,500 | 5,000 | 7,500 |
+| Tracker | 10,000 | 16,666 | 23,333 |
+| Field Ranger | 30,000 | 45,000 | 60,000 |
+| Master Ranger | 75,000 | 116,666 | 158,333 |
+
 ### 4.1 Progress calculation
 
-For every level except the last:
+For every level except the last, with the thresholds of the levels I, II and III:
 
 ```text
 progress = (total XP - current threshold) / (next threshold - current threshold)

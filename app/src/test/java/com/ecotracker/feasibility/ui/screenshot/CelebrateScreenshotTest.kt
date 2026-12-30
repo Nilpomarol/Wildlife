@@ -17,6 +17,7 @@ import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
 import com.wildlife.feasibility.ui.album.Award
 import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.RankLevel
 import com.wildlife.feasibility.ui.screens.celebration.Celebrate
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationActions
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationPage
@@ -67,7 +68,7 @@ class CelebrateScreenshotTest {
     private val repeat = sample.celebrate(nine, listOf(sample.seen(sample.ordinary[0])))!!
 
     private val essentials = sample.steps(sample.essentials.dropLast(1).map { sample.seen(it) }, listOf(sample.seen(sample.essentials.last())))!!
-    private val rank = CelebrationUi.NewRank(Rank.Explorer, Rank.Naturalist, (past as CelebrationUi.Past).progress)
+    private val rank = CelebrationUi.NewRank(RankLevel(Rank.Explorer, 3), RankLevel(Rank.Naturalist), (past as CelebrationUi.Past).progress)
     private val icon = sample.celebrate(ten, listOf(sample.seen(LYNX)))!!
 
     private val pages = mapOf("new" to newSpecies, "new-icon" to icon, "several" to several, "past" to past, "list-complete" to essentials[1], "rank" to rank)
@@ -87,7 +88,7 @@ class CelebrateScreenshotTest {
         pages + mapOf(
             "new-essential" to essentials[0],
             "new-reached" to (newSpecies as CelebrationUi.NewSpecies).copy(
-                goal = Goal(MEDITERRANEAN, null, null, emptyList()),
+                goal = Goal(MEDITERRANEAN, null, null, emptyList()), level = RankLevel(Rank.Explorer, 2),
             ),
             "new-no-photo" to sample.celebrate(nine, listOf(sample.seen(ROBIN, photo = false)))!!,
             "new-no-region" to sample.celebrate(nine, listOf(sample.withoutAlbum(4_242).copy(commonName = null)))!!,

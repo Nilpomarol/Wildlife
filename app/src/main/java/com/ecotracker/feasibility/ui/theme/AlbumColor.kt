@@ -367,26 +367,29 @@ internal val ListCompleteColors = MediterraneanLight.copy(
     iconFrame = Color(0xFF8A5A00),
 )
 
+/** What changes in the emblem from one rank to the next: its field, its edge and the dark of its drawing. */
+internal class RankTones(val field: Color, val edge: Color, val shade: Color)
+
 /** The fixed colours of the rank emblem, the same in both themes. */
 internal object RankColors {
-    /** Sky and sun, one pair per rank. */
-    val SkyAndSun = listOf(
-        Color(0xFFF5DD9F) to Color(0xFFCB5E38),
-        Color(0xFFEFC778) to Color(0xFFB44826),
-        Color(0xFFC3DFD0) to Color(0xFFDD8C3B),
-        Color(0xFFEAB692) to Color(0xFF9A3618),
-        Color(0xFF297775) to Color(0xFFF1C660),
-        Color(0xFF562C43) to Color(0xFFE38C4A),
-        Color(0xFF361935) to Color(0xFFF1C660),
+    /** In the order of the ranks. The metals only go up: bronze, silver, gold and the bright gold of the last one. */
+    val Tones = listOf(
+        RankTones(Color(0xFF363A38), Color(0xFF9A9482), Color(0xFF242829)),
+        RankTones(Color(0xFF263E32), Color(0xFF8FB059), Color(0xFF192F2D)),
+        RankTones(Color(0xFF194143), Color(0xFF4E9E86), Color(0xFF122E35)),
+        RankTones(Color(0xFF5E302A), Color(0xFFC0763C), Color(0xFF3A2130)),
+        RankTones(Color(0xFF2F3E55), Color(0xFFC6CFD4), Color(0xFF1E263E)),
+        RankTones(Color(0xFF314734), Color(0xFFCFA53E), Color(0xFF193335)),
+        RankTones(Color(0xFF45233F), Color(0xFFF2CB57), Color(0xFF2B132A)),
     )
-    val Mountain = Color(0xFF5C3856)
-    val MountainAtDusk = Color(0xFF814257)
-    val SnowAndTent = Color(0xFFFDF1CF)
-    val TentDoor = Color(0xFF9A3618)
-    val Hill = Color(0xFF358781)
-    val Ground = Color(0xFF224A43)
-    val Tree = Color(0xFF16342F)
-    val Eagle = Color(0xFFF5DD9F)
+    val Cream = Color(0xFFFCE9BD)
+    val Amber = Color(0xFFF9C568)
+    /** The laurel, the star and the rays. */
+    val Laurel = Color(0xFFF7DBA2)
+    /** The golden eagle: its head, its paler nape and its beak. */
+    val Eagle = Color(0xFFB06F38)
+    val EagleNape = Color(0xFFE3AC5C)
+    val EagleBeak = Color(0xFFB9C4C8)
 }
 
 /** The badge of an award once it has a star: its field, and what is the same on all of them. */

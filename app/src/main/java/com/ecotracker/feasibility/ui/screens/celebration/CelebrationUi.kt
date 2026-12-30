@@ -2,15 +2,16 @@ package com.wildlife.feasibility.ui.screens.celebration
 
 import androidx.annotation.StringRes
 import androidx.compose.runtime.Immutable
-import com.wildlife.feasibility.GeneratedProgressionConfig
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.game.CelebratedSighting
 import com.wildlife.feasibility.game.Celebration
+import com.wildlife.feasibility.game.GameRules
 import com.wildlife.feasibility.game.Progress
 import com.wildlife.feasibility.game.Reward
 import com.wildlife.feasibility.game.RewardType
+import com.wildlife.feasibility.game.steps
 import com.wildlife.feasibility.ui.album.AWARD_STARS
-import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.RankLevel
 import com.wildlife.feasibility.ui.album.SpeciesCardModel
 import com.wildlife.feasibility.ui.screens.collection.Album
 import com.wildlife.feasibility.ui.screens.collection.AlbumEntry
@@ -26,7 +27,10 @@ import com.wildlife.feasibility.ui.screens.records.Sighting
 import com.wildlife.feasibility.ui.screens.records.bestFirst
 import com.wildlife.feasibility.ui.screens.records.goal
 
-/** One step of a celebration, in the form that `docs/style.md` §10.10 gives to it. */
+/**
+ * One step of a celebration, in the form that `docs/style.md` §10.10 gives to it. The last one about sightings
+ * has the goal that they completed, and the new level when the rank is the same.
+ */
 @Immutable
 sealed interface CelebrationUi {
     /** A page of its own. */
@@ -57,6 +61,7 @@ sealed interface CelebrationUi {
         /** In the whole collection, for a sighting that changes no region. */
         val speciesFound: Int,
         val goal: Goal? = null,
+        val level: RankLevel? = null,
     ) : Page
 
     /** Several things at once, with at least one new species. */
@@ -71,6 +76,7 @@ sealed interface CelebrationUi {
         val region: RegionChange?,
         val speciesFound: Int,
         val goal: Goal? = null,
+        val level: RankLevel? = null,
     ) : Page
 
     /** The Essentials or the Icons of a region, all found. After what completed them. */
@@ -82,7 +88,7 @@ sealed interface CelebrationUi {
     data class NewAward(val award: AwardProgress, val from: Int) : Page
 
     /** Always the last one. */
-    data class NewRank(val from: Rank, val to: Rank, val progress: Progress) : Page
+    data class NewRank(val from: RankLevel, val to: RankLevel, val progress: Progress) : Page
 
     /** One thing that brings no new species. */
     data class Update(
@@ -91,9 +97,10 @@ sealed interface CelebrationUi {
         /** How many times the species was found. */
         val times: Int,
         val goal: Goal? = null,
+        val level: RankLevel? = null,
     ) : Sheet
 
-    data class Updates(val news: List<SightingNews>, val goal: Goal? = null) : Sheet
+    data class Updates(val news: List<SightingNews>, val goal: Goal? = null, val level: RankLevel? = null) : Sheet
 }
 
 /** @param isNew true when it has just become public, false when the community confirmed it. */
@@ -119,7 +126,10 @@ internal fun celebrationUi(celebration: Celebration, records: Records): List<Cel
             val awardPages = earnedAwards
                 .sortedByDescending { (if (it.isComplete) 4 else 0) + (if (it.award.regionKey != null) 2 else 0) + if (it.from == 0) 1 else 0 }
                 .map { CelebrationUi.NewAward(it.award, it.from) }
-            sightings(news, records, sightingGoal) + lists + awardPages + listOfNotNull(newRank(celebration))
+            val (before, now) = celebration.levels()
+            val newRank = if (now.rank > before.rank) CelebrationUi.NewRank(before, now, celebration.progress) else null
+            val newLevel = now.takeIf { it.rank == before.rank && it.level > before.level }
+            sightings(news, records, sightingGoal, newLevel) + lists + awardPages + listOfNotNull(newRank)
         }
     }
 }
@@ -135,16 +145,17 @@ private fun past(celebration: Celebration.History, records: Records) = Celebrati
     progress = celebration.progress,
 )
 
-/** A few new Icons and Essentials by themselves, and then the rest together. A completed [goal] goes with the last ones. */
+/** A few new Icons and Essentials by themselves, and then the rest together. A completed [goal] and a new [level] go with the last ones. */
 private fun sightings(
-    news: List<Pair<Sighting, CelebratedSighting>>, records: Records, goal: Goal?,
+    news: List<Pair<Sighting, CelebratedSighting>>, records: Records, goal: Goal?, level: RankLevel?,
 ): List<CelebrationUi> {
     val marked = news.filter { (sighting, own) -> own.isNewSpecies && sighting.card?.run { icon || essential } == true }
         .associateBy { it.first }
     val alone = marked.keys.toList().markedFirst().take(OWN_PAGES).map(marked::getValue)
     val steps = alone.map(::listOf) + listOf(news - alone.toSet()).filter { it.isNotEmpty() }
     return steps.mapIndexed { i, step ->
-        together(step, steps.drop(i + 1).flatten(), records, if (i == steps.lastIndex) goal else null)
+        val isLast = i == steps.lastIndex
+        together(step, steps.drop(i + 1).flatten(), records, goal.takeIf { isLast }, level.takeIf { isLast })
     }
 }
 
@@ -154,7 +165,7 @@ private fun List<Sighting>.markedFirst() = bestFirst().sortedBy { if (it.card?.i
 /** @param later what the next steps celebrate, which this one does not count yet. */
 private fun together(
     news: List<Pair<Sighting, CelebratedSighting>>, later: List<Pair<Sighting, CelebratedSighting>>, records: Records,
-    goal: Goal?,
+    goal: Goal?, level: RankLevel?,
 ): CelebrationUi {
     val rewards = news.flatMap { it.second.ownRewards }
     val new = news.filter { it.second.isNewSpecies }.map { it.first }
@@ -163,7 +174,7 @@ private fun together(
     val (only, own) = news.first()
     return when {
         news.size == 1 && new.isNotEmpty() -> CelebrationUi.NewSpecies(
-            only, xpSources(rewards) { it.reason }, region, speciesFound, goal,
+            only, xpSources(rewards) { it.reason }, region, speciesFound, goal, level,
         )
         new.isNotEmpty() -> CelebrationUi.Several(
             cards = new.markedFirst().mapNotNull(Sighting::card).distinctBy(SpeciesCardModel::taxonId),
@@ -173,11 +184,12 @@ private fun together(
             region = region,
             speciesFound = speciesFound,
             goal = goal,
+            level = level,
         )
         news.size == 1 -> CelebrationUi.Update(
-            only.news(own), xpSources(rewards) { it.reason }, records.sameSpecies(only).size, goal,
+            only.news(own), xpSources(rewards) { it.reason }, records.sameSpecies(only).size, goal, level,
         )
-        else -> CelebrationUi.Updates(news.map { (sighting, own) -> sighting.news(own) }, goal)
+        else -> CelebrationUi.Updates(news.map { (sighting, own) -> sighting.news(own) }, goal, level)
     }
 }
 
@@ -253,11 +265,10 @@ private fun Album.without(taxa: Set<Long?>): Album {
     )
 }
 
-private fun newRank(celebration: Celebration.Sightings): CelebrationUi.NewRank? {
-    val now = celebration.progress.level
-    val before = GeneratedProgressionConfig.levels.last { it.thresholdXp <= (celebration.progress.xp - celebration.xp).coerceAtLeast(0) }
-    return if (before.thresholdXp >= now.thresholdXp) null
-    else CelebrationUi.NewRank(Rank.of(before.key), Rank.of(now.key), celebration.progress)
+/** Without the XP of the celebrated sightings, and with it. */
+private fun Celebration.Sightings.levels(): Pair<RankLevel, RankLevel> {
+    val xpBefore = (progress.xp - xp).coerceAtLeast(0)
+    return RankLevel.of(GameRules().levels.steps().last { it.thresholdXp <= xpBefore }) to RankLevel.of(progress.step)
 }
 
 /** Why one sighting brought XP. */
