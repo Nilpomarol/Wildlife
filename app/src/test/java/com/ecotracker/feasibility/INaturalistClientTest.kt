@@ -48,7 +48,7 @@ class NearbySpeciesParsingTest {
     @Test
     fun leavesAnUnknownIconicTaxonAsNoGroupRatherThanGuessing() {
         val parsed = client.parseNearbySpecies(
-            response("""{"id":1,"name":"Bombus terrestris","iconic_taxon_name":"Insecta"}"""),
+            response("""{"id":1,"name":"Papaver rhoeas","iconic_taxon_name":"Plantae"}"""),
         )
 
         assertNull(parsed.single().taxonGroup)

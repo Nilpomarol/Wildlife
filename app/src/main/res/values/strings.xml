@@ -11,6 +11,7 @@
     <string name="group_reptiles">Rèptils</string>
     <string name="group_amphibians">Amfibis</string>
     <string name="group_fish">Peixos</string>
+    <string name="group_invertebrates">Invertebrats</string>
 
     <string name="region_mediterranean_europe">Europa mediterrània</string>
     <string name="region_east_africa">Àfrica oriental</string>
@@ -76,6 +77,10 @@
         <item quantity="one">%1$d espècie per trobar</item>
         <item quantity="other">%1$d espècies per trobar</item>
     </plurals>
+    <plurals name="album_invertebrates">
+        <item quantity="one">%1$d invertebrat</item>
+        <item quantity="other">%1$d invertebrats</item>
+    </plurals>
     <plurals name="album_outside">
         <item quantity="one">%1$d fora del catàleg</item>
         <item quantity="other">%1$d fora del catàleg</item>
@@ -105,6 +110,7 @@
     </plurals>
     <string name="outside_title">Fora del catàleg</string>
     <string name="outside_text">Les has trobat aquí, però no són al catàleg de la regió. No tenen número.</string>
+    <string name="extra_series_text">Aquestes sèries no formen part del catàleg de la regió, però cada espècie que hi trobes compta per al paisatge.</string>
 
     <string name="none_found_title">Encara no n’has trobat cap aquí</string>
     <plurals name="none_found_text">
@@ -115,6 +121,8 @@
     <string name="none_missing_title">No te’n falta cap</string>
     <string name="none_missing_text">Has trobat totes les espècies d’aquest grup.</string>
     <string name="none_missing_action">Mostra les trobades</string>
+    <string name="none_listed_title">Aquí no hi ha res per completar</string>
+    <string name="none_listed_text">Els invertebrats no són al catàleg d’aquesta regió. Els que trobis s’afegiran a la seva sèrie.</string>
 
     <string name="squares_found">Trobada</string>
     <string name="squares_icon">Icona trobada</string>
@@ -211,6 +219,7 @@
     <string name="species_extinct_wild">Extingida en estat salvatge (UICN)</string>
     <string name="species_extinct">Extingida (UICN)</string>
     <string name="species_outside">No és al catàleg de la regió: no té número ni compta en el total.</string>
+    <string name="species_invertebrate">No és al catàleg de la regió i no té número, però compta per al paisatge.</string>
     <string name="species_no_album">No és a cap regió, i per això no té número.</string>
     <string name="species_region_without_album">Vista en una regió que encara no té catàleg. Ja compta a la teva història i entrarà a la regió quan en tingui.</string>
     <string name="species_unknown_region">No se sap en quina regió la vas veure, i per això no és a cap.</string>

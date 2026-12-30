@@ -4,11 +4,11 @@ import androidx.compose.runtime.Immutable
 import com.wildlife.feasibility.AlbumSeries
 import com.wildlife.feasibility.CatalogueText
 import com.wildlife.feasibility.EncounterRarity
+import com.wildlife.feasibility.INVERTEBRATES
 import com.wildlife.feasibility.InstalledRegionalTaxon
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.data.Snapshot
-import com.wildlife.feasibility.game.GameContent
 import com.wildlife.feasibility.taxonGroupForClass
 import com.wildlife.feasibility.ui.album.SpeciesCardModel
 import com.wildlife.feasibility.ui.album.silhouette
@@ -52,6 +52,9 @@ internal val List<AlbumEntry>.face: SpeciesCardModel
 /** Whether a filter by [rarities] shows it. None of them means all the species, also the ones without a level. */
 internal fun SpeciesCardModel.isOf(rarities: Set<EncounterRarity>): Boolean = rarities.isEmpty() || rarity in rarities
 
+/** Whether it says that it is outside the catalogue. An invertebrate does not: its series says it for all of them. */
+internal val SpeciesCardModel.isOutside: Boolean get() = found && number == null && group != INVERTEBRATES
+
 /** One region: every species of its catalogue, and apart from them the others the user saw there. */
 @Immutable
 data class Album(
@@ -69,9 +72,20 @@ data class Album(
     val found: Int = entries.count(AlbumEntry::found)
     val total: Int get() = entries.size
 
-    /** How many of the catalogue the page shows with that filter. [group] is null for all of them. */
+    /** Found here and in no catalogue, but in a series of their own. */
+    val invertebrates: Int = outside.count { it.card.group == INVERTEBRATES }
+
+    /** The species that fill in the landscape. */
+    val inLandscape: Int get() = found + invertebrates
+
+    fun has(group: String): Boolean = (entries.asSequence() + outside).any { it.card.group == group }
+
+    /**
+     * How many of the catalogue the page shows with that filter. [group] is null for all of them.
+     * The invertebrates are the ones of no catalogue too, because nearly all of them are.
+     */
     fun count(group: String?, filter: FoundFilter, rarities: Set<EncounterRarity> = emptySet()): Int =
-        entries.count { (group == null || it.card.group == group) && it.card.isOf(rarities) && (filter == FoundFilter.ALL || it.found == (filter == FoundFilter.FOUND)) }
+        (if (group == INVERTEBRATES) entries + outside else entries).count { (group == null || it.card.group == group) && it.card.isOf(rarities) && (filter == FoundFilter.ALL || it.found == (filter == FoundFilter.FOUND)) }
 }
 
 /**
@@ -81,7 +95,6 @@ data class Album(
 internal fun albums(snapshot: Snapshot, catalogue: Catalogue): List<Album> {
     val sightingsByRegion = snapshot.collected().groupBy(snapshot.content::regionOf)
     val namedTaxa = catalogue.namedTaxa()
-    val groupOfSeries = catalogue.series.associate { it.key to it.group }
     return snapshot.content.guides.map { guide ->
         val sightings = sightingsByRegion[guide.regionKey].orEmpty()
         val byTaxon = sightings.groupBy { snapshot.content.guideTaxon(guide, it) }
@@ -110,10 +123,7 @@ internal fun albums(snapshot: Snapshot, catalogue: Catalogue): List<Album> {
         }
         val byId = entries.associateBy(AlbumEntry::taxonId)
         val bySeries = entries.groupBy(AlbumEntry::seriesKey)
-        val outside = withoutNumber(byTaxon[null].orEmpty(), snapshot.content, namedTaxa).map { entry ->
-            val series = snapshot.seriesOf(entry.taxonId, namedTaxa, catalogue)
-            entry.copy(seriesKey = series.takeIf { groupOfSeries[it] == entry.card.group })
-        }
+        val outside = withoutNumber(byTaxon[null].orEmpty(), snapshot, catalogue, namedTaxa)
         val outsideSeries = outside.mapTo(HashSet(), AlbumEntry::seriesKey) - bySeries.keys
         Album(
             regionKey = guide.regionKey,
@@ -166,19 +176,24 @@ internal fun Snapshot.seriesOf(taxonId: Long, namedTaxa: Map<Long, InstalledRegi
 /** Species that are in no album, one entry for each. */
 internal fun withoutNumber(
     sightings: List<Observation>,
-    content: GameContent,
+    snapshot: Snapshot,
+    catalogue: Catalogue,
     namedTaxa: Map<Long, InstalledRegionalTaxon>,
-): List<AlbumEntry> = sightings.groupBy { content.collectionTaxon(it)!! }.map { (taxonId, own) ->
+): List<AlbumEntry> = sightings.groupBy { snapshot.content.collectionTaxon(it)!! }.map { (taxonId, own) ->
     val taxon = namedTaxa[taxonId]
     // A subspecies carries its own name, so prefer a sighting named after the species.
     val named = own.firstOrNull { it.taxonId == it.speciesId } ?: own.first()
     val scientificName = taxon?.scientificName ?: named.scientificName.orEmpty()
     val commonName = taxon?.commonName?.takeUnless { taxon.hasNoCommonName } ?: named.commonName
+    val series = snapshot.seriesOf(taxonId, namedTaxa, catalogue)
+    val groupOfSeries = catalogue.groupOfSeries[series]
+    // iNaturalist does not say the group of a crab or a shark, but their series does.
+    val group = taxonGroupForClass(taxon?.taxonClass ?: named.iconicTaxon) ?: groupOfSeries.orEmpty()
     AlbumEntry(
         card = SpeciesCardModel(
             taxonId = taxonId,
             name = commonName ?: scientificName,
-            group = taxonGroupForClass(taxon?.taxonClass ?: named.iconicTaxon).orEmpty(),
+            group = group,
             number = null,
             found = true,
             nameIsScientific = commonName == null,
@@ -186,6 +201,7 @@ internal fun withoutNumber(
         ),
         scientificName = scientificName,
         otherNames = listOfNotNull(taxon?.englishName),
+        seriesKey = series.takeIf { groupOfSeries == group },
         sightings = own.size,
         foundOn = own.firstDay(),
     )

@@ -51,6 +51,8 @@ class Catalogue internal constructor(private val context: Context) {
         }
     }
 
+    val groupOfSeries: Map<String, String> by lazy { series.associate { it.key to it.group } }
+
     /** The key of the series for each family, order and class. */
     private val seriesRules: Map<String, String> by lazy {
         val rules = context.assets.open("series-rules.json").bufferedReader().use { it.readText() }

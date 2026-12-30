@@ -1,10 +1,10 @@
 # Catalogue source report
 
-Generation: `catalogue-v58-20261230T162457Z`
+Generation: `catalogue-v59-20261230T183431Z`
 
-Source digest: `be07a6ad1dc2e0794192c6ac0730bac4df72da524607dbc3d736106640263a6e`
+Source digest: `0bb476ee226a4f2b2c10efab2c6ecc2a40ea243e7bf9a7761e2eb758f9b50cb5`
 
-Logical database digest: `8dfb6aa5a561180ce5daac819ad67ec7703b0a99a8ac81968c90d0a029c8685e`
+Logical database digest: `44c7e69e6e451a26843ac67f562b23d32a16bece9902671739dcf7308b7a1d60`
 
 Published description gaps: **481**
 

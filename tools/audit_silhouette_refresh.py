@@ -28,6 +28,7 @@ CLASS_GROUPS = {
     "Chondrichthyes": "fish",
     "Myxini": "fish",
     "Petromyzonti": "fish",
+    "Malacostraca": "invertebrates",
 }
 
 

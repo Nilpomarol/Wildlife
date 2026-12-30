@@ -36,6 +36,16 @@
     {"key": "riu", "group": "fish", "names": {"ca": "Peixos de riu i llac", "en": "Freshwater fish"}, "orders": ["Cichliformes", "Cypriniformes", "Cyprinodontiformes", "Salmoniformes", "Siluriformes"]},
     {"key": "bavo", "group": "fish", "names": {"ca": "Bavoses, gòbits i cavallets", "en": "Blennies, gobies and seahorses"}, "orders": ["Blenniiformes", "Gobiiformes", "Syngnathiformes"]},
     {"key": "roca", "group": "fish", "names": {"ca": "Peixos de roca i escull", "en": "Rock and reef fish"}, "orders": ["Acanthuriformes", "Beryciformes", "Centrarchiformes", "Labriformes", "Perciformes", "Tetraodontiformes"]},
-    {"key": "alta", "group": "fish", "names": {"ca": "Altres peixos de mar", "en": "Other sea fish"}, "classes": ["Actinopterygii", "Chondrichthyes", "Malacostraca"]}
+    {"key": "alta", "group": "fish", "names": {"ca": "Altres peixos de mar", "en": "Other sea fish"}, "classes": ["Actinopterygii", "Chondrichthyes"]},
+    {"key": "crus", "group": "invertebrates", "names": {"ca": "Crancs i altres crustacis", "en": "Crabs and other crustaceans"}, "classes": ["Branchiopoda", "Copepoda", "Malacostraca", "Ostracoda", "Thecostraca"]},
+    {"key": "papa", "group": "invertebrates", "names": {"ca": "Papallones i arnes", "en": "Butterflies and moths"}, "orders": ["Lepidoptera"]},
+    {"key": "libe", "group": "invertebrates", "names": {"ca": "Libèl·lules i espiadimonis", "en": "Dragonflies and damselflies"}, "orders": ["Odonata"]},
+    {"key": "esca", "group": "invertebrates", "names": {"ca": "Escarabats", "en": "Beetles"}, "orders": ["Coleoptera"]},
+    {"key": "abel", "group": "invertebrates", "names": {"ca": "Abelles, vespes i formigues", "en": "Bees, wasps and ants"}, "orders": ["Hymenoptera"]},
+    {"key": "llag", "group": "invertebrates", "names": {"ca": "Llagostes, grills i pregadéus", "en": "Grasshoppers, crickets and mantises"}, "orders": ["Mantodea", "Orthoptera", "Phasmida"]},
+    {"key": "inse", "group": "invertebrates", "names": {"ca": "Altres insectes", "en": "Other insects"}, "classes": ["Insecta"]},
+    {"key": "aran", "group": "invertebrates", "names": {"ca": "Aranyes i escorpins", "en": "Spiders and scorpions"}, "classes": ["Arachnida"]},
+    {"key": "molu", "group": "invertebrates", "names": {"ca": "Cargols, pops i altres mol·luscs", "en": "Snails, octopuses and other molluscs"}, "classes": ["Bivalvia", "Cephalopoda", "Gastropoda", "Polyplacophora", "Scaphopoda"]},
+    {"key": "invx", "group": "invertebrates", "names": {"ca": "Altres invertebrats", "en": "Other invertebrates"}, "classes": ["Anthozoa", "Ascidiacea", "Asteroidea", "Calcarea", "Chilopoda", "Clitellata", "Collembola", "Crinoidea", "Cubozoa", "Demospongiae", "Diplopoda", "Echinoidea", "Hexacorallia", "Holothuroidea", "Hydrozoa", "Merostomata", "Octocorallia", "Ophiuroidea", "Polychaeta", "Pycnogonida", "Rhabditophora", "Scyphozoa", "Staurozoa"]}
   ]
 }

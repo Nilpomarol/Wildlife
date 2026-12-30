@@ -192,7 +192,7 @@ private fun LazyListScope.hits(key: String, hits: List<SearchHit>, actions: Coll
 /** The regions that have it, or that none does. */
 @Composable
 private fun SearchHit.regions(): String = when {
-    entry.card.number == null -> stringResource(R.string.outside_title)
+    entry.card.isOutside -> stringResource(R.string.outside_title)
     inCatalogues.isEmpty() -> regionName(regionKey)
     else -> inCatalogues.map { regionName(it) }.joinToString()
 }
