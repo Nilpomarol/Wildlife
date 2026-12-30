@@ -24,8 +24,10 @@ from typing import Callable
 
 from PIL import Image, UnidentifiedImageError
 try:
+    from tools.catalogue_content import PROVIDER_HOSTS, wikimedia_image_url
     from tools.reference_media_rejections import normalized_source_key
 except ModuleNotFoundError:
+    from catalogue_content import PROVIDER_HOSTS, wikimedia_image_url
     from reference_media_rejections import normalized_source_key
 
 
@@ -35,8 +37,9 @@ INATURALIST_API = "https://api.inaturalist.org/v1/taxa"
 PHYLOPIC_API = "https://api.phylopic.org"
 ALLOWED_IMAGE_MIME_TYPES = {"image/jpeg", "image/png", "image/webp"}
 ALLOWED_JSON_MIME_TYPES = {"application/json", "application/vnd.phylopic.v2+json"}
+WIKIMEDIA_HOSTS = PROVIDER_HOSTS["wikimedia_commons"]
 ALLOWED_MEDIA_HOSTS = {
-    "upload.wikimedia.org",
+    *WIKIMEDIA_HOSTS,
     "inaturalist-open-data.s3.amazonaws.com",
     "static.inaturalist.org",
     "api.phylopic.org",
@@ -61,16 +64,14 @@ LICENCE_CODES = {
 
 
 def stable_commons_direct_url(value: str) -> str:
-    """Remove only MediaWiki's documented tracking decoration from an upload URL."""
+    """Remove only MediaWiki's documented tracking decoration and use the picture's current host."""
     parsed = urllib.parse.urlparse(value)
-    if parsed.netloc == "thumb.wikimedia.org":  # The API's newer host; upload has the same paths.
-        parsed = parsed._replace(netloc="upload.wikimedia.org")
     query = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
-    if parsed.scheme != "https" or parsed.hostname != "upload.wikimedia.org":
+    if parsed.scheme != "https" or parsed.netloc not in WIKIMEDIA_HOSTS:
         raise ValueError(f"Commons returned an unapproved image URL: {value}")
     if query and not set(query).issubset({"utm_source", "utm_campaign", "utm_content"}):
         raise ValueError(f"Commons returned a non-tracking query URL: {value}")
-    return urllib.parse.urlunparse(parsed._replace(query="", fragment=""))
+    return wikimedia_image_url(urllib.parse.urlunparse(parsed._replace(query="", fragment="")))
 
 
 def compatible_licence_url(code: str, version: str | None) -> str | None:
@@ -546,7 +547,7 @@ def inaturalist_direct_url(value: str, size: str) -> str:
     parsed = urllib.parse.urlparse(value)
     if (
         parsed.scheme != "https"
-        or parsed.hostname not in ALLOWED_MEDIA_HOSTS - {"upload.wikimedia.org"}
+        or parsed.hostname not in ALLOWED_MEDIA_HOSTS - WIKIMEDIA_HOSTS
         or parsed.query
         or parsed.fragment
     ):

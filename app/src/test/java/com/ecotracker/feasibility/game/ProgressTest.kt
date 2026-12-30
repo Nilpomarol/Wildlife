@@ -49,8 +49,9 @@ class ProgressTest {
         val progress = progress()
         assertEquals(0, progress.xp)
         assertEquals("one", progress.level.key)
-        assertEquals(600, progress.xpToNextLevel)
-        assertEquals(0f, progress.levelFraction)
+        assertEquals(1, progress.step.step)
+        assertEquals(200, progress.xpToNextStep)
+        assertEquals(0f, progress.stepFraction)
     }
 
     @Test
@@ -151,16 +152,26 @@ class ProgressTest {
     }
 
     @Test
-    fun `reports progress towards the next level`() {
+    fun `a rank has three steps at equal parts of its XP, and the last one only one`() {
+        assertEquals(
+            listOf("one" to 0, "one" to 200, "one" to 400, "two" to 600, "two" to 933, "two" to 1_266, "three" to 1_600),
+            rules.levels.steps().map { it.level.key to it.thresholdXp },
+        )
+        assertEquals(listOf(1, 2, 3, 1, 2, 3, 1), rules.levels.steps().map(RankStep::step))
+    }
+
+    @Test
+    fun `reports progress towards the next step`() {
         val progress = progress(observation(1, LION, null), observation(2, HIPPO, null))
         assertEquals(1_020, progress.xp)
         assertEquals("two", progress.level.key)
-        assertEquals(580, progress.xpToNextLevel)
-        assertEquals(0.42f, progress.levelFraction, 0.001f)
+        assertEquals(2, progress.step.step)
+        assertEquals(1_266 - 1_020, progress.xpToNextStep)
+        assertEquals(87f / 333, progress.stepFraction, 0.001f)
 
         val top = progress(observation(1, LION, KENYA))
-        assertNull(top.xpToNextLevel)
-        assertEquals(1f, top.levelFraction)
+        assertNull(top.xpToNextStep)
+        assertEquals(1f, top.stepFraction)
     }
 
     private fun progress(vararg observations: Observation) =

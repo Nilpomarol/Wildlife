@@ -117,6 +117,28 @@ class CataloguePolicyTest(unittest.TestCase):
         self.assertIsNone(score_commons_page(commons_page(width=800, height=1200), **common))
         self.assertIsNone(score_commons_page(commons_page(title="File:Panthera leo skeleton.jpg"), **common))
 
+    def test_a_refresh_keeps_the_photos_it_chose_itself(self):
+        repository = Path(__file__).resolve().parents[1]
+        with tempfile.TemporaryDirectory() as temporary:
+            (Path(temporary) / "catalogues").mkdir()
+            shutil.copy(repository / "catalogues" / "pipeline.json", Path(temporary) / "catalogues")
+            pipeline = CataloguePipeline(Path(temporary), offline=True)
+        photo = {
+            "media_type": "photo",
+            "source_url": "https://commons.wikimedia.org/wiki/File:Panthera_leo_alive.jpg",
+            "assessment": "Automatically selected exact-species landscape image; rejected specimen, "
+                          "dead-animal and indirect-evidence terms.",
+            "variants": [{"variant": "detail", "width": 1800, "height": 1200}],
+        }
+        self.assertTrue(pipeline._acceptable_photo(photo))
+        square = {**photo, "variants": [{"variant": "detail", "width": 1800, "height": 1800}]}
+        self.assertFalse(pipeline._acceptable_photo(square))
+        self.assertTrue(pipeline._acceptable_photo({**square, "shape_approved": True}))
+        for name in ("Panthera_leo_distribution_map.png", "Panthera_leo_skull.jpg"):
+            self.assertFalse(pipeline._acceptable_photo(
+                {**photo, "source_url": f"https://commons.wikimedia.org/wiki/File:{name}"}
+            ))
+
     def test_commons_metadata_is_resolved_in_batches(self):
         class Curated:
             def __init__(self):

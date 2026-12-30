@@ -33,7 +33,9 @@ data class AlbumColors(
     val cardRule: Color,
     /** Part of the frame of an Icon, and its dashed edge while it is to find. */
     val iconFrame: Color,
-    /** The same of an Essential. */
+    /** Text and lines on that colour. */
+    val onIconFrame: Color,
+    /** Part of the frame of an Essential, as the one of an Icon. */
     val essentialFrame: Color,
 
     val button: Color,
@@ -114,6 +116,10 @@ object AlbumFixedColors {
     val MarkStar = Color(0xFFF8C64E)
     /** Where the phone is, in the blue that every map has for it. */
     val Phone = Color(0xFF1F6FD0)
+    /** The leaves of each level of rarity, and its name in [OnStrong] on it. Far from the gold of an Icon and the clay of an Essential. */
+    val Uncommon = Color(0xFF24756A)
+    val Rare = Color(0xFF2F6FC4)
+    val VeryRare = Color(0xFF8A3FB5)
     /** Behind a bottom sheet. */
     val Scrim = Color(0xB3200D21)
 }
@@ -125,13 +131,17 @@ private val Gold = Color(0xFFF8C64E)
 private val Cream = Color(0xFFFFEABD)
 private val DarkOnGold = Color(0xFF2A142C)
 
-/** The regions with a page colour and a landscape of their own. */
+/** The region keys referenced in UI copy, colours and landscapes. */
 object AlbumRegions {
     const val MEDITERRANEAN = "mediterranean_europe"
     const val EAST_AFRICA = "east_africa"
     const val CARIBBEAN = "caribbean"
     const val TEMPERATE_EUROPE = "temperate_europe"
+    const val BOREAL_EUROPE = "boreal_europe"
+    const val SIBERIA_BOREAL_ASIA = "siberia_boreal_asia"
     const val SOUTHERN_AFRICA = "southern_africa"
+    const val TEMPERATE_EAST_ASIA = "temperate_east_asia"
+    const val NORTH_AMERICA = "temperate_boreal_north_america"
 }
 
 /** Screens of no region, and regions without colours yet, use the Mediterranean set. */
@@ -139,7 +149,11 @@ fun albumColors(regionKey: String?, dark: Boolean): AlbumColors = when (regionKe
     AlbumRegions.EAST_AFRICA -> if (dark) EastAfricaDark else EastAfricaLight
     AlbumRegions.CARIBBEAN -> if (dark) CaribbeanDark else CaribbeanLight
     AlbumRegions.TEMPERATE_EUROPE -> if (dark) TemperateEuropeDark else TemperateEuropeLight
+    AlbumRegions.BOREAL_EUROPE -> if (dark) BorealEuropeDark else BorealEuropeLight
+    AlbumRegions.SIBERIA_BOREAL_ASIA -> if (dark) SiberiaBorealAsiaDark else SiberiaBorealAsiaLight
     AlbumRegions.SOUTHERN_AFRICA -> if (dark) SouthernAfricaDark else SouthernAfricaLight
+    AlbumRegions.TEMPERATE_EAST_ASIA -> if (dark) TemperateEastAsiaDark else TemperateEastAsiaLight
+    AlbumRegions.NORTH_AMERICA -> if (dark) NorthAmericaDark else NorthAmericaLight
     else -> if (dark) MediterraneanDark else MediterraneanLight
 }
 
@@ -158,6 +172,7 @@ private val MediterraneanLight = AlbumColors(
     cardNumber = Color(0xFF8A3518),
     cardRule = Color(0xFFEFDCB4),
     iconFrame = Color(0xFFD99A1C),
+    onIconFrame = Aubergine,
     essentialFrame = Color(0xFFB5482A),
     button = Color(0xFF451C43),
     onButton = Color(0xFFFFF5DC),
@@ -295,6 +310,38 @@ private val TemperateEuropeDark = MediterraneanDark.copy(
     line = Color(0xFF434B2D),
 )
 
+private val BorealEuropeLight = MediterraneanLight.copy(
+    page = Color(0xFFCBDFE9),
+    slot = Color(0xFFB6CDDD),
+    line = Color(0xFF8FA7C2),
+    inkSoft = Color(0xFF354D64),
+    number = Color(0xFF723018),
+    accent = Color(0xFF8C371B),
+)
+
+private val BorealEuropeDark = MediterraneanDark.copy(
+    page = Color(0xFF101E2B),
+    surface = Color(0xFF1C3445),
+    slot = Color(0xFF172B3B),
+    line = Color(0xFF355368),
+)
+
+private val SiberiaBorealAsiaLight = MediterraneanLight.copy(
+    page = Color(0xFFD2DEED),
+    slot = Color(0xFFBFCFE4),
+    line = Color(0xFF98B0CE),
+    inkSoft = Color(0xFF394766),
+    number = Color(0xFF712B18),
+    accent = Color(0xFF913518),
+)
+
+private val SiberiaBorealAsiaDark = MediterraneanDark.copy(
+    page = Color(0xFF101D33),
+    surface = Color(0xFF223553),
+    slot = Color(0xFF1A2944),
+    line = Color(0xFF425E80),
+)
+
 private val SouthernAfricaLight = MediterraneanLight.copy(
     page = Color(0xFFD8CADD),
     slot = Color(0xFFCABACF),
@@ -309,6 +356,35 @@ private val SouthernAfricaDark = MediterraneanDark.copy(
     surface = Color(0xFF262745),
     slot = Color(0xFF1F2039),
     line = Color(0xFF3C3E62),
+)
+
+private val TemperateEastAsiaLight = MediterraneanLight.copy(
+    page = Color(0xFFE8CCD0),
+    slot = Color(0xFFDCBAC0),
+    line = Color(0xFFC49CA4),
+    inkSoft = Color(0xFF4F2A4B),
+    number = Color(0xFF6E2A12),
+    accent = Color(0xFF8E3B1D),
+)
+
+private val TemperateEastAsiaDark = MediterraneanDark.copy(
+    page = Color(0xFF23131A),
+    surface = Color(0xFF3A212B),
+    slot = Color(0xFF301B24),
+    line = Color(0xFF543341),
+)
+
+private val NorthAmericaLight = MediterraneanLight.copy(
+    page = Color(0xFFCCDDE8),
+    slot = Color(0xFFB9D0DE),
+    line = Color(0xFF8DAABD),
+)
+
+private val NorthAmericaDark = MediterraneanDark.copy(
+    page = Color(0xFF142330),
+    surface = Color(0xFF23394A),
+    slot = Color(0xFF1B2F3F),
+    line = Color(0xFF3C566A),
 )
 
 /** A finished page of Essentials or Icons. */
@@ -329,7 +405,11 @@ internal fun celebrationColors(regionKey: String?): AlbumColors = when (regionKe
     AlbumRegions.EAST_AFRICA -> onDeep(page = Color(0xFF7A3520), light = Color(0xFF934730), panel = Color(0xFF4F1E10))
     AlbumRegions.CARIBBEAN -> onDeep(page = Color(0xFF1F5A54), light = Color(0xFF2F7068), panel = Color(0xFF123C37))
     AlbumRegions.TEMPERATE_EUROPE -> onDeep(page = Color(0xFF4C5A24), light = Color(0xFF606F33), panel = Color(0xFF2E3812))
+    AlbumRegions.BOREAL_EUROPE -> onDeep(page = Color(0xFF1F5061), light = Color(0xFF286D78), panel = Color(0xFF142F48))
+    AlbumRegions.SIBERIA_BOREAL_ASIA -> onDeep(page = Color(0xFF295179), light = Color(0xFF386E95), panel = Color(0xFF162F50))
     AlbumRegions.SOUTHERN_AFRICA -> onDeep(page = Color(0xFF4A3A6E), light = Color(0xFF5F4E86), panel = Color(0xFF2E2249))
+    AlbumRegions.TEMPERATE_EAST_ASIA -> onDeep(page = Color(0xFF732D3D), light = Color(0xFF8B4051), panel = Color(0xFF4A1925))
+    AlbumRegions.NORTH_AMERICA -> onDeep(page = Color(0xFF234A60), light = Color(0xFF396179), panel = Color(0xFF172F40))
     else -> onDeep(page = Color(0xFF74501A), light = Color(0xFF8F6828), panel = Color(0xFF4A300A))
 }
 
@@ -365,28 +445,32 @@ internal val ListCompleteColors = MediterraneanLight.copy(
     number = Color(0xFF5E230D),
     accent = Color(0xFF8A3518),
     iconFrame = Color(0xFF8A5A00),
+    onIconFrame = AlbumFixedColors.OnStrong,
 )
+
+/** What changes in the emblem from one rank to the next: its field, its edge and the dark of its drawing. */
+internal class RankTones(val field: Color, val edge: Color, val shade: Color)
 
 /** The fixed colours of the rank emblem, the same in both themes. */
 internal object RankColors {
-    /** Sky and sun, one pair per rank. */
-    val SkyAndSun = listOf(
-        Color(0xFFF5DD9F) to Color(0xFFCB5E38),
-        Color(0xFFEFC778) to Color(0xFFB44826),
-        Color(0xFFC3DFD0) to Color(0xFFDD8C3B),
-        Color(0xFFEAB692) to Color(0xFF9A3618),
-        Color(0xFF297775) to Color(0xFFF1C660),
-        Color(0xFF562C43) to Color(0xFFE38C4A),
-        Color(0xFF361935) to Color(0xFFF1C660),
+    /** In the order of the ranks. The metals only go up: bronze, silver, gold and the bright gold of the last one. */
+    val Tones = listOf(
+        RankTones(Color(0xFF363A38), Color(0xFF9A9482), Color(0xFF242829)),
+        RankTones(Color(0xFF263E32), Color(0xFF8FB059), Color(0xFF192F2D)),
+        RankTones(Color(0xFF194143), Color(0xFF4E9E86), Color(0xFF122E35)),
+        RankTones(Color(0xFF5E302A), Color(0xFFC0763C), Color(0xFF3A2130)),
+        RankTones(Color(0xFF2F3E55), Color(0xFFC6CFD4), Color(0xFF1E263E)),
+        RankTones(Color(0xFF314734), Color(0xFFCFA53E), Color(0xFF193335)),
+        RankTones(Color(0xFF45233F), Color(0xFFF2CB57), Color(0xFF2B132A)),
     )
-    val Mountain = Color(0xFF5C3856)
-    val MountainAtDusk = Color(0xFF814257)
-    val SnowAndTent = Color(0xFFFDF1CF)
-    val TentDoor = Color(0xFF9A3618)
-    val Hill = Color(0xFF358781)
-    val Ground = Color(0xFF224A43)
-    val Tree = Color(0xFF16342F)
-    val Eagle = Color(0xFFF5DD9F)
+    val Cream = Color(0xFFFCE9BD)
+    val Amber = Color(0xFFF9C568)
+    /** The laurel, the star and the rays. */
+    val Laurel = Color(0xFFF7DBA2)
+    /** The golden eagle: its head, its paler nape and its beak. */
+    val Eagle = Color(0xFFB06F38)
+    val EagleNape = Color(0xFFE3AC5C)
+    val EagleBeak = Color(0xFFB9C4C8)
 }
 
 /** The badge of an award once it has a star: its field, and what is the same on all of them. */

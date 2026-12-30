@@ -3,6 +3,7 @@ from __future__ import annotations
 import hashlib
 import json
 import math
+import re
 import shutil
 import time
 import urllib.parse
@@ -455,10 +456,14 @@ class CataloguePipeline:
             return False
         ratio = detail["width"] / detail["height"]
         policy = self.config["photo"]
-        text = f"{asset.get('source_url', '')} {asset.get('assessment', '')}".casefold()
-        tokens = set(__import__("re").findall(r"[a-z]+", text))
+        # Only the file name: the assessment is our own note, and it names the terms it rejected.
+        tokens = set(re.findall(r"[a-z]+", asset.get("source_url", "").casefold()))
+        # The owner can approve a photo of another shape, when the species has no landscape one.
         return (
-            float(policy["minimum_landscape_ratio"]) <= ratio <= float(policy["maximum_landscape_ratio"])
+            (
+                asset.get("shape_approved") is True
+                or float(policy["minimum_landscape_ratio"]) <= ratio <= float(policy["maximum_landscape_ratio"])
+            )
             and not tokens.intersection({str(term).casefold() for term in policy["reject_terms"]})
         )
 

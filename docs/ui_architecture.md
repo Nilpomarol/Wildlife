@@ -86,7 +86,7 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 
 | Component | Contract |
 |---|---|
-| `SpeciesCard` | One component for found and missing, in the grid, carousel, row and thumbnail sizes. Takes a ready model: photo or silhouette, number, name, optional line, whether it is an Icon or an Essential (the colour of its frame) and its rarity (diamonds). No repository or rule inside |
+| `SpeciesCard` | One component for found and missing, in the grid, carousel, row and thumbnail sizes. Takes a ready model: photo or silhouette, number, name, optional line, whether it is an Icon or an Essential (the colour of its frame, and its stamp once found) and its rarity (leaves). No repository or rule inside |
 | `SpeciesSilhouette` | Draws an exact shape solid and any other pale with an outline. Falls back to the animal group. Never empty |
 | `SpeciesGrid` | Rows for a `LazyColumn`, with stable keys. Three or two columns; fewer with large text. Its last space can be a `RestCard`, which opens or closes the rest of a series, six or four in landscape |
 | `SectionHeader` | The only heading inside a page: a name with, on its right, a detail, a link, or dots and a count. `small` for a part inside another, such as a series. The cards under a series are `SpeciesCardRow`, which can end with the "+N to find" tile |
@@ -101,7 +101,7 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `RegionCard` | A region's poster in its own colours, with the name and one line under it, without a frame. `small` when several share a row |
 | `RegionRow` | A region in a list: small landscape, name, one or two lines about it, and whether the phone is there |
 | `WildlifeMap` | The map under all the others: MapLibre with a style of `MapStyle.kt`, the buttons, the credit and the dot of the phone. Composables go over it with `Modifier.over(state, point, size)`. In tests and previews, which cannot run MapLibre, the land is one colour and the rest is the same. What can be tapped on it must also be next to it as a normal control |
-| `RankEmblem` | Rank and optional progress ring |
+| `RankEmblem` | A `RankLevel` (the rank and which of its levels) and optional progress ring. `title()` writes it, "Tracker II", and `spoken()` is what screen readers hear. The drawings are paths in `RankArt`, one list of pieces for each `Rank`, and their colours are `RankColors` |
 | `DoorButton` | A filled button to another page, with an icon and two lines. Two go side by side; one alone can have an arrow |
 | `AwardBadge`, `AwardEmblem`, `AwardStar` | Award and stars, with the landscape of the region if it is of one. The badge has the name and the count and opens the explanation; the emblem is only the drawing, and can light its new stars. `ChangingAward` is the emblem while it changes on the page of a celebration |
 | `UserPhoto` | One of the user's photos, or the drawing of its group. Asks for the large size when it fills the screen, and keeps the usual one if that is all there is |
@@ -109,13 +109,13 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `PhotoMap` | `WildlifeMap` with the user's photos on it. Photos closer than 52dp are one group with a count. `top` says what is over it. It has buttons for everything a gesture does, and whatever it opens is also in the list with it |
 | `MapWithSheet` | A map on the whole page with a list in a sheet over its lower half, and next to it in landscape: Regions and the map of Animals |
 | `MonthStrip` | Twelve small bars, with a text equivalent |
-| `FlipCard` | A card with two sides of the same size, turned by a control next to it. A tap can do something else |
+| `FlipCard` | A card with two sides of the same size, turned by a control next to it. A tap can do something else, and `over` is something on its corner that turns with it |
 | `PhotoViewer` | One or more photos on the whole screen: a finger goes to the next, two enlarge it. With its credit |
 | `SightingCard` | One sighting, the cover of an outing or a species that others saw: 4:3 photo, title and lines, without a frame. `toFind` puts the dashed edge of its space in the album around the photo, for Nearby, and `wide` makes the photo 16:9. `compact` is the tighter one of Animals, with one line for each text and a `label` over the photo. Without a photo it has the group drawing |
 | `WideCardRow` | A row of species, sightings or regions with 4:3 photos (`AlbumDimens.PHOTO_RATIO`), for the regions to pick. In Animals and Nearby they are `SpeciesCardSize.Compact`, with 3:2 photos (`PHOTO_RATIO_COMPACT`) |
 | `Carousel` | The only row that moves sideways with cards: `style.md` §7.6. Gives each card its size, from the three `AlbumDimens.Carousel…` widths. With `onAll` it ends in a card that opens the whole list. It is lazy, so it also works with hundreds |
 | `WildlifeButton`, `SmallButton`, `WildlifeTextField`, `SearchField`, `SearchButton`, `SegmentedTabs`, `IconTabs`, `FilterRow`, `IconCircle`, `WildlifeMenu`, `WildlifeSheet` | Controls in `style.md` §9 |
-| `LargeCard` | One species as large as the screen allows: a picture in a slot, its number and its names. Used by the home, the species page and the celebration of a new species. It can have a line and open something |
+| `LargeCard` | One species as large as the screen allows: a picture in a slot, its number and its names. Used by the home, the species page and the celebration of a new species. It can have a line, in the `credit` style after a scientific name, and open something. In place of the line it can have a `ShortCredit`, the author and licence of the picture: a long name is cut, never the licence |
 | `FactRow` | One line of a short list of things to know: icon and sentence, which can lead somewhere |
 | `WildlifeBar` | Four tabs and the add button in the centre; a rail on the left in landscape. The button opens an Activity, so it is announced as a button, not a tab. It is drawn once, over the pages; a main page leaves it `barRoom()` |
 | `RankButton` | The emblem at the top right of the main pages. It opens the profile. `MainPageTitle` is the name of a page with it. A `Notice` is a mark on it, for old data or no connection; `RecordsUiState.notice()` decides it for the home and the profile |
@@ -126,6 +126,8 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `IconPanel` | An icon in a circle, a title and a text, for something that deserves more than a line. It can open something or have an action |
 | `WildlifeMessage` | One block for a page without content: heading, sentence and an optional button. With `icon` it is a whole page, in the middle |
 | `WildlifeLoading` | Still pale cards and one sentence |
+| `SpeciesStamp` | The stamp of an Icon or an Essential, from `stampLook()`: its icon, word and colours. `EarnedStamp` puts it over a found `LargeCard`, from outside, because the card would cut it. `SpeciesCard` draws the small one by itself with `earnedStamp()`, unless `stamp` is false, as in a celebration, which drops its own |
+| `RarityLeaves`, `RarityPill`, `RarityChoices`, `RarityStrip` | The rarity of a species: its leaves, the pill of a `LargeCard` with the leaves and the name of the level, the part of a `WildlifeMenu` that filters by it, and the line that says what is filtered. All in `RarityMark.kt` |
 | `LargeCardLoading` | The still shape of a `LargeCard`, as high as the real one. Used by the species page |
 | `SpeciesRow` | Search result: small card, number, name with the match underlined, second line, and "Icon" or "Essential" in words |
 
@@ -259,7 +261,7 @@ The trial of mammals also counted the marine ones. A third star of 25 birds of p
 
 ### 6.7 Rarity
 
-Since 27 December 2026 the large card of the home and of the species page names `encounterRarity`, as the stamp of a celebration does when a species is rare, and a found species has one diamond if it is rare and two if it is very rare (`SpeciesCardModel.rarity`, in the region of its album). An unknown level shows nothing. The XP rules give up to 150 XP for it.
+The large card of the home, of the species page and of a celebration names `encounterRarity` (`SpeciesCardModel.rarity`, in the region of its album), and since 30 December 2026 a found species has one leaf if it is uncommon, two if it is rare and three if it is very rare. A region and the species of Animals can be filtered by it (`isOf()`). An unknown level shows nothing. The XP rules give up to 150 XP for it.
 
 **Decided on 25 December 2026:** the bonus stays, and the data is made reliable first. The new levels and amounts below were agreed the same day and are in the catalogue and the app. A refresh keeps them, and a new species has no level until someone reviews it.
 
@@ -355,7 +357,8 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - A sighting opens its own page, which has the link to iNaturalist.
 - The map also shows where other people see the species: every research-grade observation, or the ones of the past year. A switch over the map chooses, for every species (`AppSettings.pastYear`). `ObservationDensityStore` asks iNaturalist's public grid (`GET /v1/grid/{zoom}/{x}/{y}.grid.json`), which has them already counted in squares, about 50 km in Europe. It asks for the tiles that cover the region, or 5° around the user's own areas when there is no album: 12 at most, one a second. Each tile stays on the phone by itself and shows at once; after 30 days it is asked for again, for the next time. What is outside the region is drawn too, so that it does not end in a straight line, but the map fits nearly all of what is inside (`CommonAreas.inView`). The colour goes by how many of the places have fewer (`commonAreas`), in five steps. Without a connection it says that it is not known.
 - A species the user has found leads with **their** photo. A missing one leads with the silhouette. The licensed reference photo appears when asked for, or directly when coming from Nearby. This replaces the current order, which puts the reference photo first.
-- Author and licence are on the card with the reference photo, on one line. On the whole screen they are complete and can be tapped.
+- A reference photo at least as high as wide keeps its top in the 4:3 frame (`SpeciesImage.upright`), so that the head is not cut. It opens whole. The catalogue has one only if the owner approved it: `shape_approved` in `media_manifest.yaml`, which also makes a refresh keep it.
+- Author and licence are on the card with the reference photo, on one line, without the other words of the credit (`CataloguePhotoPolicy.shortCredit`). On the whole screen they are complete and can be tapped.
 - A species outside the guides gets the same page with less on it. Family, description, conservation and photo are added from iNaturalist when online and kept for 30 days. The guide's own facts always win.
 - A failed download is one line with **Try again**.
 
@@ -412,7 +415,7 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - Use `ACTION_OPEN_DOCUMENT`, never the Android photo picker, which removes the location.
 - Without iNaturalist installed, offer to install it or open the website. Never write through the API.
 - The celebration belongs to the app shell and can appear over any main screen; on any other it waits. It shows `Celebration`, which the repository derives from unseen news. Closing it marks exactly what was shown as seen.
-- **Rebuilt on 28 December 2026.** `celebrationUi()` turns a `Celebration` and the `Records` into a list of steps, shown one after another by `Celebrate`: first a `NewSpecies` for each of three new Icons or Essentials at most (`OWN_PAGES`), then one page or sheet about the other sightings (`NewSpecies`, `Several`, `Past`, `Update` or `Updates`), then a `ListComplete` for each finished list, then a `NewAward` for every earned badge or star (completed badges, regions and new badges first), then a `NewRank`. It is null until `Records` has the same sightings, so the two never disagree.
+- **Rebuilt on 28 December 2026.** `celebrationUi()` turns a `Celebration` and the `Records` into a list of steps, shown one after another by `Celebrate`: first a `NewSpecies` for each of three new Icons or Essentials at most (`OWN_PAGES`), then one page or sheet about the other sightings (`NewSpecies`, `Several`, `Past`, `Update` or `Updates`), then a `ListComplete` for each finished list, then a `NewAward` for every earned badge or star (completed badges, regions and new badges first), then a `NewRank`. A new level of the same rank is the `level` of the last step about sightings, and never comes with a `NewRank`. It is null until `Records` has the same sightings, so the two never disagree.
 - The XP of a finished list is on its own page and not in the first step. A completed `Goal` goes on `ListComplete` when it is the Essentials list, or on the page or sheet of the sighting when it is a chosen series. Every earned badge or star is its own `NewAward` page after the sightings and finished lists, never inline on a sighting page or sheet.
 - A sighting is a new species when it earned that reward, not when it is the oldest by date.
 - `CelebrationScore` gives every part of a page its `MotionStep`, one after another, with the durations of `AlbumMotion`. `CelebrationPage` takes the time since it began as a parameter. Turning the phone does not begin the motion again. The button does nothing but skip until it can be seen.
@@ -423,6 +426,7 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 ### Profile, settings and account
 
 - Profile owns rank, XP, awards, goal and statistics. Home shows only the emblem.
+- **The levels of a rank** are not in `progression.yaml`: `steps()` in `Progress.kt` divides the XP of each rank in three. In the code a `ProgressionLevel` is the rank and a `RankStep` is one of its levels.
 - **Part (a) built on 26 December 2026** in `ui/screens/profile`: `ProfileScreen` and `AwardsScreen`. Both show `RecordsViewModel`'s state; `awards()` and `xpSources()` are pure functions, tested in `AwardsTest`.
 - **Polished on 28 December 2026.** `RankCard` puts together the name, the emblem, the XP and the numbers. The title to wear is gone. `ProgressionStore` keeps instead the name that the user writes, one per iNaturalist account. It is never sent, and deleting the local data clears it.
 - **To add an award:** an entry in `Award` with its `AwardGroup`, name, explanation, unit, three levels, colour and silhouette, and its rule in `awards()`. The page, the profile, the sheet and the celebration need no change. A new `AwardGroup` is a new section.

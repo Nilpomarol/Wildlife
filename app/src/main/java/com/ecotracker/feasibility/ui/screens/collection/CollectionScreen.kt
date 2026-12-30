@@ -42,6 +42,7 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.OpenAlbumReason
+import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.ui.album.AlbumIcons
 import com.wildlife.feasibility.ui.album.ChoiceRow
@@ -54,7 +55,10 @@ import com.wildlife.feasibility.ui.album.IconTabs
 import com.wildlife.feasibility.ui.album.LARGE_TEXT
 import com.wildlife.feasibility.ui.album.Notice
 import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.RankLevel
 import com.wildlife.feasibility.ui.album.RankButton
+import com.wildlife.feasibility.ui.album.RarityChoices
+import com.wildlife.feasibility.ui.album.RarityStrip
 import com.wildlife.feasibility.ui.album.RestCard
 import com.wildlife.feasibility.ui.album.SectionHeader
 import com.wildlife.feasibility.ui.album.SegmentedTabs
@@ -93,7 +97,7 @@ fun CollectionScreen(
     locating: Locating = Locating.IDLE,
     jump: AlbumJump? = null,
     onJumped: () -> Unit = {},
-    rank: Rank = Rank.Tourist,
+    rank: RankLevel = RankLevel(Rank.Tourist),
     rankProgress: Float = 0f,
     notice: Notice? = null,
     chosenColumns: Int = 3,
@@ -140,6 +144,7 @@ private fun AlbumPage(
     var group by rememberSaveable { mutableStateOf<String?>(null) }
     var filter by rememberSaveable { mutableStateOf(FoundFilter.ALL) }
     var order by rememberSaveable { mutableStateOf(AlbumOrder.SERIES) }
+    var rarities by rememberSaveable { mutableStateOf(arrayListOf<EncounterRarity>()) }
     var opened by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
     var collapsed by rememberSaveable { mutableStateOf(arrayListOf<String>()) }
     var squares by rememberSaveable { mutableStateOf(false) }
@@ -148,8 +153,8 @@ private fun AlbumPage(
     val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
     val controlsStay = LocalDensity.current.fontScale < LARGE_TEXT
     val columns = rememberSpeciesColumns(chosenColumns)
-    val rows = remember(album, group, filter, order, opened, collapsed, columns.count, squares) {
-        albumRows(album, group, filter, order, opened.toSet(), columns.count, collapsed.toSet(), squares)
+    val rows = remember(album, group, filter, order, opened, collapsed, columns.count, squares, rarities) {
+        albumRows(album, group, filter, order, opened.toSet(), columns.count, collapsed.toSet(), squares, rarities.toSet())
     }
     val currentRows by rememberUpdatedState(rows)
     // Each region starts from the top. The filters and the order stay.
@@ -174,6 +179,7 @@ private fun AlbumPage(
         if (jump.seriesKey != null) {
             group = null
             filter = FoundFilter.ALL
+            rarities = arrayListOf()
             order = AlbumOrder.SERIES
             collapsed = ArrayList(collapsed - jump.seriesKey)
             squares = false
@@ -211,19 +217,23 @@ private fun AlbumPage(
         }
         val controls = @Composable {
             AlbumControls(
-                album, group, filter, landscape && controlsStay,
+                album, group, filter, rarities.toSet(), landscape && controlsStay,
                 onGroup = { group = it },
                 onFilter = { filter = it },
                 onSearch = actions.onSearch,
-                // The squares have one order and take the whole width.
-                menu = { if (!squares) AlbumMenu(order, { order = it }, chosenColumns, onColumns) },
+                onAnyRarity = { rarities = arrayListOf() },
+                menu = { AlbumMenu(rarities.toSet(), { rarities = ArrayList(it) }, squares, order, { order = it }, chosenColumns, onColumns) },
                 modifier = Modifier.onSizeChanged { controlsHeight = it.height },
             )
         }
         if (controlsStay) stickyHeader("controls") { controls() } else item("controls") { controls() }
         if (rows.isEmpty()) {
             item("empty") {
-                NothingToShow(album, group, filter, onFilter = { filter = it })
+                if (rarities.isEmpty()) NothingToShow(album, group, filter, onFilter = { filter = it })
+                else WildlifeMessage(
+                    stringResource(R.string.rarity_none_title), stringResource(R.string.rarity_none_text),
+                    action = stringResource(R.string.rarity_clear), onAction = { rarities = arrayListOf() },
+                )
             }
         }
         if (squares && rows.isNotEmpty()) item("names") { SquareNames(outside = album.outside.isNotEmpty()) }
@@ -313,10 +323,12 @@ private fun AlbumControls(
     album: Album,
     group: String?,
     filter: FoundFilter,
+    rarities: Set<EncounterRarity>,
     sideBySide: Boolean,
     onGroup: (String?) -> Unit,
     onFilter: (FoundFilter) -> Unit,
     onSearch: () -> Unit,
+    onAnyRarity: () -> Unit,
     menu: @Composable () -> Unit,
     modifier: Modifier = Modifier,
 ) {
@@ -327,8 +339,8 @@ private fun AlbumControls(
                 Modifier,
             )
             FilterRow(
-                listOf(FilterOption(stringResource(R.string.all), count = album.count(null, filter))) +
-                    GROUPS.map { (key, name) -> FilterOption(stringResource(name), key, album.count(key, filter)) },
+                listOf(FilterOption(stringResource(R.string.all), count = album.count(null, filter, rarities))) +
+                    GROUPS.map { (key, name) -> FilterOption(stringResource(name), key, album.count(key, filter, rarities)) },
                 selected = GROUPS.indexOfFirst { it.first == group } + 1,
                 onSelect = { onGroup(GROUPS.getOrNull(it - 1)?.first) },
                 modifier = Modifier.weight(1f),
@@ -343,13 +355,18 @@ private fun AlbumControls(
             filter.ordinal, { onFilter(FoundFilter.entries[it]) }, place,
         )
     }
-    val page = modifier.fillMaxWidth().background(AlbumTheme.colors.page)
-    if (sideBySide) Row(page, verticalAlignment = Alignment.CenterVertically) {
-        tabs(Modifier.width(270.dp).padding(start = WildlifeSpacing.Screen))
-        groups(Modifier.weight(1f))
-    } else Column(page) {
-        tabs(Modifier.padding(horizontal = WildlifeSpacing.Screen))
-        groups(Modifier)
+    Column(modifier.fillMaxWidth().background(AlbumTheme.colors.page)) {
+        if (sideBySide) Row(verticalAlignment = Alignment.CenterVertically) {
+            tabs(Modifier.width(270.dp).padding(start = WildlifeSpacing.Screen))
+            groups(Modifier.weight(1f))
+        } else {
+            tabs(Modifier.padding(horizontal = WildlifeSpacing.Screen))
+            groups(Modifier)
+        }
+        RarityStrip(
+            rarities, album.count(group, filter, rarities), onAnyRarity,
+            Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(bottom = WildlifeSpacing.Micro),
+        )
     }
 }
 
@@ -391,11 +408,15 @@ private fun NothingToShow(album: Album, group: String?, filter: FoundFilter, onF
     }
 }
 
+/** @param squares they have one order and take the whole width, so only the rarity is left to choose. */
 @Composable
 private fun AlbumMenu(
+    rarities: Set<EncounterRarity>, onRarities: (Set<EncounterRarity>) -> Unit, squares: Boolean,
     order: AlbumOrder, onOrder: (AlbumOrder) -> Unit, columns: Int, onColumns: (Int) -> Unit,
 ) = WildlifeMenu(AlbumIcons.Settings, stringResource(R.string.album_options)) { close ->
-    ChoiceTitle(stringResource(R.string.album_order))
+    RarityChoices(rarities, onRarities)
+    if (squares) return@WildlifeMenu
+    ChoiceTitle(stringResource(R.string.album_order), Modifier.padding(top = WildlifeSpacing.Small))
     listOf(
         AlbumOrder.SERIES to R.string.album_order_series,
         AlbumOrder.NEWEST to R.string.album_order_newest,

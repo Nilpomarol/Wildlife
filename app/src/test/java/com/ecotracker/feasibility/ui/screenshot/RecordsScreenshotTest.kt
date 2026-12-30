@@ -10,6 +10,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -21,6 +23,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
@@ -37,6 +40,7 @@ import com.wildlife.feasibility.data.testObservation
 import com.wildlife.feasibility.game.calculateProgress
 import com.wildlife.feasibility.ui.album.PageDots
 import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.RankLevel
 import com.wildlife.feasibility.ui.screens.collection.Locating
 import com.wildlife.feasibility.ui.screens.nearby.nearbyResults
 import com.wildlife.feasibility.ui.screens.profile.DataScreen
@@ -113,7 +117,7 @@ class RecordsScreenshotTest {
         val newestFirst = sightings.sortedByDescending(Observation::observedOn)
         val content = catalogue.gameContent()
         return RecordsUiState(
-            loading = false, login = "ocell", downloaded = true, syncedAtMs = 0, rank = Rank.Tracker, rankProgress = 0.6f,
+            loading = false, login = "ocell", downloaded = true, syncedAtMs = 0, rank = RankLevel(Rank.Tracker, 3), rankProgress = 0.6f,
             today = LocalDate.of(2026, 12, 26),
             records = records(
                 Snapshot(null, newestFirst, content, calculateProgress(newestFirst, content)), catalogue, hidden,
@@ -265,7 +269,14 @@ class RecordsScreenshotTest {
         // What was chosen stays in the other view.
         composeRule.onNodeWithText("Espècies").performClick()
         composeRule.onNodeWithText("Doñana i Andújar").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("Agrupa i columnes").performClick()
+        // Only a species has a rarity.
+        composeRule.onNodeWithContentDescription("Raresa, agrupa i columnes").performClick()
+        composeRule.onNodeWithText("Rara").performClick()
+        composeRule.onNodeWithText("Per any").performClick()
+        composeRule.waitForIdle()
+        picture("rarity")
+        composeRule.onNodeWithContentDescription("Treu el filtre de raresa").performClick()
+        composeRule.onNodeWithContentDescription("Raresa, agrupa i columnes").performClick()
         composeRule.onNodeWithText("Dues").performClick()
         composeRule.waitForIdle()
         assertEquals(2, columns)
@@ -388,10 +399,16 @@ class RecordsScreenshotTest {
         composeRule.onNodeWithContentDescription("El teu carnet.", substring = true).performClick()
         list.performScrollToNode(hasText("8 de noves el 2026"))
         composeRule.onNodeWithText("8 de noves el 2026").performClick()
+        list.performScrollToNode(hasText("Les teves regions"))
+        composeRule.onNode(
+            hasScrollToIndexAction() and hasAnyAncestor(hasScrollToIndexAction()) and
+                hasAnyDescendant(hasText("Europa mediterrània")),
+            useUnmergedTree = true,
+        ).performScrollToKey("boreal_europe")
+        composeRule.onNodeWithText("Europa boreal", useUnmergedTree = true).performClick()
         list.performScrollToNode(hasText("El teu objectiu"))
-        composeRule.onNodeWithText("Àfrica oriental", useUnmergedTree = true).performClick()
         composeRule.onNodeWithText("El teu objectiu").performClick()
-        assertEquals(listOf("regions", "species $HOOPOE", "profile", "animals", "east_africa", "goal mediterranean_europe"), opened)
+        assertEquals(listOf("regions", "species $HOOPOE", "profile", "animals", "boreal_europe", "goal mediterranean_europe"), opened)
     }
 
     @Test

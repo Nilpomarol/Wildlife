@@ -16,6 +16,7 @@ import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.rotate
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.unit.dp
+import com.wildlife.feasibility.ui.theme.AlbumDimens
 import com.wildlife.feasibility.ui.theme.AlbumMotion
 import com.wildlife.feasibility.ui.theme.MotionStep
 import kotlin.math.PI
@@ -27,11 +28,14 @@ import kotlin.math.sin
  *
  * @param cards how many arrive one after another.
  * @param photoMs the photo or the ring that fills up.
- * @param stamp the second moment, after a silence: an Icon, an Essential, a rare species or a new rank.
+ * @param stamp the second moment, after a silence: an Icon, an Essential, an award or a new rank.
+ * @param leaves of a rare species, which fall one by one after the stamp, or after the silence when there is none.
  * @param reasons of the XP.
  * @param panels what changed, one after another.
  */
-internal class CelebrationScore(cards: Int = 0, photoMs: Int = 0, stamp: Boolean = false, reasons: Int = 0, panels: Int = 0) {
+internal class CelebrationScore(
+    cards: Int = 0, photoMs: Int = 0, stamp: Boolean = false, leaves: Int = 0, reasons: Int = 0, panels: Int = 0,
+) {
     private var at = AlbumMotion.PAGE_MS / 2
     private fun next(ms: Int, thenMs: Int = ms) = MotionStep(at, ms).also { at += thenMs }
 
@@ -45,17 +49,29 @@ internal class CelebrationScore(cards: Int = 0, photoMs: Int = 0, stamp: Boolean
     } else null
     val shake = this.stamp?.let { MotionStep(it.endMs, AlbumMotion.SHAKE_MS) }
     val stampBurst = this.stamp?.let { MotionStep(it.endMs, AlbumMotion.BURST_MS) }
+    val leaves = List(leaves) {
+        if (it == 0 && !stamp) at += AlbumMotion.HOLD_MS
+        next(AlbumMotion.LEAF_MS)
+    }
+    /** For what has no stamp. */
+    val leavesBurst = this.leaves.lastOrNull()?.takeIf { !stamp }?.let { MotionStep(it.endMs, AlbumMotion.BURST_MS) }
     val total = next(AlbumMotion.POP_MS, AlbumMotion.POP_MS / 2)
     val reasons = List(reasons) { next(AlbumMotion.REASON_MS) }
     val panels = List(panels) { next(AlbumMotion.PANEL_MS, AlbumMotion.PANEL_MS * 2 / 3) }
     val button = next(AlbumMotion.POP_MS)
-    val endMs = maxOf(button.endMs, burst.endMs, stampBurst?.endMs ?: 0)
+    val endMs = maxOf(button.endMs, burst.endMs, stampBurst?.endMs ?: 0, leavesBurst?.endMs ?: 0)
+
+    /** How many leaves have arrived. */
+    fun leavesAt(elapsedMs: Float): Float = leaves.fold(0f) { sum, leaf -> sum + leaf.at(elapsedMs) }
 
     /** The moments to feel in the hand, and how. */
     val beats: List<Pair<Int, Int>> = buildList {
         if (cards > 1) this@CelebrationScore.cards.forEach { add(it.endMs to HapticFeedbackConstants.CLOCK_TICK) }
         else photo?.let { add(it.endMs to HapticFeedbackConstants.CONTEXT_CLICK) }
         this@CelebrationScore.stamp?.let { add(it.endMs to STRONG) }
+        this@CelebrationScore.leaves.forEach {
+            add(it.endMs to if (it.endMs == leavesBurst?.startMs) STRONG else HapticFeedbackConstants.CLOCK_TICK)
+        }
         this@CelebrationScore.reasons.forEach { add(it.startMs to HapticFeedbackConstants.CLOCK_TICK) }
     }.sortedBy { it.first }
 }
@@ -95,7 +111,7 @@ internal fun Modifier.stamps(step: MotionStep, elapsedMs: () -> Float) = graphic
     alpha = (done * 2).coerceAtMost(1f)
     scaleX = 1 + 2.2f * (1 - FastOutLinearInEasing.transform(done))
     scaleY = scaleX
-    rotationZ = 7f
+    rotationZ = AlbumDimens.STAMP_TILT
 }
 
 /** The size of something small that falls from close to the eye. Nothing before that. */

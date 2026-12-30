@@ -13,6 +13,8 @@ data class SpeciesImage(
     /** What a silhouette really shows: often the family rather than the species itself. */
     val shownTaxon: String? = null,
     val shownRank: String? = null,
+    /** At least as high as wide, so a 4:3 frame has to cut a lot of it. */
+    val upright: Boolean = false,
 )
 
 /** The images chosen for one species. [silhouettes] go from the closest match to the broadest. */

@@ -1,96 +1,629 @@
 {
-  "schema_version": 1,
   "regions": {
-    "mediterranean_europe": {
-      "places": [
-        { "id": 6774, "name": "Spain" },
-        { "id": 7122, "name": "Portugal" },
-        { "id": 6973, "name": "Italy" },
-        { "id": 7094, "name": "Greece" },
-        { "id": 8196, "name": "Croatia" },
-        { "id": 8505, "name": "Albania" },
-        { "id": 8859, "name": "Montenegro" },
-        { "id": 8240, "name": "Malta" },
-        { "id": 10289, "name": "Cyprus" }
-      ],
+    "boreal_europe": {
       "groups": [
-        { "key": "mammals", "taxon_id": 40151, "target": 120 },
-        { "key": "birds", "taxon_id": 3, "target": 360 },
-        { "key": "reptiles", "taxon_id": 26036, "target": 110 },
-        { "key": "fish", "taxon_id": 47178, "target": 150 },
-        { "key": "amphibians", "taxon_id": 20978, "target": 60 }
-      ]
-    },
-    "temperate_europe": {
-      "places": [
-        { "id": 6718, "name": "Ireland" }, { "id": 6753, "name": "France" },
-        { "id": 6857, "name": "United Kingdom" }, { "id": 7008, "name": "Belgium" },
-        { "id": 7207, "name": "Germany" }, { "id": 7236, "name": "Switzerland" },
-        { "id": 7399, "name": "Hungary" }, { "id": 7506, "name": "Netherlands" },
-        { "id": 7800, "name": "Poland" }, { "id": 8050, "name": "Latvia" },
-        { "id": 8051, "name": "Denmark" }, { "id": 8057, "name": "Austria" },
-        { "id": 8147, "name": "Luxembourg" }, { "id": 8263, "name": "Liechtenstein" },
-        { "id": 8264, "name": "Czechia" }, { "id": 8266, "name": "Lithuania" },
-        { "id": 8267, "name": "Slovakia" }, { "id": 10291, "name": "Guernsey" },
-        { "id": 10294, "name": "Isle of Man" }, { "id": 10296, "name": "Jersey" }
+        {
+          "key": "mammals",
+          "target": 65,
+          "taxon_id": 40151
+        },
+        {
+          "key": "birds",
+          "target": 205,
+          "taxon_id": 3
+        },
+        {
+          "key": "reptiles",
+          "target": 12,
+          "taxon_id": 26036
+        },
+        {
+          "key": "fish",
+          "target": 45,
+          "taxon_id": 47178
+        },
+        {
+          "key": "sharks_rays",
+          "target": 6,
+          "taxon_id": 196614
+        },
+        {
+          "key": "amphibians",
+          "target": 15,
+          "taxon_id": 20978
+        }
       ],
-      "groups": [
-        { "key": "mammals", "taxon_id": 40151, "target": 80 },
-        { "key": "birds", "taxon_id": 3, "target": 220 },
-        { "key": "reptiles", "taxon_id": 26036, "target": 45 },
-        { "key": "fish", "taxon_id": 47178, "target": 70 },
-        { "key": "amphibians", "taxon_id": 20978, "target": 45 }
-      ]
-    },
-    "east_africa": {
       "places": [
-        { "id": 6846, "name": "Ethiopia" }, { "id": 7042, "name": "Kenya" },
-        { "id": 6968, "name": "Uganda" }, { "id": 7144, "name": "Tanzania" },
-        { "id": 7142, "name": "Rwanda" }, { "id": 7106, "name": "Burundi" },
-        { "id": 51754, "name": "South Sudan" }
-      ],
-      "groups": [
-        { "key": "mammals", "taxon_id": 40151, "target": 160 },
-        { "key": "birds", "taxon_id": 3, "target": 420 },
-        { "key": "reptiles", "taxon_id": 26036, "target": 110 },
-        { "key": "fish", "taxon_id": 47178, "target": 160 },
-        { "key": "amphibians", "taxon_id": 20978, "target": 80 }
-      ]
-    },
-    "southern_africa": {
-      "places": [
-        { "id": 6685, "name": "Saint Helena" }, { "id": 6986, "name": "South Africa" },
-        { "id": 7100, "name": "Angola" }, { "id": 7105, "name": "Botswana" },
-        { "id": 7113, "name": "Malawi" }, { "id": 7134, "name": "Mozambique" },
-        { "id": 7140, "name": "Namibia" }, { "id": 7143, "name": "Eswatini" },
-        { "id": 7145, "name": "Zambia" }, { "id": 7146, "name": "Zimbabwe" },
-        { "id": 8489, "name": "Lesotho" }
-      ],
-      "groups": [
-        { "key": "mammals", "taxon_id": 40151, "target": 100 },
-        { "key": "birds", "taxon_id": 3, "target": 240 },
-        { "key": "reptiles", "taxon_id": 26036, "target": 70 },
-        { "key": "fish", "taxon_id": 47178, "target": 55 },
-        { "key": "sharks_rays", "taxon_id": 196614, "target": 10 },
-        { "key": "amphibians", "taxon_id": 20978, "target": 45 }
+        {
+          "id": 7016,
+          "name": "Norway"
+        },
+        {
+          "id": 7020,
+          "name": "Finland"
+        },
+        {
+          "id": 7278,
+          "name": "Iceland"
+        },
+        {
+          "id": 7353,
+          "name": "Svalbard and Jan Mayen"
+        },
+        {
+          "id": 7599,
+          "name": "Sweden"
+        },
+        {
+          "id": 8265,
+          "name": "Estonia"
+        },
+        {
+          "id": 10282,
+          "name": "Åland"
+        },
+        {
+          "id": 10290,
+          "name": "Faroe Islands"
+        }
       ]
     },
     "caribbean": {
-      "places": [
-        { "id": 6944, "name": "Cuba" }, { "id": 8748, "name": "Jamaica" },
-        { "id": 7526, "name": "Haiti" }, { "id": 6931, "name": "Dominican Republic" },
-        { "id": 7313, "name": "Bahamas" }, { "id": 6848, "name": "Puerto Rico" },
-        { "id": 10319, "name": "United States Virgin Islands" },
-        { "id": 10318, "name": "British Virgin Islands" }, { "id": 10281, "name": "Anguilla" },
-        { "id": 8177, "name": "Guadeloupe" }, { "id": 10305, "name": "Martinique" }
-      ],
       "groups": [
-        { "key": "mammals", "taxon_id": 40151, "target": 100 },
-        { "key": "birds", "taxon_id": 3, "target": 330 },
-        { "key": "reptiles", "taxon_id": 26036, "target": 130 },
-        { "key": "fish", "taxon_id": 47178, "target": 180 },
-        { "key": "amphibians", "taxon_id": 20978, "target": 70 }
+        {
+          "key": "mammals",
+          "target": 100,
+          "taxon_id": 40151
+        },
+        {
+          "key": "birds",
+          "target": 330,
+          "taxon_id": 3
+        },
+        {
+          "key": "reptiles",
+          "target": 130,
+          "taxon_id": 26036
+        },
+        {
+          "key": "fish",
+          "target": 180,
+          "taxon_id": 47178
+        },
+        {
+          "key": "amphibians",
+          "target": 70,
+          "taxon_id": 20978
+        }
+      ],
+      "places": [
+        {
+          "id": 6944,
+          "name": "Cuba"
+        },
+        {
+          "id": 8748,
+          "name": "Jamaica"
+        },
+        {
+          "id": 7526,
+          "name": "Haiti"
+        },
+        {
+          "id": 6931,
+          "name": "Dominican Republic"
+        },
+        {
+          "id": 7313,
+          "name": "Bahamas"
+        },
+        {
+          "id": 6848,
+          "name": "Puerto Rico"
+        },
+        {
+          "id": 10319,
+          "name": "United States Virgin Islands"
+        },
+        {
+          "id": 10318,
+          "name": "British Virgin Islands"
+        },
+        {
+          "id": 10281,
+          "name": "Anguilla"
+        },
+        {
+          "id": 8177,
+          "name": "Guadeloupe"
+        },
+        {
+          "id": 10305,
+          "name": "Martinique"
+        }
+      ]
+    },
+    "east_africa": {
+      "groups": [
+        {
+          "key": "mammals",
+          "target": 160,
+          "taxon_id": 40151
+        },
+        {
+          "key": "birds",
+          "target": 420,
+          "taxon_id": 3
+        },
+        {
+          "key": "reptiles",
+          "target": 110,
+          "taxon_id": 26036
+        },
+        {
+          "key": "fish",
+          "target": 160,
+          "taxon_id": 47178
+        },
+        {
+          "key": "amphibians",
+          "target": 80,
+          "taxon_id": 20978
+        }
+      ],
+      "places": [
+        {
+          "id": 6846,
+          "name": "Ethiopia"
+        },
+        {
+          "id": 7042,
+          "name": "Kenya"
+        },
+        {
+          "id": 6968,
+          "name": "Uganda"
+        },
+        {
+          "id": 7144,
+          "name": "Tanzania"
+        },
+        {
+          "id": 7142,
+          "name": "Rwanda"
+        },
+        {
+          "id": 7106,
+          "name": "Burundi"
+        },
+        {
+          "id": 51754,
+          "name": "South Sudan"
+        }
+      ]
+    },
+    "mediterranean_europe": {
+      "groups": [
+        {
+          "key": "mammals",
+          "target": 120,
+          "taxon_id": 40151
+        },
+        {
+          "key": "birds",
+          "target": 360,
+          "taxon_id": 3
+        },
+        {
+          "key": "reptiles",
+          "target": 110,
+          "taxon_id": 26036
+        },
+        {
+          "key": "fish",
+          "target": 150,
+          "taxon_id": 47178
+        },
+        {
+          "key": "amphibians",
+          "target": 60,
+          "taxon_id": 20978
+        }
+      ],
+      "places": [
+        {
+          "id": 6774,
+          "name": "Spain"
+        },
+        {
+          "id": 7122,
+          "name": "Portugal"
+        },
+        {
+          "id": 6973,
+          "name": "Italy"
+        },
+        {
+          "id": 7094,
+          "name": "Greece"
+        },
+        {
+          "id": 8196,
+          "name": "Croatia"
+        },
+        {
+          "id": 8505,
+          "name": "Albania"
+        },
+        {
+          "id": 8859,
+          "name": "Montenegro"
+        },
+        {
+          "id": 8240,
+          "name": "Malta"
+        },
+        {
+          "id": 10289,
+          "name": "Cyprus"
+        }
+      ]
+    },
+    "siberia_boreal_asia": {
+      "groups": [
+        {
+          "key": "mammals",
+          "target": 100,
+          "taxon_id": 40151
+        },
+        {
+          "key": "birds",
+          "target": 245,
+          "taxon_id": 3
+        },
+        {
+          "key": "reptiles",
+          "target": 42,
+          "taxon_id": 26036
+        },
+        {
+          "key": "fish",
+          "target": 70,
+          "taxon_id": 47178
+        },
+        {
+          "key": "sharks_rays",
+          "target": 9,
+          "taxon_id": 196614
+        },
+        {
+          "key": "amphibians",
+          "target": 26,
+          "taxon_id": 20978
+        }
+      ],
+      "places": [
+        {
+          "id": 7161,
+          "name": "Russia"
+        },
+        {
+          "id": 7347,
+          "name": "Mongolia"
+        }
+      ]
+    },
+    "southern_africa": {
+      "groups": [
+        {
+          "key": "mammals",
+          "target": 100,
+          "taxon_id": 40151
+        },
+        {
+          "key": "birds",
+          "target": 240,
+          "taxon_id": 3
+        },
+        {
+          "key": "reptiles",
+          "target": 70,
+          "taxon_id": 26036
+        },
+        {
+          "key": "fish",
+          "target": 55,
+          "taxon_id": 47178
+        },
+        {
+          "key": "sharks_rays",
+          "target": 10,
+          "taxon_id": 196614
+        },
+        {
+          "key": "amphibians",
+          "target": 45,
+          "taxon_id": 20978
+        }
+      ],
+      "places": [
+        {
+          "id": 6685,
+          "name": "Saint Helena"
+        },
+        {
+          "id": 6986,
+          "name": "South Africa"
+        },
+        {
+          "id": 7100,
+          "name": "Angola"
+        },
+        {
+          "id": 7105,
+          "name": "Botswana"
+        },
+        {
+          "id": 7113,
+          "name": "Malawi"
+        },
+        {
+          "id": 7134,
+          "name": "Mozambique"
+        },
+        {
+          "id": 7140,
+          "name": "Namibia"
+        },
+        {
+          "id": 7143,
+          "name": "Eswatini"
+        },
+        {
+          "id": 7145,
+          "name": "Zambia"
+        },
+        {
+          "id": 7146,
+          "name": "Zimbabwe"
+        },
+        {
+          "id": 8489,
+          "name": "Lesotho"
+        }
+      ]
+    },
+    "temperate_boreal_north_america": {
+      "groups": [
+        {
+          "key": "mammals",
+          "target": 100,
+          "taxon_id": 40151
+        },
+        {
+          "key": "birds",
+          "target": 240,
+          "taxon_id": 3
+        },
+        {
+          "key": "reptiles",
+          "target": 75,
+          "taxon_id": 26036
+        },
+        {
+          "key": "fish",
+          "target": 60,
+          "taxon_id": 47178
+        },
+        {
+          "key": "sharks_rays",
+          "target": 10,
+          "taxon_id": 196614
+        },
+        {
+          "key": "amphibians",
+          "target": 60,
+          "taxon_id": 20978
+        }
+      ],
+      "places": [
+        {
+          "id": 1,
+          "name": "United States"
+        },
+        {
+          "id": 6712,
+          "name": "Canada"
+        },
+        {
+          "id": 7704,
+          "name": "Greenland"
+        },
+        {
+          "id": 8638,
+          "name": "Bermuda"
+        },
+        {
+          "id": 10311,
+          "name": "Saint Pierre and Miquelon"
+        }
+      ]
+    },
+    "temperate_east_asia": {
+      "groups": [
+        {
+          "key": "mammals",
+          "target": 85,
+          "taxon_id": 40151
+        },
+        {
+          "key": "birds",
+          "target": 225,
+          "taxon_id": 3
+        },
+        {
+          "key": "reptiles",
+          "target": 70,
+          "taxon_id": 26036
+        },
+        {
+          "key": "fish",
+          "target": 50,
+          "taxon_id": 47178
+        },
+        {
+          "key": "sharks_rays",
+          "target": 10,
+          "taxon_id": 196614
+        },
+        {
+          "key": "amphibians",
+          "target": 50,
+          "taxon_id": 20978
+        }
+      ],
+      "places": [
+        {
+          "id": 6737,
+          "name": "Japan"
+        },
+        {
+          "id": 6891,
+          "name": "South Korea"
+        },
+        {
+          "id": 6903,
+          "name": "China"
+        },
+        {
+          "id": 7613,
+          "name": "Hong Kong"
+        },
+        {
+          "id": 7887,
+          "name": "Taiwan"
+        },
+        {
+          "id": 8432,
+          "name": "North Korea"
+        },
+        {
+          "id": 10301,
+          "name": "Macao"
+        }
+      ]
+    },
+    "temperate_europe": {
+      "groups": [
+        {
+          "key": "mammals",
+          "target": 80,
+          "taxon_id": 40151
+        },
+        {
+          "key": "birds",
+          "target": 220,
+          "taxon_id": 3
+        },
+        {
+          "key": "reptiles",
+          "target": 45,
+          "taxon_id": 26036
+        },
+        {
+          "key": "fish",
+          "target": 70,
+          "taxon_id": 47178
+        },
+        {
+          "key": "amphibians",
+          "target": 45,
+          "taxon_id": 20978
+        }
+      ],
+      "places": [
+        {
+          "id": 6718,
+          "name": "Ireland"
+        },
+        {
+          "id": 6753,
+          "name": "France"
+        },
+        {
+          "id": 6857,
+          "name": "United Kingdom"
+        },
+        {
+          "id": 7008,
+          "name": "Belgium"
+        },
+        {
+          "id": 7207,
+          "name": "Germany"
+        },
+        {
+          "id": 7236,
+          "name": "Switzerland"
+        },
+        {
+          "id": 7399,
+          "name": "Hungary"
+        },
+        {
+          "id": 7506,
+          "name": "Netherlands"
+        },
+        {
+          "id": 7800,
+          "name": "Poland"
+        },
+        {
+          "id": 8050,
+          "name": "Latvia"
+        },
+        {
+          "id": 8051,
+          "name": "Denmark"
+        },
+        {
+          "id": 8057,
+          "name": "Austria"
+        },
+        {
+          "id": 8147,
+          "name": "Luxembourg"
+        },
+        {
+          "id": 8263,
+          "name": "Liechtenstein"
+        },
+        {
+          "id": 8264,
+          "name": "Czechia"
+        },
+        {
+          "id": 8266,
+          "name": "Lithuania"
+        },
+        {
+          "id": 8267,
+          "name": "Slovakia"
+        },
+        {
+          "id": 10291,
+          "name": "Guernsey"
+        },
+        {
+          "id": 10294,
+          "name": "Isle of Man"
+        },
+        {
+          "id": 10296,
+          "name": "Jersey"
+        }
       ]
     }
-  }
+  },
+  "schema_version": 1
 }

@@ -2,6 +2,30 @@
   "conservation": [
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:25:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/25",
+      "status": "NT",
+      "taxon_id": 25
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:26:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/26",
+      "status": "VU",
+      "taxon_id": 26
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:39:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/39",
+      "status": "VU",
+      "taxon_id": 39
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-12-29",
       "source_revision": "inaturalist-taxon:47:unknown",
       "source_url": "https://www.inaturalist.org/taxa/47",
@@ -58,6 +82,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:1094:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/1094",
+      "status": "NT",
+      "taxon_id": 1094
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:2938:unknown",
       "source_url": "https://www.inaturalist.org/taxa/2938",
@@ -106,11 +138,27 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:3729:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/3729",
+      "status": "VU",
+      "taxon_id": 3729
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:3753:unknown",
       "source_url": "https://www.inaturalist.org/taxa/3753",
       "status": "EN",
       "taxon_id": 3753
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:3774:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/3774",
+      "status": "EN",
+      "taxon_id": 3774
     },
     {
       "authority": "IUCN Red List",
@@ -138,7 +186,15 @@
     },
     {
       "authority": "IUCN Red List",
-      "retrieved_at": "2026-08-25",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:3854:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/3854",
+      "status": "NT",
+      "taxon_id": 3854
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
       "source_revision": "inaturalist-taxon:3857:unknown",
       "source_url": "https://www.inaturalist.org/taxa/3857",
       "status": "NT",
@@ -210,6 +266,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:3919:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/3919",
+      "status": "NT",
+      "taxon_id": 3919
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:3938:unknown",
       "source_url": "https://www.inaturalist.org/taxa/3938",
@@ -218,7 +282,7 @@
     },
     {
       "authority": "IUCN Red List",
-      "retrieved_at": "2026-08-25",
+      "retrieved_at": "2026-12-30",
       "source_revision": "inaturalist-taxon:3947:unknown",
       "source_url": "https://www.inaturalist.org/taxa/3947",
       "status": "NT",
@@ -234,11 +298,35 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:3954:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/3954",
+      "status": "VU",
+      "taxon_id": 3954
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:4036:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/4036",
+      "status": "EN",
+      "taxon_id": 4036
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:4109:unknown",
       "source_url": "https://www.inaturalist.org/taxa/4109",
       "status": "VU",
       "taxon_id": 4109
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:4209:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/4209",
+      "status": "VU",
+      "taxon_id": 4209
     },
     {
       "authority": "IUCN Red List",
@@ -274,6 +362,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:4353:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/4353",
+      "status": "NT",
+      "taxon_id": 4353
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:4494:unknown",
       "source_url": "https://www.inaturalist.org/taxa/4494",
@@ -290,11 +386,35 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:4555:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/4555",
+      "status": "NT",
+      "taxon_id": 4555
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:4622:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/4622",
+      "status": "NT",
+      "taxon_id": 4622
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:4641:unknown",
       "source_url": "https://www.inaturalist.org/taxa/4641",
       "status": "VU",
       "taxon_id": 4641
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:4691:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/4691",
+      "status": "EN",
+      "taxon_id": 4691
     },
     {
       "authority": "Красная книга Нижегородской области",
@@ -303,6 +423,14 @@
       "source_url": "https://www.inaturalist.org/taxa/4736",
       "status": "1-И-II",
       "taxon_id": 4736
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:4739:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/4739",
+      "status": "EN",
+      "taxon_id": 4739
     },
     {
       "authority": "IUCN Red List",
@@ -338,7 +466,7 @@
     },
     {
       "authority": "IUCN Red List",
-      "retrieved_at": "2026-08-25",
+      "retrieved_at": "2026-12-30",
       "source_revision": "inaturalist-taxon:4857:unknown",
       "source_url": "https://www.inaturalist.org/taxa/4857",
       "status": "NT",
@@ -346,7 +474,7 @@
     },
     {
       "authority": "IUCN Red List",
-      "retrieved_at": "2026-08-25",
+      "retrieved_at": "2026-12-30",
       "source_revision": "inaturalist-taxon:4892:unknown",
       "source_url": "https://www.inaturalist.org/taxa/4892",
       "status": "VU",
@@ -367,6 +495,14 @@
       "source_url": "https://www.inaturalist.org/taxa/5020",
       "status": "G4",
       "taxon_id": 5020
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:5071:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/5071",
+      "status": "VU",
+      "taxon_id": 5071
     },
     {
       "authority": "IUCN Red List",
@@ -418,6 +554,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:5304:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/5304",
+      "status": "VU",
+      "taxon_id": 5304
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:5323:unknown",
       "source_url": "https://www.inaturalist.org/taxa/5323",
@@ -455,6 +599,14 @@
       "source_url": "https://www.inaturalist.org/taxa/5365",
       "status": "VU",
       "taxon_id": 5365
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:5367:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/5367",
+      "status": "NT",
+      "taxon_id": 5367
     },
     {
       "authority": "IUCN Red List",
@@ -506,6 +658,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:6363:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/6363",
+      "status": "NT",
+      "taxon_id": 6363
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:6425:unknown",
       "source_url": "https://www.inaturalist.org/taxa/6425",
@@ -521,6 +681,30 @@
       "taxon_id": 6892
     },
     {
+      "authority": "NatureServe",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:6915:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/6915",
+      "status": "G4",
+      "taxon_id": 6915
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:7002:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/7002",
+      "status": "EN",
+      "taxon_id": 7002
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:7014:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/7014",
+      "status": "EN",
+      "taxon_id": 7014
+    },
+    {
       "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:7024:unknown",
@@ -530,7 +714,15 @@
     },
     {
       "authority": "IUCN Red List",
-      "retrieved_at": "2026-08-25",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:7029:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/7029",
+      "status": "NT",
+      "taxon_id": 7029
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
       "source_revision": "inaturalist-taxon:7045:unknown",
       "source_url": "https://www.inaturalist.org/taxa/7045",
       "status": "VU",
@@ -562,11 +754,35 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:7164:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/7164",
+      "status": "VU",
+      "taxon_id": 7164
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:7170:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/7170",
+      "status": "VU",
+      "taxon_id": 7170
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:7610:unknown",
       "source_url": "https://www.inaturalist.org/taxa/7610",
       "status": "EN",
       "taxon_id": 7610
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:8005:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/8005",
+      "status": "VU",
+      "taxon_id": 8005
     },
     {
       "authority": "U.S. Fish & Wildlife Service",
@@ -602,6 +818,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:9602:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/9602",
+      "status": "NT",
+      "taxon_id": 9602
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:9764:unknown",
       "source_url": "https://www.inaturalist.org/taxa/9764",
@@ -623,6 +847,14 @@
       "source_url": "https://www.inaturalist.org/taxa/10266",
       "status": "NT",
       "taxon_id": 10266
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:10325:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/10325",
+      "status": "NT",
+      "taxon_id": 10325
     },
     {
       "authority": "IUCN Red List",
@@ -658,6 +890,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:12024:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/12024",
+      "status": "NT",
+      "taxon_id": 12024
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:12039:unknown",
       "source_url": "https://www.inaturalist.org/taxa/12039",
@@ -671,6 +911,22 @@
       "source_url": "https://www.inaturalist.org/taxa/12913",
       "status": "NT",
       "taxon_id": 12913
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:14458:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/14458",
+      "status": "VU",
+      "taxon_id": 14458
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:14619:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/14619",
+      "status": "VU",
+      "taxon_id": 14619
     },
     {
       "authority": "IUCN Red List",
@@ -1146,11 +1402,27 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:25646:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/25646",
+      "status": "NT",
+      "taxon_id": 25646
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:25660:unknown",
       "source_url": "https://www.inaturalist.org/taxa/25660",
       "status": "EN",
       "taxon_id": 25660
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:25661:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/25661",
+      "status": "VU",
+      "taxon_id": 25661
     },
     {
       "authority": "IUCN Red List",
@@ -1167,6 +1439,14 @@
       "source_url": "https://www.inaturalist.org/taxa/25665",
       "status": "VU",
       "taxon_id": 25665
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:25676:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/25676",
+      "status": "NT",
+      "taxon_id": 25676
     },
     {
       "authority": "IUCN Red List",
@@ -1191,6 +1471,22 @@
       "source_url": "https://www.inaturalist.org/taxa/26085",
       "status": "VU",
       "taxon_id": 26085
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:26156:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/26156",
+      "status": "CR",
+      "taxon_id": 26156
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:26811:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/26811",
+      "status": "VU",
+      "taxon_id": 26811
     },
     {
       "authority": "IUCN Red List",
@@ -1258,6 +1554,30 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:27788:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/27788",
+      "status": "VU",
+      "taxon_id": 27788
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:27792:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/27792",
+      "status": "NT",
+      "taxon_id": 27792
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:27818:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/27818",
+      "status": "NT",
+      "taxon_id": 27818
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:27844:unknown",
       "source_url": "https://www.inaturalist.org/taxa/27844",
@@ -1279,6 +1599,30 @@
       "source_url": "https://www.inaturalist.org/taxa/28333",
       "status": "VU",
       "taxon_id": 28333
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:30442:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/30442",
+      "status": "VU",
+      "taxon_id": 30442
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:30492:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/30492",
+      "status": "VU",
+      "taxon_id": 30492
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:30685:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/30685",
+      "status": "VU",
+      "taxon_id": 30685
     },
     {
       "authority": "IUCN Red List",
@@ -1319,6 +1663,14 @@
       "source_url": "https://www.inaturalist.org/taxa/30929",
       "status": "VU",
       "taxon_id": 30929
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:31424:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/31424",
+      "status": "VU",
+      "taxon_id": 31424
     },
     {
       "authority": "IUCN Red List",
@@ -1410,6 +1762,22 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:34600:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/34600",
+      "status": "VU",
+      "taxon_id": 34600
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:35237:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/35237",
+      "status": "NT",
+      "taxon_id": 35237
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:35290:unknown",
       "source_url": "https://www.inaturalist.org/taxa/35290",
@@ -1431,6 +1799,22 @@
       "source_url": "https://www.inaturalist.org/taxa/35345",
       "status": "CR",
       "taxon_id": 35345
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:35383:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/35383",
+      "status": "NT",
+      "taxon_id": 35383
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:35387:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/35387",
+      "status": "NT",
+      "taxon_id": 35387
     },
     {
       "authority": "IUCN Red List",
@@ -1522,7 +1906,7 @@
     },
     {
       "authority": "U.S. Fish & Wildlife Service",
-      "retrieved_at": "2026-08-25",
+      "retrieved_at": "2026-12-30",
       "source_revision": "inaturalist-taxon:39659:unknown",
       "source_url": "https://www.inaturalist.org/taxa/39659",
       "status": "T",
@@ -1538,7 +1922,7 @@
     },
     {
       "authority": "IUCN Red List",
-      "retrieved_at": "2026-08-25",
+      "retrieved_at": "2026-12-30",
       "source_revision": "inaturalist-taxon:39672:unknown",
       "source_url": "https://www.inaturalist.org/taxa/39672",
       "status": "CR",
@@ -1570,11 +1954,51 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:39807:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/39807",
+      "status": "NT",
+      "taxon_id": 39807
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:39867:unknown",
       "source_url": "https://www.inaturalist.org/taxa/39867",
       "status": "NT",
       "taxon_id": 39867
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:39885:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/39885",
+      "status": "EN",
+      "taxon_id": 39885
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:39913:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/39913",
+      "status": "EN",
+      "taxon_id": 39913
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:39950:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/39950",
+      "status": "CR",
+      "taxon_id": 39950
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:40015:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/40015",
+      "status": "EN",
+      "taxon_id": 40015
     },
     {
       "authority": "IUCN Red List",
@@ -1690,11 +2114,27 @@
     },
     {
       "authority": "IUCN Red List",
-      "retrieved_at": "2026-08-25",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:41421:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/41421",
+      "status": "NT",
+      "taxon_id": 41421
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
       "source_revision": "inaturalist-taxon:41481:unknown",
       "source_url": "https://www.inaturalist.org/taxa/41481",
       "status": "NT",
       "taxon_id": 41481
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:41488:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/41488",
+      "status": "VU",
+      "taxon_id": 41488
     },
     {
       "authority": "IUCN Red List",
@@ -1714,6 +2154,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:41553:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/41553",
+      "status": "EN",
+      "taxon_id": 41553
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:41559:unknown",
       "source_url": "https://www.inaturalist.org/taxa/41559",
@@ -1730,11 +2178,59 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:41644:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/41644",
+      "status": "VU",
+      "taxon_id": 41644
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:41647:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/41647",
+      "status": "VU",
+      "taxon_id": 41647
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:41653:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/41653",
+      "status": "EN",
+      "taxon_id": 41653
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:41659:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/41659",
+      "status": "VU",
+      "taxon_id": 41659
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:41702:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/41702",
+      "status": "NT",
+      "taxon_id": 41702
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:41716:unknown",
       "source_url": "https://www.inaturalist.org/taxa/41716",
       "status": "VU",
       "taxon_id": 41716
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:41720:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/41720",
+      "status": "NT",
+      "taxon_id": 41720
     },
     {
       "authority": "IUCN Red List",
@@ -1745,12 +2241,44 @@
       "taxon_id": 41729
     },
     {
+      "authority": "NatureServe",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:41755:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/41755",
+      "status": "G3",
+      "taxon_id": 41755
+    },
+    {
       "authority": "IUCN Red List",
-      "retrieved_at": "2026-08-25",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:41757:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/41757",
+      "status": "VU",
+      "taxon_id": 41757
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:41766:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/41766",
+      "status": "VU",
+      "taxon_id": 41766
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
       "source_revision": "inaturalist-taxon:41850:unknown",
       "source_url": "https://www.inaturalist.org/taxa/41850",
       "status": "NT",
       "taxon_id": 41850
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:41860:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/41860",
+      "status": "EN",
+      "taxon_id": 41860
     },
     {
       "authority": "IUCN Red List",
@@ -1786,6 +2314,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:41967:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/41967",
+      "status": "EN",
+      "taxon_id": 41967
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:41975:unknown",
       "source_url": "https://www.inaturalist.org/taxa/41975",
@@ -1810,6 +2346,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:42144:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/42144",
+      "status": "VU",
+      "taxon_id": 42144
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:42149:unknown",
       "source_url": "https://www.inaturalist.org/taxa/42149",
@@ -1826,11 +2370,35 @@
     },
     {
       "authority": "IUCN Red List",
-      "retrieved_at": "2026-12-29",
+      "retrieved_at": "2026-12-30",
       "source_revision": "inaturalist-taxon:42193:unknown",
       "source_url": "https://www.inaturalist.org/taxa/42193",
       "status": "VU",
       "taxon_id": 42193
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:42195:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/42195",
+      "status": "NT",
+      "taxon_id": 42195
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:42199:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/42199",
+      "status": "VU",
+      "taxon_id": 42199
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:42230:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/42230",
+      "status": "EW",
+      "taxon_id": 42230
     },
     {
       "authority": "IUCN Red List",
@@ -1866,6 +2434,22 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:42349:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/42349",
+      "status": "EN",
+      "taxon_id": 42349
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:42351:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/42351",
+      "status": "NT",
+      "taxon_id": 42351
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:42354:unknown",
       "source_url": "https://www.inaturalist.org/taxa/42354",
@@ -1879,6 +2463,46 @@
       "source_url": "https://www.inaturalist.org/taxa/42364",
       "status": "NT",
       "taxon_id": 42364
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:42370:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/42370",
+      "status": "EN",
+      "taxon_id": 42370
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:42372:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/42372",
+      "status": "NT",
+      "taxon_id": 42372
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:42378:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/42378",
+      "status": "NT",
+      "taxon_id": 42378
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:42382:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/42382",
+      "status": "NT",
+      "taxon_id": 42382
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:42392:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/42392",
+      "status": "NT",
+      "taxon_id": 42392
     },
     {
       "authority": "IUCN Red List",
@@ -1922,6 +2546,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:43164:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/43164",
+      "status": "EN",
+      "taxon_id": 43164
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-12-29",
       "source_revision": "inaturalist-taxon:43168:unknown",
       "source_url": "https://www.inaturalist.org/taxa/43168",
@@ -1935,6 +2567,14 @@
       "source_url": "https://www.inaturalist.org/taxa/43222",
       "status": "EN",
       "taxon_id": 43222
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:43333:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/43333",
+      "status": "NT",
+      "taxon_id": 43333
     },
     {
       "authority": "IUCN Red List",
@@ -1967,6 +2607,22 @@
       "source_url": "https://www.inaturalist.org/taxa/43350",
       "status": "CR",
       "taxon_id": 43350
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:43366:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/43366",
+      "status": "CR",
+      "taxon_id": 43366
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:43451:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/43451",
+      "status": "NT",
+      "taxon_id": 43451
     },
     {
       "authority": "IUCN Red List",
@@ -2058,6 +2714,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:45836:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/45836",
+      "status": "CR",
+      "taxon_id": 45836
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:45863:unknown",
       "source_url": "https://www.inaturalist.org/taxa/45863",
@@ -2066,11 +2730,35 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:46033:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/46033",
+      "status": "NT",
+      "taxon_id": 46033
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:46037:unknown",
       "source_url": "https://www.inaturalist.org/taxa/46037",
       "status": "EN",
       "taxon_id": 46037
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:46048:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/46048",
+      "status": "NT",
+      "taxon_id": 46048
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:46080:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/46080",
+      "status": "EN",
+      "taxon_id": 46080
     },
     {
       "authority": "IUCN Red List",
@@ -2098,11 +2786,35 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:47276:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/47276",
+      "status": "VU",
+      "taxon_id": 47276
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:47761:unknown",
       "source_url": "https://www.inaturalist.org/taxa/47761",
       "status": "NT",
       "taxon_id": 47761
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:48397:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/48397",
+      "status": "NT",
+      "taxon_id": 48397
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:48402:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/48402",
+      "status": "VU",
+      "taxon_id": 48402
     },
     {
       "authority": "IUCN Red List",
@@ -2138,6 +2850,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:49964:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/49964",
+      "status": "VU",
+      "taxon_id": 49964
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-12-29",
       "source_revision": "inaturalist-taxon:50873:unknown",
       "source_url": "https://www.inaturalist.org/taxa/50873",
@@ -2154,11 +2874,35 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:52306:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/52306",
+      "status": "VU",
+      "taxon_id": 52306
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:52314:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/52314",
+      "status": "VU",
+      "taxon_id": 52314
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:56559:unknown",
       "source_url": "https://www.inaturalist.org/taxa/56559",
       "status": "VU",
       "taxon_id": 56559
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:56764:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/56764",
+      "status": "CR",
+      "taxon_id": 56764
     },
     {
       "authority": "IUCN Red List",
@@ -2175,6 +2919,14 @@
       "source_url": "https://www.inaturalist.org/taxa/61753",
       "status": "EN",
       "taxon_id": 61753
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:62629:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/62629",
+      "status": "EN",
+      "taxon_id": 62629
     },
     {
       "authority": "IUCN Red List",
@@ -2202,11 +2954,27 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:64364:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/64364",
+      "status": "NT",
+      "taxon_id": 64364
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:64384:unknown",
       "source_url": "https://www.inaturalist.org/taxa/64384",
       "status": "EN",
       "taxon_id": 64384
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:64387:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/64387",
+      "status": "NT",
+      "taxon_id": 64387
     },
     {
       "authority": "IUCN Red List",
@@ -2223,6 +2991,14 @@
       "source_url": "https://www.inaturalist.org/taxa/64834",
       "status": "EN",
       "taxon_id": 64834
+    },
+    {
+      "authority": "NatureServe",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:64970:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/64970",
+      "status": "G4",
+      "taxon_id": 64970
     },
     {
       "authority": "IUCN Red List",
@@ -2274,6 +3050,46 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:67012:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/67012",
+      "status": "VU",
+      "taxon_id": 67012
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:67016:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/67016",
+      "status": "NT",
+      "taxon_id": 67016
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:68334:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/68334",
+      "status": "VU",
+      "taxon_id": 68334
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:68338:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/68338",
+      "status": "NT",
+      "taxon_id": 68338
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:68350:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/68350",
+      "status": "CR",
+      "taxon_id": 68350
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:70617:unknown",
       "source_url": "https://www.inaturalist.org/taxa/70617",
@@ -2314,11 +3130,43 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:72965:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/72965",
+      "status": "VU",
+      "taxon_id": 72965
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:73315:unknown",
       "source_url": "https://www.inaturalist.org/taxa/73315",
       "status": "CR",
       "taxon_id": 73315
+    },
+    {
+      "authority": "IUCN",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:73592:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/73592",
+      "status": "VU",
+      "taxon_id": 73592
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:73748:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/73748",
+      "status": "VU",
+      "taxon_id": 73748
+    },
+    {
+      "authority": "NatureServe",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:74103:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/74103",
+      "status": "G3",
+      "taxon_id": 74103
     },
     {
       "authority": "IUCN Red List",
@@ -2327,6 +3175,14 @@
       "source_url": "https://www.inaturalist.org/taxa/74108",
       "status": "CR",
       "taxon_id": 74108
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:74138:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/74138",
+      "status": "EN",
+      "taxon_id": 74138
     },
     {
       "authority": "IUCN Red List",
@@ -2346,6 +3202,22 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:74671:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/74671",
+      "status": "NT",
+      "taxon_id": 74671
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:74722:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/74722",
+      "status": "VU",
+      "taxon_id": 74722
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:74725:unknown",
       "source_url": "https://www.inaturalist.org/taxa/74725",
@@ -2359,6 +3231,14 @@
       "source_url": "https://www.inaturalist.org/taxa/74795",
       "status": "NT",
       "taxon_id": 74795
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:74831:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/74831",
+      "status": "VU",
+      "taxon_id": 74831
     },
     {
       "authority": "IUCN Red List",
@@ -2378,11 +3258,35 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:75026:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/75026",
+      "status": "EN",
+      "taxon_id": 75026
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:75028:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/75028",
+      "status": "EN",
+      "taxon_id": 75028
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:81525:unknown",
       "source_url": "https://www.inaturalist.org/taxa/81525",
       "status": "VU",
       "taxon_id": 81525
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:82128:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/82128",
+      "status": "EN",
+      "taxon_id": 82128
     },
     {
       "authority": "IUCN Red List",
@@ -2407,6 +3311,22 @@
       "source_url": "https://www.inaturalist.org/taxa/84970",
       "status": "Appendix II",
       "taxon_id": 84970
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:93179:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/93179",
+      "status": "EN",
+      "taxon_id": 93179
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:93189:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/93189",
+      "status": "EN",
+      "taxon_id": 93189
     },
     {
       "authority": "IUCN Red List",
@@ -2479,6 +3399,14 @@
       "source_url": "https://www.inaturalist.org/taxa/100696",
       "status": "EN",
       "taxon_id": 100696
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:101908:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/101908",
+      "status": "VU",
+      "taxon_id": 101908
     },
     {
       "authority": "IUCN Red List",
@@ -2578,11 +3506,59 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:107448:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/107448",
+      "status": "VU",
+      "taxon_id": 107448
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:107889:unknown",
       "source_url": "https://www.inaturalist.org/taxa/107889",
       "status": "VU",
       "taxon_id": 107889
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:112841:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/112841",
+      "status": "VU",
+      "taxon_id": 112841
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:112842:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/112842",
+      "status": "NT",
+      "taxon_id": 112842
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:112960:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/112960",
+      "status": "EN",
+      "taxon_id": 112960
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:114355:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/114355",
+      "status": "EN",
+      "taxon_id": 114355
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:114991:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/114991",
+      "status": "NT",
+      "taxon_id": 114991
     },
     {
       "authority": "IUCN Red List",
@@ -2610,6 +3586,22 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:120902:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/120902",
+      "status": "EN",
+      "taxon_id": 120902
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:122882:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/122882",
+      "status": "EN",
+      "taxon_id": 122882
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:131530:unknown",
       "source_url": "https://www.inaturalist.org/taxa/131530",
@@ -2618,11 +3610,35 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:134967:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/134967",
+      "status": "VU",
+      "taxon_id": 134967
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:144281:unknown",
       "source_url": "https://www.inaturalist.org/taxa/144281",
       "status": "VU",
       "taxon_id": 144281
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:144289:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/144289",
+      "status": "CR",
+      "taxon_id": 144289
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:144518:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/144518",
+      "status": "VU",
+      "taxon_id": 144518
     },
     {
       "authority": "IUCN Red List",
@@ -2639,6 +3655,14 @@
       "source_url": "https://www.inaturalist.org/taxa/144554",
       "status": "EN",
       "taxon_id": 144554
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:144594:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/144594",
+      "status": "VU",
+      "taxon_id": 144594
     },
     {
       "authority": "IUCN Red List",
@@ -2698,6 +3722,22 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:183166:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/183166",
+      "status": "VU",
+      "taxon_id": 183166
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:187548:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/187548",
+      "status": "VU",
+      "taxon_id": 187548
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:188767:unknown",
       "source_url": "https://www.inaturalist.org/taxa/188767",
@@ -2706,11 +3746,27 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:188852:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/188852",
+      "status": "VU",
+      "taxon_id": 188852
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:192655:unknown",
       "source_url": "https://www.inaturalist.org/taxa/192655",
       "status": "VU",
       "taxon_id": 192655
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:198778:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/198778",
+      "status": "NT",
+      "taxon_id": 198778
     },
     {
       "authority": "IUCN Red List",
@@ -2754,6 +3810,22 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:208700:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/208700",
+      "status": "NT",
+      "taxon_id": 208700
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:238252:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/238252",
+      "status": "VU",
+      "taxon_id": 238252
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:272548:unknown",
       "source_url": "https://www.inaturalist.org/taxa/272548",
@@ -2783,6 +3855,30 @@
       "source_url": "https://www.inaturalist.org/taxa/327608",
       "status": "CR",
       "taxon_id": 327608
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:339594:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/339594",
+      "status": "VU",
+      "taxon_id": 339594
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:339867:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/339867",
+      "status": "NT",
+      "taxon_id": 339867
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:354395:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/354395",
+      "status": "VU",
+      "taxon_id": 354395
     },
     {
       "authority": "IUCN Red List",
@@ -2882,6 +3978,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:500227:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/500227",
+      "status": "VU",
+      "taxon_id": 500227
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:500328:unknown",
       "source_url": "https://www.inaturalist.org/taxa/500328",
@@ -2903,6 +4007,14 @@
       "source_url": "https://www.inaturalist.org/taxa/502997",
       "status": "EN",
       "taxon_id": 502997
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:508057:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/508057",
+      "status": "VU",
+      "taxon_id": 508057
     },
     {
       "authority": "IUCN Red List",
@@ -2953,6 +4065,14 @@
       "taxon_id": 555111
     },
     {
+      "authority": "IUCN",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:558884:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/558884",
+      "status": "A2d",
+      "taxon_id": 558884
+    },
+    {
       "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:566540:unknown",
@@ -2962,11 +4082,83 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:568727:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/568727",
+      "status": "VU",
+      "taxon_id": 568727
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:607152:unknown",
       "source_url": "https://www.inaturalist.org/taxa/607152",
       "status": "EN",
       "taxon_id": 607152
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:607432:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/607432",
+      "status": "NT",
+      "taxon_id": 607432
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:607478:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/607478",
+      "status": "EN",
+      "taxon_id": 607478
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:607510:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/607510",
+      "status": "NT",
+      "taxon_id": 607510
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:620211:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/620211",
+      "status": "CR",
+      "taxon_id": 620211
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:623840:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/623840",
+      "status": "NT",
+      "taxon_id": 623840
+    },
+    {
+      "authority": "IUCN",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:623841:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/623841",
+      "status": "(VU) Vulnerable",
+      "taxon_id": 623841
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:623850:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/623850",
+      "status": "NT",
+      "taxon_id": 623850
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:623965:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/623965",
+      "status": "VU",
+      "taxon_id": 623965
     },
     {
       "authority": "IUCN Red List",
@@ -2986,11 +4178,75 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:797635:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/797635",
+      "status": "NT",
+      "taxon_id": 797635
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30T13:27:05Z",
+      "source_revision": "inaturalist-taxon:850858:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/850858",
+      "status": "VU",
+      "taxon_id": 850858
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:879165:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/879165",
+      "status": "CR",
+      "taxon_id": 879165
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:890122:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/890122",
+      "status": "VU",
+      "taxon_id": 890122
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:906982:unknown",
       "source_url": "https://www.inaturalist.org/taxa/906982",
       "status": "VU",
       "taxon_id": 906982
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:923279:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/923279",
+      "status": "EN",
+      "taxon_id": 923279
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:923298:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/923298",
+      "status": "NT",
+      "taxon_id": 923298
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:923300:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/923300",
+      "status": "VU",
+      "taxon_id": 923300
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:979640:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/979640",
+      "status": "CR",
+      "taxon_id": 979640
     },
     {
       "authority": "IUCN Red List",
@@ -3023,6 +4279,14 @@
       "source_url": "https://www.inaturalist.org/taxa/1075512",
       "status": "VU",
       "taxon_id": 1075512
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:1081583:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/1081583",
+      "status": "NT",
+      "taxon_id": 1081583
     },
     {
       "authority": "IUCN Red List",
@@ -3066,6 +4330,14 @@
     },
     {
       "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:1453470:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/1453470",
+      "status": "EN",
+      "taxon_id": 1453470
+    },
+    {
+      "authority": "IUCN Red List",
       "retrieved_at": "2026-08-25",
       "source_revision": "inaturalist-taxon:1505663:unknown",
       "source_url": "https://www.inaturalist.org/taxa/1505663",
@@ -3095,6 +4367,30 @@
       "source_url": "https://www.inaturalist.org/taxa/1579014",
       "status": "EN",
       "taxon_id": 1579014
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:1696537:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/1696537",
+      "status": "NT",
+      "taxon_id": 1696537
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:1718070:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/1718070",
+      "status": "CR",
+      "taxon_id": 1718070
+    },
+    {
+      "authority": "IUCN Red List",
+      "retrieved_at": "2026-12-30",
+      "source_revision": "inaturalist-taxon:1720533:unknown",
+      "source_url": "https://www.inaturalist.org/taxa/1720533",
+      "status": "CR",
+      "taxon_id": 1720533
     },
     {
       "authority": "IUCN Red List",

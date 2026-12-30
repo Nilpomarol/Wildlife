@@ -115,6 +115,10 @@ object AlbumIcons {
     val Minus: ImageVector = icon(
         "M6 12h12",
     )
+    /** An Icon of a region. The star is for its Essentials. */
+    val Crown: ImageVector = icon(
+        "M4.5 8l3.9 3.6L12 5.5l3.6 6.1L19.5 8l-1.4 8.5H5.9zM6 19.5h12",
+    )
     val Star: ImageVector = icon(
         "M12 4l2.3 5 5.5.6-4.1 3.7 1.2 5.4L12 16l-4.9 2.7 1.2-5.4L4.2 9.6 9.7 9z",
     )

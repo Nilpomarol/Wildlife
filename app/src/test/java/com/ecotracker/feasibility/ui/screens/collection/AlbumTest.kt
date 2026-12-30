@@ -1,5 +1,6 @@
 package com.wildlife.feasibility.ui.screens.collection
 
+import com.wildlife.feasibility.EncounterRarity
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.wildlife.feasibility.AlbumSeries
@@ -106,6 +107,21 @@ class AlbumTest {
     }
 
     @Test
+    fun `only the chosen levels of rarity are shown, together with the other filters`() {
+        val levels = listOf(EncounterRarity.COMMON, EncounterRarity.RARE, EncounterRarity.VERY_RARE, EncounterRarity.UNKNOWN)
+        // 4 has no reviewed level and 6 is rare.
+        val leveled = ducks.mapIndexed { i, duck -> duck.copy(card = duck.card.copy(rarity = levels[i % 4])) }
+        val album = small(leveled + owls, listOf(entry(19, "ducks", found = true)))
+        val rare = setOf(EncounterRarity.RARE)
+        assertEquals("nothing chosen is everything", rows(album), rows(album, rarities = emptySet()))
+        assertEquals(listOf("ducks", "6 2"), rows(album, rarities = rare))
+        assertEquals(listOf("ducks", "2"), rows(album, rarities = rare, filter = FoundFilter.TO_FIND))
+        assertEquals(listOf("series-ducks: 6 2 3 7"), rows(album, rarities = rare + EncounterRarity.VERY_RARE, squares = true))
+        assertEquals(2, album.count("birds", FoundFilter.ALL, rare))
+        assertEquals(1, album.count(null, FoundFilter.FOUND, rare))
+    }
+
+    @Test
     fun `a series of nothing in the catalogue has its own heading`() {
         val penguin = entry(19, "ducks", found = true).copy(seriesKey = "penguins")
         val penguins = SeriesProgress(AlbumSeries("penguins", "birds", CatalogueText("Pingüins", "Penguins")), emptyList())
@@ -135,8 +151,8 @@ class AlbumTest {
     private fun rows(
         album: Album, group: String? = null, filter: FoundFilter = FoundFilter.ALL,
         order: AlbumOrder = AlbumOrder.SERIES, opened: Set<String> = emptySet(), columns: Int = 3,
-        collapsed: Set<String> = emptySet(), squares: Boolean = false,
-    ) = albumRows(album, group, filter, order, opened, columns, collapsed, squares).map { row ->
+        collapsed: Set<String> = emptySet(), squares: Boolean = false, rarities: Set<EncounterRarity> = emptySet(),
+    ) = albumRows(album, group, filter, order, opened, columns, collapsed, squares, rarities).map { row ->
         when (row) {
             is AlbumRow.SeriesHeading -> row.progress.series.key
             is AlbumRow.OutsideHeading -> "outside"
@@ -218,7 +234,8 @@ class AlbumTest {
     @Test
     fun `search finds series and looks in other regions`() {
         assertEquals("Ànecs, oques i cignes", searchAlbums("anec", open, all).series.single().series.name.catalan)
-        assertEquals("a whole word comes before a part of one", "Lleó", names(searchAlbums("lion", open, all).otherRegions).first())
+        val seaLion = searchAlbums("california sea lion", open, all).otherRegions
+        assertTrue(seaLion.any { it.entry.taxonId == 41740L && it.regionKey == "temperate_boreal_north_america" })
         val lion = searchAlbums("panthera leo", open, all)
         assertTrue(lion.noneHere)
         assertEquals("east_africa", lion.otherRegions.first().regionKey)

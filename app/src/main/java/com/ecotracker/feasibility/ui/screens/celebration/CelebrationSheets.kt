@@ -101,6 +101,7 @@ private fun Update(update: CelebrationUi.Update) = Column(verticalArrangement = 
         else -> null
     }?.let { Text(stringResource(it), style = AlbumTheme.type.body) }
     update.goal?.let { GoalPanel(it) }
+    update.level?.let { LevelPanel(it) }
 }
 
 /** What happened, with its XP on the right, or under it with large text. */
@@ -158,6 +159,7 @@ private fun Updates(updates: CelebrationUi.Updates, onSighting: (uuid: String) -
         WithXp(updates.news.sumOf(SightingNews::xp)) { Text(stringResource(R.string.xp_total), style = AlbumTheme.type.label) }
     }
     updates.goal?.let { GoalPanel(it, Modifier.padding(top = WildlifeSpacing.Small)) }
+    updates.level?.let { LevelPanel(it, Modifier.padding(top = WildlifeSpacing.Small)) }
 }
 
 private const val UPDATES_SHOWN = 8

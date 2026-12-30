@@ -4,6 +4,13 @@
     {
       "essentials": 10,
       "icons": 5,
+      "region": "boreal_europe",
+      "taxa": 348,
+      "version": "boreal-europe-draft-016b1afba1"
+    },
+    {
+      "essentials": 10,
+      "icons": 5,
       "region": "caribbean",
       "taxa": 800,
       "version": "caribbean-auto-7ed5999b07-3"
@@ -25,9 +32,30 @@
     {
       "essentials": 10,
       "icons": 5,
+      "region": "siberia_boreal_asia",
+      "taxa": 549,
+      "version": "siberia-boreal-asia-draft-5fc7928d3b"
+    },
+    {
+      "essentials": 10,
+      "icons": 5,
       "region": "southern_africa",
       "taxa": 536,
       "version": "southern-africa-draft-62378311ff"
+    },
+    {
+      "essentials": 10,
+      "icons": 5,
+      "region": "temperate_boreal_north_america",
+      "taxa": 555,
+      "version": "temperate-boreal-north-america-draft-4228c91e7d"
+    },
+    {
+      "essentials": 10,
+      "icons": 5,
+      "region": "temperate_east_asia",
+      "taxa": 550,
+      "version": "temperate-east-asia-auto-f94d6a507f"
     },
     {
       "essentials": 10,
@@ -37,32 +65,32 @@
       "version": "temperate-europe-draft-f863bb915e-2"
     }
   ],
-  "conservation_records": 388,
+  "conservation_records": 550,
   "conservation_waivers": 0,
-  "database_sha256": "ded638e356fe4e72b8a4afa775998910c00987a157fddc65197b284f58f9a66f",
+  "database_sha256": "15248fc24eb77f66e76ed8255ca2d325c67d86226cdd244a8a9e48aa93900b10",
   "description_waivers": 0,
-  "descriptions": 2425,
-  "generated_at": "2026-12-30T09:02:53Z",
-  "generation_id": "catalogue-v43-20261230T090253Z",
-  "generation_sequence": 43,
-  "global_taxa": 3925,
-  "logical_database_digest": "fba4ef31d98ada90eddaeb74a8aa89592d3b790bc7b1fe26669996746edc5051",
-  "media_direct_taxa": 2598,
-  "media_records": 6606,
+  "descriptions": 3388,
+  "generated_at": "2026-12-30T16:24:57Z",
+  "generation_id": "catalogue-v58-20261230T162457Z",
+  "generation_sequence": 58,
+  "global_taxa": 5546,
+  "logical_database_digest": "8dfb6aa5a561180ce5daac819ad67ec7703b0a99a8ac81968c90d0a029c8685e",
+  "media_direct_taxa": 3422,
+  "media_records": 8546,
   "media_rejections": 48,
   "media_waivers": 0,
   "minimum_app_version": 1,
-  "missing_published_conservation": 2376,
-  "missing_published_descriptions": 354,
-  "published_taxa": 2762,
-  "published_taxa_using_group_silhouettes": 185,
-  "published_taxa_with_curated_silhouettes": 2577,
-  "published_taxa_with_family_silhouettes": 2477,
-  "published_taxa_with_photos": 2587,
-  "published_taxa_with_specific_silhouettes": 1504,
-  "published_taxa_without_catalan_names": 871,
-  "published_taxa_without_common_names": 0,
+  "missing_published_conservation": 3304,
+  "missing_published_descriptions": 481,
+  "published_taxa": 3852,
+  "published_taxa_using_group_silhouettes": 566,
+  "published_taxa_with_curated_silhouettes": 3286,
+  "published_taxa_with_family_silhouettes": 3175,
+  "published_taxa_with_photos": 3411,
+  "published_taxa_with_specific_silhouettes": 1922,
+  "published_taxa_without_catalan_names": 1903,
+  "published_taxa_without_common_names": 1,
   "release_status": "draft",
   "schema_version": 6,
-  "source_digest": "5fcf9799f90f5e531e3e50feb737c9ab6a25b5af7ff7fde476e2963ae837e0b6"
+  "source_digest": "be07a6ad1dc2e0794192c6ac0730bac4df72da524607dbc3d736106640263a6e"
 }

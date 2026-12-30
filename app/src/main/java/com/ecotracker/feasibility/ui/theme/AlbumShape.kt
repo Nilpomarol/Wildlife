@@ -31,6 +31,13 @@ object AlbumDimens {
     val FrameMarkSmall = 2.dp
     /** The same frame on the large card of a species page. */
     val FrameLarge = 7.dp
+    /** The stamp of an Icon or an Essential on a small card, the room around its icon, and how crooked every stamp is. */
+    val StampSmall = 24.dp
+    val StampSmallRoom = 4.dp
+    const val STAMP_TILT = 7f
+    /** One leaf of the rarity of a species, and on the small photo of a list. */
+    val Leaf = 16.dp
+    val LeafSmall = 11.dp
     /** The edge of a selected filter or a secondary button. */
     val Outline = 2.dp
     /** The edge of a pale silhouette. */
@@ -87,6 +94,8 @@ object AlbumMotion {
     const val HOLD_MS = 350
     const val STAMP_MS = 220
     const val SHAKE_MS = 350
+    /** Each leaf of a rare species. */
+    const val LEAF_MS = 260
     const val BURST_MS = 1_500
     const val REASON_MS = 240
     const val PANEL_MS = 700

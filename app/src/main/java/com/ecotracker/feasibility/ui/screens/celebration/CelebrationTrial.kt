@@ -16,6 +16,7 @@ import com.wildlife.feasibility.game.nextCelebration
 import com.wildlife.feasibility.ui.album.AWARD_STARS
 import com.wildlife.feasibility.ui.album.Award
 import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.RankLevel
 import com.wildlife.feasibility.ui.screens.profile.AwardProgress
 import com.wildlife.feasibility.ui.screens.profile.steps
 import com.wildlife.feasibility.ui.screens.records.Goal
@@ -128,7 +129,7 @@ internal fun celebrationTrial(trial: CelebrationTrial, snapshot: Snapshot, recor
                 xp += reward.xp
                 levels.any { it.thresholdXp in before + 1..xp }
             }.lastOrNull()
-            if (reached == null) listOf(CelebrationUi.NewRank(Rank.Tourist, Rank.Explorer, progress))
+            if (reached == null) listOf(CelebrationUi.NewRank(RankLevel(Rank.Tourist, Rank.Tourist.levels), RankLevel(Rank.Explorer), progress))
             else newest { it.id == reached.observationId }
         }
         CelebrationTrial.AWARD -> listOf(CelebrationUi.NewAward(AwardProgress(Award.Snakes, Award.Snakes.steps(1)), from = 0))
@@ -142,7 +143,7 @@ internal fun celebrationTrial(trial: CelebrationTrial, snapshot: Snapshot, recor
         }
         CelebrationTrial.REACHED -> plainlyNew()?.filterIsInstance<CelebrationUi.NewSpecies>()?.firstOrNull()?.let { step ->
             listOf(
-                step.copy(goal = Goal(guide.regionKey, null, null, emptyList())),
+                step.copy(goal = Goal(guide.regionKey, null, null, emptyList()), level = RankLevel(Rank.Explorer, 2)),
                 CelebrationUi.NewAward(AwardProgress(Award.AllYear, Award.AllYear.steps(8)), from = 1),
             )
         }

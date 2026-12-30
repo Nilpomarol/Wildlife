@@ -6,102 +6,480 @@
         "essentials": 10,
         "icons": 5,
         "region": "caribbean",
-        "taxa": 813,
-        "version": "caribbean-auto-7ed5999b07"
+        "taxa": 800,
+        "version": "caribbean-auto-7ed5999b07-3"
       },
       {
         "essentials": 10,
         "icons": 5,
         "region": "east_africa",
-        "taxa": 931,
-        "version": "east-africa-auto-b9df3159f6"
+        "taxa": 925,
+        "version": "east-africa-auto-b9df3159f6-3"
       },
       {
         "essentials": 10,
         "icons": 5,
         "region": "mediterranean_europe",
-        "taxa": 800,
-        "version": "mediterranean-europe-auto-ceeaefe294"
+        "taxa": 798,
+        "version": "mediterranean-europe-auto-ceeaefe294-3"
+      },
+      {
+        "essentials": 10,
+        "icons": 5,
+        "region": "southern_africa",
+        "taxa": 536,
+        "version": "southern-africa-draft-62378311ff"
+      },
+      {
+        "essentials": 10,
+        "icons": 5,
+        "region": "temperate_boreal_north_america",
+        "taxa": 555,
+        "version": "temperate-boreal-north-america-draft-4228c91e7d"
+      },
+      {
+        "essentials": 10,
+        "icons": 5,
+        "region": "temperate_east_asia",
+        "taxa": 550,
+        "version": "temperate-east-asia-auto-f94d6a507f"
+      },
+      {
+        "essentials": 10,
+        "icons": 5,
+        "region": "temperate_europe",
+        "taxa": 461,
+        "version": "temperate-europe-draft-f863bb915e-2"
       }
     ],
-    "conservation_records": 356,
+    "conservation_records": 494,
     "conservation_waivers": 0,
-    "database_sha256": "61d3b5a4fce692cf832d3c96e05950945ee0687b07a15b53cdb09b5cfbec2c53",
+    "database_sha256": "45b262d07127c4c2a6297fb3a4d658ce9ef37fd8fbd157e1748231291b35735d",
     "description_waivers": 0,
-    "descriptions": 2196,
-    "generated_at": "2026-08-25T16:27:56Z",
-    "generation_id": "catalogue-v22-20260825T162756Z",
-    "generation_sequence": 22,
-    "global_taxa": 3639,
-    "logical_database_digest": "fa33661f8f874ceaecff5882bc464c2d27e2346ef1495980db0375bfde67069d",
-    "media_direct_taxa": 2260,
-    "media_records": 5884,
-    "media_rejections": 0,
-    "media_waivers": 0,
+    "descriptions": 3133,
+    "generated_at": "2026-12-30T12:57:46Z",
+    "generation_id": "catalogue-v47-20261230T125746Z",
+    "generation_sequence": 47,
+    "global_taxa": 5375,
+    "logical_database_digest": "4901a0fce7b843a1c394ca400e38419f1c7cbee3c4f6c027aeac775f7018277e",
+    "media_direct_taxa": 2963,
+    "media_records": 7675,
+    "media_rejections": 48,
+    "media_waivers": 3,
     "minimum_app_version": 1,
-    "missing_published_conservation": 2063,
-    "missing_published_descriptions": 226,
-    "published_taxa": 2419,
-    "published_taxa_using_group_silhouettes": 98,
-    "published_taxa_with_curated_silhouettes": 2321,
-    "published_taxa_with_family_silhouettes": 2225,
-    "published_taxa_with_photos": 2259,
-    "published_taxa_with_specific_silhouettes": 1399,
+    "missing_published_conservation": 3113,
+    "missing_published_descriptions": 489,
+    "published_taxa": 3605,
+    "published_taxa_using_group_silhouettes": 573,
+    "published_taxa_with_curated_silhouettes": 3032,
+    "published_taxa_with_family_silhouettes": 2928,
+    "published_taxa_with_photos": 2952,
+    "published_taxa_with_specific_silhouettes": 1757,
+    "published_taxa_without_catalan_names": 1714,
     "published_taxa_without_common_names": 0,
     "release_status": "draft",
-    "schema_version": 4,
-    "source_digest": "18974397904c3052513b9ad815d2d550e8e29a3c4b1df53b5dbe5277088f8784"
+    "schema_version": 6,
+    "source_digest": "4246903e089e7f581d8021ab8c08fa9ec7d6483c5122c1f4bc659180cc226951"
   },
-  "completed_at": "2026-08-25T16:27:59Z",
+  "completed_at": "2026-12-30T12:57:47Z",
   "failures": [
     {
-      "error": "Inactive or non-species candidate requires a future taxon-change migration",
-      "stage": "taxonomy",
-      "taxon_id": 147661
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Lophura+nycthemera%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Lophura%20nycthemera",
+      "stage": "commons-photo",
+      "taxon_id": 1096
     },
     {
-      "error": "Remote payload is not a supported decodable image",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Dwarf_sperm_whales_in_Comoros.gif",
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Eurystomus+orientalis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Eurystomus%20orientalis",
       "stage": "commons-photo",
-      "taxon_id": 41465
+      "taxon_id": 2293
     },
     {
-      "error": "Remote payload is not a supported decodable image",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Isolobodon.jpg",
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Streptopelia+orientalis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Streptopelia%20orientalis",
       "stage": "commons-photo",
-      "taxon_id": 43789
+      "taxon_id": 2927
     },
     {
-      "error": "Remote payload is not a supported decodable image",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Haitikuckuck_Coccyzus_longirostris.JPG",
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Rostratula+benghalensis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Rostratula%20benghalensis",
       "stage": "commons-photo",
-      "taxon_id": 72742
+      "taxon_id": 3999
     },
     {
-      "error": "Expecting value: line 1 column 1 (char 0)",
-      "source_url": "https://commons.wikimedia.org/wiki/File:Thamnolaea_cinnamomeiventris_2016_10_10_11_25_50_7732.jpg",
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Larus+schistisagus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Larus%20schistisagus",
       "stage": "commons-photo",
-      "taxon_id": 144298
+      "taxon_id": 4366
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Haliaeetus+pelagicus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Haliaeetus%20pelagicus",
+      "stage": "commons-photo",
+      "taxon_id": 5304
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Mergus+squamatus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Mergus%20squamatus",
+      "stage": "commons-photo",
+      "taxon_id": 7002
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Oriolus+chinensis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Oriolus%20chinensis",
+      "stage": "commons-photo",
+      "taxon_id": 7867
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Motacilla+grandis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Motacilla%20grandis",
+      "stage": "commons-photo",
+      "taxon_id": 13702
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Hemixos+castanonotus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Hemixos%20castanonotus",
+      "stage": "commons-photo",
+      "taxon_id": 14684
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Yuhina+brunneiceps%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Yuhina%20brunneiceps",
+      "stage": "commons-photo",
+      "taxon_id": 15323
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Orthotomus+sutorius%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Orthotomus%20sutorius",
+      "stage": "commons-photo",
+      "taxon_id": 15347
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Bombina+orientalis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Bombina%20orientalis",
+      "stage": "commons-photo",
+      "taxon_id": 24501
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Microhyla+butleri%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Microhyla%20butleri",
+      "stage": "commons-photo",
+      "taxon_id": 24832
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Andrias+japonicus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Andrias%20japonicus",
+      "stage": "commons-photo",
+      "taxon_id": 26811
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Psammodynastes+pulverulentus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Psammodynastes%20pulverulentus",
+      "stage": "commons-photo",
+      "taxon_id": 28999
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Naja+atra%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Naja%20atra",
+      "stage": "commons-photo",
+      "taxon_id": 30492
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Deinagkistrodon+acutus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Deinagkistrodon%20acutus",
+      "stage": "commons-photo",
+      "taxon_id": 30685
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Protobothrops+flavoviridis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Protobothrops%20flavoviridis",
+      "stage": "commons-photo",
+      "taxon_id": 31001
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Hemidactylus+garnotii%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Hemidactylus%20garnotii",
+      "stage": "commons-photo",
+      "taxon_id": 34502
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Takydromus+stejnegeri%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Takydromus%20stejnegeri",
+      "stage": "commons-photo",
+      "taxon_id": 35500
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Plestiodon+elegans%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Plestiodon%20elegans",
+      "stage": "commons-photo",
+      "taxon_id": 37791
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Eutropis+longicaudata%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Eutropis%20longicaudata",
+      "stage": "commons-photo",
+      "taxon_id": 38021
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Geoemyda+japonica%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Geoemyda%20japonica",
+      "stage": "commons-photo",
+      "taxon_id": 40015
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Eumetopias+jubatus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Eumetopias%20jubatus",
+      "stage": "commons-photo",
+      "taxon_id": 41755
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Vulpes+ferrilata%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Vulpes%20ferrilata",
+      "stage": "commons-photo",
+      "taxon_id": 42074
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Elaphurus+davidianus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Elaphurus%20davidianus",
+      "stage": "commons-photo",
+      "taxon_id": 42230
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Pantholops+hodgsonii%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Pantholops%20hodgsonii",
+      "stage": "commons-photo",
+      "taxon_id": 42382
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Ochotona+erythrotis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Ochotona%20erythrotis",
+      "stage": "commons-photo",
+      "taxon_id": 43182
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Rattus+tanezumi%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Rattus%20tanezumi",
+      "stage": "commons-photo",
+      "taxon_id": 44546
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Callosciurus+erythraeus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Callosciurus%20erythraeus",
+      "stage": "commons-photo",
+      "taxon_id": 45952
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Dremomys+pernyi%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Dremomys%20pernyi",
+      "stage": "commons-photo",
+      "taxon_id": 46170
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Microhyla+fissipes%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Microhyla%20fissipes",
+      "stage": "commons-photo",
+      "taxon_id": 66131
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Quasipaa+spinosa%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Quasipaa%20spinosa",
+      "stage": "commons-photo",
+      "taxon_id": 67012
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Mauremys+mutica%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Mauremys%20mutica",
+      "stage": "commons-photo",
+      "taxon_id": 68350
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Myophonus+insularis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Myophonus%20insularis",
+      "stage": "commons-photo",
+      "taxon_id": 73078
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Naemorhedus+griseus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Naemorhedus%20griseus",
+      "stage": "commons-photo",
+      "taxon_id": 74722
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Panthera+uncia%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Panthera%20uncia",
+      "stage": "commons-photo",
+      "taxon_id": 74831
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Misgurnus+anguillicaudatus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Misgurnus%20anguillicaudatus",
+      "stage": "commons-photo",
+      "taxon_id": 128425
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Hypsipetes+amaurotis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Hypsipetes%20amaurotis",
+      "stage": "commons-photo",
+      "taxon_id": 144910
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Sturnia+malabarica%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Sturnia%20malabarica",
+      "stage": "commons-photo",
+      "taxon_id": 145103
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Opsariichthys+bidens%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Opsariichthys%20bidens",
+      "stage": "commons-photo",
+      "taxon_id": 187798
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Taeniurops+meyeni%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Taeniurops%20meyeni",
+      "stage": "commons-photo",
+      "taxon_id": 188852
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Halcyon+smyrnensis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Halcyon%20smyrnensis",
+      "stage": "commons-photo",
+      "taxon_id": 204519
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Hypsipetes+leucocephalus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Hypsipetes%20leucocephalus",
+      "stage": "commons-photo",
+      "taxon_id": 204524
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Rhynchocypris+oxycephala%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Rhynchocypris%20oxycephala",
+      "stage": "commons-photo",
+      "taxon_id": 243930
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Plestiodon+finitimus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Plestiodon%20finitimus",
+      "stage": "commons-photo",
+      "taxon_id": 318747
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Rhinolophus+nippon%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Rhinolophus%20nippon",
+      "stage": "commons-photo",
+      "taxon_id": 320638
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Opsariichthys+evolans%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Opsariichthys%20evolans",
+      "stage": "commons-photo",
+      "taxon_id": 349679
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Monacanthus+chinensis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Monacanthus%20chinensis",
+      "stage": "commons-photo",
+      "taxon_id": 368999
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Barbodes+semifasciolatus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Barbodes%20semifasciolatus",
+      "stage": "commons-photo",
+      "taxon_id": 549770
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Hemitrygon+bennettii%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Hemitrygon%20bennettii",
+      "stage": "commons-photo",
+      "taxon_id": 623841
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Yungipicus+kizuki%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Yungipicus%20kizuki",
+      "stage": "commons-photo",
+      "taxon_id": 792952
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Diploderma+swinhonis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Diploderma%20swinhonis",
+      "stage": "commons-photo",
+      "taxon_id": 797638
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Mogera+insularis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Mogera%20insularis",
+      "stage": "commons-photo",
+      "taxon_id": 885018
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Zhangixalus+arvalis%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Zhangixalus%20arvalis",
+      "stage": "commons-photo",
+      "taxon_id": 923279
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Urva+urva%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Urva%20urva",
+      "stage": "commons-photo",
+      "taxon_id": 925966
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Fowlea+flavipunctata%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Fowlea%20flavipunctata",
+      "stage": "commons-photo",
+      "taxon_id": 966797
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Horornis+diphone%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Horornis%20diphone",
+      "stage": "commons-photo",
+      "taxon_id": 980065
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Zosterops+japonicus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Zosterops%20japonicus",
+      "stage": "commons-photo",
+      "taxon_id": 980262
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Hirundo+javanica%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Hirundo%20javanica",
+      "stage": "commons-photo",
+      "taxon_id": 1578578
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Ardea+coromanda%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Ardea%20coromanda",
+      "stage": "commons-photo",
+      "taxon_id": 1585373
+    },
+    {
+      "error": "The provider returned an error for https://commons.wikimedia.org/w/api.php?action=query&format=json&formatversion=2&generator=search&gsrsearch=%22Schoeniclus+pusillus%22+filetype%3Abitmap&gsrnamespace=6&gsrlimit=12&prop=imageinfo&iilimit=1&iiprop=timestamp%7Cuser%7Curl%7Csize%7Cmime%7Csha1%7Cextmetadata&iiextmetadatafilter=Artist%7CCredit%7CLicenseShortName%7CLicenseUrl%7CImageDescription%7CCategories%7CAssessments&iiextmetadatalanguage=en: {'code': 'cirrussearch-too-busy-error', 'info': 'Search is currently too busy. Please try again later.', 'docref': 'See https://commons.wikimedia.org/w/api.php for API usage. Subscribe to the mediawiki-api-announce mailing list at &lt;https://lists.wikimedia.org/postorius/lists/mediawiki-api-announce.lists.wikimedia.org/&gt; for notice of API deprecations and breaking changes.'}",
+      "source_url": "https://commons.wikimedia.org/wiki/Special:MediaSearch?search=Schoeniclus%20pusillus",
+      "stage": "commons-photo",
+      "taxon_id": 1720550
     }
   ],
   "media": {
-    "family_silhouettes": 2225,
-    "group_fallbacks": 98,
-    "photos": 2260,
-    "published": 2419,
-    "rejected_photo_sources": 0,
-    "silhouettes": 3624,
-    "specific_silhouettes": 1399
+    "family_silhouettes": 2942,
+    "group_fallbacks": 1,
+    "photos": 836,
+    "published": 550,
+    "rejected_photo_sources": 48,
+    "silhouettes": 4712,
+    "specific_silhouettes": 1770
   },
   "offline": false,
   "policy_version": "wildlife-catalogue-v1",
   "provider_io": {
-    "cache_hits": 6816,
-    "network_requests": 680
+    "cache_hits": 1286,
+    "network_requests": 695
   },
-  "published_taxa": 2419,
+  "published_taxa": 550,
   "refresh": false,
-  "region": "all",
+  "region": "temperate_east_asia",
   "schema_version": 1,
   "stages": [
     {
@@ -130,8 +508,8 @@
     }
   ],
   "verification": {
-    "generation_id": "catalogue-v22-20260825T162756Z",
-    "generation_sequence": 22,
-    "source_files": 38
+    "generation_id": "catalogue-v47-20261230T125746Z",
+    "generation_sequence": 47,
+    "source_files": 56
   }
 }

@@ -4,6 +4,7 @@ import androidx.compose.animation.core.animateFloatAsState
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.height
@@ -26,6 +27,7 @@ import com.wildlife.feasibility.ui.theme.AlbumShapes
  * motion it changes sides without turning.
  *
  * @param raised true for something the user has.
+ * @param over something on its corner, which the card would cut. It turns with it and is on both sides.
  * @param onClick what a tap does, if anything. The control that turns the card is next to it.
  */
 @Composable
@@ -35,6 +37,7 @@ fun FlipCard(
     modifier: Modifier = Modifier,
     clickLabel: String? = null,
     onClick: (() -> Unit)? = null,
+    over: @Composable BoxScope.() -> Unit = {},
     front: @Composable () -> Unit,
     back: @Composable () -> Unit,
 ) {
@@ -46,15 +49,21 @@ fun FlipCard(
             .graphicsLayer {
                 rotationY = turn.value * 180f
                 cameraDistance = 16f * density
-            }
-            .then(if (raised) Modifier.shadow(AlbumDimens.CardElevation, AlbumShapes.Large) else Modifier)
-            .then(
-                if (onClick == null) Modifier
-                else Modifier.clip(AlbumShapes.Large).clickable(onClickLabel = clickLabel, role = Role.Button, onClick = onClick),
-            ),
+            },
     ) {
-        Side(visible = !showsBack) { front() }
-        Side(Modifier.graphicsLayer { rotationY = 180f }, visible = showsBack) { back() }
+        Box(
+            Modifier
+                .fillMaxHeight()
+                .then(if (raised) Modifier.shadow(AlbumDimens.CardElevation, AlbumShapes.Large) else Modifier)
+                .then(
+                    if (onClick == null) Modifier
+                    else Modifier.clip(AlbumShapes.Large).clickable(onClickLabel = clickLabel, role = Role.Button, onClick = onClick),
+                ),
+        ) {
+            Side(visible = !showsBack) { front() }
+            Side(Modifier.graphicsLayer { rotationY = 180f }, visible = showsBack) { back() }
+        }
+        Box(Modifier.matchParentSize().graphicsLayer { rotationY = if (showsBack) 180f else 0f }, content = over)
     }
 }
 

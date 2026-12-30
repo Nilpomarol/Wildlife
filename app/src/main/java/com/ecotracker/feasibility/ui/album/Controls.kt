@@ -29,6 +29,7 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.selection.selectableGroup
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.text.BasicText
 import androidx.compose.foundation.text.BasicTextField
@@ -790,13 +791,22 @@ fun FactRow(icon: ImageVector, text: String, onClickLabel: String? = null, onCli
     }
 }
 
-/** One of several exclusive options on a sheet. The selected one has a tick. */
+/**
+ * One option of a list. The selected one has a tick.
+ *
+ * @param several true when more than one can be on.
+ */
 @Composable
-fun ChoiceRow(text: String, selected: Boolean, onSelect: () -> Unit, icon: (@Composable () -> Unit)? = null) = Row(
+fun ChoiceRow(
+    text: String, selected: Boolean, onSelect: () -> Unit, several: Boolean = false, icon: (@Composable () -> Unit)? = null,
+) = Row(
     Modifier
         .fillMaxWidth()
         .heightIn(min = AlbumDimens.Target)
-        .selectable(selected, role = Role.RadioButton, onClick = onSelect)
+        .then(
+            if (several) Modifier.toggleable(selected, role = Role.Checkbox) { onSelect() }
+            else Modifier.selectable(selected, role = Role.RadioButton, onClick = onSelect),
+        )
         .padding(vertical = if (icon == null) 0.dp else WildlifeSpacing.Micro),
     Arrangement.spacedBy(WildlifeSpacing.Card), Alignment.CenterVertically,
 ) {

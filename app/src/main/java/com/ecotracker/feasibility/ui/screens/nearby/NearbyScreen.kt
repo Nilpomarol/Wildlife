@@ -39,6 +39,7 @@ import com.wildlife.feasibility.ui.album.FilterRow
 import com.wildlife.feasibility.ui.album.LARGE_TEXT
 import com.wildlife.feasibility.ui.album.MainPageTitle
 import com.wildlife.feasibility.ui.album.Rank
+import com.wildlife.feasibility.ui.album.RankLevel
 import com.wildlife.feasibility.ui.album.RegionLandscape
 import com.wildlife.feasibility.ui.album.SectionHeader
 import com.wildlife.feasibility.ui.album.SightingCard
@@ -74,7 +75,7 @@ data class NearbyActions(
 /** What has been seen around here this month: `docs/style.md` §10.8. */
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
-fun NearbyScreen(state: NearbyUiState, actions: NearbyActions, rank: Rank = Rank.Tourist, rankProgress: Float = 0f) =
+fun NearbyScreen(state: NearbyUiState, actions: NearbyActions, rank: RankLevel = RankLevel(Rank.Tourist), rankProgress: Float = 0f) =
     AlbumTheme {
         var chosenGroup by rememberSaveable { mutableStateOf<String?>(null) }
         val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE

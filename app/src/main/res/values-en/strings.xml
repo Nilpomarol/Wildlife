@@ -15,7 +15,11 @@
     <string name="region_east_africa">East Africa</string>
     <string name="region_caribbean">Caribbean</string>
     <string name="region_temperate_europe">Temperate Europe</string>
+    <string name="region_boreal_europe">Boreal Europe</string>
+    <string name="region_siberia_boreal_asia">Siberia and Boreal Asia</string>
     <string name="region_southern_africa">Southern Africa</string>
+    <string name="region_temperate_east_asia">Temperate East Asia</string>
+    <string name="region_temperate_boreal_north_america">Temperate / Boreal North America</string>
 
     <string name="poster_description">Landscape of the region %1$s, with %2$d of 6 parts</string>
     <plurals name="poster_next_layer">
@@ -39,6 +43,7 @@
     <string name="rank_field_ranger">Field Ranger</string>
     <string name="rank_master_ranger">Master Ranger</string>
     <string name="rank_legendary_ranger">Legendary Ranger</string>
+    <string name="rank_level">%1$s, level %2$d</string>
     <string name="rank_not_reached">%1$s, not reached yet</string>
 
     <string name="award_old_friends">Old friends</string>
@@ -81,7 +86,7 @@
     <string name="album_link">Link</string>
     <string name="view_cards">Cards</string>
     <string name="view_squares">Squares</string>
-    <string name="album_options">Order and columns</string>
+    <string name="album_options">Rarity, order and columns</string>
     <string name="album_order">Order</string>
     <string name="album_order_series">By series</string>
     <string name="album_order_newest">Most recently found</string>
@@ -149,7 +154,11 @@
     <string name="search_in_east_africa">Search in East Africa</string>
     <string name="search_in_caribbean">Search in the Caribbean</string>
     <string name="search_in_temperate_europe">Search in Temperate Europe</string>
+    <string name="search_in_boreal_europe">Search in Boreal Europe</string>
+    <string name="search_in_siberia_boreal_asia">Search in Siberia and Boreal Asia</string>
     <string name="search_in_southern_africa">Search in Southern Africa</string>
+    <string name="search_in_temperate_east_asia">Search in Temperate East Asia</string>
+    <string name="search_in_temperate_boreal_north_america">Search in North America</string>
     <string name="search_hint">Type a name in Catalan, English or Latin. Accents are not needed.</string>
     <string name="search_none">No species in this region is called “%1$s”.</string>
     <string name="search_try_less">Try only part of the name.</string>
@@ -224,6 +233,10 @@
         <item quantity="one">This week, %1$d year ago</item>
         <item quantity="other">This week, %1$d years ago</item>
     </plurals>
+    <string name="rarity">Rarity</string>
+    <string name="rarity_none_title">No species of this rarity</string>
+    <string name="rarity_none_text">Try another level or another group.</string>
+    <string name="rarity_clear">Clear the rarity filter</string>
     <string name="rarity_common">Common</string>
     <string name="rarity_uncommon">Uncommon</string>
     <string name="rarity_rare">Rare</string>
@@ -240,6 +253,7 @@
     <string name="animals_by_year">By year</string>
     <string name="animals_by_outing">By outing</string>
     <string name="animals_options">Group and columns</string>
+    <string name="animals_options_rarity">Rarity, group and columns</string>
     <string name="animals_other">Others</string>
     <string name="animals_search">Search your animals</string>
     <string name="animals_not_found">None of your animals is called “%1$s”.</string>
@@ -593,6 +607,7 @@
     <string name="celebration_new_title">New species!</string>
     <string name="celebration_list">List complete!</string>
     <string name="celebration_rank">New rank!</string>
+    <string name="celebration_level">New level</string>
     <string name="celebration_rank_before">Before: %1$s</string>
     <string name="celebration_award">New badge</string>
     <string name="celebration_goal">Goal reached</string>
@@ -727,6 +742,7 @@
     <string name="award_see">See %1$s</string>
     <string name="award_open">see how to get it</string>
     <string name="ranks_title">All the ranks</string>
+    <string name="ranks_levels">XP to reach each level</string>
     <string name="ranks_open">see all the ranks</string>
     <string name="name_title">Your name</string>
     <string name="name_open">change the name</string>
@@ -758,7 +774,7 @@
     <string name="trial_many">Many Icons and Essentials at once</string>
     <string name="trial_past">End of the first download</string>
     <string name="trial_rank">New rank</string>
-    <string name="trial_reached">Award and goal reached</string>
+    <string name="trial_reached">Award, goal and level reached</string>
     <string name="trial_another">Another observation</string>
     <string name="trial_confirmed">Confirmed by the community</string>
     <string name="trial_unidentified">Unidentified animal</string>

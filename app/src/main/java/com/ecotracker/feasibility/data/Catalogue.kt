@@ -108,7 +108,7 @@ class Catalogue internal constructor(private val context: Context) {
     val images: Map<Long, SpeciesImages> by lazy {
         rows(
             "SELECT a.taxon_id, a.media_type, a.match_rank, a.matched_taxon_name, a.creator, " +
-                "a.licence_code, a.source_url, large.direct_url, small.direct_url " +
+                "a.licence_code, a.source_url, large.direct_url, small.direct_url, large.height >= large.width " +
                 "FROM media_asset a " +
                 "JOIN media_variant large ON large.asset_id = a.asset_id AND large.variant = 'detail' " +
                 "JOIN media_variant small ON small.asset_id = a.asset_id AND small.variant = 'thumbnail' " +
@@ -125,6 +125,7 @@ class Catalogue internal constructor(private val context: Context) {
                     sourceUrl = it.getString(6),
                     shownTaxon = it.getString(3),
                     shownRank = it.getString(2),
+                    upright = it.getInt(9) == 1,
                 ),
             )
         }.groupBy { it.first }.mapValues { (_, images) ->

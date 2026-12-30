@@ -49,6 +49,9 @@ internal val List<AlbumEntry>.face: SpeciesCardModel
         ),
     ).card
 
+/** Whether a filter by [rarities] shows it. None of them means all the species, also the ones without a level. */
+internal fun SpeciesCardModel.isOf(rarities: Set<EncounterRarity>): Boolean = rarities.isEmpty() || rarity in rarities
+
 /** One region: every species of its catalogue, and apart from them the others the user saw there. */
 @Immutable
 data class Album(
@@ -67,8 +70,8 @@ data class Album(
     val total: Int get() = entries.size
 
     /** How many of the catalogue the page shows with that filter. [group] is null for all of them. */
-    fun count(group: String?, filter: FoundFilter): Int =
-        entries.count { (group == null || it.card.group == group) && (filter == FoundFilter.ALL || it.found == (filter == FoundFilter.FOUND)) }
+    fun count(group: String?, filter: FoundFilter, rarities: Set<EncounterRarity> = emptySet()): Int =
+        entries.count { (group == null || it.card.group == group) && it.card.isOf(rarities) && (filter == FoundFilter.ALL || it.found == (filter == FoundFilter.FOUND)) }
 }
 
 /**

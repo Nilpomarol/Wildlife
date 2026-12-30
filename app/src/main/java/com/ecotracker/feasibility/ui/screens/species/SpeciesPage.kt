@@ -3,6 +3,7 @@ package com.wildlife.feasibility.ui.screens.species
 import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Immutable
 import com.wildlife.feasibility.CataloguePhotoPolicy
+import com.wildlife.feasibility.ShortCredit
 import com.wildlife.feasibility.CatalogueText
 import com.wildlife.feasibility.ObservationDensityCell
 import com.wildlife.feasibility.data.Catalogue
@@ -137,8 +138,13 @@ data class SpeciesPage(
     /** Sightings in each month of any year, from January. */
     val months: List<Int> = List(12) { month -> sightings.count { it.day?.monthValue == month + 1 } }
 
+    /** The whole credit, for the open photo. */
     val referenceCredit: String?
         get() = referencePhoto?.let { CataloguePhotoPolicy.creditedAttribution(it.url, it.author, it.licence) }
+
+    /** The one of the card. */
+    val shortCredit: ShortCredit?
+        get() = referencePhoto?.let { CataloguePhotoPolicy.shortCredit(it.url, it.author, it.licence) }
 }
 
 /**

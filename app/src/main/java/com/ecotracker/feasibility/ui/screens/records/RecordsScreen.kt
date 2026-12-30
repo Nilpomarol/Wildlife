@@ -36,6 +36,7 @@ import com.wildlife.feasibility.data.Download
 import com.wildlife.feasibility.ui.album.AlbumIcons
 import com.wildlife.feasibility.ui.album.Carousel
 import com.wildlife.feasibility.ui.album.DoorButton
+import com.wildlife.feasibility.ui.album.EarnedStamp
 import com.wildlife.feasibility.ui.album.IconCircle
 import com.wildlife.feasibility.ui.album.LargeCard
 import com.wildlife.feasibility.ui.album.MainPageTitle
@@ -178,16 +179,19 @@ private fun Page(
 @Composable
 private fun Highlighted(sighting: Sighting, actions: RecordsActions) {
     val card = sighting.card ?: return
-    LargeCard(
-        // Together with other regions, the number in one album says nothing.
-        card.copy(number = null), scientificName = null,
-        Modifier.padding(horizontal = WildlifeSpacing.Screen).shadow(AlbumDimens.CardElevation, AlbumShapes.Large),
-        line = listOfNotNull(sighting.day?.shortText(appLocale()), sighting.placeName ?: sighting.regionText?.text())
-            .joinToString().ifEmpty { null },
-        rarity = sighting.card?.rarity,
-        onClick = { actions.onSpecies(card.taxonId, card.name, null) },
-    ) {
-        Box(Modifier.clip(AlbumShapes.Photo)) { PagePhoto(sighting.photoUrl, sighting.group, card.silhouette) }
+    Box(Modifier.padding(horizontal = WildlifeSpacing.Screen)) {
+        LargeCard(
+            // Together with other regions, the number in one album says nothing.
+            card.copy(number = null), scientificName = null,
+            Modifier.shadow(AlbumDimens.CardElevation, AlbumShapes.Large),
+            line = listOfNotNull(sighting.day?.shortText(appLocale()), sighting.placeName ?: sighting.regionText?.text())
+                .joinToString().ifEmpty { null },
+            rarity = sighting.card?.rarity,
+            onClick = { actions.onSpecies(card.taxonId, card.name, null) },
+        ) {
+            Box(Modifier.clip(AlbumShapes.Photo)) { PagePhoto(sighting.photoUrl, sighting.group, card.silhouette) }
+        }
+        EarnedStamp(card)
     }
 }
 

@@ -199,7 +199,7 @@ Bird songs require **Xeno-canto** (open API, CC-licensed). Birds only.
 
 **Encounter rarity** is regional and versioned: Common, Uncommon, Rare and Very Rare. It estimates encounter/photograph difficulty from reviewed evidence; raw observation count, conservation status and verification are not rarity.
 
-**Rarity is shown in two ways (27 December 2026),** now that its levels are reviewed: by its name on the large card of the home and of the species page and on the stamp of its celebration, and as one or two diamonds on the card of a found species that is rare or very rare. No screen filters or orders by it. Its XP bonus stays active, with the levels and lower amounts agreed on 25 December 2026. The app explains the bonus, and only the bonus: a species that fewer people see gives more XP. It says so in Profile and when it celebrates such a species, without the name of a level (26 December 2026).
+**Rarity is shown in two ways (27 December 2026),** now that its levels are reviewed: by its name on the large card of the home, of the species page and of its celebration, and as one to three leaves on the card of a found species that is uncommon, rare or very rare (30 December 2026). The species of a region and of Animals can be filtered by it. No screen orders by it. Its XP bonus stays active, with the levels and lower amounts agreed on 25 December 2026. The app explains the bonus, and only the bonus: a species that fewer people see gives more XP. It says so in Profile and when it celebrates such a species, without the name of a level (26 December 2026).
 
 **Regional standing** is orthogonal to rarity. A region's fixed five-species Icons list is the highest standing a species can hold, and it carries game value independently of how hard the animal is to find. A species may be `Common · Regional Icon`: an elephant can be locally attainable but still carry more game value than a common warthog because it defines the regional collection fantasy. Standing is not a claim that the species is scarce or threatened.
 
@@ -210,7 +210,7 @@ A separate `Legendary` prestige tier was specified alongside this and shipped in
 
 ### 7.2 Progression
 
-- Levels: Tourist → Legendary Ranger. Unlocks strictly cosmetic.
+- Ranks: Tourist → Legendary Ranger, with three levels in each one but the last. Unlocks strictly cosmetic.
 - Streaks: consecutive days and consecutive weekends with at least one observation.
 - Awards: badges with three stars, which give no XP. Fourteen count species by kind of animal, one for each region counts 25 species, its Essentials and its Icons, nine are about how and when one goes out, and four about what is hard to get. The finished lists give their own XP.
 - One goal at a time, chosen by the user, with no deadline and no XP. Nearby shows its species first. Until the user chooses, it is the Essentials page of the region of the latest sighting.

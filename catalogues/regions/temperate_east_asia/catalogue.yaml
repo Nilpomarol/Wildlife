@@ -1,0 +1,3310 @@
+{
+  "catalogue_version": "temperate-east-asia-auto-f94d6a507f",
+  "content_rules_version": "wildlife-catalogue-v1",
+  "rarity_model_version": "observer-counts-reviewed-2026-12-30",
+  "region": "temperate_east_asia",
+  "schema_version": 1,
+  "status": "draft",
+  "taxa": [
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 17256 verifiable observations at rank 1 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 62345
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 11307 verifiable observations at rank 2 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 26571
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 9324 verifiable observations at rank 3 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 65592
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 8986 verifiable observations at rank 4 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 26053
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 7942 verifiable observations at rank 5 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 21614
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential or Icon selected for the initial guide. The 7-place snapshot recorded 7319 verifiable observations at rank 6 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 66330
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 7110 verifiable observations at rank 7 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 66131
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6429 verifiable observations at rank 8 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 134932
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6394 verifiable observations at rank 9 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 65586
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 5827 verifiable observations at rank 10 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 1668965
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 5729 verifiable observations at rank 11 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 66264
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 5601 verifiable observations at rank 12 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 26651
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4601 verifiable observations at rank 13 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 326303
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4343 verifiable observations at rank 14 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 1668966
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4194 verifiable observations at rank 15 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 923294
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3888 verifiable observations at rank 16 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 26604
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3857 verifiable observations at rank 17 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 460621
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3592 verifiable observations at rank 18 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 25935
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3318 verifiable observations at rank 19 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 24915
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3257 verifiable observations at rank 20 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 134788
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3161 verifiable observations at rank 21 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 710315
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3139 verifiable observations at rank 22 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 134709
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3022 verifiable observations at rank 23 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 120791
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2516 verifiable observations at rank 24 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 923279
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2469 verifiable observations at rank 25 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 1125828
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2460 verifiable observations at rank 26 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 717558
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2395 verifiable observations at rank 27 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 23968
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2316 verifiable observations at rank 28 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 64387
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2241 verifiable observations at rank 29 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 24501
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2207 verifiable observations at rank 30 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 26882
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2086 verifiable observations at rank 31 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 134967
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1989 verifiable observations at rank 32 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 1423577
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1934 verifiable observations at rank 33 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 24826
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1709 verifiable observations at rank 34 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 1377804
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1706 verifiable observations at rank 35 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 26652
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1486 verifiable observations at rank 36 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 67007
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1465 verifiable observations at rank 37 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 1402613
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1208 verifiable observations at rank 38 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 923300
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1187 verifiable observations at rank 39 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 787629
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1183 verifiable observations at rank 40 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 923283
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1175 verifiable observations at rank 41 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 25661
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1128 verifiable observations at rank 42 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 25603
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1086 verifiable observations at rank 43 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 476680
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1081 verifiable observations at rank 44 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 66332
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1059 verifiable observations at rank 45 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 27792
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 983 verifiable observations at rank 46 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 65522
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 967 verifiable observations at rank 47 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 67012
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 960 verifiable observations at rank 48 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 923298
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 840 verifiable observations at rank 49 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 24832
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 839 verifiable observations at rank 50 in amphibians.",
+      "seasonality": {},
+      "taxon_id": 65524
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: widespread native brown frog of Japan.",
+      "seasonality": {},
+      "taxon_id": 25506
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: distinctive forest treefrog endemic to Japan.",
+      "seasonality": {},
+      "taxon_id": 923351
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: distinctive lungless salamander endemic to Korea.",
+      "seasonality": {},
+      "taxon_id": 27658
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: iconic stream frog endemic to Japan.",
+      "seasonality": {},
+      "taxon_id": 26608
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: distinctive native newt of eastern and central China.",
+      "seasonality": {},
+      "taxon_id": 1449337
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial regional Icon: iconic endemic giant salamander of Japan.",
+      "seasonality": {},
+      "taxon_id": 26811
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential or Icon selected for the initial guide. The 7-place snapshot recorded 37499 verifiable observations at rank 1 in birds.",
+      "seasonality": {},
+      "taxon_id": 13851
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 28206 verifiable observations at rank 2 in birds.",
+      "seasonality": {},
+      "taxon_id": 4943
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 25995 verifiable observations at rank 3 in birds.",
+      "seasonality": {},
+      "taxon_id": 4954
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential or Icon selected for the initial guide. The 7-place snapshot recorded 24623 verifiable observations at rank 4 in birds.",
+      "seasonality": {},
+      "taxon_id": 72504
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential or Icon selected for the initial guide. The 7-place snapshot recorded 23596 verifiable observations at rank 5 in birds.",
+      "seasonality": {},
+      "taxon_id": 14621
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential or Icon selected for the initial guide. The 7-place snapshot recorded 22245 verifiable observations at rank 6 in birds.",
+      "seasonality": {},
+      "taxon_id": 827401
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 21458 verifiable observations at rank 7 in birds.",
+      "seasonality": {},
+      "taxon_id": 1455918
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 21155 verifiable observations at rank 8 in birds.",
+      "seasonality": {},
+      "taxon_id": 4981
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 19060 verifiable observations at rank 9 in birds.",
+      "seasonality": {},
+      "taxon_id": 144455
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 18183 verifiable observations at rank 10 in birds.",
+      "seasonality": {},
+      "taxon_id": 2927
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 17631 verifiable observations at rank 11 in birds.",
+      "seasonality": {},
+      "taxon_id": 204491
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 16570 verifiable observations at rank 12 in birds.",
+      "seasonality": {},
+      "taxon_id": 13695
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 16277 verifiable observations at rank 13 in birds.",
+      "seasonality": {},
+      "taxon_id": 5043
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential or Icon selected for the initial guide. The 7-place snapshot recorded 16204 verifiable observations at rank 14 in birds.",
+      "seasonality": {},
+      "taxon_id": 12993
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 16180 verifiable observations at rank 15 in birds.",
+      "seasonality": {},
+      "taxon_id": 201282
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 14507 verifiable observations at rank 16 in birds.",
+      "seasonality": {},
+      "taxon_id": 11901
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 13761 verifiable observations at rank 17 in birds.",
+      "seasonality": {},
+      "taxon_id": 8026
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 13633 verifiable observations at rank 18 in birds.",
+      "seasonality": {},
+      "taxon_id": 4270
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 13197 verifiable observations at rank 19 in birds.",
+      "seasonality": {},
+      "taxon_id": 1585373
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 12553 verifiable observations at rank 20 in birds.",
+      "seasonality": {},
+      "taxon_id": 4237
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 12405 verifiable observations at rank 21 in birds.",
+      "seasonality": {},
+      "taxon_id": 4835
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 12363 verifiable observations at rank 22 in birds.",
+      "seasonality": {},
+      "taxon_id": 339691
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 12362 verifiable observations at rank 23 in birds.",
+      "seasonality": {},
+      "taxon_id": 145098
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 12121 verifiable observations at rank 24 in birds.",
+      "seasonality": {},
+      "taxon_id": 144910
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 11132 verifiable observations at rank 25 in birds.",
+      "seasonality": {},
+      "taxon_id": 6930
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 11118 verifiable observations at rank 26 in birds.",
+      "seasonality": {},
+      "taxon_id": 482
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 11111 verifiable observations at rank 27 in birds.",
+      "seasonality": {},
+      "taxon_id": 14591
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 10885 verifiable observations at rank 28 in birds.",
+      "seasonality": {},
+      "taxon_id": 2599
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 10605 verifiable observations at rank 29 in birds.",
+      "seasonality": {},
+      "taxon_id": 5268
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 10438 verifiable observations at rank 30 in birds.",
+      "seasonality": {},
+      "taxon_id": 547179
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 9433 verifiable observations at rank 31 in birds.",
+      "seasonality": {},
+      "taxon_id": 12035
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 9342 verifiable observations at rank 32 in birds.",
+      "seasonality": {},
+      "taxon_id": 72785
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 9036 verifiable observations at rank 33 in birds.",
+      "seasonality": {},
+      "taxon_id": 980257
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 8796 verifiable observations at rank 34 in birds.",
+      "seasonality": {},
+      "taxon_id": 14872
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 8793 verifiable observations at rank 35 in birds.",
+      "seasonality": {},
+      "taxon_id": 8277
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 8731 verifiable observations at rank 36 in birds.",
+      "seasonality": {},
+      "taxon_id": 472778
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 8339 verifiable observations at rank 37 in birds.",
+      "seasonality": {},
+      "taxon_id": 4990
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 8246 verifiable observations at rank 38 in birds.",
+      "seasonality": {},
+      "taxon_id": 3978
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 8047 verifiable observations at rank 39 in birds.",
+      "seasonality": {},
+      "taxon_id": 6937
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 7413 verifiable observations at rank 40 in birds.",
+      "seasonality": {},
+      "taxon_id": 204524
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 7387 verifiable observations at rank 41 in birds.",
+      "seasonality": {},
+      "taxon_id": 558441
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 7311 verifiable observations at rank 42 in birds.",
+      "seasonality": {},
+      "taxon_id": 3878
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 7188 verifiable observations at rank 43 in birds.",
+      "seasonality": {},
+      "taxon_id": 13688
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 7143 verifiable observations at rank 44 in birds.",
+      "seasonality": {},
+      "taxon_id": 4370
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 7000 verifiable observations at rank 45 in birds.",
+      "seasonality": {},
+      "taxon_id": 367544
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6968 verifiable observations at rank 46 in birds.",
+      "seasonality": {},
+      "taxon_id": 3888
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6816 verifiable observations at rank 47 in birds.",
+      "seasonality": {},
+      "taxon_id": 145361
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6679 verifiable observations at rank 48 in birds.",
+      "seasonality": {},
+      "taxon_id": 495200
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6632 verifiable observations at rank 49 in birds.",
+      "seasonality": {},
+      "taxon_id": 144510
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6616 verifiable observations at rank 50 in birds.",
+      "seasonality": {},
+      "taxon_id": 1580336
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6589 verifiable observations at rank 51 in birds.",
+      "seasonality": {},
+      "taxon_id": 558438
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6470 verifiable observations at rank 52 in birds.",
+      "seasonality": {},
+      "taxon_id": 204490
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6414 verifiable observations at rank 53 in birds.",
+      "seasonality": {},
+      "taxon_id": 12021
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6339 verifiable observations at rank 54 in birds.",
+      "seasonality": {},
+      "taxon_id": 8306
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6183 verifiable observations at rank 55 in birds.",
+      "seasonality": {},
+      "taxon_id": 7710
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6148 verifiable observations at rank 56 in birds.",
+      "seasonality": {},
+      "taxon_id": 13893
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 5809 verifiable observations at rank 57 in birds.",
+      "seasonality": {},
+      "taxon_id": 7046
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 5496 verifiable observations at rank 59 in birds.",
+      "seasonality": {},
+      "taxon_id": 3729
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 5496 verifiable observations at rank 58 in birds.",
+      "seasonality": {},
+      "taxon_id": 472766
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 5367 verifiable observations at rank 60 in birds.",
+      "seasonality": {},
+      "taxon_id": 2935
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 5281 verifiable observations at rank 61 in birds.",
+      "seasonality": {},
+      "taxon_id": 145207
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 5278 verifiable observations at rank 62 in birds.",
+      "seasonality": {},
+      "taxon_id": 1289400
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential or Icon selected for the initial guide. The 7-place snapshot recorded 5218 verifiable observations at rank 63 in birds.",
+      "seasonality": {},
+      "taxon_id": 7106
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 5191 verifiable observations at rank 64 in birds.",
+      "seasonality": {},
+      "taxon_id": 145087
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 5103 verifiable observations at rank 65 in birds.",
+      "seasonality": {},
+      "taxon_id": 199
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 5092 verifiable observations at rank 66 in birds.",
+      "seasonality": {},
+      "taxon_id": 145068
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4929 verifiable observations at rank 67 in birds.",
+      "seasonality": {},
+      "taxon_id": 13724
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4878 verifiable observations at rank 68 in birds.",
+      "seasonality": {},
+      "taxon_id": 13141
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4874 verifiable observations at rank 69 in birds.",
+      "seasonality": {},
+      "taxon_id": 486630
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4783 verifiable observations at rank 70 in birds.",
+      "seasonality": {},
+      "taxon_id": 1286913
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4628 verifiable observations at rank 71 in birds.",
+      "seasonality": {},
+      "taxon_id": 5158
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4622 verifiable observations at rank 72 in birds.",
+      "seasonality": {},
+      "taxon_id": 204496
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4580 verifiable observations at rank 73 in birds.",
+      "seasonality": {},
+      "taxon_id": 1505899
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4494 verifiable observations at rank 74 in birds.",
+      "seasonality": {},
+      "taxon_id": 1720555
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4461 verifiable observations at rank 75 in birds.",
+      "seasonality": {},
+      "taxon_id": 4208
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4454 verifiable observations at rank 76 in birds.",
+      "seasonality": {},
+      "taxon_id": 558445
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4322 verifiable observations at rank 77 in birds.",
+      "seasonality": {},
+      "taxon_id": 4883
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4274 verifiable observations at rank 78 in birds.",
+      "seasonality": {},
+      "taxon_id": 1505620
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4202 verifiable observations at rank 79 in birds.",
+      "seasonality": {},
+      "taxon_id": 6933
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4111 verifiable observations at rank 80 in birds.",
+      "seasonality": {},
+      "taxon_id": 518169
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4080 verifiable observations at rank 81 in birds.",
+      "seasonality": {},
+      "taxon_id": 210941
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4072 verifiable observations at rank 82 in birds.",
+      "seasonality": {},
+      "taxon_id": 10534
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4008 verifiable observations at rank 83 in birds.",
+      "seasonality": {},
+      "taxon_id": 980262
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3975 verifiable observations at rank 84 in birds.",
+      "seasonality": {},
+      "taxon_id": 12051
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3972 verifiable observations at rank 85 in birds.",
+      "seasonality": {},
+      "taxon_id": 144792
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3890 verifiable observations at rank 86 in birds.",
+      "seasonality": {},
+      "taxon_id": 1582801
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3866 verifiable observations at rank 87 in birds.",
+      "seasonality": {},
+      "taxon_id": 8415
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3852 verifiable observations at rank 88 in birds.",
+      "seasonality": {},
+      "taxon_id": 15347
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3827 verifiable observations at rank 89 in birds.",
+      "seasonality": {},
+      "taxon_id": 13887
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3814 verifiable observations at rank 90 in birds.",
+      "seasonality": {},
+      "taxon_id": 7045
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3724 verifiable observations at rank 91 in birds.",
+      "seasonality": {},
+      "taxon_id": 20969
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3702 verifiable observations at rank 92 in birds.",
+      "seasonality": {},
+      "taxon_id": 12779
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3548 verifiable observations at rank 93 in birds.",
+      "seasonality": {},
+      "taxon_id": 10069
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3501 verifiable observations at rank 94 in birds.",
+      "seasonality": {},
+      "taxon_id": 13702
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3472 verifiable observations at rank 95 in birds.",
+      "seasonality": {},
+      "taxon_id": 981
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3376 verifiable observations at rank 96 in birds.",
+      "seasonality": {},
+      "taxon_id": 318836
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3269 verifiable observations at rank 97 in birds.",
+      "seasonality": {},
+      "taxon_id": 547178
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3234 verifiable observations at rank 98 in birds.",
+      "seasonality": {},
+      "taxon_id": 5275
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3202 verifiable observations at rank 99 in birds.",
+      "seasonality": {},
+      "taxon_id": 62148
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3162 verifiable observations at rank 100 in birds.",
+      "seasonality": {},
+      "taxon_id": 4896
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3139 verifiable observations at rank 101 in birds.",
+      "seasonality": {},
+      "taxon_id": 116999
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3126 verifiable observations at rank 102 in birds.",
+      "seasonality": {},
+      "taxon_id": 14619
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3112 verifiable observations at rank 103 in birds.",
+      "seasonality": {},
+      "taxon_id": 7277
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3105 verifiable observations at rank 104 in birds.",
+      "seasonality": {},
+      "taxon_id": 4589
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3058 verifiable observations at rank 105 in birds.",
+      "seasonality": {},
+      "taxon_id": 14658
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3023 verifiable observations at rank 106 in birds.",
+      "seasonality": {},
+      "taxon_id": 512431
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3002 verifiable observations at rank 107 in birds.",
+      "seasonality": {},
+      "taxon_id": 1578578
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2924 verifiable observations at rank 108 in birds.",
+      "seasonality": {},
+      "taxon_id": 9216
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2921 verifiable observations at rank 109 in birds.",
+      "seasonality": {},
+      "taxon_id": 792951
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2865 verifiable observations at rank 110 in birds.",
+      "seasonality": {},
+      "taxon_id": 68507
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2855 verifiable observations at rank 111 in birds.",
+      "seasonality": {},
+      "taxon_id": 7850
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2852 verifiable observations at rank 112 in birds.",
+      "seasonality": {},
+      "taxon_id": 1720326
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2838 verifiable observations at rank 113 in birds.",
+      "seasonality": {},
+      "taxon_id": 7278
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2837 verifiable observations at rank 114 in birds.",
+      "seasonality": {},
+      "taxon_id": 17871
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2800 verifiable observations at rank 115 in birds.",
+      "seasonality": {},
+      "taxon_id": 3857
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2756 verifiable observations at rank 116 in birds.",
+      "seasonality": {},
+      "taxon_id": 339867
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2737 verifiable observations at rank 117 in birds.",
+      "seasonality": {},
+      "taxon_id": 3879
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2723 verifiable observations at rank 118 in birds.",
+      "seasonality": {},
+      "taxon_id": 117028
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2698 verifiable observations at rank 119 in birds.",
+      "seasonality": {},
+      "taxon_id": 558440
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2664 verifiable observations at rank 120 in birds.",
+      "seasonality": {},
+      "taxon_id": 1720550
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2649 verifiable observations at rank 121 in birds.",
+      "seasonality": {},
+      "taxon_id": 204519
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2623 verifiable observations at rank 122 in birds.",
+      "seasonality": {},
+      "taxon_id": 15156
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2621 verifiable observations at rank 123 in birds.",
+      "seasonality": {},
+      "taxon_id": 13428
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2621 verifiable observations at rank 124 in birds.",
+      "seasonality": {},
+      "taxon_id": 792952
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2595 verifiable observations at rank 125 in birds.",
+      "seasonality": {},
+      "taxon_id": 1094
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2581 verifiable observations at rank 126 in birds.",
+      "seasonality": {},
+      "taxon_id": 3885
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2535 verifiable observations at rank 127 in birds.",
+      "seasonality": {},
+      "taxon_id": 558439
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2527 verifiable observations at rank 128 in birds.",
+      "seasonality": {},
+      "taxon_id": 4857
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2526 verifiable observations at rank 129 in birds.",
+      "seasonality": {},
+      "taxon_id": 7004
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2514 verifiable observations at rank 130 in birds.",
+      "seasonality": {},
+      "taxon_id": 324718
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2493 verifiable observations at rank 131 in birds.",
+      "seasonality": {},
+      "taxon_id": 1289401
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2473 verifiable observations at rank 132 in birds.",
+      "seasonality": {},
+      "taxon_id": 204510
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2445 verifiable observations at rank 133 in birds.",
+      "seasonality": {},
+      "taxon_id": 3854
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2444 verifiable observations at rank 134 in birds.",
+      "seasonality": {},
+      "taxon_id": 14965
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2401 verifiable observations at rank 135 in birds.",
+      "seasonality": {},
+      "taxon_id": 5377
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2382 verifiable observations at rank 136 in birds.",
+      "seasonality": {},
+      "taxon_id": 73269
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2380 verifiable observations at rank 137 in birds.",
+      "seasonality": {},
+      "taxon_id": 117041
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2374 verifiable observations at rank 138 in birds.",
+      "seasonality": {},
+      "taxon_id": 4647
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2365 verifiable observations at rank 139 in birds.",
+      "seasonality": {},
+      "taxon_id": 14626
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2358 verifiable observations at rank 140 in birds.",
+      "seasonality": {},
+      "taxon_id": 144809
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2272 verifiable observations at rank 141 in birds.",
+      "seasonality": {},
+      "taxon_id": 12770
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2246 verifiable observations at rank 142 in birds.",
+      "seasonality": {},
+      "taxon_id": 73078
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2217 verifiable observations at rank 143 in birds.",
+      "seasonality": {},
+      "taxon_id": 4947
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2207 verifiable observations at rank 144 in birds.",
+      "seasonality": {},
+      "taxon_id": 3731
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2187 verifiable observations at rank 145 in birds.",
+      "seasonality": {},
+      "taxon_id": 3881
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2169 verifiable observations at rank 146 in birds.",
+      "seasonality": {},
+      "taxon_id": 6916
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2130 verifiable observations at rank 147 in birds.",
+      "seasonality": {},
+      "taxon_id": 144458
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2087 verifiable observations at rank 148 in birds.",
+      "seasonality": {},
+      "taxon_id": 3901
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2069 verifiable observations at rank 149 in birds.",
+      "seasonality": {},
+      "taxon_id": 7716
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2023 verifiable observations at rank 150 in birds.",
+      "seasonality": {},
+      "taxon_id": 1081583
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2022 verifiable observations at rank 151 in birds.",
+      "seasonality": {},
+      "taxon_id": 204523
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1984 verifiable observations at rank 152 in birds.",
+      "seasonality": {},
+      "taxon_id": 7068
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1970 verifiable observations at rank 153 in birds.",
+      "seasonality": {},
+      "taxon_id": 4739
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1958 verifiable observations at rank 154 in birds.",
+      "seasonality": {},
+      "taxon_id": 14684
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1927 verifiable observations at rank 155 in birds.",
+      "seasonality": {},
+      "taxon_id": 339679
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1922 verifiable observations at rank 156 in birds.",
+      "seasonality": {},
+      "taxon_id": 1720554
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1916 verifiable observations at rank 158 in birds.",
+      "seasonality": {},
+      "taxon_id": 15100
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1916 verifiable observations at rank 157 in birds.",
+      "seasonality": {},
+      "taxon_id": 339693
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1906 verifiable observations at rank 159 in birds.",
+      "seasonality": {},
+      "taxon_id": 472799
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1888 verifiable observations at rank 160 in birds.",
+      "seasonality": {},
+      "taxon_id": 8005
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1871 verifiable observations at rank 161 in birds.",
+      "seasonality": {},
+      "taxon_id": 5106
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1862 verifiable observations at rank 162 in birds.",
+      "seasonality": {},
+      "taxon_id": 4601
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1860 verifiable observations at rank 163 in birds.",
+      "seasonality": {},
+      "taxon_id": 144928
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1850 verifiable observations at rank 164 in birds.",
+      "seasonality": {},
+      "taxon_id": 4892
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1815 verifiable observations at rank 165 in birds.",
+      "seasonality": {},
+      "taxon_id": 1583066
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1804 verifiable observations at rank 166 in birds.",
+      "seasonality": {},
+      "taxon_id": 14615
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1792 verifiable observations at rank 167 in birds.",
+      "seasonality": {},
+      "taxon_id": 144489
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1788 verifiable observations at rank 168 in birds.",
+      "seasonality": {},
+      "taxon_id": 144586
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1777 verifiable observations at rank 169 in birds.",
+      "seasonality": {},
+      "taxon_id": 15323
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1774 verifiable observations at rank 170 in birds.",
+      "seasonality": {},
+      "taxon_id": 3848
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1741 verifiable observations at rank 171 in birds.",
+      "seasonality": {},
+      "taxon_id": 3999
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1726 verifiable observations at rank 172 in birds.",
+      "seasonality": {},
+      "taxon_id": 15590
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1708 verifiable observations at rank 173 in birds.",
+      "seasonality": {},
+      "taxon_id": 203818
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1691 verifiable observations at rank 174 in birds.",
+      "seasonality": {},
+      "taxon_id": 508097
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1645 verifiable observations at rank 175 in birds.",
+      "seasonality": {},
+      "taxon_id": 980065
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1641 verifiable observations at rank 176 in birds.",
+      "seasonality": {},
+      "taxon_id": 4875
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1640 verifiable observations at rank 177 in birds.",
+      "seasonality": {},
+      "taxon_id": 13596
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1625 verifiable observations at rank 178 in birds.",
+      "seasonality": {},
+      "taxon_id": 4366
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1615 verifiable observations at rank 179 in birds.",
+      "seasonality": {},
+      "taxon_id": 6612
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1611 verifiable observations at rank 180 in birds.",
+      "seasonality": {},
+      "taxon_id": 117022
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1597 verifiable observations at rank 181 in birds.",
+      "seasonality": {},
+      "taxon_id": 1580337
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1596 verifiable observations at rank 182 in birds.",
+      "seasonality": {},
+      "taxon_id": 7019
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1589 verifiable observations at rank 183 in birds.",
+      "seasonality": {},
+      "taxon_id": 7867
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1583 verifiable observations at rank 184 in birds.",
+      "seasonality": {},
+      "taxon_id": 8088
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1577 verifiable observations at rank 185 in birds.",
+      "seasonality": {},
+      "taxon_id": 18301
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1576 verifiable observations at rank 186 in birds.",
+      "seasonality": {},
+      "taxon_id": 979659
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1545 verifiable observations at rank 187 in birds.",
+      "seasonality": {},
+      "taxon_id": 13128
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1530 verifiable observations at rank 188 in birds.",
+      "seasonality": {},
+      "taxon_id": 12741
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1513 verifiable observations at rank 189 in birds.",
+      "seasonality": {},
+      "taxon_id": 145303
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1510 verifiable observations at rank 190 in birds.",
+      "seasonality": {},
+      "taxon_id": 14824
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1492 verifiable observations at rank 191 in birds.",
+      "seasonality": {},
+      "taxon_id": 497042
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1487 verifiable observations at rank 192 in birds.",
+      "seasonality": {},
+      "taxon_id": 4293
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1486 verifiable observations at rank 193 in birds.",
+      "seasonality": {},
+      "taxon_id": 480198
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1483 verifiable observations at rank 194 in birds.",
+      "seasonality": {},
+      "taxon_id": 4951
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1479 verifiable observations at rank 195 in birds.",
+      "seasonality": {},
+      "taxon_id": 144917
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1474 verifiable observations at rank 196 in birds.",
+      "seasonality": {},
+      "taxon_id": 1677
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1465 verifiable observations at rank 197 in birds.",
+      "seasonality": {},
+      "taxon_id": 7697
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1462 verifiable observations at rank 198 in birds.",
+      "seasonality": {},
+      "taxon_id": 1289402
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1457 verifiable observations at rank 199 in birds.",
+      "seasonality": {},
+      "taxon_id": 1636180
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1450 verifiable observations at rank 200 in birds.",
+      "seasonality": {},
+      "taxon_id": 144823
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1445 verifiable observations at rank 201 in birds.",
+      "seasonality": {},
+      "taxon_id": 1580267
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1411 verifiable observations at rank 202 in birds.",
+      "seasonality": {},
+      "taxon_id": 518144
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1386 verifiable observations at rank 203 in birds.",
+      "seasonality": {},
+      "taxon_id": 13721
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1385 verifiable observations at rank 204 in birds.",
+      "seasonality": {},
+      "taxon_id": 13258
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1378 verifiable observations at rank 205 in birds.",
+      "seasonality": {},
+      "taxon_id": 1446088
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1373 verifiable observations at rank 206 in birds.",
+      "seasonality": {},
+      "taxon_id": 144529
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1368 verifiable observations at rank 207 in birds.",
+      "seasonality": {},
+      "taxon_id": 367472
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1365 verifiable observations at rank 208 in birds.",
+      "seasonality": {},
+      "taxon_id": 3882
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1364 verifiable observations at rank 209 in birds.",
+      "seasonality": {},
+      "taxon_id": 1289399
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1357 verifiable observations at rank 210 in birds.",
+      "seasonality": {},
+      "taxon_id": 793321
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1354 verifiable observations at rank 211 in birds.",
+      "seasonality": {},
+      "taxon_id": 339784
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1350 verifiable observations at rank 212 in birds.",
+      "seasonality": {},
+      "taxon_id": 3947
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1343 verifiable observations at rank 213 in birds.",
+      "seasonality": {},
+      "taxon_id": 558429
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1339 verifiable observations at rank 214 in birds.",
+      "seasonality": {},
+      "taxon_id": 117008
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1338 verifiable observations at rank 215 in birds.",
+      "seasonality": {},
+      "taxon_id": 11876
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1333 verifiable observations at rank 216 in birds.",
+      "seasonality": {},
+      "taxon_id": 339689
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1327 verifiable observations at rank 217 in birds.",
+      "seasonality": {},
+      "taxon_id": 4450
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1322 verifiable observations at rank 218 in birds.",
+      "seasonality": {},
+      "taxon_id": 1505629
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1321 verifiable observations at rank 219 in birds.",
+      "seasonality": {},
+      "taxon_id": 145103
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1299 verifiable observations at rank 220 in birds.",
+      "seasonality": {},
+      "taxon_id": 12988
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1284 verifiable observations at rank 221 in birds.",
+      "seasonality": {},
+      "taxon_id": 144423
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1268 verifiable observations at rank 222 in birds.",
+      "seasonality": {},
+      "taxon_id": 2293
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1247 verifiable observations at rank 223 in birds.",
+      "seasonality": {},
+      "taxon_id": 9801
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1239 verifiable observations at rank 224 in birds.",
+      "seasonality": {},
+      "taxon_id": 1582890
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1234 verifiable observations at rank 225 in birds.",
+      "seasonality": {},
+      "taxon_id": 13726
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Editorial review: distinctive mountain-stream songbird across East Asia.",
+      "seasonality": {},
+      "taxon_id": 7642
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Editorial review: iconic montane pheasant endemic to Taiwan.",
+      "seasonality": {},
+      "taxon_id": 1158
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial regional Icon: iconic crane of Japan, Korea and northeastern China.",
+      "seasonality": {},
+      "taxon_id": 39
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: conspicuous winter raptor of Japan, Korea and northeastern China.",
+      "seasonality": {},
+      "taxon_id": 5309
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: flagship wintering duck of South Korea, Japan and eastern China.",
+      "seasonality": {},
+      "taxon_id": 558428
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: flagship wintering crane of Japan, Korea and eastern China.",
+      "seasonality": {},
+      "taxon_id": 26
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial regional Icon: iconic coastal sea-eagle of northern Japan and East Asia.",
+      "seasonality": {},
+      "taxon_id": 5304
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: distinctive forest pheasant of southern China and Hong Kong.",
+      "seasonality": {},
+      "taxon_id": 1096
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: flagship migratory crane of Korea, Japan and China.",
+      "seasonality": {},
+      "taxon_id": 508057
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: flagship riverine duck of East Asia.",
+      "seasonality": {},
+      "taxon_id": 7002
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3285 verifiable observations at rank 1 in fish.",
+      "seasonality": {},
+      "taxon_id": 187316
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2356 verifiable observations at rank 2 in fish.",
+      "seasonality": {},
+      "taxon_id": 354394
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1873 verifiable observations at rank 3 in fish.",
+      "seasonality": {},
+      "taxon_id": 354395
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1854 verifiable observations at rank 4 in fish.",
+      "seasonality": {},
+      "taxon_id": 128306
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1770 verifiable observations at rank 5 in fish.",
+      "seasonality": {},
+      "taxon_id": 565373
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1436 verifiable observations at rank 6 in fish.",
+      "seasonality": {},
+      "taxon_id": 128283
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1398 verifiable observations at rank 7 in fish.",
+      "seasonality": {},
+      "taxon_id": 97280
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1375 verifiable observations at rank 8 in fish.",
+      "seasonality": {},
+      "taxon_id": 613288
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1331 verifiable observations at rank 9 in fish.",
+      "seasonality": {},
+      "taxon_id": 360786
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1249 verifiable observations at rank 10 in fish.",
+      "seasonality": {},
+      "taxon_id": 106222
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1219 verifiable observations at rank 11 in fish.",
+      "seasonality": {},
+      "taxon_id": 118880
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1149 verifiable observations at rank 12 in fish.",
+      "seasonality": {},
+      "taxon_id": 128279
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1112 verifiable observations at rank 13 in fish.",
+      "seasonality": {},
+      "taxon_id": 128425
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1068 verifiable observations at rank 14 in fish.",
+      "seasonality": {},
+      "taxon_id": 188238
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1036 verifiable observations at rank 15 in fish.",
+      "seasonality": {},
+      "taxon_id": 136345
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1034 verifiable observations at rank 16 in fish.",
+      "seasonality": {},
+      "taxon_id": 549770
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 922 verifiable observations at rank 17 in fish.",
+      "seasonality": {},
+      "taxon_id": 1561498
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 894 verifiable observations at rank 18 in fish.",
+      "seasonality": {},
+      "taxon_id": 614841
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 889 verifiable observations at rank 19 in fish.",
+      "seasonality": {},
+      "taxon_id": 362029
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 835 verifiable observations at rank 20 in fish.",
+      "seasonality": {},
+      "taxon_id": 446552
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 780 verifiable observations at rank 21 in fish.",
+      "seasonality": {},
+      "taxon_id": 113902
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 723 verifiable observations at rank 22 in fish.",
+      "seasonality": {},
+      "taxon_id": 243930
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 707 verifiable observations at rank 23 in fish.",
+      "seasonality": {},
+      "taxon_id": 188026
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 673 verifiable observations at rank 24 in fish.",
+      "seasonality": {},
+      "taxon_id": 132412
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 666 verifiable observations at rank 25 in fish.",
+      "seasonality": {},
+      "taxon_id": 53511
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 666 verifiable observations at rank 26 in fish.",
+      "seasonality": {},
+      "taxon_id": 1607334
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 660 verifiable observations at rank 27 in fish.",
+      "seasonality": {},
+      "taxon_id": 354333
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 658 verifiable observations at rank 28 in fish.",
+      "seasonality": {},
+      "taxon_id": 49403
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 652 verifiable observations at rank 29 in fish.",
+      "seasonality": {},
+      "taxon_id": 342836
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 616 verifiable observations at rank 30 in fish.",
+      "seasonality": {},
+      "taxon_id": 614907
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 610 verifiable observations at rank 32 in fish.",
+      "seasonality": {},
+      "taxon_id": 49269
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 610 verifiable observations at rank 31 in fish.",
+      "seasonality": {},
+      "taxon_id": 128487
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 546 verifiable observations at rank 33 in fish.",
+      "seasonality": {},
+      "taxon_id": 144017
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 508 verifiable observations at rank 34 in fish.",
+      "seasonality": {},
+      "taxon_id": 188138
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 503 verifiable observations at rank 35 in fish.",
+      "seasonality": {},
+      "taxon_id": 450297
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 492 verifiable observations at rank 36 in fish.",
+      "seasonality": {},
+      "taxon_id": 187798
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 490 verifiable observations at rank 37 in fish.",
+      "seasonality": {},
+      "taxon_id": 470278
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 470 verifiable observations at rank 38 in fish.",
+      "seasonality": {},
+      "taxon_id": 83290
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 461 verifiable observations at rank 39 in fish.",
+      "seasonality": {},
+      "taxon_id": 188404
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 453 verifiable observations at rank 40 in fish.",
+      "seasonality": {},
+      "taxon_id": 187256
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 446 verifiable observations at rank 41 in fish.",
+      "seasonality": {},
+      "taxon_id": 119389
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 444 verifiable observations at rank 42 in fish.",
+      "seasonality": {},
+      "taxon_id": 469793
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 443 verifiable observations at rank 43 in fish.",
+      "seasonality": {},
+      "taxon_id": 112173
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 434 verifiable observations at rank 44 in fish.",
+      "seasonality": {},
+      "taxon_id": 49401
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 431 verifiable observations at rank 46 in fish.",
+      "seasonality": {},
+      "taxon_id": 119408
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 431 verifiable observations at rank 45 in fish.",
+      "seasonality": {},
+      "taxon_id": 349679
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 422 verifiable observations at rank 47 in fish.",
+      "seasonality": {},
+      "taxon_id": 128312
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 415 verifiable observations at rank 48 in fish.",
+      "seasonality": {},
+      "taxon_id": 47280
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 409 verifiable observations at rank 49 in fish.",
+      "seasonality": {},
+      "taxon_id": 368999
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 402 verifiable observations at rank 50 in fish.",
+      "seasonality": {},
+      "taxon_id": 97144
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: iconic native ricefish of Japan.",
+      "seasonality": {},
+      "taxon_id": 119409
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Editorial review: distinctive coastal and estuarine fish of East Asia.",
+      "seasonality": {},
+      "taxon_id": 194678
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential or Icon selected for the initial guide. The 7-place snapshot recorded 9588 verifiable observations at rank 1 in mammals.",
+      "seasonality": {},
+      "taxon_id": 45952
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 7281 verifiable observations at rank 2 in mammals.",
+      "seasonality": {},
+      "taxon_id": 43450
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3476 verifiable observations at rank 3 in mammals.",
+      "seasonality": {},
+      "taxon_id": 43460
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2127 verifiable observations at rank 4 in mammals.",
+      "seasonality": {},
+      "taxon_id": 42134
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1968 verifiable observations at rank 5 in mammals.",
+      "seasonality": {},
+      "taxon_id": 46000
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1748 verifiable observations at rank 6 in mammals.",
+      "seasonality": {},
+      "taxon_id": 41625
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1653 verifiable observations at rank 7 in mammals.",
+      "seasonality": {},
+      "taxon_id": 42187
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1594 verifiable observations at rank 8 in mammals.",
+      "seasonality": {},
+      "taxon_id": 46001
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential or Icon selected for the initial guide. The 7-place snapshot recorded 1578 verifiable observations at rank 9 in mammals.",
+      "seasonality": {},
+      "taxon_id": 42210
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1397 verifiable observations at rank 10 in mammals.",
+      "seasonality": {},
+      "taxon_id": 43047
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1253 verifiable observations at rank 11 in mammals.",
+      "seasonality": {},
+      "taxon_id": 44576
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1220 verifiable observations at rank 12 in mammals.",
+      "seasonality": {},
+      "taxon_id": 520585
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1182 verifiable observations at rank 13 in mammals.",
+      "seasonality": {},
+      "taxon_id": 74144
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1106 verifiable observations at rank 14 in mammals.",
+      "seasonality": {},
+      "taxon_id": 42193
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1056 verifiable observations at rank 15 in mammals.",
+      "seasonality": {},
+      "taxon_id": 1688708
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1024 verifiable observations at rank 16 in mammals.",
+      "seasonality": {},
+      "taxon_id": 40792
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 948 verifiable observations at rank 17 in mammals.",
+      "seasonality": {},
+      "taxon_id": 46531
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 941 verifiable observations at rank 18 in mammals.",
+      "seasonality": {},
+      "taxon_id": 1264418
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 883 verifiable observations at rank 19 in mammals.",
+      "seasonality": {},
+      "taxon_id": 46168
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 864 verifiable observations at rank 20 in mammals.",
+      "seasonality": {},
+      "taxon_id": 1279886
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 833 verifiable observations at rank 21 in mammals.",
+      "seasonality": {},
+      "taxon_id": 41813
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 803 verifiable observations at rank 22 in mammals.",
+      "seasonality": {},
+      "taxon_id": 43451
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 799 verifiable observations at rank 23 in mammals.",
+      "seasonality": {},
+      "taxon_id": 43198
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 693 verifiable observations at rank 24 in mammals.",
+      "seasonality": {},
+      "taxon_id": 74557
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 665 verifiable observations at rank 25 in mammals.",
+      "seasonality": {},
+      "taxon_id": 1279890
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 661 verifiable observations at rank 26 in mammals.",
+      "seasonality": {},
+      "taxon_id": 42183
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 606 verifiable observations at rank 27 in mammals.",
+      "seasonality": {},
+      "taxon_id": 44172
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 604 verifiable observations at rank 28 in mammals.",
+      "seasonality": {},
+      "taxon_id": 46167
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 596 verifiable observations at rank 29 in mammals.",
+      "seasonality": {},
+      "taxon_id": 46094
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 550 verifiable observations at rank 30 in mammals.",
+      "seasonality": {},
+      "taxon_id": 74140
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 535 verifiable observations at rank 31 in mammals.",
+      "seasonality": {},
+      "taxon_id": 42313
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential or Icon selected for the initial guide. The 7-place snapshot recorded 532 verifiable observations at rank 32 in mammals.",
+      "seasonality": {},
+      "taxon_id": 43458
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 527 verifiable observations at rank 33 in mammals.",
+      "seasonality": {},
+      "taxon_id": 46077
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 508 verifiable observations at rank 34 in mammals.",
+      "seasonality": {},
+      "taxon_id": 855310
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 482 verifiable observations at rank 35 in mammals.",
+      "seasonality": {},
+      "taxon_id": 925966
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 454 verifiable observations at rank 36 in mammals.",
+      "seasonality": {},
+      "taxon_id": 46170
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 417 verifiable observations at rank 37 in mammals.",
+      "seasonality": {},
+      "taxon_id": 922738
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 394 verifiable observations at rank 38 in mammals.",
+      "seasonality": {},
+      "taxon_id": 785254
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 384 verifiable observations at rank 39 in mammals.",
+      "seasonality": {},
+      "taxon_id": 43124
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 337 verifiable observations at rank 40 in mammals.",
+      "seasonality": {},
+      "taxon_id": 43366
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 323 verifiable observations at rank 41 in mammals.",
+      "seasonality": {},
+      "taxon_id": 41488
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 321 verifiable observations at rank 42 in mammals.",
+      "seasonality": {},
+      "taxon_id": 42074
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 313 verifiable observations at rank 43 in mammals.",
+      "seasonality": {},
+      "taxon_id": 41850
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 303 verifiable observations at rank 44 in mammals.",
+      "seasonality": {},
+      "taxon_id": 42372
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 301 verifiable observations at rank 45 in mammals.",
+      "seasonality": {},
+      "taxon_id": 43138
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 292 verifiable observations at rank 46 in mammals.",
+      "seasonality": {},
+      "taxon_id": 43338
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 287 verifiable observations at rank 47 in mammals.",
+      "seasonality": {},
+      "taxon_id": 74722
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 283 verifiable observations at rank 49 in mammals.",
+      "seasonality": {},
+      "taxon_id": 74659
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 283 verifiable observations at rank 48 in mammals.",
+      "seasonality": {},
+      "taxon_id": 885018
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 275 verifiable observations at rank 50 in mammals.",
+      "seasonality": {},
+      "taxon_id": 46296
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 273 verifiable observations at rank 51 in mammals.",
+      "seasonality": {},
+      "taxon_id": 44705
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 272 verifiable observations at rank 52 in mammals.",
+      "seasonality": {},
+      "taxon_id": 41496
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 250 verifiable observations at rank 53 in mammals.",
+      "seasonality": {},
+      "taxon_id": 74558
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 246 verifiable observations at rank 54 in mammals.",
+      "seasonality": {},
+      "taxon_id": 855311
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 239 verifiable observations at rank 55 in mammals.",
+      "seasonality": {},
+      "taxon_id": 40717
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 235 verifiable observations at rank 56 in mammals.",
+      "seasonality": {},
+      "taxon_id": 43139
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 222 verifiable observations at rank 57 in mammals.",
+      "seasonality": {},
+      "taxon_id": 74671
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 217 verifiable observations at rank 58 in mammals.",
+      "seasonality": {},
+      "taxon_id": 42069
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 214 verifiable observations at rank 59 in mammals.",
+      "seasonality": {},
+      "taxon_id": 40432
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 213 verifiable observations at rank 60 in mammals.",
+      "seasonality": {},
+      "taxon_id": 44546
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 207 verifiable observations at rank 61 in mammals.",
+      "seasonality": {},
+      "taxon_id": 41481
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 204 verifiable observations at rank 62 in mammals.",
+      "seasonality": {},
+      "taxon_id": 75013
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 200 verifiable observations at rank 63 in mammals.",
+      "seasonality": {},
+      "taxon_id": 41618
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 194 verifiable observations at rank 64 in mammals.",
+      "seasonality": {},
+      "taxon_id": 42230
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 181 verifiable observations at rank 65 in mammals.",
+      "seasonality": {},
+      "taxon_id": 74638
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 177 verifiable observations at rank 66 in mammals.",
+      "seasonality": {},
+      "taxon_id": 42195
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 177 verifiable observations at rank 67 in mammals.",
+      "seasonality": {},
+      "taxon_id": 43164
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 161 verifiable observations at rank 68 in mammals.",
+      "seasonality": {},
+      "taxon_id": 43182
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 160 verifiable observations at rank 69 in mammals.",
+      "seasonality": {},
+      "taxon_id": 320638
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 159 verifiable observations at rank 70 in mammals.",
+      "seasonality": {},
+      "taxon_id": 45987
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 150 verifiable observations at rank 72 in mammals.",
+      "seasonality": {},
+      "taxon_id": 43142
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 150 verifiable observations at rank 73 in mammals.",
+      "seasonality": {},
+      "taxon_id": 45316
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 150 verifiable observations at rank 71 in mammals.",
+      "seasonality": {},
+      "taxon_id": 45664
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 148 verifiable observations at rank 75 in mammals.",
+      "seasonality": {},
+      "taxon_id": 41714
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 148 verifiable observations at rank 74 in mammals.",
+      "seasonality": {},
+      "taxon_id": 41837
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 145 verifiable observations at rank 76 in mammals.",
+      "seasonality": {},
+      "taxon_id": 41791
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 144 verifiable observations at rank 77 in mammals.",
+      "seasonality": {},
+      "taxon_id": 42382
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 142 verifiable observations at rank 78 in mammals.",
+      "seasonality": {},
+      "taxon_id": 74620
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 133 verifiable observations at rank 79 in mammals.",
+      "seasonality": {},
+      "taxon_id": 879165
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 131 verifiable observations at rank 80 in mammals.",
+      "seasonality": {},
+      "taxon_id": 46033
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 131 verifiable observations at rank 81 in mammals.",
+      "seasonality": {},
+      "taxon_id": 75023
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 128 verifiable observations at rank 82 in mammals.",
+      "seasonality": {},
+      "taxon_id": 45982
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 121 verifiable observations at rank 83 in mammals.",
+      "seasonality": {},
+      "taxon_id": 42370
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 119 verifiable observations at rank 84 in mammals.",
+      "seasonality": {},
+      "taxon_id": 46146
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 118 verifiable observations at rank 85 in mammals.",
+      "seasonality": {},
+      "taxon_id": 568727
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: flagship highland primate of southwestern China.",
+      "seasonality": {},
+      "taxon_id": 75026
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: coastal marine mammal of East Asian seas.",
+      "seasonality": {},
+      "taxon_id": 1453470
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: endemic freshwater cetacean of the Yangtze River.",
+      "seasonality": {},
+      "taxon_id": 120902
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: widespread native forest bear across Japan, Korea, Taiwan and China.",
+      "seasonality": {},
+      "taxon_id": 41647
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: endemic lagomorph of the Korean Peninsula and northeastern China.",
+      "seasonality": {},
+      "taxon_id": 43144
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: flagship alpine felid of western China.",
+      "seasonality": {},
+      "taxon_id": 74831
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: endemic highland deer of western China.",
+      "seasonality": {},
+      "taxon_id": 500227
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: endemic forest mustelid of Japan.",
+      "seasonality": {},
+      "taxon_id": 41794
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: migratory marine mammal of Japanese and East Asian coastal waters.",
+      "seasonality": {},
+      "taxon_id": 41566
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: native wild ungulate of the Tibetan Plateau.",
+      "seasonality": {},
+      "taxon_id": 890122
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: native wide-ranging canid of northern and western China.",
+      "seasonality": {},
+      "taxon_id": 42048
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: marine apex predator of Japanese and East Asian waters.",
+      "seasonality": {},
+      "taxon_id": 41521
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: native brown bear of Hokkaido and northeastern China.",
+      "seasonality": {},
+      "taxon_id": 41641
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: flagship mountain primate of central China.",
+      "seasonality": {},
+      "taxon_id": 75028
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: coastal marine mammal of northern Japan and Korea.",
+      "seasonality": {},
+      "taxon_id": 41755
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 14813 verifiable observations at rank 1 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 797638
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6780 verifiable observations at rank 2 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 30953
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6450 verifiable observations at rank 3 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 39950
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 6033 verifiable observations at rank 4 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 37541
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 5864 verifiable observations at rank 5 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 51940
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4521 verifiable observations at rank 6 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 1545905
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 4422 verifiable observations at rank 7 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 30996
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3942 verifiable observations at rank 8 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 539936
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3840 verifiable observations at rank 9 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 30442
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3669 verifiable observations at rank 10 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 38021
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional Essential or Icon selected for the initial guide. The 7-place snapshot recorded 3608 verifiable observations at rank 11 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 68348
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3410 verifiable observations at rank 12 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 146506
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3352 verifiable observations at rank 13 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 34599
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3333 verifiable observations at rank 14 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 68344
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 3061 verifiable observations at rank 15 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 797748
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2851 verifiable observations at rank 16 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 37791
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2802 verifiable observations at rank 17 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 101316
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2723 verifiable observations at rank 18 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 318747
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2095 verifiable observations at rank 19 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 34612
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 2037 verifiable observations at rank 20 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 28999
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1979 verifiable observations at rank 21 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 38008
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1840 verifiable observations at rank 22 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 109764
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1807 verifiable observations at rank 23 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 30492
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1782 verifiable observations at rank 24 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 68334
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1713 verifiable observations at rank 25 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 27673
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1662 verifiable observations at rank 26 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 68339
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1552 verifiable observations at rank 27 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 28868
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1522 verifiable observations at rank 28 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 29256
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1507 verifiable observations at rank 29 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 966797
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1467 verifiable observations at rank 30 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 39913
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1391 verifiable observations at rank 31 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 539844
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1378 verifiable observations at rank 32 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 1337912
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1309 verifiable observations at rank 33 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 68340
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1298 verifiable observations at rank 34 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 30217
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1292 verifiable observations at rank 35 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 35486
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1287 verifiable observations at rank 36 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 67713
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1232 verifiable observations at rank 37 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 35485
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1218 verifiable observations at rank 38 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 34502
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1215 verifiable observations at rank 39 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 31424
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1165 verifiable observations at rank 40 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 34630
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1164 verifiable observations at rank 41 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 39659
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1147 verifiable observations at rank 42 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 30282
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1142 verifiable observations at rank 43 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 1545858
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1124 verifiable observations at rank 45 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 37540
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1124 verifiable observations at rank 44 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 797635
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1121 verifiable observations at rank 46 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 31056
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1029 verifiable observations at rank 47 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 34600
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 1023 verifiable observations at rank 48 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 28872
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 995 verifiable observations at rank 49 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 28829
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 889 verifiable observations at rank 50 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 101504
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 850 verifiable observations at rank 51 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 30685
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 824 verifiable observations at rank 52 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 558884
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 818 verifiable observations at rank 53 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 1119882
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 771 verifiable observations at rank 54 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 35500
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 760 verifiable observations at rank 55 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 68350
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 730 verifiable observations at rank 56 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 29138
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 727 verifiable observations at rank 57 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 238252
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 726 verifiable observations at rank 58 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 104885
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 706 verifiable observations at rank 59 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 31071
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 699 verifiable observations at rank 60 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 517749
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 689 verifiable observations at rank 61 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 29832
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 669 verifiable observations at rank 62 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 37668
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 655 verifiable observations at rank 63 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 34514
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 654 verifiable observations at rank 64 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 61512
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 650 verifiable observations at rank 65 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 29142
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 648 verifiable observations at rank 66 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 112319
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 635 verifiable observations at rank 67 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 38460
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 617 verifiable observations at rank 68 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 30236
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 583 verifiable observations at rank 69 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 31271
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 553 verifiable observations at rank 70 in reptiles.",
+      "seasonality": {},
+      "taxon_id": 36043
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: endemic freshwater turtle of Japan.",
+      "seasonality": {},
+      "taxon_id": 68338
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: distinctive coastal sea krait of Japan and Taiwan.",
+      "seasonality": {},
+      "taxon_id": 35237
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: distinctive endemic pitviper of Okinawa and Amami.",
+      "seasonality": {},
+      "taxon_id": 31001
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: endemic forest turtle of the Ryukyu Islands.",
+      "seasonality": {},
+      "taxon_id": 40015
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: coastal marine turtle of Ryukyu, Taiwan and South China waters.",
+      "seasonality": {},
+      "taxon_id": 39672
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 87 verifiable observations at rank 1 in sharks_rays.",
+      "seasonality": {},
+      "taxon_id": 623840
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 77 verifiable observations at rank 2 in sharks_rays.",
+      "seasonality": {},
+      "taxon_id": 607432
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 64 verifiable observations at rank 3 in sharks_rays.",
+      "seasonality": {},
+      "taxon_id": 56764
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 52 verifiable observations at rank 4 in sharks_rays.",
+      "seasonality": {},
+      "taxon_id": 52314
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 51 verifiable observations at rank 6 in sharks_rays.",
+      "seasonality": {},
+      "taxon_id": 114355
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 51 verifiable observations at rank 5 in sharks_rays.",
+      "seasonality": {},
+      "taxon_id": 786236
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 50 verifiable observations at rank 7 in sharks_rays.",
+      "seasonality": {},
+      "taxon_id": 188852
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 48 verifiable observations at rank 8 in sharks_rays.",
+      "seasonality": {},
+      "taxon_id": 107448
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 44 verifiable observations at rank 9 in sharks_rays.",
+      "seasonality": {},
+      "taxon_id": 101908
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Regional iNaturalist evidence, ranked within the candidate group. The 7-place snapshot recorded 44 verifiable observations at rank 10 in sharks_rays.",
+      "seasonality": {},
+      "taxon_id": 623841
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: conspicuous marine ray of Okinawa, Taiwan and East Asian reefs.",
+      "seasonality": {},
+      "taxon_id": 623965
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: flagship highland crane of western China.",
+      "seasonality": {},
+      "taxon_id": 25
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: distinctive montane pheasant of central and southwestern China.",
+      "seasonality": {},
+      "taxon_id": 1056
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: iconic mountain pheasant endemic to central China.",
+      "seasonality": {},
+      "taxon_id": 1230
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: iconic mountain pheasant of southwestern China.",
+      "seasonality": {},
+      "taxon_id": 1231
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: flagship wetland bird of China, Japan and Korea.",
+      "seasonality": {},
+      "taxon_id": 3774
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: iconic migratory forest bird of East Asia.",
+      "seasonality": {},
+      "taxon_id": 14458
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: widespread forest owl across Japan, Korea and northeastern China.",
+      "seasonality": {},
+      "taxon_id": 19910
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: widespread large owl across Korea and China.",
+      "seasonality": {},
+      "taxon_id": 20059
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: endemic crocodilian of the lower Yangtze basin in China.",
+      "seasonality": {},
+      "taxon_id": 26156
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: distinctive newt endemic to the Ryukyu Islands.",
+      "seasonality": {},
+      "taxon_id": 27788
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: iconic temperate forest mammal of southwestern China.",
+      "seasonality": {},
+      "taxon_id": 41653
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Editorial regional Icon: iconic bamboo-forest mammal of mainland China.",
+      "seasonality": {},
+      "taxon_id": 41659
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: coastal marine mammal of northern Japan.",
+      "seasonality": {},
+      "taxon_id": 41860
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: native steppe and plateau felid of western and northern China.",
+      "seasonality": {},
+      "taxon_id": 42029
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: flagship riparian owl of Hokkaido and northeastern China.",
+      "seasonality": {},
+      "taxon_id": 72965
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Editorial review: iconic native catadromous fish of East Asia.",
+      "seasonality": {},
+      "taxon_id": 122882
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Editorial review: distinctive native freshwater predator of China.",
+      "seasonality": {},
+      "taxon_id": 128282
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: iconic woodland songbird of Japan.",
+      "seasonality": {},
+      "taxon_id": 145057
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: iconic native river fish of Japan, Korea, China and Taiwan.",
+      "seasonality": {},
+      "taxon_id": 188070
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: iconic native salmonid of Japan, Korea and East Asian rivers.",
+      "seasonality": {},
+      "taxon_id": 340557
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: flagship mountain ungulate of central and southwestern China.",
+      "seasonality": {},
+      "taxon_id": 1431007
+    }
+  ]
+}

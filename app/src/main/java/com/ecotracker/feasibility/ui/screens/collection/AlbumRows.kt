@@ -1,6 +1,7 @@
 package com.wildlife.feasibility.ui.screens.collection
 
 import androidx.compose.runtime.Immutable
+import com.wildlife.feasibility.EncounterRarity
 
 enum class FoundFilter { ALL, FOUND, TO_FIND }
 
@@ -41,6 +42,7 @@ sealed interface AlbumRow {
  * found outside the catalogue is in its series, after the others, or at the end when it has none.
  *
  * @param group null for all the animals.
+ * @param rarities the levels to show, or none for all.
  * @param opened the keys of the series that show everything.
  * @param collapsed the keys of the series that show only their heading.
  * @param squares one row for each series with all its species. It ignores the order and what is opened or collapsed.
@@ -54,9 +56,10 @@ internal fun albumRows(
     columns: Int,
     collapsed: Set<String> = emptySet(),
     squares: Boolean = false,
+    rarities: Set<EncounterRarity> = emptySet(),
 ): List<AlbumRow> {
     fun List<AlbumEntry>.shown() = filter {
-        (group == null || it.card.group == group) &&
+        (group == null || it.card.group == group) && it.card.isOf(rarities) &&
             when (filter) {
                 FoundFilter.ALL -> true
                 FoundFilter.FOUND -> it.found
