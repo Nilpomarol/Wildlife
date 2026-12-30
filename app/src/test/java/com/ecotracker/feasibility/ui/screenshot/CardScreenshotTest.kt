@@ -1,5 +1,6 @@
 package com.wildlife.feasibility.ui.screenshot
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
 import androidx.compose.runtime.Composable
@@ -141,7 +142,7 @@ class CardScreenshotTest {
 
     /** What a sheet has inside, because a picture of the page leaves the sheet out. */
     private fun sheet(name: String, title: Int, content: @Composable () -> Unit) = Shot(name) {
-        AlbumTheme(null) { AlbumBackground { WildlifeSheetContent(stringResource(title), Modifier.verticalScroll(rememberScrollState())) { content() } } }
+        AlbumTheme(null) { AlbumBackground { WildlifeSheetContent(stringResource(title), Modifier.background(AlbumTheme.colors.surface).verticalScroll(rememberScrollState())) { content() } } }
     }
 
     /** The last search of this month, with every fifth species still to find. */

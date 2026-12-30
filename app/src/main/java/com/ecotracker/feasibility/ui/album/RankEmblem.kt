@@ -70,7 +70,11 @@ enum class Rank(val key: String, @StringRes val title: Int) {
 
 /** A rank and which of its levels, from 1: "Tracker II". */
 @Immutable
-data class RankLevel(val rank: Rank, val level: Int = 1) {
+data class RankLevel(val rank: Rank, val level: Int = 1) : Comparable<RankLevel> {
+    override fun compareTo(other: RankLevel) = compareValuesBy(this, other, RankLevel::rank, RankLevel::level)
+
+    val numeral: String get() = NUMERALS[level - 1]
+
     companion object {
         fun of(step: RankStep) = RankLevel(Rank.of(step.level.key), step.step)
     }
@@ -78,7 +82,7 @@ data class RankLevel(val rank: Rank, val level: Int = 1) {
 
 /** As it is written: "Tracker II". */
 @Composable
-fun RankLevel.title(): String = stringResource(rank.title).let { if (rank.levels == 1) it else "$it ${NUMERALS[level - 1]}" }
+fun RankLevel.title(): String = stringResource(rank.title).let { if (rank.levels == 1) it else "$it $numeral" }
 
 /** As it is said, because a screen reader spells the numerals: "Tracker, level 2". */
 @Composable

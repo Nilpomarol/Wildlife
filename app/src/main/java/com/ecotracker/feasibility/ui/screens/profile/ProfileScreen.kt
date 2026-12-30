@@ -1,5 +1,6 @@
 package com.wildlife.feasibility.ui.screens.profile
 
+import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -8,6 +9,7 @@ import androidx.compose.foundation.layout.ExperimentalLayoutApi
 import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.IntrinsicSize
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -16,6 +18,7 @@ import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBarsPadding
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material3.Icon
@@ -27,6 +30,7 @@ import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
@@ -35,11 +39,14 @@ import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.GeneratedProgressionConfig
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.game.Progress
+import com.wildlife.feasibility.game.RANK_STEPS
+import com.wildlife.feasibility.game.RankStep
 import com.wildlife.feasibility.game.steps
 import com.wildlife.feasibility.ui.album.AlbumIcons
 import com.wildlife.feasibility.ui.album.Carousel
@@ -49,10 +56,8 @@ import com.wildlife.feasibility.ui.album.LARGE_TEXT
 import com.wildlife.feasibility.ui.album.NumberStrip
 import com.wildlife.feasibility.ui.album.ProgressBar
 import com.wildlife.feasibility.ui.album.Rank
-import com.wildlife.feasibility.ui.album.RankLevel
-import com.wildlife.feasibility.ui.album.spoken
-import com.wildlife.feasibility.ui.album.title
 import com.wildlife.feasibility.ui.album.RankEmblem
+import com.wildlife.feasibility.ui.album.RankLevel
 import com.wildlife.feasibility.ui.album.SectionHeader
 import com.wildlife.feasibility.ui.album.SpeciesCard
 import com.wildlife.feasibility.ui.album.StripNumber
@@ -63,6 +68,8 @@ import com.wildlife.feasibility.ui.album.WildlifeSheet
 import com.wildlife.feasibility.ui.album.WildlifeStrip
 import com.wildlife.feasibility.ui.album.WildlifeTextField
 import com.wildlife.feasibility.ui.album.card
+import com.wildlife.feasibility.ui.album.spoken
+import com.wildlife.feasibility.ui.album.title
 import com.wildlife.feasibility.ui.screens.collection.AlbumBackground
 import com.wildlife.feasibility.ui.screens.collection.AlbumEntry
 import com.wildlife.feasibility.ui.screens.collection.appLocale
@@ -76,6 +83,7 @@ import com.wildlife.feasibility.ui.screens.records.RecordsUiState
 import com.wildlife.feasibility.ui.screens.records.notice
 import com.wildlife.feasibility.ui.screens.records.title
 import com.wildlife.feasibility.ui.theme.AlbumDimens
+import com.wildlife.feasibility.ui.theme.AlbumShapes
 import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 import java.text.NumberFormat
@@ -127,7 +135,7 @@ private fun Card(state: RecordsUiState, records: Records, actions: RecordsAction
             }
             item("ranks") {
                 SectionHeader(stringResource(R.string.ranks_title))
-                Box(Modifier.padding(horizontal = WildlifeSpacing.Screen)) { Ranks(state.rank) }
+                Box(Modifier.padding(horizontal = WildlifeSpacing.Screen)) { Ranks(state.rank, panel = AlbumTheme.colors.surface) }
             }
         }
         if (records.sightings.isEmpty()) return@LazyColumn
@@ -255,7 +263,7 @@ private fun RankCard(state: RecordsUiState, records: Records, actions: RecordsAc
     }
     when (sheet) {
         null -> Unit
-        CardSheet.RANKS -> WildlifeSheet(stringResource(R.string.ranks_title), { sheet = null }) { Ranks(state.rank) }
+        CardSheet.RANKS -> WildlifeSheet(stringResource(R.string.ranks_title), { sheet = null }, opensFully = true) { Ranks(state.rank) }
         CardSheet.NAME -> WildlifeSheet(stringResource(R.string.name_title), { sheet = null }, opensFully = true) {
             NameForm(state.name.orEmpty(), state.login.orEmpty()) {
                 sheet = null
@@ -289,39 +297,76 @@ internal fun Experience(progress: Progress, fraction: Float) {
 }
 
 /**
- * Every rank and where it begins, the ones still to come in grey. The current one has the XP of its level, and
- * the ones before it have the frame of their last one.
+ * Every rank with its levels side by side and the XP where each one begins, the ones still to come in grey.
+ *
+ * @param panel behind the current rank. It must differ from what the list is on.
  */
 @Composable
-internal fun Ranks(current: RankLevel) = Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
-    val colors = AlbumTheme.colors
-    Text(stringResource(R.string.ranks_levels), Modifier.padding(bottom = WildlifeSpacing.Micro), style = AlbumTheme.type.body)
-    val steps = GeneratedProgressionConfig.levels.steps().groupBy { Rank.of(it.level.key) }
-    steps.forEach { (rank, levels) ->
-        val reached = rank <= current.rank
-        val isCurrent = rank == current.rank
-        Row(
-            Modifier.fillMaxWidth().semantics(mergeDescendants = true) {},
-            Arrangement.spacedBy(WildlifeSpacing.Card), Alignment.CenterVertically,
-        ) {
-            RankEmblem(
-                if (isCurrent) current else RankLevel(rank, if (reached) rank.levels else 1),
-                Modifier.size(56.dp).clearAndSetSemantics {}, reached = reached,
-            )
-            Column(Modifier.weight(1f)) {
-                val spoken = if (isCurrent) current.spoken() else stringResource(rank.title)
-                Text(
-                    if (isCurrent) current.title() else stringResource(rank.title), Modifier.semantics { contentDescription = spoken },
-                    style = if (isCurrent) AlbumTheme.type.label else AlbumTheme.type.body,
-                    color = if (reached) colors.ink else colors.inkSoft,
-                )
-                Text(
-                    stringResource(R.string.xp, number(levels[if (isCurrent) current.level - 1 else 0].thresholdXp)), style = AlbumTheme.type.small, color = colors.inkSoft,
-                )
+internal fun Ranks(current: RankLevel, panel: Color = AlbumTheme.colors.page) = Column {
+    val largeText = LocalDensity.current.fontScale >= LARGE_TEXT
+    Text(stringResource(R.string.ranks_levels), Modifier.padding(bottom = WildlifeSpacing.Small), style = AlbumTheme.type.body)
+    val ranks = GeneratedProgressionConfig.levels.steps().groupBy { Rank.of(it.level.key) }
+    if (!largeText) {
+        // Each emblem says its own level to a screen reader.
+        Row(Modifier.fillMaxWidth().padding(horizontal = WildlifeSpacing.Small).clearAndSetSemantics {}, Arrangement.End) {
+            (1..RANK_STEPS).map { RankLevel(Rank.Tourist, it) }.forEach {
+                Text(it.numeral, Modifier.width(LEVEL_WIDTH), style = AlbumTheme.type.label, textAlign = TextAlign.Center)
             }
-            if (isCurrent) Text(stringResource(R.string.rank_now), style = AlbumTheme.type.small)
-            if (reached) Icon(AlbumIcons.Check, null)
         }
+    }
+    ranks.forEach { (rank, levels) ->
+        val row = Modifier.fillMaxWidth()
+            .then(if (rank == current.rank) Modifier.background(panel, AlbumShapes.Card) else Modifier)
+            .padding(WildlifeSpacing.Small)
+        if (largeText) {
+            Column(row, Arrangement.spacedBy(WildlifeSpacing.Small)) {
+                RankName(rank, current)
+                Row { repeat(RANK_STEPS) { LevelCell(levels.getOrNull(it), current, Modifier.weight(1f)) } }
+            }
+        } else {
+            Row(row, verticalAlignment = Alignment.CenterVertically) {
+                RankName(rank, current, Modifier.weight(1f))
+                repeat(RANK_STEPS) { LevelCell(levels.getOrNull(it), current, Modifier.width(LEVEL_WIDTH)) }
+            }
+        }
+    }
+}
+
+@Composable
+private fun RankName(rank: Rank, current: RankLevel, modifier: Modifier = Modifier) = Column(modifier.semantics(mergeDescendants = true) {}) {
+    val colors = AlbumTheme.colors
+    val isCurrent = rank == current.rank
+    Text(
+        stringResource(rank.title), style = if (isCurrent) AlbumTheme.type.label else AlbumTheme.type.body,
+        color = if (rank <= current.rank) colors.ink else colors.inkSoft,
+    )
+    if (isCurrent) Text(stringResource(R.string.rank_now), style = AlbumTheme.type.small, color = colors.number)
+}
+
+/** One level of a rank and where it begins. Without a [step] it only keeps its place. */
+@Composable
+private fun LevelCell(step: RankStep?, current: RankLevel, modifier: Modifier) {
+    if (step == null) return Spacer(modifier)
+    val colors = AlbumTheme.colors
+    val level = RankLevel.of(step)
+    val reached = level <= current
+    val isCurrent = level == current
+    val xp = number(step.thresholdXp)
+    val spoken = "${level.spoken()}, ${stringResource(R.string.xp, xp)}"
+    val description = when {
+        isCurrent -> "$spoken, ${stringResource(R.string.rank_now)}"
+        reached -> spoken
+        else -> stringResource(R.string.rank_not_reached, spoken)
+    }
+    Column(
+        modifier.clearAndSetSemantics { contentDescription = description },
+        Arrangement.spacedBy(WildlifeSpacing.Micro), Alignment.CenterHorizontally,
+    ) {
+        RankEmblem(level, Modifier.size(LEVEL_EMBLEM), reached = reached)
+        Text(
+            xp, style = if (isCurrent) AlbumTheme.type.small.copy(fontWeight = AlbumTheme.type.label.fontWeight) else AlbumTheme.type.small,
+            color = if (isCurrent) colors.number else colors.inkSoft, maxLines = 1,
+        )
     }
 }
 
@@ -344,3 +389,5 @@ internal fun number(value: Int): String = NumberFormat.getIntegerInstance(appLoc
 /** How many cards of a longer list. */
 internal const val FEW = 6
 private const val LONGEST_NAME = 40
+private val LEVEL_EMBLEM = 52.dp
+private val LEVEL_WIDTH = 64.dp

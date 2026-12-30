@@ -420,7 +420,7 @@ Agreed on 27 December 2026. Species seen nearby this month that the user does no
 
 - **One card on top:** the emblem (120dp) at the left, and at its right the name, the rank with its level and a bar with the XP and the next level. Three numbers that open their pages close it. Until the first sighting it says how to begin.
 - **The name** is the iNaturalist username until the user writes another one. It stays on the phone. Tapping it opens a sheet with one field; an empty one goes back.
-- **All the ranks** are on a sheet that opens from the emblem: each with its XP, the ones still to come in grey. The ones behind have the frame of their last level, and the current one the frame and the XP of its own. There is no other title to wear: the card always says the real rank.
+- **All the ranks** are on a sheet that opens from the emblem: one row for each with its three levels side by side and the XP where each one begins, the ones still to come in grey. The current rank is on a panel that says "Your rank", with the XP of its level in bold. With large text the emblems go under the name. There is no other title to wear: the card always says the real rank.
 - **Two filled buttons** under the card: statistics and iNaturalist, with how recent the data is.
 - **The goal** has the same bar as on the home, with its count, and its missing species slide sideways: six, and then "Show all".
 - **Awards** slide sideways too, the ones with the most stars first and then the closest to the next.

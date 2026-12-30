@@ -734,7 +734,7 @@
     <string name="award_see">See %1$s</string>
     <string name="award_open">see how to get it</string>
     <string name="ranks_title">All the ranks</string>
-    <string name="ranks_levels">Every rank but the last has three levels.</string>
+    <string name="ranks_levels">XP to reach each level</string>
     <string name="ranks_open">see all the ranks</string>
     <string name="name_title">Your name</string>
     <string name="name_open">change the name</string>

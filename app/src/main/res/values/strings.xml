@@ -741,7 +741,7 @@
     <string name="award_see">Mira %1$s</string>
     <string name="award_open">veure com s’aconsegueix</string>
     <string name="ranks_title">Tots els rangs</string>
-    <string name="ranks_levels">Cada rang té tres nivells, menys l’últim.</string>
+    <string name="ranks_levels">XP per arribar a cada nivell</string>
     <string name="ranks_open">veure tots els rangs</string>
     <string name="name_title">El teu nom</string>
     <string name="name_open">canviar el nom</string>
