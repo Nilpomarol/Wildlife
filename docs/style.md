@@ -80,6 +80,14 @@ A page about one region, one of its species, an outing or a place has the colour
 
 Orange-red is for the add button and the charts. Text uses `number`, which is darker and calmer.
 
+Temperate / Boreal North America takes its blue from the river in its poster. The light page, slot and line are `#CCDDE8`, `#B9D0DE` and `#8DAABD`. The dark page, surface, slot and line are `#142330`, `#23394A`, `#1B2F3F` and `#3C566A`. Other colours use the shared Mediterranean values. Its celebration uses `#234A60` for the page, `#396179` for the light and `#172F40` for panels.
+
+Temperate East Asia takes its dawn rose from the winter sunrise reflected on the river in its poster. The light page, slot and line are `#E8CCD0`, `#DCBAC0` and `#C49CA4` (with `inkSoft` `#4F2A4B`, `number` `#6E2A12` and `accent` `#8E3B1D`). The dark page, surface, slot and line are `#23131A`, `#3A212B`, `#301B24` and `#543341`. Its celebration uses `#732D3D` for the page, `#8B4051` for the light and `#4A1925` for panels.
+
+Boreal Europe uses the palette supplied with its poster. The light page, slot and line are `#CBDFE9`, `#B6CDDD` and `#8FA7C2`, with `inkSoft` `#354D64`, `number` `#723018` and `accent` `#8C371B`. The dark page, surface, slot and line are `#101E2B`, `#1C3445`, `#172B3B` and `#355368`. Other colours follow the Mediterranean palette.
+
+Siberia and Boreal Asia takes its winter ice blue from Lake Baikal in its poster. The light page, slot and line are `#D2DEED`, `#BFCFE4` and `#98B0CE`, with `inkSoft` `#394766`, `number` `#712B18` and `accent` `#913518`. The dark page, surface, slot and line are `#101D33`, `#223553`, `#1A2944` and `#425E80`. Its celebration uses `#295179` for the page, `#386E95` for the light and `#162F50` for panels.
+
 `heat` has four steps, from a few to many, for the table of groups by month. Light: `#F3DFBD`, `#DFAB87`, `#9F4A2A`, `#5F2814`. Dark: `#5D3340`, `#8A4A35`, `#D99440`, `#FBD77C`. The number is always written on top, in `ink` on the first two and in `onButton` on the others.
 
 `chart` has five colours for different things in one chart, always in this order. Light: `#A03A17`, `#2A78B0`, `#C48A00`, `#7A3E9E`, `#7C9E2C`. Dark: `#C44E2A`, `#4AA3D0`, `#BF8F1E`, `#9A5CC4`, `#84AE3A`. Neighbours, also around a ring, can be told apart by colour-blind people. A thing keeps its colour whatever its number is, and its name and number are always written next to it.
@@ -101,6 +109,10 @@ A new region needs its page colours here and its six pictures before its album o
 | Celebration in the Caribbean | `#1F5A54`, light `#2F7068`, panels `#123C37` | `#FFF5DC` | `#F8C64E` |
 | Celebration in Temperate Europe | `#4C5A24`, light `#606F33`, panels `#2E3812` | `#FFF5DC` | `#F8C64E` |
 | Celebration in Southern Africa | `#4A3A6E`, light `#5F4E86`, panels `#2E2249` | `#FFF5DC` | `#F8C64E` |
+| Celebration in Temperate East Asia | `#732D3D`, light `#8B4051`, panels `#4A1925` | `#FFF5DC` | `#F8C64E` |
+| Celebration in Temperate / Boreal North America | `#234A60`, light `#396179`, panels `#172F40` | `#FFF5DC` | `#F8C64E` |
+| Celebration in Boreal Europe | `#1F5061`, light `#286D78`, panels `#142F48` | `#FFF5DC` | `#F8C64E` |
+| Celebration in Siberia and Boreal Asia | `#295179`, light `#386E95`, panels `#162F50` | `#FFF5DC` | `#F8C64E` |
 | New rank | `#3A1838`, light `#5A2B53`, panels `#220A21` | `#FFF5DC` | `#F8C64E` |
 | Finished list, its celebration | `#E2B049`, light `#F0C767` | aubergine | clay |
 | Camera button | `#C14C25` | `#FFF5DC` | — |

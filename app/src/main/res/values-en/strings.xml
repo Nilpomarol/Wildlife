@@ -15,7 +15,11 @@
     <string name="region_east_africa">East Africa</string>
     <string name="region_caribbean">Caribbean</string>
     <string name="region_temperate_europe">Temperate Europe</string>
+    <string name="region_boreal_europe">Boreal Europe</string>
+    <string name="region_siberia_boreal_asia">Siberia and Boreal Asia</string>
     <string name="region_southern_africa">Southern Africa</string>
+    <string name="region_temperate_east_asia">Temperate East Asia</string>
+    <string name="region_temperate_boreal_north_america">Temperate / Boreal North America</string>
 
     <string name="poster_description">Landscape of the region %1$s, with %2$d of 6 parts</string>
     <plurals name="poster_next_layer">
@@ -150,7 +154,11 @@
     <string name="search_in_east_africa">Search in East Africa</string>
     <string name="search_in_caribbean">Search in the Caribbean</string>
     <string name="search_in_temperate_europe">Search in Temperate Europe</string>
+    <string name="search_in_boreal_europe">Search in Boreal Europe</string>
+    <string name="search_in_siberia_boreal_asia">Search in Siberia and Boreal Asia</string>
     <string name="search_in_southern_africa">Search in Southern Africa</string>
+    <string name="search_in_temperate_east_asia">Search in Temperate East Asia</string>
+    <string name="search_in_temperate_boreal_north_america">Search in North America</string>
     <string name="search_hint">Type a name in Catalan, English or Latin. Accents are not needed.</string>
     <string name="search_none">No species in this region is called “%1$s”.</string>
     <string name="search_try_less">Try only part of the name.</string>

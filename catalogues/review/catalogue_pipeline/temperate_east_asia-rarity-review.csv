@@ -1,0 +1,551 @@
+taxon_id,name,scientific_name,observers,current,suggested,review_reason,approved,decision_note
+25,Black-necked Crane,Grus nigricollis,184,unknown,rare,,rare,
+26,Hooded Crane,Grus monacha,272,unknown,rare,,rare,
+39,Red-crowned Crane,Grus japonensis,457,unknown,rare,icons,rare,"Localised wetland breeding and wintering populations in Japan, Korea and northeastern China support rare."
+199,White-breasted Waterhen,Amaurornis phoenicurus,1914,unknown,common,,common,
+482,Eurasian Coot,Fulica atra,3064,unknown,common,,common,
+981,Ring-necked Pheasant,Phasianus colchicus,1089,unknown,uncommon,,uncommon,
+1056,Temminck's Tragopan,Tragopan temminckii,81,unknown,very_rare,,very_rare,
+1094,Swinhoe's Pheasant,Lophura swinhoii,1173,unknown,uncommon,,uncommon,
+1096,Silver Pheasant,Lophura nycthemera,398,unknown,rare,,rare,
+1158,Mikado Pheasant,Syrmaticus mikado,593,unknown,uncommon,,uncommon,
+1230,Golden Pheasant,Chrysolophus pictus,103,unknown,very_rare,,very_rare,
+1231,Lady Amherst's Pheasant,Chrysolophus amherstiae,77,unknown,very_rare,,very_rare,
+1677,Greater Coucal,Centropus sinensis,703,unknown,uncommon,,uncommon,
+2293,Oriental Dollarbird,Eurystomus orientalis,456,unknown,rare,,rare,
+2599,Common Kingfisher,Alcedo atthis,3520,unknown,common,,common,
+2927,Oriental Turtle-Dove,Streptopelia orientalis,6425,unknown,common,,common,
+2935,Red Collared-Dove,Streptopelia tranquebarica,1346,unknown,uncommon,,uncommon,
+3729,Black-faced Spoonbill,Platalea minor,1564,unknown,common,near threshold,common,Keep the observer tier for the draft pending comparable map-square coverage.
+3731,Eurasian Spoonbill,Platalea leucorodia,814,unknown,uncommon,,uncommon,
+3774,Crested Ibis,Nipponia nippon,156,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+3848,Long-toed Stint,Calidris subminuta,440,unknown,rare,,rare,
+3854,Red-necked Stint,Calidris ruficollis,583,unknown,uncommon,,uncommon,
+3857,Dunlin,Calidris alpina,758,unknown,uncommon,,uncommon,
+3878,Common Greenshank,Tringa nebularia,1393,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+3879,Common Redshank,Tringa totanus,780,unknown,uncommon,,uncommon,
+3881,Marsh Sandpiper,Tringa stagnatilis,603,unknown,uncommon,,uncommon,
+3882,Spotted Redshank,Tringa erythropus,536,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+3885,Green Sandpiper,Tringa ochropus,752,unknown,uncommon,,uncommon,
+3888,Wood Sandpiper,Tringa glareola,1108,unknown,uncommon,,uncommon,
+3901,Eurasian Whimbrel,Numenius phaeopus,752,unknown,uncommon,,uncommon,
+3947,Black-tailed Godwit,Limosa limosa,488,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+3978,Common Sandpiper,Actitis hypoleucos,1994,unknown,common,,common,
+3999,Greater Painted-Snipe,Rostratula benghalensis,590,unknown,uncommon,,uncommon,
+4208,Great Crested Grebe,Podiceps cristatus,1400,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+4237,Little Grebe,Tachybaptus ruficollis,3097,unknown,common,,common,
+4270,Great Cormorant,Phalacrocorax carbo,3980,unknown,common,,common,
+4293,Japanese Cormorant,Phalacrocorax capillatus,552,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+4366,Slaty-backed Gull,Larus schistisagus,531,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+4370,Black-tailed Gull,Larus crassirostris,1711,unknown,common,,common,
+4450,Common Tern,Sterna hirundo,483,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+4589,Pheasant-tailed Jacana,Hydrophasianus chirurgus,663,unknown,uncommon,,uncommon,
+4601,Oriental Pratincole,Glareola maldivarum,575,unknown,uncommon,,uncommon,
+4647,Peregrine Falcon,Falco peregrinus,840,unknown,uncommon,,uncommon,
+4739,Oriental Stork,Ciconia boyciana,711,unknown,uncommon,,uncommon,
+4835,Black-winged Stilt,Himantopus himantopus,2377,unknown,common,,common,
+4857,Northern Lapwing,Vanellus vanellus,738,unknown,uncommon,,uncommon,
+4875,Grey-headed Lapwing,Vanellus cinereus,643,unknown,uncommon,,uncommon,
+4883,Pied Avocet,Recurvirostra avosetta,1181,unknown,uncommon,,uncommon,
+4892,Black-bellied Plover,Pluvialis squatarola,580,unknown,uncommon,,uncommon,
+4896,Pacific Golden-Plover,Pluvialis fulva,834,unknown,uncommon,,uncommon,
+4943,Little Egret,Egretta garzetta,7542,unknown,common,,common,
+4947,Pacific Reef Heron,Egretta sacra,1060,unknown,uncommon,,uncommon,
+4951,Purple Heron,Ardea purpurea,651,unknown,uncommon,,uncommon,
+4954,Grey Heron,Ardea cinerea,8163,unknown,common,,common,
+4981,Black-crowned Night Heron,Nycticorax nycticorax,7049,unknown,common,,common,
+4990,Chinese Pond-Heron,Ardeola bacchus,2493,unknown,common,,common,
+5043,Malayan Night Heron,Gorsachius melanolophus,6620,unknown,common,,common,
+5106,Eurasian Sparrowhawk,Accipiter nisus,667,unknown,uncommon,,uncommon,
+5158,Crested Serpent-Eagle,Spilornis cheela,1766,unknown,common,,common,
+5268,Black Kite,Milvus migrans,5206,unknown,common,,common,
+5275,Black-winged Kite,Elanus caeruleus,1026,unknown,uncommon,,uncommon,
+5304,Steller's Sea-Eagle,Haliaeetus pelagicus,235,unknown,rare,icons,rare,Seasonal coastal and northern Japanese stronghold sightings support rare.
+5309,White-tailed Eagle,Haliaeetus albicilla,475,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+5377,Gray-faced Buzzard,Butastur indicus,678,unknown,uncommon,,uncommon,
+6612,Little Swift,Apus affinis,651,unknown,uncommon,,uncommon,
+6916,Whooper Swan,Cygnus cygnus,703,unknown,uncommon,,uncommon,
+6930,Mallard,Anas platyrhynchos,3496,unknown,common,,common,
+6933,Northern Pintail,Anas acuta,1235,unknown,uncommon,,uncommon,
+6937,Green-winged Teal,Anas crecca,1707,unknown,common,,common,
+7002,Scaly-sided Merganser,Mergus squamatus,196,unknown,rare,,rare,
+7004,Common Merganser,Mergus merganser,729,unknown,uncommon,,uncommon,
+7019,Greater White-fronted Goose,Anser albifrons,505,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+7045,Common Pochard,Aythya ferina,1194,unknown,uncommon,,uncommon,
+7046,Tufted Duck,Aythya fuligula,1639,unknown,common,near threshold,common,Keep the observer tier for the draft pending comparable map-square coverage.
+7068,Ruddy Shelduck,Tadorna ferruginea,837,unknown,uncommon,,uncommon,
+7106,Mandarin Duck,Aix galericulata,1767,unknown,common,essentials,common,Conspicuous resident and wintering wetland duck across East Asia; observer total supports common.
+7277,Black-throated Tit,Aegithalos concinnus,1049,unknown,uncommon,,uncommon,
+7278,Long-tailed Tit,Aegithalos caudatus,1006,unknown,uncommon,,uncommon,
+7642,Brown Dipper,Cinclus pallasii,826,unknown,uncommon,,uncommon,
+7697,Zitting Cisticola,Cisticola juncidis,582,unknown,uncommon,,uncommon,
+7710,Plain Prinia,Prinia inornata,1586,unknown,common,near threshold,common,Keep the observer tier for the draft pending comparable map-square coverage.
+7716,Yellow-bellied Prinia,Prinia flaviventris,841,unknown,uncommon,,uncommon,
+7850,Gray-chinned Minivet,Pericrocotus solaris,983,unknown,uncommon,,uncommon,
+7867,Black-naped Oriole,Oriolus chinensis,665,unknown,uncommon,,uncommon,
+8005,Collared Crow,Corvus torquatus,679,unknown,uncommon,,uncommon,
+8026,Large-billed Crow,Corvus macrorhynchos,5022,unknown,common,,common,
+8088,Eurasian Jay,Garrulus glandarius,1050,unknown,uncommon,,uncommon,
+8277,Black Drongo,Dicrurus macrocercus,2577,unknown,common,,common,
+8306,Gray Treepie,Dendrocitta formosae,2684,unknown,common,,common,
+8415,Taiwan Blue-Magpie,Urocissa caerulea,1582,unknown,common,near threshold,common,Keep the observer tier for the draft pending comparable map-square coverage.
+9216,Meadow Bunting,Emberiza cioides,858,unknown,uncommon,,uncommon,
+9801,Hawfinch,Coccothraustes coccothraustes,507,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+10069,Brambling,Fringilla montifringilla,1028,unknown,uncommon,,uncommon,
+10534,Chinese Grosbeak,Eophona migratoria,1131,unknown,uncommon,,uncommon,
+11876,Asian House Martin,Delichon dasypus,596,unknown,uncommon,,uncommon,
+11901,Barn Swallow,Hirundo rustica,4121,unknown,common,,common,
+12021,Brown Shrike,Lanius cristatus,1679,unknown,common,near threshold,common,Keep the observer tier for the draft pending comparable map-square coverage.
+12035,Long-tailed Shrike,Lanius schach,2280,unknown,common,,common,
+12051,Bull-headed Shrike,Lanius bucephalus,973,unknown,uncommon,,uncommon,
+12741,Brown-headed Thrush,Turdus chrysolaus,684,unknown,uncommon,,uncommon,
+12770,Grey-backed Thrush,Turdus hortulorum,708,unknown,uncommon,,uncommon,
+12779,Pale Thrush,Turdus pallidus,1111,unknown,uncommon,,uncommon,
+12988,Gray-streaked Flycatcher,Muscicapa griseisticta,527,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+12993,Daurian Redstart,Phoenicurus auroreus,3952,unknown,common,essentials,common,"Widespread migrant and resident songbird across Japan, Korea, China and Taiwan."
+13128,Narcissus Flycatcher,Ficedula narcissina,576,unknown,uncommon,,uncommon,
+13141,Blue Rock-Thrush,Monticola solitarius,2580,unknown,common,,common,
+13258,Blue-and-white Flycatcher,Cyanoptila cyanomelana,559,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+13428,Fork-tailed Sunbird,Aethopyga christinae,870,unknown,uncommon,,uncommon,
+13596,Green-backed Tit,Parus monticolus,732,unknown,uncommon,,uncommon,
+13688,Grey Wagtail,Motacilla cinerea,2293,unknown,common,,common,
+13695,White Wagtail,Motacilla alba,6782,unknown,common,,common,
+13702,Japanese Wagtail,Motacilla grandis,987,unknown,uncommon,,uncommon,
+13721,Red-throated Pipit,Anthus cervinus,436,unknown,rare,,rare,
+13724,Olive-backed Pipit,Anthus hodgsoni,1338,unknown,uncommon,,uncommon,
+13726,Richard's Pipit,Anthus richardi,443,unknown,rare,,rare,
+13851,Eurasian Tree Sparrow,Passer montanus,11106,unknown,common,essentials,common,Most widely observed urban and rural songbird across Temperate East Asia.
+13887,White-rumped Munia,Lonchura striata,1585,unknown,common,near threshold,common,Keep the observer tier for the draft pending comparable map-square coverage.
+13893,Scaly-breasted Munia,Lonchura punctulata,1708,unknown,common,,common,
+14458,Fairy Pitta,Pitta nympha,254,unknown,rare,,rare,
+14591,Red-whiskered Bulbul,Pycnonotus jocosus,4070,unknown,common,,common,
+14615,Brown-breasted Bulbul,Pycnonotus xanthorrhous,646,unknown,uncommon,,uncommon,
+14619,Styan's Bulbul,Pycnonotus taivanus,732,unknown,uncommon,,uncommon,
+14621,Light-vented Bulbul,Pycnonotus sinensis,6594,unknown,common,essentials,common,"Abundant songbird across China, Taiwan, Hong Kong and the Ryukyu Islands."
+14626,Sooty-headed Bulbul,Pycnonotus aurigaster,931,unknown,uncommon,,uncommon,
+14658,Collared Finchbill,Spizixos semitorques,1226,unknown,uncommon,,uncommon,
+14684,Chestnut Bulbul,Hemixos castanonotus,633,unknown,uncommon,,uncommon,
+14824,Eurasian Nuthatch,Sitta europaea,930,unknown,uncommon,,uncommon,
+14872,Crested Myna,Acridotheres cristatellus,2757,unknown,common,,common,
+14965,Asian Glossy Starling,Aplonis panayensis,962,unknown,uncommon,,uncommon,
+15100,White-eared Sibia,Heterophasia auricularis,697,unknown,uncommon,,uncommon,
+15156,Chinese Hwamei,Garrulax canorus,973,unknown,uncommon,,uncommon,
+15323,Taiwan Yuhina,Yuhina brunneiceps,608,unknown,uncommon,,uncommon,
+15347,Common Tailorbird,Orthotomus sutorius,1215,unknown,uncommon,,uncommon,
+15590,Taiwan Liocichla,Liocichla steerii,725,unknown,uncommon,,uncommon,
+17871,Great Spotted Woodpecker,Dendrocopos major,1119,unknown,uncommon,,uncommon,
+18301,Grey-headed Woodpecker,Picus canus,719,unknown,uncommon,,uncommon,
+19910,Ural Owl,Strix uralensis,186,unknown,rare,,rare,
+20059,Eurasian Eagle-Owl,Bubo bubo,214,unknown,rare,,rare,
+20969,Common Hoopoe,Upupa epops,1724,unknown,common,,common,
+21614,Taiwan Common Toad,Bufo bankorensis,2077,unknown,common,,common,
+23968,Common Chinese Tree Frog,Hyla chinensis,744,unknown,uncommon,,uncommon,
+24501,Oriental Fire-bellied Toad,Bombina orientalis,505,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+24826,Dark-sided Chorus Frog,Microhyla heymonsi,676,unknown,uncommon,,uncommon,
+24832,Tubercled Pygmy Frog,Microhyla butleri,384,unknown,rare,,rare,
+24915,Boreal Digging Frog,Kaloula borealis,423,unknown,rare,,rare,
+25506,Japanese Brown Frog,Rana japonica,281,unknown,rare,,rare,
+25603,Zhenhai Brown Frog,Rana zhenhaiensis,329,unknown,rare,,rare,
+25661,Taipa Frog,Rana longicrus,450,unknown,rare,,rare,
+25935,Fujian Large-headed Frog,Limnonectes fujianensis,1036,unknown,uncommon,,uncommon,
+26053,Paddy Field Frog,Fejervarya limnocharis,1691,unknown,common,near threshold,common,Keep the observer tier for the draft pending comparable map-square coverage.
+26156,Chinese Alligator,Alligator sinensis,31,unknown,very_rare,,very_rare,
+26571,Spot-legged Tree Frog,Polypedates megacephalus,3151,unknown,common,,common,
+26604,Robust Kajika Frog,Buergeria robusta,1001,unknown,uncommon,,uncommon,
+26608,Kajika Frog,Buergeria buergeri,236,unknown,rare,,rare,
+26651,Temple Tree Frog,Kurixalus idiootocus,1136,unknown,uncommon,,uncommon,
+26652,Eiffinger's Tree Frog,Kurixalus eiffingeri,588,unknown,uncommon,,uncommon,
+26811,Japanese Giant Salamander,Andrias japonicus,111,unknown,very_rare,icons,very_rare,"Nocturnal, localised riverine endemic of Japan; low observer total supports very_rare."
+26882,Gensan Salamander,Hynobius leechii,199,unknown,rare,,rare,
+27658,Korean Crevice Salamander,Karsenia koreana,21,unknown,very_rare,,very_rare,
+27673,Kelung Cat Snake,Boiga kraepelini,737,unknown,uncommon,,uncommon,
+27788,Sword-tailed Newt,Cynops ensicauda,427,unknown,rare,,rare,
+27792,Japanese Fire-bellied Newt,Cynops pyrrhogaster,536,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+28829,Tiger Keelback,Rhabdophis tigrinus,618,unknown,uncommon,,uncommon,
+28868,Oriental Rat Snake,Ptyas mucosa,938,unknown,uncommon,,uncommon,
+28872,Big-Eyed Ratsnake,Ptyas dhumnades,657,unknown,uncommon,,uncommon,
+28999,Common Mock Viper,Psammodynastes pulverulentus,1125,unknown,uncommon,,uncommon,
+29138,White-spotted slug snake,Pareas margaritophorus,332,unknown,rare,,rare,
+29142,Formosa Slug Snake,Pareas formosensis,330,unknown,rare,,rare,
+29256,Taiwan Kukri Snake,Oligodon formosanus,909,unknown,uncommon,,uncommon,
+29832,Buff Striped Keelback,Amphiesma stolatum,485,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+30217,King Ratsnake,Elaphe carinata,810,unknown,uncommon,,uncommon,
+30236,Frog-eating Rat Snake,Oocatochus rufodorsatus,203,unknown,rare,,rare,
+30282,Steppe Ratsnake,Elaphe dione,424,unknown,rare,,rare,
+30442,Many-banded Krait,Bungarus multicinctus,1454,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+30492,Chinese Cobra,Naja atra,917,unknown,uncommon,,uncommon,
+30685,Chinese Moccasin,Deinagkistrodon acutus,343,unknown,rare,,rare,
+30953,Chinese Green Tree Viper,Trimeresurus stejnegeri,1808,unknown,common,,common,
+30996,Brown spotted pitviper,Protobothrops mucrosquamatus,1414,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+31001,Habu,Protobothrops flavoviridis,120,unknown,very_rare,,very_rare,
+31056,Ussuri Mamushi,Gloydius ussuriensis,241,unknown,rare,,rare,
+31071,Short-tailed Mamushi,Gloydius blomhoffii,393,unknown,rare,,rare,
+31271,Forest Garden Lizard,Calotes emma,299,unknown,rare,,rare,
+31424,Asian Water Dragon,Physignathus cocincinus,462,unknown,rare,,rare,
+34502,Indo-Pacific House Gecko,Hemidactylus garnotii,533,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+34514,Brook's House Gecko,Hemidactylus brookii,262,unknown,rare,,rare,
+34599,Chinese Narrow-disked Gecko,Gekko chinensis,1074,unknown,uncommon,,uncommon,
+34600,Peking Gecko,Gekko swinhonis,459,unknown,rare,,rare,
+34612,Hokou Gecko,Gekko hokouensis,860,unknown,uncommon,,uncommon,
+34630,Common Four-clawed Gecko,Gehyra mutilata,717,unknown,uncommon,,uncommon,
+35237,Chinese Sea Krait,Laticauda semifasciata,159,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+35485,China Grass Lizard,Takydromus septentrionalis,477,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+35486,Kuhne's Grass Lizard,Takydromus kuehnei,663,unknown,uncommon,,uncommon,
+35500,Stejneger's Grass Lizard,Takydromus stejnegeri,305,unknown,rare,,rare,
+36043,Ordos Racerunner,Eremias brenchleyi,269,unknown,rare,,rare,
+37540,Brown Forest Skink,Sphenomorphus incognitus,591,unknown,uncommon,,uncommon,
+37541,Indian Forest Skink,Sphenomorphus indicus,2281,unknown,common,,common,
+37668,Van Denburgh's Ground Skink,Scincella formosensis,324,unknown,rare,,rare,
+37791,Shanghai Elegant Skink,Plestiodon elegans,1542,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+38008,Common Sun Skink,Eutropis multifasciata,917,unknown,uncommon,,uncommon,
+38021,Longtail Mabuya,Eutropis longicaudata,1805,unknown,common,,common,
+38460,Chinese Skink,Plestiodon chinensis,532,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+39659,Green Sea Turtle,Chelonia mydas,547,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+39672,Hawksbill Sea Turtle,Eretmochelys imbricata,67,unknown,very_rare,,very_rare,
+39913,Chinese Pond Turtle,Mauremys reevesii,912,unknown,uncommon,,uncommon,
+39950,Chinese Stripe-necked Turtle,Mauremys sinensis,2294,unknown,common,,common,
+40015,Ryukyu black-breasted leaf turtle,Geoemyda japonica,93,unknown,very_rare,,very_rare,
+40432,Lesser Asian Yellow Bat,Scotophilus kuhlii,102,unknown,very_rare,,very_rare,
+40717,Great Roundleaf Bat,Hipposideros armiger,429,unknown,rare,,rare,
+40792,Greater Short-nosed Fruit Bat,Cynopterus sphinx,483,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+41481,Indo-Pacific Bottlenose Dolphin,Tursiops aduncus,70,unknown,very_rare,,very_rare,
+41488,Indo-Pacific Humpback Dolphin,Sousa chinensis,169,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+41496,Spinner Dolphin,Stenella longirostris,117,unknown,very_rare,,very_rare,
+41521,Orca,Orcinus orca,21,unknown,very_rare,,very_rare,
+41566,Humpback Whale,Megaptera novaeangliae,47,unknown,very_rare,,very_rare,
+41618,Small Indian Civet,Viverricula indica,124,unknown,very_rare,,very_rare,
+41625,Masked Palm Civet,Paguma larvata,903,unknown,uncommon,,uncommon,
+41641,Brown Bear,Ursus arctos,108,unknown,very_rare,,very_rare,
+41647,Asian Black Bear,Ursus thibetanus,141,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft pending comparable map-square coverage.
+41653,Red Panda,Ailurus fulgens,160,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+41659,Giant Panda,Ailuropoda melanoleuca,7,unknown,unknown,icons; insufficient evidence,unknown,Fewer than 10 verifiable wild non-captive observers in the regional snapshot; withhold rarity tier while keeping Icon standing.
+41714,Spotted Seal,Phoca largha,85,unknown,very_rare,,very_rare,
+41755,Steller Sea Lion,Eumetopias jubatus,28,unknown,very_rare,,very_rare,
+41791,Yellow-throated Marten,Martes flavigula,392,unknown,rare,,rare,
+41794,Japanese Marten,Martes melampus,81,unknown,very_rare,,very_rare,
+41813,Siberian Weasel,Mustela sibirica,601,unknown,uncommon,,uncommon,
+41837,Small-toothed Ferret Badger,Melogale moschata,103,unknown,very_rare,,very_rare,
+41850,Eurasian Otter,Lutra lutra,125,unknown,very_rare,,very_rare,
+41860,Sea Otter,Enhydra lutris,74,unknown,very_rare,,very_rare,
+42029,Pallas' Cat,Otocolobus manul,44,unknown,very_rare,,very_rare,
+42048,Gray Wolf,Canis lupus,112,unknown,very_rare,,very_rare,
+42069,Red Fox,Vulpes vulpes,713,unknown,uncommon,,uncommon,
+42074,Tibetan Fox,Vulpes ferrilata,153,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft pending comparable map-square coverage.
+42134,Wild Boar,Sus scrofa,1704,unknown,common,,common,
+42183,Eastern Roe Deer,Capreolus pygargus,223,unknown,rare,,rare,
+42187,Reeves's Muntjac,Muntiacus reevesi,1361,unknown,uncommon,,uncommon,
+42193,Water Deer,Hydropotes inermis,296,unknown,rare,,rare,
+42195,Tufted Deer,Elaphodus cephalophus,109,unknown,very_rare,,very_rare,
+42210,Sika Deer,Cervus nippon,3426,unknown,common,essentials,common,"Widespread East Asian deer across parks, hills and forests; substantial observer evidence supports common."
+42230,Père David's Deer,Elaphurus davidianus,81,unknown,very_rare,,very_rare,
+42313,Bharal,Pseudois nayaur,264,unknown,rare,,rare,
+42370,Przewalski's Gazelle,Procapra przewalskii,77,unknown,very_rare,,very_rare,
+42372,Tibetan Gazelle,Procapra picticaudata,165,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+42382,Chiru,Pantholops hodgsonii,75,unknown,very_rare,,very_rare,
+43047,Amur Hedgehog,Erinaceus amurensis,680,unknown,uncommon,,uncommon,
+43124,Woolly Hare,Lepus oiostolus,190,unknown,rare,,rare,
+43138,Tolai Hare,Lepus tolai,154,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+43139,Japanese Hare,Lepus brachyurus,90,unknown,very_rare,,very_rare,
+43142,Chinese Hare,Lepus sinensis,199,unknown,rare,,rare,
+43144,Korean Hare,Lepus coreanus,23,unknown,very_rare,,very_rare,
+43164,Amami Rabbit,Pentalagus furnessi,99,unknown,very_rare,,very_rare,
+43182,Chinese Red Pika,Ochotona erythrotis,98,unknown,very_rare,,very_rare,
+43198,Black-lipped Pika,Ochotona curzoniae,309,unknown,rare,,rare,
+43338,Kiang,Equus kiang,152,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft pending comparable map-square coverage.
+43366,Short-tailed Pangolin,Manis pentadactyla,341,unknown,rare,,rare,
+43450,Formosan Rock Macaque,Macaca cyclopis,2112,unknown,common,,common,
+43451,Tibetan Macaque,Macaca thibetana,405,unknown,rare,,rare,
+43458,Japanese Macaque,Macaca fuscata,1670,unknown,common,icons; near threshold,common,Accessible stronghold populations in Japan support common despite high iconic standing.
+43460,Rhesus Macaque,Macaca mulatta,1778,unknown,common,,common,
+44172,East Asian Porcupine,Hystrix brachyura,343,unknown,rare,,rare,
+44546,Oriental House Rat,Rattus tanezumi,179,unknown,rare,,rare,
+44576,Brown Rat,Rattus norvegicus,773,unknown,uncommon,,uncommon,
+44705,House Mouse,Mus musculus,233,unknown,rare,,rare,
+45316,Eurasian Harvest Mouse,Micromys minutus,78,unknown,very_rare,,very_rare,
+45664,Greater Bandicoot-rat,Bandicota indica,81,unknown,very_rare,,very_rare,
+45952,Pallas' Squirrel,Callosciurus erythraeus,5512,unknown,common,essentials,common,"Abundant diurnal forest and park squirrel across southern China, Taiwan, Hong Kong and Japan."
+45982,Red Giant Flying Squirrel,Petaurista petaurista,79,unknown,very_rare,,very_rare,
+45987,Japanese Giant Flying Squirrel,Petaurista leucogenys,81,unknown,very_rare,,very_rare,
+46000,Japanese Squirrel,Sciurus lis,103,unknown,very_rare,,very_rare,
+46001,Eurasian Red Squirrel,Sciurus vulgaris,1150,unknown,uncommon,,uncommon,
+46033,Black Giant Squirrel,Ratufa bicolor,93,unknown,very_rare,,very_rare,
+46077,Père David's Rock Squirrel,Sciurotamias davidianus,321,unknown,rare,,rare,
+46094,Himalayan Marmot,Marmota himalayana,304,unknown,rare,,rare,
+46146,Siberian Flying Squirrel,Pteromys volans,63,unknown,very_rare,,very_rare,
+46167,Swinhoe's Striped Squirrel,Tamiops swinhoei,445,unknown,rare,,rare,
+46168,Maritime Striped Squirrel,Tamiops maritimus,642,unknown,uncommon,,uncommon,
+46170,Perny's Long-nosed Squirrel,Dremomys pernyi,364,unknown,rare,,rare,
+46296,Northern Treeshrew,Tupaia belangeri,169,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+46531,Asian House Shrew,Suncus murinus,622,unknown,uncommon,,uncommon,
+47280,Common Lionfish,Pterois volitans,220,unknown,rare,,rare,
+49269,Longspined Porcupinefish,Diodon holocanthus,318,unknown,rare,,rare,
+49401,Scissortail Sergeant,Abudefduf sexfasciatus,254,unknown,rare,,rare,
+49403,Indo-Pacific Sergeant Major,Abudefduf vaigiensis,343,unknown,rare,,rare,
+51940,Asian House Gecko,Hemidactylus frenatus,2061,unknown,common,,common,
+52314,Whitetip Reef Shark,Triaenodon obesus,41,unknown,very_rare,,very_rare,
+53511,Asian Swamp Eel,Monopterus albus,396,unknown,rare,,rare,
+56764,Scalloped Hammerhead,Sphyrna lewini,46,unknown,very_rare,,unknown,Scalloped Hammerhead reports mix live sightings with landed and market catches. Withhold the rarity bonus.
+61512,Modest Ground Skink,Scincella modesta,430,unknown,rare,,rare,
+62148,Whiskered Tern,Chlidonias hybrida,820,unknown,uncommon,,uncommon,
+62345,Asian Common Toad,Duttaphrynus melanostictus,5024,unknown,common,,common,
+64387,Hong Kong Warty Newt,Paramesotriton hongkongensis,743,unknown,uncommon,,uncommon,
+65522,Imienpo Station frog,Glandirana emeljanovi,172,unknown,rare,,rare,
+65524,Wrinkled Frog,Glandirana rugosa,405,unknown,rare,,rare,
+65586,Guenther's Frog,Hylarana guentheri,2162,unknown,common,,common,
+65592,LaTouche's Frog,Hylarana latouchii,2166,unknown,common,,common,
+66131,East Asian Ornate Chorus Frog,Microhyla fissipes,1750,unknown,common,,common,
+66264,Swinhoe's frog,Odorrana swinhoana,1445,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+66330,Black-spotted Frog,Pelophylax nigromaculatus,1585,unknown,common,essentials; near threshold,common,"Widespread pond frog across China, Japan and Korea; keep common at the upper threshold for the draft."
+66332,Eastern Golden Frog,Pelophylax plancyi,306,unknown,rare,,rare,
+67007,Lesser Spiny Frog,Quasipaa exilispinosa,420,unknown,rare,,rare,
+67012,Giant Spiny Frog,Quasipaa spinosa,302,unknown,rare,,rare,
+67713,Formosa Wolf Snake,Lycodon ruhstrati,642,unknown,uncommon,,uncommon,
+68334,Chinese Softshell Turtle,Pelodiscus sinensis,1019,unknown,uncommon,,uncommon,
+68338,Japanese pond turtle,Mauremys japonica,217,unknown,rare,,rare,
+68339,Japanese Ratsnake,Elaphe climacophora,1014,unknown,uncommon,,uncommon,
+68340,Japanese Four-lined Ratsnake,Elaphe quadrivirgata,758,unknown,uncommon,,uncommon,
+68344,Oriental House Gecko,Hemidactylus bowringii,1308,unknown,uncommon,,uncommon,
+68348,Japanese Grass Lizard,Takydromus tachydromoides,1378,unknown,uncommon,essentials,uncommon,Regularly photographed diurnal lizard in Japan; regional observer pool places it at uncommon.
+68350,Yellow Pond Turtle,Mauremys mutica,481,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+68507,Chinese Whistling-Thrush,Myophonus caeruleus,1181,unknown,uncommon,,uncommon,
+72504,Eastern Spot-billed Duck,Anas zonorhyncha,4626,unknown,common,essentials,common,"Widespread resident waterfowl across Japan, Korea, China and Taiwan."
+72785,Azure-winged Magpie,Cyanopica cyanus,3056,unknown,common,,common,
+72965,Blakiston's Fish-Owl,Ketupa blakistoni,100,unknown,very_rare,,very_rare,
+73078,Taiwan Whistling-Thrush,Myophonus insularis,1079,unknown,uncommon,,uncommon,
+73269,Taiwan Scimitar-Babbler,Pomatorhinus musicus,829,unknown,uncommon,,uncommon,
+74140,Japanese Serow,Capricornis crispus,341,unknown,rare,,rare,
+74144,Taiwan Serow,Capricornis swinhoei,572,unknown,uncommon,,uncommon,
+74557,Japanese Badger,Meles anakuma,282,unknown,rare,,rare,
+74558,Asian Badger,Meles leucurus,120,unknown,very_rare,,very_rare,
+74620,Eastern Bent-winged Bat,Miniopterus fuliginosus,90,unknown,very_rare,,very_rare,
+74638,Large Mole,Mogera robusta,83,unknown,very_rare,,very_rare,
+74659,Northern Red Muntjac,Muntiacus vaginalis,156,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+74671,Japanese Weasel,Mustela itatsi,139,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft pending comparable map-square coverage.
+74722,Chinese Goral,Naemorhedus griseus,156,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+74831,Snow Leopard,Panthera uncia,50,unknown,very_rare,,very_rare,
+75013,Formosan Woolly Horseshoe Bat,Rhinolophus formosae,132,unknown,very_rare,,very_rare,
+75023,Chinese Rufous Horseshoe Bat,Rhinolophus sinicus,79,unknown,very_rare,,very_rare,
+75026,Black Snub-nosed Monkey,Rhinopithecus bieti,46,unknown,very_rare,,very_rare,
+75028,Golden Snub-nosed Monkey,Rhinopithecus roxellana,82,unknown,very_rare,,very_rare,
+83290,Moorish Idol,Zanclus cornutus,244,unknown,rare,,rare,
+97144,Oriental Butterflyfish,Chaetodon auripes,168,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+97280,Striped Snakehead,Channa striata,571,unknown,uncommon,,uncommon,
+101316,Japanese Giant Gecko,Gekko japonicus,1250,unknown,uncommon,,uncommon,
+101504,Short-tailed Mamushi,Gloydius brevicaudus,422,unknown,rare,,rare,
+101908,Japanese Butterfly Ray,Gymnura japonica,36,unknown,very_rare,,unknown,Japanese Butterfly Ray reports frequently reflect landed or market catches. Withhold the rarity bonus.
+104885,Common Wolf Snake,Lycodon capucinus,329,unknown,rare,,rare,
+106222,Sea Mullet,Mugil cephalus,645,unknown,uncommon,,unknown,Sea Mullet reports mix live coastal sightings with angling and landed catches. Withhold the rarity bonus.
+107448,Spiny Skate,Okamejei kenojei,28,unknown,very_rare,,unknown,Spiny Skate reports frequently reflect landed or market catches. Withhold the rarity bonus.
+109764,Japanese Skink,Plestiodon japonicus,1160,unknown,uncommon,,uncommon,
+112173,Spotted Scat,Scatophagus argus,260,unknown,rare,,rare,
+112319,Reeves's Ground Skink,Scincella reevesii,398,unknown,rare,,rare,
+113902,Crescent Grunter,Terapon jarbua,449,unknown,rare,,rare,
+114355,Banded houndshark,Triakis scyllium,36,unknown,very_rare,,very_rare,
+116999,Osprey,Pandion haliaetus,1180,unknown,uncommon,,uncommon,
+117008,Arctic Warbler,Phylloscopus borealis,540,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+117022,Dusky Warbler,Phylloscopus fuscatus,587,unknown,uncommon,,uncommon,
+117028,Yellow-browed Warbler,Phylloscopus inornatus,766,unknown,uncommon,,uncommon,
+117041,Pallas's Leaf Warbler,Phylloscopus proregulus,689,unknown,uncommon,,uncommon,
+118880,Topmouth Gudgeon,Pseudorasbora parva,489,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+119389,Zebra Lionfish,Dendrochirus zebra,167,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+119408,Chinese Rice Fish,Oryzias sinensis,177,unknown,rare,,rare,
+119409,Japanese Ricefish,Oryzias latipes,147,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft pending comparable map-square coverage.
+120791,Hong Kong Rice-paddy Frog,Fejervarya multistriata,820,unknown,uncommon,,uncommon,
+120902,Yangtze Finless Porpoise,Neophocaena asiaeorientalis,56,unknown,very_rare,,very_rare,
+122882,Japanese Eel,Anguilla japonica,109,unknown,very_rare,,unknown,Japanese Eel reports mix wild encounters with caught or market fish. Withhold the rarity bonus.
+128279,Pale Chub,Zacco platypus,326,unknown,rare,,rare,
+128282,Chinese Perch,Siniperca chuatsi,30,unknown,very_rare,,unknown,Chinese Perch reports mix wild encounters with angling and market catches. Withhold the rarity bonus.
+128283,Sharpbelly,Hemiculter leucisculus,710,unknown,uncommon,,uncommon,
+128306,Taiwan Torrent Carp,Acrossocheilus paradoxus,611,unknown,uncommon,,uncommon,
+128312,Holland's Carp,Spinibarbus hollandi,143,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft pending comparable map-square coverage.
+128425,Oriental Weatherfish,Misgurnus anguillicaudatus,484,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+128487,Northern Snakehead,Channa argus,366,unknown,rare,,rare,
+132412,Dusky Rabbitfish,Siganus fuscescens,310,unknown,rare,,rare,
+134709,Rice field frog,Fejervarya kawamurai,764,unknown,uncommon,,uncommon,
+134788,Taiwan Whipping Frog,Polypedates braueri,1003,unknown,uncommon,,uncommon,
+134932,Asiatic Toad,Bufo gargarizans,1661,unknown,common,near threshold,common,Keep the observer tier for the draft pending comparable map-square coverage.
+134967,Sauter's Brown Frog,Rana sauteri,557,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+136345,Clark's Anemonefish,Amphiprion clarkii,332,unknown,rare,,rare,
+144017,White-spotted Puffer,Arothron hispidus,285,unknown,rare,,rare,
+144423,Tundra Bean Goose,Anser serrirostris,450,unknown,rare,,rare,
+144455,Great Egret,Ardea alba,4783,unknown,common,,common,
+144458,Oriental Honey-buzzard,Pernis ptilorhynchus,813,unknown,uncommon,,uncommon,
+144489,Grey-tailed Tattler,Tringa brevipes,638,unknown,uncommon,,uncommon,
+144510,Black-headed Gull,Chroicocephalus ridibundus,1980,unknown,common,,common,
+144529,Little Tern,Sternula albifrons,526,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+144586,Collared Scops-Owl,Otus lettia,1124,unknown,uncommon,,uncommon,
+144792,Eastern Red-rumped Swallow,Cecropis daurica,1346,unknown,uncommon,,uncommon,
+144809,Marsh Tit,Poecile palustris,649,unknown,uncommon,,uncommon,
+144823,Coal Tit,Periparus ater,736,unknown,uncommon,,uncommon,
+144910,Brown-eared Bulbul,Hypsipetes amaurotis,3518,unknown,common,,common,
+144917,Mountain Bulbul,Ixos mcclellandii,569,unknown,uncommon,,uncommon,
+144928,Oriental Reed Warbler,Acrocephalus orientalis,677,unknown,uncommon,,uncommon,
+145057,Japanese Robin,Larvivora akahige,196,unknown,rare,,rare,
+145068,Plumbeous Water Redstart,Phoenicurus fuliginosus,1837,unknown,common,,common,
+145087,Dusky Thrush,Turdus eunomus,1224,unknown,uncommon,,uncommon,
+145098,Black-collared Starling,Gracupica nigricollis,5518,unknown,common,,common,
+145103,Chestnut-tailed Starling,Sturnia malabarica,453,unknown,rare,,rare,
+145207,Eastern Yellow Wagtail,Motacilla tschutschensis,1252,unknown,uncommon,,uncommon,
+145303,Eurasian Siskin,Spinus spinus,512,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+145361,Oriental Greenfinch,Chloris sinica,1707,unknown,common,,common,
+146506,White-lipped Pit Viper,Trimeresurus albolabris,960,unknown,uncommon,,uncommon,
+187256,Chinese Spiny Loach,Cobitis sinensis,130,unknown,very_rare,,very_rare,
+187316,Amur Carp,Cyprinus rubrofuscus,1893,unknown,common,,unknown,Amur Carp reports in East Asia frequently mix ornamental koi and park-pond fish with wild populations. Withhold the rarity bonus.
+187798,Chinese Hooksnout Carp,Opsariichthys bidens,176,unknown,rare,,rare,
+188026,Predaceous Chub,Parazacco spilurus,267,unknown,rare,,rare,
+188070,Sweetfish,Plecoglossus altivelis,151,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft pending comparable map-square coverage.
+188138,Sucker-belly Loach,Pseudogastromyzon myersi,144,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft pending comparable map-square coverage.
+188238,Rosy Bitterling,Rhodeus ocellatus,451,unknown,rare,,rare,
+188404,Amur Catfish,Silurus asotus,262,unknown,rare,,rare,
+188852,Blotched Fantail Ray,Taeniurops meyeni,33,unknown,very_rare,,very_rare,
+194678,Japanese Seabass,Lateolabrax japonicus,173,unknown,rare,,unknown,Japanese Seabass reports frequently reflect angling and landed catches. Withhold the rarity bonus.
+201282,Common Moorhen,Gallinula chloropus,4384,unknown,common,,common,
+203818,Naumann's Thrush,Turdus naumanni,480,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+204490,White-rumped Shama,Copsychus malabaricus,2629,unknown,common,,common,
+204491,Oriental Magpie-Robin,Copsychus saularis,5872,unknown,common,,common,
+204496,Carrion Crow,Corvus corone,1738,unknown,common,,common,
+204510,Asian Koel,Eudynamys scolopaceus,923,unknown,uncommon,,uncommon,
+204519,White-throated Kingfisher,Halcyon smyrnensis,896,unknown,uncommon,,uncommon,
+204523,Black-naped Monarch,Hypothymis azurea,851,unknown,uncommon,,uncommon,
+204524,Black Bulbul,Hypsipetes leucocephalus,2688,unknown,common,,common,
+210941,Red-flanked Bluetail,Tarsiger cyanurus,1111,unknown,uncommon,,uncommon,
+238252,Burmese Python,Python bivittatus,366,unknown,rare,,rare,
+243930,Chinese Minnow,Rhynchocypris oxycephala,248,unknown,rare,,rare,
+318747,Japanese five-lined skink,Plestiodon finitimus,1125,unknown,uncommon,,uncommon,
+318836,Common Snipe,Gallinago gallinago,925,unknown,uncommon,,uncommon,
+320638,Japanese greater horseshoe bat,Rhinolophus nippon,88,unknown,very_rare,,very_rare,
+324718,Vega Gull,Larus vegae,558,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+326303,Asian Painted Frog,Kaloula pulchra,1815,unknown,common,,common,
+339679,Scarlet Minivet,Pericrocotus speciosus,602,unknown,uncommon,,uncommon,
+339689,Yellow-bellied Tit,Periparus venustulus,480,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+339691,Asian Tit,Parus cinereus,3131,unknown,common,,common,
+339693,Silver-throated Tit,Aegithalos glaucogularis,516,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+339784,Rufous-capped Babbler,Cyanoderma ruficeps,641,unknown,uncommon,,uncommon,
+339867,White-whiskered Laughingthrush,Trochalopteron morrisonianum,1500,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+340557,Cherry Salmon,Oncorhynchus masou,229,unknown,rare,,rare,
+342836,Whitecheek Goby,Rhinogobius duospilus,163,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+349679,Longfin Horse-Mouth,Opsariichthys evolans,222,unknown,rare,,rare,
+354333,Blackhead Seabream,Acanthopagrus schlegelii,379,unknown,rare,,unknown,Blackhead Seabream reports frequently reflect angling and landed catches. Withhold the rarity bonus.
+354394,Shuttles Hoppfish,Periophthalmus modestus,1154,unknown,uncommon,,uncommon,
+354395,Great Blue-spotted Mudskipper,Boleophthalmus pectinirostris,882,unknown,uncommon,,uncommon,
+360786,Amur Goby,Rhinogobius similis,521,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+362029,False Kelpfish,Sebastiscus marmoratus,364,unknown,rare,,rare,
+367472,Black Eagle,Ictinaetus malaiensis,665,unknown,uncommon,,uncommon,
+367544,Taiwan Barbet,Psilopogon nuchalis,2176,unknown,common,,common,
+368999,Fanbelly Leatherjacket,Monacanthus chinensis,177,unknown,rare,,rare,
+446552,Grey-spotted Puffer,Takifugu alboplumbeus,533,unknown,uncommon,near threshold,unknown,Grey-spotted Puffer reports frequently include landed fish and strandings. Withhold the rarity bonus.
+450297,Lizard Goby,Rhinogobius flumineus,112,unknown,very_rare,,very_rare,
+460621,Ueno's Brown Frog,Rana uenoi,207,unknown,rare,,rare,
+469793,Pearl-spot Chromis,Chromis notata,153,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft pending comparable map-square coverage.
+470278,Dark Chub,Nipponocypris temminckii,204,unknown,rare,,rare,
+472766,Eurasian Kestrel,Falco tinnunculus,1432,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+472778,Chinese Blackbird,Turdus mandarinus,2368,unknown,common,,common,
+472799,Taiwan Bamboo-Partridge,Bambusicola sonorivox,770,unknown,uncommon,,uncommon,
+476680,Tianmu Sharp-nosed Frog,Odorrana tianmuii,307,unknown,rare,,rare,
+480198,Mongolian Gull,Larus mongolicus,357,unknown,rare,,rare,
+486630,Eastern Buzzard,Buteo japonicus,1290,unknown,uncommon,,uncommon,
+495200,Red-billed Blue-Magpie,Urocissa erythroryncha,2603,unknown,common,,common,
+497042,White's Thrush,Zoothera aurea,735,unknown,uncommon,,uncommon,
+500227,White-lipped Deer,Cervus albirostris,47,unknown,very_rare,,very_rare,
+508057,White-naped Crane,Antigone vipio,265,unknown,rare,,rare,
+508097,Asian Emerald Dove,Chalcophaps indica,930,unknown,uncommon,,uncommon,
+512431,Asian Brown Flycatcher,Muscicapa dauurica,886,unknown,uncommon,,uncommon,
+517749,Atayal Slug-eating Snake,Pareas atayal,267,unknown,rare,,rare,
+518144,Morrison's Fulvetta,Alcippe morrisonia,490,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+518169,Varied Tit,Sittiparus varius,1605,unknown,common,near threshold,common,Keep the observer tier for the draft pending comparable map-square coverage.
+520585,Siberian Chipmunk,Eutamias sibiricus,727,unknown,uncommon,,uncommon,
+539844,Brahminy Blindsnake,Indotyphlops braminus,799,unknown,uncommon,,uncommon,
+539936,Red-banded Snake,Lycodon rufozonatus,1520,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+547178,Red-billed Starling,Spodiopsar sericeus,1147,unknown,uncommon,,uncommon,
+547179,White-cheeked Starling,Spodiopsar cineraceus,3290,unknown,common,,common,
+549770,Chinese Barb,Barbodes semifasciolatus,284,unknown,rare,,rare,
+558428,Baikal Teal,Sibirionetta formosa,345,unknown,rare,,rare,
+558429,Garganey,Spatula querquedula,530,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+558438,Northern Shoveler,Spatula clypeata,1516,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+558439,Gadwall,Mareca strepera,680,unknown,uncommon,,uncommon,
+558440,Falcated Duck,Mareca falcata,773,unknown,uncommon,,uncommon,
+558441,Eurasian Wigeon,Mareca penelope,1958,unknown,common,,common,
+558445,Medium Egret,Ardea intermedia,1560,unknown,common,near threshold,common,Keep the observer tier for the draft pending comparable map-square coverage.
+558884,Beauty Ratsnake,Elaphe taeniura,887,unknown,uncommon,,uncommon,
+565373,Taiwan Horse Mouth,Candidia barbata,581,unknown,uncommon,,uncommon,
+568727,Goitered Gazelle,Gazella subgutturosa,87,unknown,very_rare,,very_rare,
+607432,Pacific Spadenose Shark,Scoliodon macrorhynchos,44,unknown,very_rare,,unknown,Pacific Spadenose Shark reports frequently reflect fish-market or landed catches. Withhold the rarity bonus.
+613288,Thickhead Chub,Opsariichthys pachycephalus,327,unknown,rare,,rare,
+614841,Candi River Goby,Rhinogobius candidianus,301,unknown,rare,,rare,
+614907,Monk Goby,Sicyopterus japonicus,213,unknown,rare,,rare,
+623840,Red Stingray,Hemitrygon akajei,67,unknown,very_rare,,unknown,Red Stingray reports mix coastal sightings with landed and market catches. Withhold the rarity bonus.
+623841,Bennett's stingray,Hemitrygon bennettii,28,unknown,very_rare,,unknown,Bennett's Stingray reports frequently reflect landed or market catches. Withhold the rarity bonus.
+623965,Reef Manta Ray,Mobula alfredi,24,unknown,very_rare,,very_rare,
+710315,Ota's stream tree frog,Buergeria otai,758,unknown,uncommon,,uncommon,
+717558,East China Music Frog,Nidirana adenopleura,775,unknown,uncommon,,uncommon,
+785254,Formosan Lesser Horseshoe Bat,Rhinolophus monoceros,166,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+786236,Oriental Bluespotted Maskray,Neotrygon orientale,22,unknown,very_rare,,very_rare,
+787629,Huanren Frog,Rana huanrensis,73,unknown,very_rare,,very_rare,
+792951,Gray-capped Pygmy Woodpecker,Yungipicus canicapillus,1219,unknown,uncommon,,uncommon,
+792952,Japanese Pygmy Woodpecker,Yungipicus kizuki,1162,unknown,uncommon,,uncommon,
+793321,Russet Sparrow,Passer cinnamomeus,540,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+797635,Okinawa Tree Lizard,Diploderma polygonatum,1253,unknown,uncommon,,uncommon,
+797638,Taiwan Japalure,Diploderma swinhonis,4196,unknown,common,,common,
+797748,Chinese Green Snake,Ptyas major,1196,unknown,uncommon,,uncommon,
+827401,Oriental Magpie,Pica serica,6279,unknown,common,essentials,common,"Widespread, unmistakable corvid across Korea and China; observer total supports common."
+855310,Japanese Raccoon Dog,Nyctereutes viverrinus,552,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+855311,Mainland Raccoon Dog,Nyctereutes procyonoides,247,unknown,rare,,rare,
+879165,White-headed Lutung,Trachypithecus leucocephalus,90,unknown,very_rare,,very_rare,
+885018,Insular Mole,Mogera insularis,207,unknown,rare,,rare,
+890122,Wild Yak,Bos mutus,22,unknown,very_rare,,very_rare,
+922738,Mainland Leopard Cat,Prionailurus bengalensis,222,unknown,rare,,rare,
+923279,Farmland Green Flying Frog,Zhangixalus arvalis,220,unknown,rare,,rare,
+923283,Chinese Flying Frog,Zhangixalus dennysi,468,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+923294,Moltrecht's Green Tree Frog,Zhangixalus moltrechti,1073,unknown,uncommon,,uncommon,
+923298,Emerald Green Tree Frog,Zhangixalus prasinatus,359,unknown,rare,,rare,
+923300,Taipei Green Tree Frog,Zhangixalus taipeianus,407,unknown,rare,,rare,
+923351,Forest Green Treefrog,Zhangixalus arboreus,246,unknown,rare,,rare,
+925966,Crab-eating Mongoose,Urva urva,394,unknown,rare,,rare,
+966797,Yellow-spotted Keelback,Fowlea flavipunctata,844,unknown,uncommon,,uncommon,
+979659,Eastern Marsh Harrier,Circus spilonotus,523,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+980065,Japanese Bush Warbler,Horornis diphone,629,unknown,uncommon,,uncommon,
+980257,Swinhoe's White-eye,Zosterops simplex,2805,unknown,common,,common,
+980262,Warbling White-eye,Zosterops japonicus,1451,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+1081583,Rustic Bunting,Schoeniclus rusticus,573,unknown,uncommon,,uncommon,
+1119882,Mountain Water Snake,Trimerodytes percarinatus,627,unknown,uncommon,,uncommon,
+1125828,Yaeyama Kajika Frog,Buergeria choui,594,unknown,uncommon,,uncommon,
+1264418,Formosan Ferret Badger,Melogale subaurantiaca,333,unknown,rare,,rare,
+1279886,Taiwan Giant Flying Squirrel,Petaurista grandis,384,unknown,rare,,rare,
+1279890,Taiwan Red-and-white Giant Flying Squirrel,Petaurista lena,361,unknown,rare,,rare,
+1286913,Amur Stonechat,Saxicola stejnegeri,1074,unknown,uncommon,,uncommon,
+1289399,Greater Necklaced Laughingthrush,Pterorhinus pectoralis,654,unknown,uncommon,,uncommon,
+1289400,Masked Laughingthrush,Pterorhinus perspicillatus,1993,unknown,common,,common,
+1289401,White-browed Laughingthrush,Pterorhinus sannio,1078,unknown,uncommon,,uncommon,
+1289402,Black-throated Laughingthrush,Pterorhinus chinensis,712,unknown,uncommon,,uncommon,
+1337912,Heller's Red-necked Keelback,Rhabdophis helleri,644,unknown,uncommon,,uncommon,
+1377804,Sakhalin Toad,Bufo sachalinensis,328,unknown,rare,,rare,
+1402613,Eastern-Japanese Common Toad,Bufo formosus,696,unknown,uncommon,,uncommon,
+1423577,East Asian Bullfrog,Hoplobatrachus chinensis,755,unknown,uncommon,,uncommon,
+1431007,Chinese Takin,Budorcas tibetana,118,unknown,very_rare,,very_rare,
+1446088,Green Pheasant,Phasianus versicolor,418,unknown,rare,,rare,
+1449337,Oriental Fire-bellied Newt,Hypselotriton orientalis,99,unknown,very_rare,,very_rare,
+1453470,East Asian finless porpoise,Neophocaena sunameri,74,unknown,very_rare,,very_rare,
+1455918,Spotted Dove,Spilopelia chinensis,7712,unknown,common,,common,
+1505620,Kentish Plover,Anarhynchus alexandrinus,1090,unknown,uncommon,,uncommon,
+1505629,Greater Sand-Plover,Anarhynchus leschenaultii,486,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+1505899,Vinous-throated Parrotbill,Suthora webbiana,1291,unknown,uncommon,,uncommon,
+1545858,Chinese Tiger Keelback,Rhabdophis lateralis,531,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+1545905,Wang’s Garden Lizard,Calotes wangi,2702,unknown,common,,common,
+1561498,Javaen Barb,Systomus rubripinnis,197,unknown,rare,,rare,
+1578578,Pacific Swallow,Hirundo javanica,969,unknown,uncommon,,uncommon,
+1580267,Siberian Pipit,Anthus japonicus,414,unknown,rare,,rare,
+1580336,Little Ringed Plover,Thinornis dubius,1479,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft pending comparable map-square coverage.
+1580337,Long-billed Plover,Thinornis placidus,452,unknown,rare,,rare,
+1582801,Crested Goshawk,Lophospiza trivirgata,1883,unknown,common,,common,
+1582890,Chinese Sparrowhawk,Tachyspiza soloensis,502,unknown,rare,near threshold,rare,Keep the observer tier for the draft pending comparable map-square coverage.
+1583066,Yellow Bittern,Botaurus sinensis,783,unknown,uncommon,,uncommon,
+1585373,Eastern Cattle-Egret,Ardea coromanda,3690,unknown,common,,common,
+1607334,Taiwan Shoveljaw Carp,Scaphesthes barbatula,349,unknown,rare,,rare,
+1636180,Little Heron,Butorides atricapilla,696,unknown,uncommon,,uncommon,
+1668965,Japanese Tree Frog,Dryophytes japonicus,946,unknown,uncommon,,uncommon,
+1668966,Eastern Japanese Tree Frog,Dryophytes leopardus,1120,unknown,uncommon,,uncommon,
+1688708,Japanese Pipistrelle,Alionoctula abramus,662,unknown,uncommon,,uncommon,
+1720326,Yellow-throated Bunting,Schoeniclus elegans,724,unknown,uncommon,,uncommon,
+1720550,Little Bunting,Schoeniclus pusillus,757,unknown,uncommon,,uncommon,
+1720554,Masked Bunting,Schoeniclus personatus,460,unknown,rare,,rare,
+1720555,Black-faced Bunting,Schoeniclus spodocephalus,927,unknown,uncommon,,uncommon,

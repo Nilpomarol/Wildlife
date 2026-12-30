@@ -16,7 +16,11 @@
     <string name="region_east_africa">Àfrica oriental</string>
     <string name="region_caribbean">Carib</string>
     <string name="region_temperate_europe">Europa temperada</string>
+    <string name="region_boreal_europe">Europa boreal</string>
+    <string name="region_siberia_boreal_asia">Sibèria i Àsia boreal</string>
     <string name="region_southern_africa">Àfrica meridional</string>
+    <string name="region_temperate_east_asia">Àsia oriental temperada</string>
+    <string name="region_temperate_boreal_north_america">Amèrica del Nord temperada / boreal</string>
 
     <string name="poster_description">Paisatge de la regió %1$s, amb %2$d de 6 parts</string>
     <plurals name="poster_next_layer">
@@ -153,7 +157,11 @@
     <string name="search_in_east_africa">Cerca a l’Àfrica oriental</string>
     <string name="search_in_caribbean">Cerca al Carib</string>
     <string name="search_in_temperate_europe">Cerca a l’Europa temperada</string>
+    <string name="search_in_boreal_europe">Cerca a l’Europa boreal</string>
+    <string name="search_in_siberia_boreal_asia">Cerca a Sibèria i l’Àsia boreal</string>
     <string name="search_in_southern_africa">Cerca a l’Àfrica meridional</string>
+    <string name="search_in_temperate_east_asia">Cerca a l’Àsia oriental temperada</string>
+    <string name="search_in_temperate_boreal_north_america">Cerca a l’Amèrica del Nord</string>
     <string name="search_hint">Escriu el nom en català, en anglès o el científic. No cal posar accents.</string>
     <string name="search_none">Cap espècie d’aquesta regió es diu «%1$s».</string>
     <string name="search_try_less">Prova només una part del nom.</string>

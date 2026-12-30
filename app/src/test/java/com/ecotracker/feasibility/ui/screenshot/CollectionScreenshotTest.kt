@@ -1,10 +1,12 @@
 package com.wildlife.feasibility.ui.screenshot
 
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.platform.LocalInspectionMode
 import androidx.compose.ui.semantics.SemanticsActions
 import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
@@ -106,6 +108,16 @@ class CollectionScreenshotTest {
 
     private val full by lazy { state(sampleSightings(), OpenAlbum(MEDITERRANEAN, OpenAlbumReason.HERE)) }
     private val empty by lazy { state(emptyList(), OpenAlbum(EAST_AFRICA, OpenAlbumReason.LAST_REGION), linked = false) }
+    private val northAmerica by lazy { firstFound("temperate_boreal_north_america", taxonId = 208700, placeId = 6712) }
+    private val eastAsia by lazy { firstFound("temperate_east_asia", taxonId = 39, placeId = 6737) }
+    private val borealEurope by lazy { firstFound("boreal_europe", taxonId = 233598, placeId = 7278) }
+    private val siberiaBorealAsia by lazy { firstFound("siberia_boreal_asia", taxonId = 41967, placeId = 7161) }
+
+    /** A region where the user is, with one Icon found. */
+    private fun firstFound(region: String, taxonId: Long, placeId: Long): CollectionUiState {
+        val icon = testObservation(1, taxonId, placeId).copy(photoUrl = "https://photos.test/$taxonId.jpg")
+        return state(listOf(icon), OpenAlbum(region, OpenAlbumReason.HERE)).copy(here = region)
+    }
 
     private val lion by lazy { full.albums.first { it.regionKey == EAST_AFRICA }.entries.first { it.scientificName == "Panthera leo" } }
     /** One of another region, and one that is in no catalogue any more. */
@@ -143,6 +155,8 @@ class CollectionScreenshotTest {
             Shot("regions-search-none") { SearchScreen(null, full.albums, actions, "xyzxyz") },
             Shot("search-none") { SearchScreen(full.album!!, full.albums, actions, "xyzxyz") },
             Shot("offline") { CollectionScreen(full, actions, notice = Notice(AlbumIcons.Offline, "Sense connexió")) },
+            Shot("boreal-europe-offline") { CollectionScreen(borealEurope, actions, notice = Notice(AlbumIcons.Offline, "Sense connexió")) },
+            Shot("siberia-boreal-asia-offline") { CollectionScreen(siberiaBorealAsia, actions, notice = Notice(AlbumIcons.Offline, "Sense connexió")) },
             Shot("no-account") { Album(empty.copy(open = OpenAlbum(EAST_AFRICA, OpenAlbumReason.HERE))) },
             Shot("last-region") { Album(empty) },
             Shot("nothing-found", tap = "Trobades") { Album(empty) },
@@ -160,9 +174,16 @@ class CollectionScreenshotTest {
         Shot("region-southern-africa") { Album(full.copy(open = OpenAlbum("southern_africa", OpenAlbumReason.CHOSEN))) },
     )
 
+    private val newRegions = listOf(
+        Shot("region-north-america") { Album(northAmerica) },
+        Shot("region-east-asia") { Album(eastAsia) },
+        Shot("region-boreal-europe") { Album(borealEurope) },
+        Shot("region-siberia-boreal-asia") { Album(siberiaBorealAsia) },
+    )
+
     @Test
     @Config(sdk = [34], qualifiers = "ca-w412dp-h2300dp-xhdpi")
-    fun regions() = capture("", longPages)
+    fun regions() = capture("", longPages + newRegions)
 
     @Test
     @Config(sdk = [34], qualifiers = "en-w360dp-h1400dp-xhdpi")
@@ -171,12 +192,17 @@ class CollectionScreenshotTest {
             Shot("album") { Album() },
             Shot("squares", tap = "Squares") { Album() },
             Shot("search") { SearchScreen(full.album!!, full.albums, actions, "swift") }, Shot("search-start") { SearchScreen(full.album, full.albums, actions, recent = recent) },
-        ) + longPages.take(1) + Shot("regions") { RegionsScreen(full, actions) },
+        ) + longPages.take(1) + newRegions + Shot("regions") { RegionsScreen(full, actions) },
     )
 
     @Test
     @Config(sdk = [34], qualifiers = "ca-w412dp-h1700dp-xhdpi")
-    fun largeText() = capture("-large", listOf(Shot("album") { Album() }) + longPages.take(1) + Shot("regions") { RegionsScreen(full, actions) }, 1.4f, listOf(false))
+    fun largeText() = capture(
+        "-large",
+        listOf(Shot("album") { Album() }, longPages.first()) + newRegions + Shot("regions") { RegionsScreen(full, actions) },
+        1.4f,
+        listOf(false),
+    )
 
     @Test
     @Config(sdk = [34], qualifiers = "ca-w412dp-h2300dp-xhdpi")
@@ -355,7 +381,10 @@ class CollectionScreenshotTest {
         var shown by mutableStateOf(shots.first() to false)
         composeRule.setContent {
             // The screens follow the theme of the phone.
-            key(shown) { ScaledFont(fontScale) { SystemTheme(dark = shown.second) { shown.first.content() } } }
+            // Use the preview renderer so the bundled poster is ready when the screenshot is taken.
+            CompositionLocalProvider(LocalInspectionMode provides true) {
+                key(shown) { ScaledFont(fontScale) { SystemTheme(dark = shown.second) { shown.first.content() } } }
+            }
         }
         for (shot in shots) for (dark in themes) {
             shown = shot to dark

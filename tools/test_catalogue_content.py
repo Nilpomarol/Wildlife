@@ -64,7 +64,10 @@ class PublishedContentValidationTest(unittest.TestCase):
         second = validate(strict=False)
 
         self.assertEqual(first["source_digest"], second["source_digest"])
-        self.assertEqual(2_762, len(first["published_taxon_ids"]))
+        database_path = TOOLS.parent / "app" / "src" / "main" / "assets" / "catalogues" / "catalogue.sqlite"
+        with sqlite3.connect(database_path) as database:
+            bundled_ids = {row[0] for row in database.execute("SELECT DISTINCT taxon_id FROM regional_taxon")}
+        self.assertEqual(set(first["published_taxon_ids"]), bundled_ids)
         self.assertGreater(len(first["missing_descriptions"]), 0)
         self.assertLess(len(first["missing_descriptions"]), len(first["published_taxon_ids"]))
         self.assertGreater(len(first["missing_conservation"]), 0)
@@ -150,6 +153,16 @@ class PublishedContentValidationTest(unittest.TestCase):
         self.assertEqual("commons:file:example", assets[0]["asset_id"])
         self.assertEqual({10}, provenance_taxa)
         self.assertEqual({10}, direct_taxa)
+
+    def test_published_wikimedia_pictures_use_the_host_that_serves_them(self) -> None:
+        with sqlite3.connect(Path(__file__).resolve().parents[1] / "catalogues" / "generated" / "catalogue.sqlite") as database:
+            urls = [row[0] for row in database.execute(
+                "SELECT direct_url FROM media_variant WHERE direct_url LIKE '%wikimedia.org/%'"
+            )]
+        self.assertTrue(urls)
+        self.assertEqual([], [
+            url for url in urls if ("/commons/thumb/" in url) != url.startswith("https://thumb.wikimedia.org/")
+        ])
 
     def test_media_v2_rejects_query_urls_and_unapproved_hosts(self) -> None:
         base_variant = {

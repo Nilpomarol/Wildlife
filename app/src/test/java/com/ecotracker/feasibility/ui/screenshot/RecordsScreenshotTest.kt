@@ -10,6 +10,8 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.test.assertIsDisplayed
+import androidx.compose.ui.test.hasAnyAncestor
+import androidx.compose.ui.test.hasAnyDescendant
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
 import androidx.compose.ui.test.hasSetTextAction
@@ -21,6 +23,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToIndex
+import androidx.compose.ui.test.performScrollToKey
 import androidx.compose.ui.test.performScrollToNode
 import androidx.compose.ui.test.performTextInput
 import androidx.compose.ui.unit.dp
@@ -396,10 +399,16 @@ class RecordsScreenshotTest {
         composeRule.onNodeWithContentDescription("El teu carnet.", substring = true).performClick()
         list.performScrollToNode(hasText("8 de noves el 2026"))
         composeRule.onNodeWithText("8 de noves el 2026").performClick()
+        list.performScrollToNode(hasText("Les teves regions"))
+        composeRule.onNode(
+            hasScrollToIndexAction() and hasAnyAncestor(hasScrollToIndexAction()) and
+                hasAnyDescendant(hasText("Europa mediterrània")),
+            useUnmergedTree = true,
+        ).performScrollToKey("boreal_europe")
+        composeRule.onNodeWithText("Europa boreal", useUnmergedTree = true).performClick()
         list.performScrollToNode(hasText("El teu objectiu"))
-        composeRule.onNodeWithText("Àfrica oriental", useUnmergedTree = true).performClick()
         composeRule.onNodeWithText("El teu objectiu").performClick()
-        assertEquals(listOf("regions", "species $HOOPOE", "profile", "animals", "east_africa", "goal mediterranean_europe"), opened)
+        assertEquals(listOf("regions", "species $HOOPOE", "profile", "animals", "boreal_europe", "goal mediterranean_europe"), opened)
     }
 
     @Test

@@ -1,0 +1,556 @@
+taxon_id,name,scientific_name,observers,current,suggested,review_reason,approved,decision_note
+473,American Coot,Fulica americana,36137,unknown,common,,common,
+890,Ruffed Grouse,Bonasa umbellus,11530,unknown,uncommon,,uncommon,
+906,Wild Turkey,Meleagris gallopavo,68463,unknown,common,,common,
+949,Rock Ptarmigan,Lagopus muta,637,unknown,very_rare,,very_rare,
+1409,California Quail,Callipepla californica,13631,unknown,uncommon,,uncommon,
+1986,Greater Roadrunner,Geococcyx californianus,16931,unknown,uncommon,,uncommon,
+2548,Belted Kingfisher,Megaceryle alcyon,21455,unknown,common,near threshold,common,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+2969,Eurasian Collared-Dove,Streptopelia decaocto,18227,unknown,uncommon,,uncommon,
+3454,Mourning Dove,Zenaida macroura,79177,unknown,common,,common,
+3460,White-winged Dove,Zenaida asiatica,14796,unknown,uncommon,,uncommon,
+3751,White Ibis,Eudocimus albus,33312,unknown,common,,common,
+3759,White-faced Ibis,Plegadis chihi,7710,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+3802,Northern Gannet,Morus bassanus,3203,unknown,rare,,rare,
+3849,Sanderling,Calidris alba,20754,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+3855,Western Sandpiper,Calidris mauri,4908,unknown,rare,,rare,
+3857,Dunlin,Calidris alpina,6945,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+3862,Semipalmated Sandpiper,Calidris pusilla,5396,unknown,rare,,rare,
+3864,Least Sandpiper,Calidris minutilla,11741,unknown,uncommon,,uncommon,
+3873,Long-billed Dowitcher,Limnodromus scolopaceus,5422,unknown,rare,,rare,
+3875,Solitary Sandpiper,Tringa solitaria,9665,unknown,uncommon,,uncommon,
+3892,Greater Yellowlegs,Tringa melanoleuca,14503,unknown,uncommon,,uncommon,
+3893,Lesser Yellowlegs,Tringa flavipes,7563,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+3906,Long-billed Curlew,Numenius americanus,8216,unknown,uncommon,,uncommon,
+3938,Ruddy Turnstone,Arenaria interpres,12566,unknown,uncommon,,uncommon,
+3954,Marbled Godwit,Limosa fedoa,8557,unknown,uncommon,,uncommon,
+3959,Red-necked Phalarope,Phalaropus lobatus,3869,unknown,rare,,rare,
+4036,Bermuda Petrel,Pterodroma cahow,9,unknown,unknown,insufficient evidence,unknown,Fewer than ten regional observers.
+4180,Northern Fulmar,Fulmarus glacialis,1013,unknown,very_rare,,very_rare,
+4205,Eared Grebe,Podiceps nigricollis,6013,unknown,rare,,rare,
+4209,Horned Grebe,Podiceps auritus,7633,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+4235,Western Grebe,Aechmophorus occidentalis,8176,unknown,uncommon,,uncommon,
+4246,Pied-billed Grebe,Podilymbus podiceps,17011,unknown,uncommon,,uncommon,
+4314,White-tailed Tropicbird,Phaethon lepturus,744,unknown,very_rare,,very_rare,
+4328,Brown Pelican,Pelecanus occidentalis,32390,unknown,common,,common,
+4334,American White Pelican,Pelecanus erythrorhynchos,23037,unknown,common,near threshold,common,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+4345,Western Gull,Larus occidentalis,22125,unknown,common,near threshold,common,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+4349,Glaucous Gull,Larus hyperboreus,1893,unknown,very_rare,,very_rare,
+4353,Heermann's Gull,Larus heermanni,7621,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+4361,Iceland Gull,Larus glaucoides,2346,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+4364,Ring-billed Gull,Larus delawarensis,36140,unknown,common,,common,
+4368,Great Black-backed Gull,Larus marinus,8034,unknown,uncommon,,uncommon,
+4385,California Gull,Larus californicus,8029,unknown,uncommon,,uncommon,
+4399,Glaucous-winged Gull,Larus glaucescens,6884,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+4418,Black Guillemot,Cepphus grylle,1994,unknown,very_rare,near threshold,very_rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+4449,Arctic Tern,Sterna paradisaea,1473,unknown,very_rare,,very_rare,
+4450,Common Tern,Sterna hirundo,6098,unknown,rare,,rare,
+4457,Forster's Tern,Sterna forsteri,7856,unknown,uncommon,,uncommon,
+4494,Black-legged Kittiwake,Rissa tridactyla,2185,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+4504,Atlantic Puffin,Fratercula arctica,1605,unknown,very_rare,,very_rare,
+4516,Thick-billed Murre,Uria lomvia,603,unknown,very_rare,,very_rare,
+4519,Common Murre,Uria aalge,6104,unknown,rare,,rare,
+4524,Dovekie,Alle alle,500,unknown,very_rare,,very_rare,
+4626,Common Loon,Gavia immer,19578,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+4647,Peregrine Falcon,Falco peregrinus,9847,unknown,uncommon,,uncommon,
+4665,American Kestrel,Falco sparverius,19893,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+4672,Merlin,Falco columbarius,11757,unknown,uncommon,,uncommon,
+4742,Wood Stork,Mycteria americana,11188,unknown,uncommon,,uncommon,
+4756,Turkey Vulture,Cathartes aura,58543,unknown,common,,common,
+4765,Black Vulture,Coragyps atratus,26471,unknown,common,,common,
+4793,Killdeer,Charadrius vociferus,39649,unknown,common,,common,
+4817,Semipalmated Plover,Charadrius semipalmatus,9912,unknown,uncommon,,uncommon,
+4836,Black-necked Stilt,Himantopus mexicanus,13534,unknown,uncommon,,uncommon,
+4838,Black Oystercatcher,Haematopus bachmani,9046,unknown,uncommon,,uncommon,
+4885,American Avocet,Recurvirostra americana,10535,unknown,uncommon,,uncommon,
+4892,Black-bellied Plover,Pluvialis squatarola,9058,unknown,uncommon,,uncommon,
+4937,Little Blue Heron,Egretta caerulea,19711,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+4938,Tricolored Heron,Egretta tricolor,14855,unknown,uncommon,,uncommon,
+4940,Snowy Egret,Egretta thula,34624,unknown,common,,common,
+4956,Great Blue Heron,Ardea herodias,114372,unknown,common,essentials,common,"Keep Common. Large, conspicuous wetland bird with substantial observer evidence."
+4981,Black-crowned Night Heron,Nycticorax nycticorax,34316,unknown,common,,common,
+4999,Yellow-crowned Night Heron,Nyctanassa violacea,25484,unknown,common,,common,
+5020,Green Heron,Butorides virescens,36403,unknown,common,,common,
+5063,Anhinga,Anhinga anhinga,20701,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+5097,Sharp-shinned Hawk,Accipiter striatus,10104,unknown,uncommon,,uncommon,
+5196,Swainson's Hawk,Buteo swainsoni,8103,unknown,uncommon,,uncommon,
+5206,Red-shouldered Hawk,Buteo lineatus,55895,unknown,common,,common,
+5212,Red-tailed Hawk,Buteo jamaicensis,77475,unknown,common,essentials,common,Keep Common. The count supports the tier for this regularly photographed bird of prey.
+5227,Broad-winged Hawk,Buteo platypterus,10830,unknown,uncommon,,uncommon,
+5305,Bald Eagle,Haliaeetus leucocephalus,54976,unknown,common,icons,common,Keep Common. The observer count exceeds the Common threshold. Icon status reflects regional standing.
+5416,Mississippi Kite,Ictinia mississippiensis,7800,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+6317,Anna's Hummingbird,Calypte anna,28377,unknown,common,,common,
+6359,Allen's Hummingbird,Selasphorus sasin,6891,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+6363,Rufous Hummingbird,Selasphorus rufus,7690,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+6432,Ruby-throated Hummingbird,Archilochus colubris,30671,unknown,common,,common,
+6433,Black-chinned Hummingbird,Archilochus alexandri,8102,unknown,uncommon,,uncommon,
+6893,Black-bellied Whistling-Duck,Dendrocygna autumnalis,14683,unknown,uncommon,,uncommon,
+6915,Trumpeter Swan,Cygnus buccinator,12975,unknown,uncommon,,uncommon,
+6921,Mute Swan,Cygnus olor,18882,unknown,uncommon,,uncommon,
+6924,American Black Duck,Anas rubripes,6582,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+6930,Mallard,Anas platyrhynchos,132987,unknown,common,,common,
+6933,Northern Pintail,Anas acuta,9910,unknown,uncommon,,uncommon,
+6937,Green-winged Teal,Anas crecca,11646,unknown,uncommon,,uncommon,
+6990,Common Goldeneye,Bucephala clangula,11503,unknown,uncommon,,uncommon,
+6993,Bufflehead,Bucephala albeola,18388,unknown,uncommon,,uncommon,
+6996,Red-breasted Merganser,Mergus serrator,11004,unknown,uncommon,,uncommon,
+7004,Common Merganser,Mergus merganser,23540,unknown,common,,common,
+7019,Greater White-fronted Goose,Anser albifrons,6601,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+7024,Common Eider,Somateria mollissima,5351,unknown,rare,,rare,
+7030,King Eider,Somateria spectabilis,1067,unknown,very_rare,,very_rare,
+7036,Surf Scoter,Melanitta perspicillata,8220,unknown,uncommon,,uncommon,
+7044,Ring-necked Duck,Aythya collaris,15219,unknown,uncommon,,uncommon,
+7047,Greater Scaup,Aythya marila,6444,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+7054,Lesser Scaup,Aythya affinis,10720,unknown,uncommon,,uncommon,
+7056,Redhead,Aythya americana,7738,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+7057,Canvasback,Aythya valisineria,5760,unknown,rare,,rare,
+7089,Canada Goose,Branta canadensis,112478,unknown,common,,common,
+7107,Wood Duck,Aix sponsa,29308,unknown,common,,common,
+7109,Hooded Merganser,Lophodytes cucullatus,19565,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+7170,Long-tailed Duck,Clangula hyemalis,6076,unknown,rare,,rare,
+7266,Bushtit,Psaltriparus minimus,10593,unknown,uncommon,,uncommon,
+7294,Horned Lark,Eremophila alpestris,7445,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+7428,Cedar Waxwing,Bombycilla cedrorum,31753,unknown,common,,common,
+7458,Brown Creeper,Certhia americana,13389,unknown,uncommon,,uncommon,
+7493,Blue-gray Gnatcatcher,Polioptila caerulea,11807,unknown,uncommon,,uncommon,
+7513,Carolina Wren,Thryothorus ludovicianus,30529,unknown,common,,common,
+7562,Northern House Wren,Troglodytes aedon,16170,unknown,uncommon,,uncommon,
+7576,Bewick's Wren,Thryomanes bewickii,10577,unknown,uncommon,,uncommon,
+8010,Common Raven,Corvus corax,33395,unknown,common,,common,
+8021,American Crow,Corvus brachyrhynchos,55386,unknown,common,,common,
+8229,Blue Jay,Cyanocitta cristata,55479,unknown,common,,common,
+8234,Steller's Jay,Cyanocitta stelleri,26825,unknown,common,,common,
+8335,Canada Jay,Perisoreus canadensis,12475,unknown,uncommon,,uncommon,
+9083,Northern Cardinal,Cardinalis cardinalis,86098,unknown,common,essentials,common,Keep Common. Strong observer evidence across its part of the region.
+9092,Lincoln's Sparrow,Melospiza lincolnii,8387,unknown,uncommon,,uncommon,
+9096,Swamp Sparrow,Melospiza georgiana,7790,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+9100,Song Sparrow,Melospiza melodia,38944,unknown,common,,common,
+9135,Chipping Sparrow,Spizella passerina,28618,unknown,common,,common,
+9152,Field Sparrow,Spizella pusilla,6557,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+9156,Fox Sparrow,Passerella iliaca,9396,unknown,uncommon,,uncommon,
+9176,White-crowned Sparrow,Zonotrichia leucophrys,29087,unknown,common,,common,
+9184,White-throated Sparrow,Zonotrichia albicollis,24155,unknown,common,,common,
+9185,Golden-crowned Sparrow,Zonotrichia atricapilla,8518,unknown,uncommon,,uncommon,
+9319,Hooded Oriole,Icterus cucullatus,7370,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+9325,Orchard Oriole,Icterus spurius,6570,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+9346,Baltimore Oriole,Icterus galbula,19747,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+9420,Spotted Towhee,Pipilo maculatus,19866,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+9424,Eastern Towhee,Pipilo erythrophthalmus,15737,unknown,uncommon,,uncommon,
+9535,Western Meadowlark,Sturnella neglecta,9515,unknown,uncommon,,uncommon,
+9601,Boat-tailed Grackle,Quiscalus major,17257,unknown,uncommon,,uncommon,
+9602,Common Grackle,Quiscalus quiscula,32228,unknown,common,,common,
+9607,Great-tailed Grackle,Quiscalus mexicanus,34309,unknown,common,,common,
+9721,Common Yellowthroat,Geothlypis trichas,18671,unknown,uncommon,,uncommon,
+9744,Red-winged Blackbird,Agelaius phoeniceus,62252,unknown,common,,common,
+9915,Summer Tanager,Piranga rubra,11000,unknown,uncommon,,uncommon,
+9919,Western Tanager,Piranga ludoviciana,10832,unknown,uncommon,,uncommon,
+9921,Scarlet Tanager,Piranga olivacea,11078,unknown,uncommon,,uncommon,
+9981,Savannah Sparrow,Passerculus sandwichensis,12871,unknown,uncommon,,uncommon,
+10094,Dark-eyed Junco,Junco hyemalis,55378,unknown,common,,common,
+10224,Painted Bunting,Passerina ciris,8345,unknown,uncommon,,uncommon,
+10227,Indigo Bunting,Passerina cyanea,16364,unknown,uncommon,,uncommon,
+10247,American Redstart,Setophaga ruticilla,12929,unknown,uncommon,,uncommon,
+10271,Rose-breasted Grosbeak,Pheucticus ludovicianus,19136,unknown,uncommon,,uncommon,
+10274,Black-headed Grosbeak,Pheucticus melanocephalus,9681,unknown,uncommon,,uncommon,
+10286,Black-and-white Warbler,Mniotilta varia,12268,unknown,uncommon,,uncommon,
+10325,Brewer's Blackbird,Euphagus cyanocephalus,17830,unknown,uncommon,,uncommon,
+10373,Brown-headed Cowbird,Molothrus ater,30765,unknown,common,,common,
+10470,Yellow-headed Blackbird,Xanthocephalus xanthocephalus,8869,unknown,uncommon,,uncommon,
+10479,Lark Sparrow,Chondestes grammacus,7379,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+11858,Cliff Swallow,Petrochelidon pyrrhonota,12377,unknown,uncommon,,uncommon,
+11867,Purple Martin,Progne subis,10544,unknown,uncommon,,uncommon,
+11901,Barn Swallow,Hirundo rustica,30877,unknown,common,,common,
+11935,Tree Swallow,Tachycineta bicolor,22795,unknown,common,near threshold,common,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+11970,Northern Rough-winged Swallow,Stelgidopteryx serripennis,8569,unknown,uncommon,,uncommon,
+12024,Loggerhead Shrike,Lanius ludovicianus,10794,unknown,uncommon,,uncommon,
+12727,American Robin,Turdus migratorius,117354,unknown,common,essentials,common,Keep Common. A broadly encountered bird with well over the Common threshold.
+12878,Swainson's Thrush,Catharus ustulatus,11363,unknown,uncommon,,uncommon,
+12890,Hermit Thrush,Catharus guttatus,18345,unknown,uncommon,,uncommon,
+12936,Mountain Bluebird,Sialia currucoides,7956,unknown,uncommon,,uncommon,
+12937,Western Bluebird,Sialia mexicana,15499,unknown,uncommon,,uncommon,
+12942,Eastern Bluebird,Sialia sialis,34199,unknown,common,,common,
+13632,Tufted Titmouse,Baeolophus bicolor,23957,unknown,common,,common,
+13732,American Pipit,Anthus rubescens,6584,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+13858,House Sparrow,Passer domesticus,79469,unknown,common,,common,
+14801,White-breasted Nuthatch,Sitta carolinensis,30466,unknown,common,,common,
+14823,Red-breasted Nuthatch,Sitta canadensis,17454,unknown,uncommon,,uncommon,
+14850,European Starling,Sturnus vulgaris,51042,unknown,common,,common,
+14886,Northern Mockingbird,Mimus polyglottos,63040,unknown,common,,common,
+14898,Brown Thrasher,Toxostoma rufum,19409,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+14995,Gray Catbird,Dumetella carolinensis,30720,unknown,common,,common,
+16028,Great Crested Flycatcher,Myiarchus crinitus,11201,unknown,uncommon,,uncommon,
+16100,Eastern Wood-Pewee,Contopus virens,8956,unknown,uncommon,,uncommon,
+16447,Vermilion Flycatcher,Pyrocephalus rubinus,7659,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+16782,Eastern Kingbird,Tyrannus tyrannus,18689,unknown,uncommon,,uncommon,
+16783,Scissor-tailed Flycatcher,Tyrannus forficatus,7312,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+16791,Western Kingbird,Tyrannus verticalis,10707,unknown,uncommon,,uncommon,
+16956,Great Kiskadee,Pitangus sulphuratus,2581,unknown,rare,,rare,
+17008,Eastern Phoebe,Sayornis phoebe,26544,unknown,common,,common,
+17009,Say's Phoebe,Sayornis saya,11663,unknown,uncommon,,uncommon,
+17013,Black Phoebe,Sayornis nigricans,18482,unknown,uncommon,,uncommon,
+17408,White-eyed Vireo,Vireo griseus,6657,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+17855,Pileated Woodpecker,Dryocopus pileatus,39000,unknown,common,,common,
+18204,Red-headed Woodpecker,Melanerpes erythrocephalus,12322,unknown,uncommon,,uncommon,
+18205,Red-bellied Woodpecker,Melanerpes carolinus,38844,unknown,common,,common,
+18209,Acorn Woodpecker,Melanerpes formicivorus,14664,unknown,uncommon,,uncommon,
+18236,Northern Flicker,Colaptes auratus,47935,unknown,common,,common,
+18463,Yellow-bellied Sapsucker,Sphyrapicus varius,20697,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+19765,Eastern Screech-Owl,Megascops asio,11754,unknown,uncommon,,uncommon,
+19893,Barred Owl,Strix varia,42980,unknown,common,,common,
+20044,Great Horned Owl,Bubo virginianus,33865,unknown,common,,common,
+24230,Northern Cricket Frog,Acris crepitans,6303,unknown,rare,,rare,
+24233,Southern Cricket Frog,Acris gryllus,4187,unknown,rare,,rare,
+24254,California Tree Frog,Pseudacris cadaverina,3128,unknown,rare,,rare,
+24255,Boreal Chorus Frog,Pseudacris maculata,5830,unknown,rare,,rare,
+24259,Pacific chorus frog,Pseudacris regilla,32216,unknown,common,,common,
+24268,Spring Peeper,Pseudacris crucifer,27775,unknown,common,,common,
+25078,Eastern Narrow-mouthed Toad,Gastrophryne carolinensis,6704,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+25545,Northern Red-legged Frog,Rana aurora,5937,unknown,rare,,rare,
+25588,Columbia Spotted Frog,Rana luteiventris,2532,unknown,rare,,rare,
+25646,Foothill Yellow-legged Frog,Rana boylii,2268,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+26159,American Alligator,Alligator mississippiensis,31653,unknown,common,icons,common,Keep Common. Sightings are geographically concentrated and still exceed the regional threshold.
+26575,Ring-necked Snake,Diadophis punctatus,23990,unknown,common,,common,
+26691,Couch's Spadefoot,Scaphiopus couchii,2578,unknown,rare,,rare,
+26695,Eastern Spadefoot,Scaphiopus holbrookii,3500,unknown,rare,,rare,
+26736,Marbled Salamander,Ambystoma opacum,5110,unknown,rare,,rare,
+26747,Northwestern Salamander,Ambystoma gracile,3296,unknown,rare,,rare,
+26754,Long-toed Salamander,Ambystoma macrodactylum,3640,unknown,rare,,rare,
+26765,Western Tiger Salamander,Ambystoma mavortium,4305,unknown,rare,,rare,
+26790,Spotted Salamander,Ambystoma maculatum,15035,unknown,uncommon,,uncommon,
+26822,Pacific Giant Salamander,Dicamptodon tenebrosus,2668,unknown,rare,,rare,
+27093,Southern Two-lined Salamander,Eurycea cirrigera,6330,unknown,rare,,rare,
+27101,Long-tailed Salamander,Eurycea longicauda,3364,unknown,rare,,rare,
+27120,Northern Two-lined Salamander,Eurycea bislineata,7615,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+27123,Cave Salamander,Eurycea lucifuga,2641,unknown,rare,,rare,
+27125,Blue Ridge Two-lined Salamander,Eurycea wilderae,2328,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+27137,North American Racer,Coluber constrictor,29127,unknown,common,,common,
+27184,Northern Slimy Salamander,Plethodon glutinosus,7080,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+27186,Eastern Red-backed Salamander,Plethodon cinereus,30702,unknown,common,,common,
+27194,Western Red-backed Salamander,Plethodon vehiculum,2362,unknown,rare,,rare,
+27250,Ensatina,Ensatina eschscholtzii,7870,unknown,uncommon,,uncommon,
+27388,Common Wormsnake,Carphophis amoenus,5839,unknown,rare,,rare,
+27390,Allegheny Mountain Dusky Salamander,Desmognathus ochrophaeus,2767,unknown,rare,,rare,
+27413,Seal Salamander,Desmognathus monticola,2695,unknown,rare,,rare,
+27420,Northern Dusky Salamander,Desmognathus fuscus,3567,unknown,rare,,rare,
+27427,Arboreal Salamander,Aneides lugubris,4579,unknown,rare,,rare,
+27459,California Slender Salamander,Batrachoseps attenuatus,7807,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+27486,Red Salamander,Pseudotriton ruber,5379,unknown,rare,,rare,
+27652,Four-toed Salamander,Hemidactylium scutatum,2848,unknown,rare,,rare,
+27805,Eastern Newt,Notophthalmus viridescens,35074,unknown,common,,common,
+27818,California Newt,Taricha torosa,7094,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+27826,Rough-skinned Newt,Taricha granulosa,10695,unknown,uncommon,,uncommon,
+27864,Greater Siren,Siren lacertina,515,unknown,very_rare,,very_rare,
+28102,Rough Earthsnake,Virginia striatula,7772,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+28362,Common Garter Snake,Thamnophis sirtalis,83569,unknown,common,,common,
+28378,Plains Garter Snake,Thamnophis radix,4366,unknown,rare,,rare,
+28389,Northwestern Garter Snake,Thamnophis ordinoides,7913,unknown,uncommon,,uncommon,
+28398,Western Terrestrial Garter Snake,Thamnophis elegans,17511,unknown,uncommon,,uncommon,
+28557,Red-bellied Snake,Storeria occipitomaculata,14357,unknown,uncommon,,uncommon,
+28562,DeKay's Brownsnake,Storeria dekayi,38799,unknown,common,,common,
+29044,Gopher Snake,Pituophis catenifer,34608,unknown,common,,common,
+29200,Rough Greensnake,Opheodrys aestivus,13366,unknown,uncommon,,uncommon,
+29305,Common Watersnake,Nerodia sipedon,44567,unknown,common,,common,
+29310,Diamondback Watersnake,Nerodia rhombifer,6792,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+29317,Banded Watersnake,Nerodia fasciata,11011,unknown,uncommon,,uncommon,
+29328,Plain-bellied Watersnake,Nerodia erythrogaster,12194,unknown,uncommon,,uncommon,
+29925,Eastern Hognose Snake,Heterodon platirhinos,9152,unknown,uncommon,,uncommon,
+30746,Timber Rattlesnake,Crotalus horridus,7795,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+30764,Western Diamond-backed Rattlesnake,Crotalus atrox,8268,unknown,uncommon,,uncommon,
+32055,Southern Alligator Lizard,Elgaria multicarinata,19464,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+32064,Northern Alligator Lizard,Elgaria coerulea,8319,unknown,uncommon,,uncommon,
+33135,Eastern Collared Lizard,Crotaphytus collaris,5723,unknown,rare,,rare,
+34435,Mediterranean House Gecko,Hemidactylus turcicus,21849,unknown,common,near threshold,unknown,Hold the tier for an introduced species with records that can include human-associated encounters.
+35330,Common Chuckwalla,Sauromalus ater,4455,unknown,rare,,rare,
+36076,Greater Earless Lizard,Cophosaurus texanus,5111,unknown,rare,,rare,
+36080,Zebra-tailed Lizard,Callisaurus draconoides,4531,unknown,rare,,rare,
+36094,Common Side-blotched Lizard,Uta stansburiana,22588,unknown,common,near threshold,common,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+36107,Ornate Tree Lizard,Urosaurus ornatus,8429,unknown,uncommon,,uncommon,
+36142,Eastern Fence Lizard,Sceloporus undulatus,16703,unknown,uncommon,,uncommon,
+36202,Texas Spiny Lizard,Sceloporus olivaceus,16407,unknown,uncommon,,uncommon,
+36204,Western Fence Lizard,Sceloporus occidentalis,54351,unknown,common,essentials,common,Keep Common. Strong evidence from the western part of the catalogue region.
+36315,Greater Short-horned Lizard,Phrynosoma hernandesi,6526,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+36514,Green Anole,Anolis carolinensis,59166,unknown,common,,common,
+37769,Western Skink,Plestiodon skiltonianus,5909,unknown,rare,,rare,
+38671,Western Whiptail,Aspidoscelis tigris,10769,unknown,uncommon,,uncommon,
+39280,Northern Curly-tailed Lizard,Leiocephalus carinatus,10061,unknown,uncommon,,uncommon,
+39556,Spiny Softshell,Apalone spinifera,11751,unknown,uncommon,,uncommon,
+39566,Florida Softshell Turtle,Apalone ferox,10256,unknown,uncommon,,uncommon,
+39659,Green Sea Turtle,Chelonia mydas,8599,unknown,uncommon,,uncommon,
+39682,Common Snapping Turtle,Chelydra serpentina,57364,unknown,common,essentials,common,Keep Common. The observer count is well above the Common threshold.
+39703,Eastern Musk Turtle,Sternotherus odoratus,8219,unknown,uncommon,,uncommon,
+39771,Painted Turtle,Chrysemys picta,50933,unknown,common,,common,
+39782,Pond Slider,Trachemys scripta,66635,unknown,common,,common,
+39807,Ornate Box Turtle,Terrapene ornata,5032,unknown,rare,,rare,
+39822,Texas Cooter,Pseudemys texana,3102,unknown,rare,,rare,
+39824,Florida Red-bellied Cooter,Pseudemys nelsoni,4915,unknown,rare,,rare,
+39826,Northern Red-bellied Cooter,Pseudemys rubriventris,3653,unknown,rare,,rare,
+39830,River Cooter,Pseudemys concinna,7201,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+39858,Northern Map Turtle,Graptemys geographica,7215,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+39885,Blanding's Turtle,Emydoidea blandingii,6403,unknown,rare,,rare,
+40085,Gopher Tortoise,Gopherus polyphemus,14565,unknown,uncommon,,uncommon,
+40509,Big Brown Bat,Eptesicus fuscus,7560,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+40522,Eastern Red Bat,Lasiurus borealis,3558,unknown,rare,,rare,
+41301,Mexican Free-tailed Bat,Tadarida brasiliensis,3145,unknown,rare,,rare,
+41461,Beluga,Delphinapterus leucas,728,unknown,very_rare,,very_rare,
+41478,Grey Whale,Eschrichtius robustus,2147,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+41482,Common Bottlenose Dolphin,Tursiops truncatus,4820,unknown,rare,,rare,
+41521,Orca,Orcinus orca,3431,unknown,rare,,rare,
+41566,Humpback Whale,Megaptera novaeangliae,6522,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+41638,American Black Bear,Ursus americanus,33317,unknown,common,,common,
+41641,Brown Bear,Ursus arctos,5450,unknown,rare,,rare,
+41644,Polar Bear,Ursus maritimus,637,unknown,very_rare,icons,very_rare,Keep Very Rare. The Arctic distribution and low observer count support the regional tier.
+41663,Common Raccoon,Procyon lotor,58617,unknown,common,essentials,common,Keep Common. The observer count supports the tier even though activity is often nocturnal.
+41676,Ringtail,Bassariscus astutus,1786,unknown,very_rare,,very_rare,
+41691,Ringed Seal,Pusa hispida,167,unknown,very_rare,,very_rare,
+41702,Harp Seal,Pagophilus groenlandicus,359,unknown,very_rare,,very_rare,
+41708,Harbor Seal,Phoca vitulina,18736,unknown,uncommon,,uncommon,
+41720,Bearded Seal,Erignathus barbatus,164,unknown,very_rare,,very_rare,
+41728,Northern Elephant Seal,Mirounga angustirostris,5940,unknown,rare,,rare,
+41733,Grey Seal,Halichoerus grypus,3186,unknown,rare,,rare,
+41740,California Sea Lion,Zalophus californianus,16021,unknown,uncommon,,uncommon,
+41755,Steller Sea Lion,Eumetopias jubatus,4676,unknown,rare,,rare,
+41777,North American River Otter,Lontra canadensis,17033,unknown,uncommon,,uncommon,
+41789,American Badger,Taxidea taxus,3882,unknown,rare,,rare,
+41860,Sea Otter,Enhydra lutris,7637,unknown,uncommon,icons; near threshold,uncommon,"Keep Uncommon. The count narrowly clears the regional threshold, with encounters concentrated along Pacific coasts."
+41880,Striped Skunk,Mephitis mephitis,22100,unknown,common,near threshold,common,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+41976,Bobcat,Lynx rufus,18859,unknown,uncommon,,uncommon,
+42007,Mountain Lion,Puma concolor,2741,unknown,rare,,rare,
+42048,Gray Wolf,Canis lupus,2364,unknown,rare,,rare,
+42051,Coyote,Canis latrans,44281,unknown,common,,common,
+42069,Red Fox,Vulpes vulpes,31524,unknown,common,,common,
+42076,Gray Fox,Urocyon cinereoargenteus,14246,unknown,uncommon,,uncommon,
+42113,Collared Peccary,Pecari tajacu,5321,unknown,rare,,rare,
+42199,Caribou,Rangifer tarandus,2660,unknown,rare,,rare,
+42220,Mule Deer,Odocoileus hemionus,53459,unknown,common,,common,
+42223,White-tailed Deer,Odocoileus virginianus,104042,unknown,common,essentials,common,Keep Common. Regional counts are well above the Common threshold for a readily seen land mammal.
+42391,Bighorn Sheep,Ovis canadensis,15829,unknown,uncommon,,uncommon,
+42412,Muskox,Ovibos moschatus,728,unknown,very_rare,,very_rare,
+42414,Mountain Goat,Oreamnos americanus,5928,unknown,rare,,rare,
+42429,Pronghorn,Antilocapra americana,10364,unknown,uncommon,,uncommon,
+42652,Virginia Opossum,Didelphis virginiana,30905,unknown,common,,common,
+43102,Marsh Rabbit,Sylvilagus palustris,6679,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+43109,Mountain Cottontail,Sylvilagus nuttallii,5387,unknown,rare,,rare,
+43111,Eastern Cottontail,Sylvilagus floridanus,80431,unknown,common,,common,
+43112,Brush Rabbit,Sylvilagus bachmani,5979,unknown,rare,,rare,
+43115,Desert Cottontail,Sylvilagus audubonii,19222,unknown,uncommon,,uncommon,
+43116,Swamp Rabbit,Sylvilagus aquaticus,2364,unknown,rare,,rare,
+43126,Arctic Hare,Lepus arcticus,381,unknown,very_rare,,very_rare,
+43130,Black-tailed Jackrabbit,Lepus californicus,8622,unknown,uncommon,,uncommon,
+43132,Snowshoe Hare,Lepus americanus,9705,unknown,uncommon,,uncommon,
+43145,White-tailed Jackrabbit,Lepus townsendii,3470,unknown,rare,,rare,
+43188,American Pika,Ochotona princeps,6218,unknown,rare,,rare,
+43794,American Beaver,Castor canadensis,28989,unknown,common,essentials,common,Keep Common using the count that excludes records marked as tracks or scat. Unannotated sign can still be present.
+44026,North American Porcupine,Erethizon dorsatum,15292,unknown,uncommon,,uncommon,
+44311,Eastern Meadow Vole,Microtus pennsylvanicus,4666,unknown,rare,,rare,
+44395,White-footed Mouse,Peromyscus leucopus,6009,unknown,rare,,rare,
+44396,Eastern Deer Mouse,Peromyscus maniculatus,3025,unknown,rare,,rare,
+44575,Black Rat,Rattus rattus,4855,unknown,rare,,unknown,Hold the tier for an introduced species with records that can include human-associated encounters.
+44576,Brown Rat,Rattus norvegicus,7452,unknown,uncommon,near threshold,unknown,Hold the tier for an introduced species with records that can include human-associated encounters.
+44705,House Mouse,Mus musculus,6659,unknown,rare,near threshold,unknown,Hold the tier for an introduced species with records that can include human-associated encounters.
+44749,Dusky-footed Woodrat,Neotoma fuscipes,1343,unknown,very_rare,,very_rare,
+44902,Hispid Cotton Rat,Sigmodon hispidus,4585,unknown,rare,,rare,
+45691,Northern Collared Lemming,Dicrostonyx groenlandicus,76,unknown,very_rare,,very_rare,
+45763,Muskrat,Ondatra zibethicus,19856,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+46017,Eastern Gray Squirrel,Sciurus carolinensis,129288,unknown,common,,common,
+46018,Abert's Squirrel,Sciurus aberti,2632,unknown,rare,,rare,
+46020,Eastern Fox Squirrel,Sciurus niger,63954,unknown,common,,common,
+46023,Western Gray Squirrel,Sciurus griseus,6107,unknown,rare,,rare,
+46086,Yellow-bellied Marmot,Marmota flaviventris,12247,unknown,uncommon,,uncommon,
+46087,Hoary Marmot,Marmota caligata,4910,unknown,rare,,rare,
+46095,Groundhog,Marmota monax,35801,unknown,common,,common,
+46179,Black-tailed Prairie Dog,Cynomys ludovicianus,7661,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+46217,Eastern Chipmunk,Tamias striatus,43762,unknown,common,,common,
+46255,White-tailed Antelope Squirrel,Ammospermophilus leucurus,3285,unknown,rare,,rare,
+46259,Douglas's Squirrel,Tamiasciurus douglasii,9275,unknown,uncommon,,uncommon,
+46260,American Red Squirrel,Tamiasciurus hudsonicus,33355,unknown,common,,common,
+46272,Southern Flying Squirrel,Glaucomys volans,3803,unknown,rare,,rare,
+46316,West Indian Manatee,Trichechus manatus,6448,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+47014,Eastern Mole,Scalopus aquaticus,4180,unknown,rare,,rare,
+47516,Rainbow Trout,Oncorhynchus mykiss,9473,unknown,uncommon,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+47636,Mottled Sculpin,Cottus bairdii,1453,unknown,very_rare,,very_rare,
+48403,Threespine Stickleback,Gasterosteus aculeatus,2782,unknown,rare,,rare,
+49163,Pacific Staghorn Sculpin,Leptocottus armatus,1474,unknown,very_rare,,very_rare,
+49219,American Eel,Anguilla rostrata,2889,unknown,rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+49590,Smallmouth Bass,Micropterus dolomieu,7793,unknown,uncommon,near threshold,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+49591,Bluegill,Lepomis macrochirus,19927,unknown,uncommon,near threshold,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+49594,Black Crappie,Pomoxis nigromaculatus,4918,unknown,rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+49596,Brook Trout,Salvelinus fontinalis,6182,unknown,rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+49601,Common Mola,Mola mola,1482,unknown,very_rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+49614,Pumpkinseed,Lepomis gibbosus,6905,unknown,rare,near threshold,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+49964,Nurse Shark,Ginglymostoma cirratum,1075,unknown,very_rare,,very_rare,
+50873,Great White Shark,Carcharodon carcharias,218,unknown,very_rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+51491,Bat Ray,Myliobatis californica,1254,unknown,very_rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+52297,Leopard Shark,Triakis semifasciata,1262,unknown,very_rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+52354,Blue-spotted Salamander,Ambystoma laterale,6858,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+53692,Coho Salmon,Oncorhynchus kisutch,2632,unknown,rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+53693,Garibaldi,Hypsypops rubicundus,1571,unknown,very_rare,,very_rare,
+54191,Chinook Salmon,Oncorhynchus tshawytscha,3852,unknown,rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+55387,Northern Pike,Esox lucius,3799,unknown,rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+55960,Common Sagebrush Lizard,Sceloporus graciosus,5917,unknown,rare,,rare,
+58609,Longnose Gar,Lepisosteus osseus,3619,unknown,rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+58627,Yellow Perch,Perca flavescens,5779,unknown,rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+58630,Johnny Darter,Etheostoma nigrum,1237,unknown,very_rare,,very_rare,
+58633,Rainbow Darter,Etheostoma caeruleum,1759,unknown,very_rare,,very_rare,
+58635,Longear Sunfish,Lepomis megalotis,1568,unknown,very_rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+58636,Green Sunfish,Lepomis cyanellus,7444,unknown,uncommon,near threshold,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+58637,Rock Bass,Ambloplites rupestris,4225,unknown,rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+58662,Creek Chub,Semotilus atromaculatus,5433,unknown,rare,,rare,
+59115,Western Mosquitofish,Gambusia affinis,8642,unknown,uncommon,,uncommon,
+60341,Southern Leopard Frog,Lithobates sphenocephalus,15457,unknown,uncommon,,uncommon,
+60342,Western Ribbon Snake,Thamnophis proximus,8552,unknown,uncommon,,uncommon,
+60349,Little Brown Skink,Scincella lateralis,12892,unknown,uncommon,,uncommon,
+62529,Roseate Spoonbill,Platalea ajaja,10530,unknown,uncommon,,uncommon,
+62550,Ovenbird,Seiurus aurocapilla,10441,unknown,uncommon,,uncommon,
+63113,Northern Short-tailed Shrew,Blarina brevicauda,10570,unknown,uncommon,,uncommon,
+64968,American Toad,Anaxyrus americanus,89694,unknown,common,,common,
+64970,Western Toad,Anaxyrus boreas,19315,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+64977,Fowler's Toad,Anaxyrus fowleri,22622,unknown,common,near threshold,common,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+64984,Red-spotted Toad,Anaxyrus punctatus,4325,unknown,rare,,rare,
+64988,Southern Toad,Anaxyrus terrestris,15218,unknown,uncommon,,uncommon,
+64989,Woodhouse's Toad,Anaxyrus woodhousii,10285,unknown,uncommon,,uncommon,
+65849,Gulf Coast Toad,Incilius nebulifer,18237,unknown,uncommon,,uncommon,
+65975,Rio Grande Leopard Frog,Lithobates berlandieri,3053,unknown,rare,,rare,
+65979,American Bullfrog,Lithobates catesbeianus,54607,unknown,common,,common,
+65982,North American Green Frog,Lithobates clamitans,57936,unknown,common,,common,
+66002,Pickerel Frog,Lithobates palustris,19938,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+66003,Northern Leopard Frog,Lithobates pipiens,23721,unknown,common,,common,
+66012,Wood Frog,Lithobates sylvaticus,28885,unknown,common,essentials,common,"Keep Common. Activity is seasonal, and the pooled observer count still clears the threshold."
+67016,California Red-legged Frog,Rana draytonii,1573,unknown,very_rare,,very_rare,
+67629,Tidepool Sculpin,Oligocottus maculosus,4560,unknown,rare,,rare,
+68492,Tropical House Gecko,Hemidactylus mabouia,6953,unknown,rare,near threshold,unknown,Hold the tier for an introduced species with records that can include human-associated encounters.
+69922,Sockeye Salmon,Oncorhynchus nerka,1911,unknown,very_rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+70421,Blanchard's Cricket Frog,Acris blanchardi,13269,unknown,uncommon,,uncommon,
+72458,Spotted Sandpiper,Actitis macularius,17060,unknown,uncommon,,uncommon,
+73044,California Towhee,Melozone crissalis,13690,unknown,uncommon,,uncommon,
+73155,Blue Grosbeak,Passerina caerulea,6470,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+73592,Northwestern Pond Turtle,Actinemys marmorata,3264,unknown,rare,,rare,
+73669,Common Spotted Whiptail,Aspidoscelis gularis,7643,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+73788,Common Five-lined Skink,Plestiodon fasciatus,29000,unknown,common,,common,
+73792,Broad-headed Skink,Plestiodon laticeps,10753,unknown,uncommon,,uncommon,
+73887,Red Cornsnake,Pantherophis guttatus,6526,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+73888,Western Ratsnake,Pantherophis obsoletus,14442,unknown,uncommon,,uncommon,
+73905,Texas Horned Lizard,Phrynosoma cornutum,4332,unknown,rare,,rare,
+81526,Prairie Rattlesnake,Crotalus viridis,4307,unknown,rare,,rare,
+82264,Striped Burrfish,Chilomycterus schoepfii,2700,unknown,rare,,rare,
+85365,Redbreast Sunfish,Lepomis auritus,3454,unknown,rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+98945,Sheepshead Minnow,Cyprinodon variegatus,1612,unknown,very_rare,,very_rare,
+101204,Eastern Mosquitofish,Gambusia holbrooki,4788,unknown,rare,,rare,
+102710,Horn Shark,Heterodontus francisci,695,unknown,very_rare,,very_rare,
+104249,Spotted Gar,Lepisosteus oculatus,2155,unknown,rare,near threshold,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+104251,Florida Gar,Lepisosteus platyrhincus,2938,unknown,rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+109885,Sailfin Molly,Poecilia latipinna,2182,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+112960,Bonnethead,Sphyrna tiburo,1060,unknown,very_rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+114782,Haller's Round Ray,Urobatis halleri,1438,unknown,very_rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+116143,Plateau Fence Lizard,Sceloporus tristichus,6108,unknown,rare,,rare,
+116461,Brown Anole,Anolis sagrei,54487,unknown,common,,common,
+116840,Lapland Longspur,Calcarius lapponicus,2511,unknown,rare,,rare,
+116999,Osprey,Pandion haliaetus,43818,unknown,common,,common,
+117059,Snow Bunting,Plectrophenax nivalis,4441,unknown,rare,,rare,
+117100,Golden-crowned Kinglet,Regulus satrapa,11853,unknown,uncommon,,uncommon,
+117533,Woolly Sculpin,Clinocottus analis,3472,unknown,rare,,rare,
+117538,Fluffy Sculpin,Oligocottus snyderi,706,unknown,very_rare,,very_rare,
+132473,Pinfish,Lagodon rhomboides,2967,unknown,rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+143853,Black-billed Magpie,Pica hudsonia,18544,unknown,uncommon,,uncommon,
+144455,Great Egret,Ardea alba,67905,unknown,common,,common,
+144479,Common Gallinule,Gallinula galeata,17016,unknown,uncommon,,uncommon,
+144491,Willet,Tringa semipalmata,21386,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+144496,Wilson's Snipe,Gallinago delicata,8033,unknown,uncommon,,uncommon,
+144502,Bonaparte's Gull,Chroicocephalus philadelphia,7826,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+144514,Laughing Gull,Leucophaeus atricilla,25914,unknown,common,,common,
+144537,Caspian Tern,Hydroprogne caspia,8335,unknown,uncommon,,uncommon,
+144539,Royal Tern,Thalasseus maximus,10562,unknown,uncommon,,uncommon,
+144594,Snowy Owl,Bubo scandiacus,4448,unknown,rare,,rare,
+144814,Carolina Chickadee,Poecile carolinensis,15499,unknown,uncommon,,uncommon,
+144815,Black-capped Chickadee,Poecile atricapillus,33335,unknown,common,,common,
+144820,Chestnut-backed Chickadee,Poecile rufescens,8012,unknown,uncommon,,uncommon,
+144821,Boreal Chickadee,Poecile hudsonicus,1804,unknown,very_rare,,very_rare,
+145233,Northern Parula,Setophaga americana,9135,unknown,uncommon,,uncommon,
+145235,Magnolia Warbler,Setophaga magnolia,7240,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+145239,Chestnut-sided Warbler,Setophaga pensylvanica,6492,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+145242,Palm Warbler,Setophaga palmarum,13024,unknown,uncommon,,uncommon,
+145244,Pine Warbler,Setophaga pinus,9891,unknown,uncommon,,uncommon,
+145245,Yellow-rumped Warbler,Setophaga coronata,29795,unknown,common,,common,
+145255,Townsend's Warbler,Setophaga townsendi,7041,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+145258,Black-throated Green Warbler,Setophaga virens,7473,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+145276,Wilson's Warbler,Cardellina pusilla,8836,unknown,uncommon,,uncommon,
+145304,Pine Siskin,Spinus pinus,12123,unknown,uncommon,,uncommon,
+145308,Lesser Goldfinch,Spinus psaltria,19574,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+145310,American Goldfinch,Spinus tristis,48706,unknown,common,,common,
+146199,California King Snake,Lampropeltis californiae,8322,unknown,uncommon,,uncommon,
+146413,Prairie Lizard,Sceloporus consobrinus,7768,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+179988,Thirteen-lined Ground Squirrel,Ictidomys tridecemlineatus,4188,unknown,rare,,rare,
+179993,Round-tailed Ground Squirrel,Xerospermophilus tereticaudus,2164,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+179994,Uinta Ground Squirrel,Urocitellus armatus,2890,unknown,rare,,rare,
+179998,Columbian Ground Squirrel,Urocitellus columbianus,5053,unknown,rare,,rare,
+180002,Richardson's Ground Squirrel,Urocitellus richardsonii,2505,unknown,rare,,rare,
+180007,California Ground Squirrel,Otospermophilus beecheyi,20536,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+180008,Rock Squirrel,Otospermophilus variegatus,9864,unknown,uncommon,,uncommon,
+180009,Cascade Golden-mantled Ground Squirrel,Callospermophilus saturatus,1870,unknown,very_rare,,very_rare,
+180010,Common Golden-mantled Ground Squirrel,Callospermophilus lateralis,14297,unknown,uncommon,,uncommon,
+183166,Tri-coloured Bat,Perimyotis subflavus,2082,unknown,very_rare,near threshold,very_rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+197809,Cliff Chipmunk,Neotamias dorsalis,1889,unknown,very_rare,,very_rare,
+197810,Merriam's Chipmunk,Neotamias merriami,1758,unknown,very_rare,,very_rare,
+199840,House Finch,Haemorhous mexicanus,63562,unknown,common,,common,
+199841,Purple Finch,Haemorhous purpureus,11363,unknown,uncommon,,uncommon,
+204114,Wapiti,Cervus canadensis,24827,unknown,common,,common,
+208700,American Bison,Bos bison,12819,unknown,uncommon,icons,uncommon,Keep Uncommon. Observer evidence is concentrated where herds occur. Regional standing is independent of rarity.
+225740,Yellow-pine Chipmunk,Neotamias amoenus,3842,unknown,rare,,rare,
+225743,Least Chipmunk,Neotamias minimus,5685,unknown,rare,,rare,
+225756,Townsend's Chipmunk,Neotamias townsendii,2957,unknown,rare,,rare,
+225757,Uinta Chipmunk,Neotamias umbrinus,2425,unknown,rare,,rare,
+233598,Arctic Fox,Vulpes lagopus,547,unknown,very_rare,,very_rare,
+411086,Western Cattle-Egret,Ardea ibis,14382,unknown,uncommon,,uncommon,
+453109,Fisher,Pekania pennanti,2658,unknown,rare,,rare,
+474210,American Tree Sparrow,Spizelloides arborea,6229,unknown,rare,,rare,
+485176,American Wigeon,Mareca americana,16121,unknown,uncommon,,uncommon,
+506118,California Scrub-Jay,Aphelocoma californica,21437,unknown,common,near threshold,common,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+508048,Sandhill Crane,Antigone canadensis,30802,unknown,common,,common,
+515419,Eastern Milksnake,Lampropeltis triangulum,16815,unknown,uncommon,,uncommon,
+522193,Moose,Alces alces,19611,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+558426,Snow Goose,Anser caerulescens,10898,unknown,uncommon,,uncommon,
+558433,Blue-winged Teal,Spatula discors,12111,unknown,uncommon,,uncommon,
+558434,Cinnamon Teal,Spatula cyanoptera,6747,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+558438,Northern Shoveler,Spatula clypeata,15396,unknown,uncommon,,uncommon,
+558439,Gadwall,Mareca strepera,11584,unknown,uncommon,,uncommon,
+558446,Northern Harrier,Circus hudsonius,12520,unknown,uncommon,,uncommon,
+607510,Shovelnose Guitarfish,Pseudobatos productus,539,unknown,very_rare,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+623850,Southern Stingray,Hypanus americanus,646,unknown,very_rare,,very_rare,
+623855,Atlantic Stingray,Hypanus sabinus,2013,unknown,very_rare,near threshold,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+717858,Six-lined Racerunner,Aspidoscelis sexlineatus,7728,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+792987,Nuttall's Woodpecker,Dryobates nuttallii,5912,unknown,rare,,rare,
+792988,Downy Woodpecker,Dryobates pubescens,52299,unknown,common,,common,
+850859,Ruddy Duck,Oxyura jamaicensis,11342,unknown,uncommon,,uncommon,
+891704,Red-eyed Vireo,Vireo olivaceus,11866,unknown,uncommon,,uncommon,
+900236,Fremont's Squirrel,Tamiasciurus fremonti,2009,unknown,very_rare,near threshold,very_rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+904170,Northern Cottonmouth,Agkistrodon piscivorus,9176,unknown,uncommon,,uncommon,
+912622,Eastern Copperhead,Agkistrodon contortrix,14598,unknown,uncommon,,uncommon,
+979753,Nashville Warbler,Leiothlypis ruficapilla,7349,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+979756,Tennessee Warbler,Leiothlypis peregrina,7026,unknown,rare,near threshold,rare,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+979757,Orange-crowned Warbler,Leiothlypis celata,10983,unknown,uncommon,,uncommon,
+1188207,Northern Yellow Warbler,Setophaga aestiva,16438,unknown,uncommon,,uncommon,
+1188213,Hudsonian Whimbrel,Numenius hudsonicus,9099,unknown,uncommon,,uncommon,
+1264427,American Ermine,Mustela richardsonii,2992,unknown,rare,,rare,
+1264431,Long-tailed Weasel,Neogale frenata,4278,unknown,rare,,rare,
+1264432,American Mink,Neogale vison,12378,unknown,uncommon,,uncommon,
+1289388,Ruby-crowned Kinglet,Corthylio calendula,19953,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+1289601,Neotropic Cormorant,Nannopterum brasilianum,6359,unknown,rare,,rare,
+1289607,Brandt's Cormorant,Urile penicillatus,8102,unknown,uncommon,,uncommon,
+1431239,Western Deer Mouse,Peromyscus sonoriensis,4270,unknown,rare,,rare,
+1439808,Largemouth Bass,Micropterus nigricans,16644,unknown,uncommon,,unknown,Hold the tier pending a review of records of living animals. Landed catches or strandings can contribute to the observer total.
+1454382,Double-crested Cormorant,Nannopterum auritum,51427,unknown,common,,common,
+1511713,Douglas's Ground Squirrel,Otospermophilus douglasii,3599,unknown,rare,,rare,
+1544605,Three-toed Box Turtle,Terrapene triunguis,11385,unknown,uncommon,,uncommon,
+1562178,Tamanend's Bottlenose Dolphin,Tursiops erebennus,2560,unknown,rare,,rare,
+1578489,American Herring Gull,Larus smithsonianus,19693,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+1579017,Cooper's Hawk,Astur cooperii,56384,unknown,common,,common,
+1624661,Botta's Pocket Gopher,Megascapheus bottae,3796,unknown,rare,,rare,
+1647419,Mexican Long-nosed Armadillo,Dasypus mexicanus,16644,unknown,uncommon,,uncommon,
+1651487,Hairy Woodpecker,Leuconotopicus villosus,25840,unknown,common,,common,
+1660911,Eastern Ratsnake,Pantherophis quadrivittatus,7685,unknown,uncommon,near threshold,uncommon,Retain the observer-based tier. A small difference from the cutoff does not establish a reason for an editorial override.
+1661279,Central Ratsnake,Pantherophis alleghaniensis,33003,unknown,common,,common,
+1668858,Green Treefrog,Dryophytes cinereus,28893,unknown,common,,common,
+1668859,Squirrel Tree Frog,Dryophytes squirellus,12951,unknown,uncommon,,uncommon,
+1668922,Cope's Gray Tree Frog,Dryophytes chrysoscelis,18884,unknown,uncommon,,uncommon,
+1668923,Gray Treefrog,Dryophytes versicolor,32739,unknown,common,,common,
+1668926,Canyon Tree Frog,Dryophytes arenicolor,2603,unknown,rare,,rare,
+1668953,Pine Woods Tree Frog,Dryophytes femoralis,2642,unknown,rare,,rare,

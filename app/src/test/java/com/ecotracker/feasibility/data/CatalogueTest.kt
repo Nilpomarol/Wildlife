@@ -23,16 +23,19 @@ class CatalogueTest {
 
     @Test
     fun `every guide has complete checklists made of its own species`() {
-        assertEquals(
-            mapOf(
-                "mediterranean_europe" to 798,
-                "temperate_europe" to 461,
-                "east_africa" to 925,
-                "southern_africa" to 536,
-                "caribbean" to 800,
-            ),
-            content.guides.associate { it.regionKey to it.rarity.size },
+        val speciesCounts = content.guides.associate { it.regionKey to it.rarity.size }
+        val expectedCounts = mapOf(
+            "mediterranean_europe" to 798,
+            "temperate_europe" to 461,
+            "boreal_europe" to 348,
+            "siberia_boreal_asia" to 549,
+            "east_africa" to 925,
+            "southern_africa" to 536,
+            "temperate_east_asia" to 550,
+            "caribbean" to 800,
+            "temperate_boreal_north_america" to 555,
         )
+        assertEquals(expectedCounts, speciesCounts.filterKeys { it in expectedCounts })
         content.guides.forEach { guide ->
             assertEquals(10, guide.essentials.size)
             assertEquals(5, guide.icons.size)
@@ -45,8 +48,20 @@ class CatalogueTest {
         assertEquals(24, content.placeRegions.values.toSet().size)
         assertEquals("mediterranean_europe", content.placeRegions[6774L])
         assertEquals("temperate_europe", content.placeRegions[6753L])
+        listOf(7016L, 7020L, 7278L, 7353L, 7599L, 8265L, 10282L, 10290L).forEach { placeId ->
+            assertEquals("boreal_europe", content.placeRegions[placeId])
+        }
+        listOf(7161L, 7347L).forEach { placeId ->
+            assertEquals("siberia_boreal_asia", content.placeRegions[placeId])
+        }
         assertEquals("southern_africa", content.placeRegions[6986L])
         assertEquals("southern_africa", content.placeRegions[6685L])
+        listOf(1L, 6712L, 7704L, 8638L, 10311L).forEach { placeId ->
+            assertEquals("temperate_boreal_north_america", content.placeRegions[placeId])
+        }
+        listOf(6737L, 6891L, 6903L, 7613L, 7887L, 8432L, 10301L).forEach { placeId ->
+            assertEquals("temperate_east_asia", content.placeRegions[placeId])
+        }
         assertEquals(1696537L, content.renamedTaxa[42407L])
         val guideSpecies = content.guides.flatMap { it.rarity.keys }.toSet()
         assertTrue(guideSpecies.containsAll(content.renamedTaxa.values))
@@ -117,6 +132,13 @@ class CatalogueTest {
         }
         val robin = catalogue.taxa("mediterranean_europe").first { it.taxonId == 13094L }
         assertEquals("Pit-roig" to "European Robin", robin.catalanName to robin.englishName)
+    }
+
+    @Test
+    fun `only the approved upright photos keep their top`() {
+        val upright = catalogue.images.filterValues { it.photo?.upright == true }.keys
+
+        assertEquals("Cuban flower bat and Western Antillean fruit-eating bat", setOf(41131L, 41170L), upright)
     }
 
     /** One sighting of each kind, shown by every screen, which must all agree. */

@@ -131,13 +131,17 @@ private val Gold = Color(0xFFF8C64E)
 private val Cream = Color(0xFFFFEABD)
 private val DarkOnGold = Color(0xFF2A142C)
 
-/** The regions with a page colour and a landscape of their own. */
+/** The region keys referenced in UI copy, colours and landscapes. */
 object AlbumRegions {
     const val MEDITERRANEAN = "mediterranean_europe"
     const val EAST_AFRICA = "east_africa"
     const val CARIBBEAN = "caribbean"
     const val TEMPERATE_EUROPE = "temperate_europe"
+    const val BOREAL_EUROPE = "boreal_europe"
+    const val SIBERIA_BOREAL_ASIA = "siberia_boreal_asia"
     const val SOUTHERN_AFRICA = "southern_africa"
+    const val TEMPERATE_EAST_ASIA = "temperate_east_asia"
+    const val NORTH_AMERICA = "temperate_boreal_north_america"
 }
 
 /** Screens of no region, and regions without colours yet, use the Mediterranean set. */
@@ -145,7 +149,11 @@ fun albumColors(regionKey: String?, dark: Boolean): AlbumColors = when (regionKe
     AlbumRegions.EAST_AFRICA -> if (dark) EastAfricaDark else EastAfricaLight
     AlbumRegions.CARIBBEAN -> if (dark) CaribbeanDark else CaribbeanLight
     AlbumRegions.TEMPERATE_EUROPE -> if (dark) TemperateEuropeDark else TemperateEuropeLight
+    AlbumRegions.BOREAL_EUROPE -> if (dark) BorealEuropeDark else BorealEuropeLight
+    AlbumRegions.SIBERIA_BOREAL_ASIA -> if (dark) SiberiaBorealAsiaDark else SiberiaBorealAsiaLight
     AlbumRegions.SOUTHERN_AFRICA -> if (dark) SouthernAfricaDark else SouthernAfricaLight
+    AlbumRegions.TEMPERATE_EAST_ASIA -> if (dark) TemperateEastAsiaDark else TemperateEastAsiaLight
+    AlbumRegions.NORTH_AMERICA -> if (dark) NorthAmericaDark else NorthAmericaLight
     else -> if (dark) MediterraneanDark else MediterraneanLight
 }
 
@@ -302,6 +310,38 @@ private val TemperateEuropeDark = MediterraneanDark.copy(
     line = Color(0xFF434B2D),
 )
 
+private val BorealEuropeLight = MediterraneanLight.copy(
+    page = Color(0xFFCBDFE9),
+    slot = Color(0xFFB6CDDD),
+    line = Color(0xFF8FA7C2),
+    inkSoft = Color(0xFF354D64),
+    number = Color(0xFF723018),
+    accent = Color(0xFF8C371B),
+)
+
+private val BorealEuropeDark = MediterraneanDark.copy(
+    page = Color(0xFF101E2B),
+    surface = Color(0xFF1C3445),
+    slot = Color(0xFF172B3B),
+    line = Color(0xFF355368),
+)
+
+private val SiberiaBorealAsiaLight = MediterraneanLight.copy(
+    page = Color(0xFFD2DEED),
+    slot = Color(0xFFBFCFE4),
+    line = Color(0xFF98B0CE),
+    inkSoft = Color(0xFF394766),
+    number = Color(0xFF712B18),
+    accent = Color(0xFF913518),
+)
+
+private val SiberiaBorealAsiaDark = MediterraneanDark.copy(
+    page = Color(0xFF101D33),
+    surface = Color(0xFF223553),
+    slot = Color(0xFF1A2944),
+    line = Color(0xFF425E80),
+)
+
 private val SouthernAfricaLight = MediterraneanLight.copy(
     page = Color(0xFFD8CADD),
     slot = Color(0xFFCABACF),
@@ -316,6 +356,35 @@ private val SouthernAfricaDark = MediterraneanDark.copy(
     surface = Color(0xFF262745),
     slot = Color(0xFF1F2039),
     line = Color(0xFF3C3E62),
+)
+
+private val TemperateEastAsiaLight = MediterraneanLight.copy(
+    page = Color(0xFFE8CCD0),
+    slot = Color(0xFFDCBAC0),
+    line = Color(0xFFC49CA4),
+    inkSoft = Color(0xFF4F2A4B),
+    number = Color(0xFF6E2A12),
+    accent = Color(0xFF8E3B1D),
+)
+
+private val TemperateEastAsiaDark = MediterraneanDark.copy(
+    page = Color(0xFF23131A),
+    surface = Color(0xFF3A212B),
+    slot = Color(0xFF301B24),
+    line = Color(0xFF543341),
+)
+
+private val NorthAmericaLight = MediterraneanLight.copy(
+    page = Color(0xFFCCDDE8),
+    slot = Color(0xFFB9D0DE),
+    line = Color(0xFF8DAABD),
+)
+
+private val NorthAmericaDark = MediterraneanDark.copy(
+    page = Color(0xFF142330),
+    surface = Color(0xFF23394A),
+    slot = Color(0xFF1B2F3F),
+    line = Color(0xFF3C566A),
 )
 
 /** A finished page of Essentials or Icons. */
@@ -336,7 +405,11 @@ internal fun celebrationColors(regionKey: String?): AlbumColors = when (regionKe
     AlbumRegions.EAST_AFRICA -> onDeep(page = Color(0xFF7A3520), light = Color(0xFF934730), panel = Color(0xFF4F1E10))
     AlbumRegions.CARIBBEAN -> onDeep(page = Color(0xFF1F5A54), light = Color(0xFF2F7068), panel = Color(0xFF123C37))
     AlbumRegions.TEMPERATE_EUROPE -> onDeep(page = Color(0xFF4C5A24), light = Color(0xFF606F33), panel = Color(0xFF2E3812))
+    AlbumRegions.BOREAL_EUROPE -> onDeep(page = Color(0xFF1F5061), light = Color(0xFF286D78), panel = Color(0xFF142F48))
+    AlbumRegions.SIBERIA_BOREAL_ASIA -> onDeep(page = Color(0xFF295179), light = Color(0xFF386E95), panel = Color(0xFF162F50))
     AlbumRegions.SOUTHERN_AFRICA -> onDeep(page = Color(0xFF4A3A6E), light = Color(0xFF5F4E86), panel = Color(0xFF2E2249))
+    AlbumRegions.TEMPERATE_EAST_ASIA -> onDeep(page = Color(0xFF732D3D), light = Color(0xFF8B4051), panel = Color(0xFF4A1925))
+    AlbumRegions.NORTH_AMERICA -> onDeep(page = Color(0xFF234A60), light = Color(0xFF396179), panel = Color(0xFF172F40))
     else -> onDeep(page = Color(0xFF74501A), light = Color(0xFF8F6828), panel = Color(0xFF4A300A))
 }
 

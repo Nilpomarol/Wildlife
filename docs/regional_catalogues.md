@@ -289,3 +289,109 @@ Its [evidence snapshot](../catalogues/review/catalogue_pipeline/southern_africa-
 uses a pool of 49,047 regional observers. The provisional thresholds are 624 for common, 208 for
 uncommon and 62 for rare. Five fish that are often reported as catches, and three introduced
 mammals, stay unknown so that they earn no rarity bonus.
+
+### Temperate / Boreal North America draft
+
+The guide contains 555 species across 109 mammals, 263 birds, 75 reptiles, 61 amphibians
+and 47 fish, including 10 sharks and rays. The
+[regional candidate snapshot](../catalogues/review/catalogue_pipeline/temperate_boreal_north_america-candidates.json)
+covers Canada, the United States, Greenland, Bermuda, and Saint Pierre and Miquelon.
+The [focused snapshot](../catalogues/review/catalogue_pipeline/temperate_boreal_north_america-focused-candidates.json)
+supported 24 additions, including Arctic Hare, Rock Ptarmigan, Bermuda Petrel and Boreal
+Chickadee. Fish use a curated allowlist. The draft excludes domestic animals and selected
+introduced or feral taxa.
+
+The 10 Essentials include American Beaver, American Robin, Western Fence Lizard, Common
+Snapping Turtle and Wood Frog. The five Icons are American Bison, Bald Eagle, Polar Bear,
+American Alligator and Sea Otter. All 15 checklist species have licence-verified
+reference photographs.
+
+The [rarity evidence](../catalogues/review/catalogue_pipeline/temperate_boreal_north_america-rarity-evidence.json)
+counts 1,680,978 regional observers, with thresholds of 21,399 for Common, 7,133 for
+Uncommon and 2,140 for Rare. The
+[review](../catalogues/review/catalogue_pipeline/temperate_boreal_north_america-rarity-review.csv)
+records a provisional tier for 520 species. The other 35 stay unknown where evidence is
+sparse or may include landed catches, strandings or human-associated records of introduced species.
+
+### Temperate East Asia draft
+
+The bundled draft contains 550 species across 105 mammals, 245 birds, 76 reptiles, 57 amphibians
+and 67 fish, including 11 sharks and rays. The
+[regional candidate snapshot](../catalogues/review/catalogue_pipeline/temperate_east_asia-candidates.json)
+covers the 7 iNaturalist places assigned to Temperate East Asia: Japan, South Korea, China,
+Hong Kong, Taiwan, North Korea and Macao. Editorial review added 60 flagship and regional
+species across mainland China, Japan, Korea and surrounding waters, and excluded 34 domestic
+and introduced or invasive non-native taxa.
+
+The 10 Essentials span mammals, birds, a reptile and an amphibian: Sika Deer, Pallas' Squirrel,
+Eurasian Tree Sparrow, Eastern Spot-billed Duck, Mandarin Duck, Oriental Magpie, Light-vented
+Bulbul, Daurian Redstart, Japanese Grass Lizard and Black-spotted Frog. The five Icons are Giant
+Panda, Japanese Macaque, Red-crowned Crane, Steller's Sea-Eagle and Japanese Giant Salamander.
+
+The [rarity evidence](../catalogues/review/catalogue_pipeline/temperate_east_asia-rarity-evidence.json)
+uses a pool of 121,342 regional observers, with provisional thresholds of 1,545 for Common,
+515 for Uncommon and 154 for Rare. The
+[review](../catalogues/review/catalogue_pipeline/temperate_east_asia-rarity-review.csv)
+records a provisional tier for 536 species. Giant Panda stays unknown because fewer than 10
+verifiable wild non-captive observers were recorded, and 13 fish and elasmobranchs whose reports
+frequently mix ornamental, angling or market catches also stay unknown so that they earn no
+rarity bonus.
+
+### Boreal Europe draft
+
+The guide contains 348 species across 65 mammals, 221 birds, 7 reptiles, 14 amphibians
+and 41 fish, including 6 sharks and rays. The
+[iNaturalist candidate snapshot](../catalogues/review/catalogue_pipeline/boreal_europe-candidates.json)
+covers Norway, Sweden, Finland, Iceland, Estonia, Åland, the Faroe Islands, and Svalbard
+and Jan Mayen. Membership includes Arctic, North Atlantic and Baltic representatives
+such as Ivory Gull, Siberian Tit and Walrus. Fish use a reviewed allowlist. Domestic,
+introduced and exceptional out-of-range candidates are documented in the regional exclusions.
+
+The 10 Essentials span forest, freshwater and coastal encounters. The five Icons are
+Moose, Atlantic Puffin, White-tailed Eagle, Arctic Fox and Polar Bear. Polar Bear
+represents the [Svalbard Arctic fauna](https://npolar.no/en/themes/fauna-svalbard/).
+All 15 checklist species have licence-verified photographs.
+
+The [rarity evidence](../catalogues/review/catalogue_pipeline/boreal_europe-rarity-evidence.json)
+uses 52,787 regional observers, with thresholds of 672 for Common, 224 for Uncommon and 67
+for Rare. The [review](../catalogues/review/catalogue_pipeline/boreal_europe-rarity-review.csv)
+assigns provisional levels to 320 species. The other 28 stay unknown where evidence is sparse
+or aggregate counts can include landed catches, strandings or managed reindeer. The Arctic Fox
+and Polar Bear levels account for how concentrated encounters are within the region.
+
+The [regional sources](../catalogues/regions/boreal_europe/) hold the catalogue and its
+album numbers. The app bundles the draft with the owner-supplied [poster layers](../app/src/main/assets/landscapes/boreal_europe/)
+and [regional palette](style.md#32-page-colours-one-set-per-region).
+
+### Siberia and Boreal Asia draft
+
+The guide contains 549 species across 119 mammals, 269 birds, 51 reptiles, 29 amphibians
+and 81 fish, including 9 sharks and rays. The
+[regional candidate snapshot](../catalogues/review/catalogue_pipeline/siberia_boreal_asia-candidates.json)
+covers Russia and Mongolia, and the
+[focused snapshot](../catalogues/review/catalogue_pipeline/siberia_boreal_asia-focused-candidates.json)
+covers Mongolia and 11 Asian Russian sub-regions across Siberia, Lake Baikal, the Altai,
+Yakutia, the Amur-Primorye basin, Sakhalin, Kamchatka and Chukotka so eastern taiga,
+Arctic and steppe fauna are balanced against western observer volume. Fish use a reviewed
+allowlist, and 32 domestic, introduced or exceptional vagrant candidates are documented in
+the regional exclusions.
+
+The 10 Essentials span mammals, birds, a reptile and an amphibian: Eurasian Red Squirrel,
+Siberian Chipmunk, Eastern Roe Deer, Mountain Hare, Great Spotted Woodpecker, Eurasian
+Bullfinch, Bohemian Waxwing, Whooper Swan, Viviparous Lizard and Moor Frog. The five Icons
+are Baikal Seal, Tiger, Snow Leopard, Sable and Steller's Sea-Eagle. All 15 checklist
+species have licence-verified reference photographs.
+
+The [rarity evidence](../catalogues/review/catalogue_pipeline/siberia_boreal_asia-rarity-evidence.json)
+uses a pool of 38,765 regional observers, with provisional thresholds of 493 for Common,
+164 for Uncommon and 49 for Rare. The
+[review](../catalogues/review/catalogue_pipeline/siberia_boreal_asia-rarity-review.csv)
+assigns provisional levels to 492 species. The other 57 stay unknown where fewer than 10
+verifiable non-captive, non-sign observers were recorded, where reports frequently mix
+landed commercial or angling catches, or where aggregate counts mix free-ranging managed
+reindeer herds with wild tundra and taiga populations.
+
+The [regional sources](../catalogues/regions/siberia_boreal_asia/) hold the catalogue and
+its album numbers. The app bundles the draft with the owner-supplied
+[poster layers](../app/src/main/assets/landscapes/siberia_boreal_asia/) and
+[regional palette](style.md#32-page-colours-one-set-per-region).

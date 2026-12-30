@@ -1,6 +1,29 @@
 {
   "achievements": [
     {
+      "catalogue_version": "boreal-europe-draft-016b1afba1",
+      "essentials": [
+        46001,
+        42184,
+        42069,
+        41708,
+        7024,
+        12707,
+        6916,
+        6990,
+        35453,
+        25591
+      ],
+      "icons": [
+        522193,
+        4504,
+        5309,
+        233598,
+        41644
+      ],
+      "region": "boreal_europe"
+    },
+    {
       "catalogue_version": "caribbean-auto-7ed5999b07-3",
       "essentials": [
         2117,
@@ -70,27 +93,27 @@
       "region": "mediterranean_europe"
     },
     {
-      "catalogue_version": "temperate-europe-draft-f863bb915e-2",
+      "catalogue_version": "siberia-boreal-asia-draft-5fc7928d3b",
       "essentials": [
-        12716,
-        13094,
-        203153,
-        4954,
-        42069,
-        42184,
-        25591,
-        27726,
+        46001,
+        520585,
+        42183,
+        55908,
+        17871,
+        9462,
+        7429,
+        6916,
         35453,
-        6930
+        25488
       ],
       "icons": [
-        41979,
-        1696537,
-        42357,
-        4504,
-        5309
+        41689,
+        41967,
+        74831,
+        41795,
+        5304
       ],
-      "region": "temperate_europe"
+      "region": "siberia_boreal_asia"
     },
     {
       "catalogue_version": "southern-africa-draft-62378311ff",
@@ -114,6 +137,75 @@
         41571
       ],
       "region": "southern_africa"
+    },
+    {
+      "catalogue_version": "temperate-boreal-north-america-draft-4228c91e7d",
+      "essentials": [
+        42223,
+        41663,
+        43794,
+        12727,
+        9083,
+        5212,
+        4956,
+        36204,
+        39682,
+        66012
+      ],
+      "icons": [
+        208700,
+        5305,
+        41644,
+        26159,
+        41860
+      ],
+      "region": "temperate_boreal_north_america"
+    },
+    {
+      "catalogue_version": "temperate-east-asia-auto-f94d6a507f",
+      "essentials": [
+        42210,
+        45952,
+        13851,
+        72504,
+        7106,
+        827401,
+        14621,
+        12993,
+        68348,
+        66330
+      ],
+      "icons": [
+        41659,
+        43458,
+        39,
+        5304,
+        26811
+      ],
+      "region": "temperate_east_asia"
+    },
+    {
+      "catalogue_version": "temperate-europe-draft-f863bb915e-2",
+      "essentials": [
+        12716,
+        13094,
+        203153,
+        4954,
+        42069,
+        42184,
+        25591,
+        27726,
+        35453,
+        6930
+      ],
+      "icons": [
+        41979,
+        1696537,
+        42357,
+        4504,
+        5309
+      ],
+      "region": "temperate_europe"
     }
   ],
   "schema_version": 1

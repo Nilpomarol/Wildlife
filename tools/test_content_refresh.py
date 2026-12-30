@@ -139,11 +139,16 @@ class CandidateExtractionTest(unittest.TestCase):
             ),
         )
         self.assertEqual(
-            "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Example.jpg/500px-Example.jpg",
-            stable_commons_direct_url(
-                "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Example.jpg/500px-Example.jpg?utm_source=commons.wikimedia.org"
-            ),
+            "https://upload.wikimedia.org/wikipedia/commons/a/a1/Example.jpg",
+            stable_commons_direct_url("https://thumb.wikimedia.org/wikipedia/commons/a/a1/Example.jpg"),
         )
+        for host in ("upload", "thumb"):
+            self.assertEqual(
+                "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Example.jpg/500px-Example.jpg",
+                stable_commons_direct_url(
+                    f"https://{host}.wikimedia.org/wikipedia/commons/thumb/a/a1/Example.jpg/500px-Example.jpg?utm_source=commons.wikimedia.org"
+                ),
+            )
         for unapproved in ("http://thumb.wikimedia.org/a.jpg", "https://thumb.wikimedia.org.example/a.jpg"):
             with self.assertRaisesRegex(ValueError, "unapproved"):
                 stable_commons_direct_url(unapproved)

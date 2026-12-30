@@ -1,0 +1,3304 @@
+{
+  "catalogue_version": "siberia-boreal-asia-draft-5fc7928d3b",
+  "content_rules_version": "wildlife-catalogue-v1",
+  "rarity_model_version": "observer-counts-reviewed-2026-12-30",
+  "region": "siberia_boreal_asia",
+  "schema_version": 1,
+  "status": "draft",
+  "taxa": [
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 10287 verifiable observations, amphibians rank 1.",
+      "seasonality": {},
+      "taxon_id": 25591
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 9164 verifiable observations, amphibians rank 2.",
+      "seasonality": {},
+      "taxon_id": 1319807
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 8654 verifiable observations, amphibians rank 3.",
+      "seasonality": {},
+      "taxon_id": 326296
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential selected for the Siberia and Boreal Asia guide (6339 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 25488
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 1649 verifiable observations, amphibians rank 5.",
+      "seasonality": {},
+      "taxon_id": 1453013
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 1599 verifiable observations, amphibians rank 6.",
+      "seasonality": {},
+      "taxon_id": 556656
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 626 verifiable observations, amphibians rank 7.",
+      "seasonality": {},
+      "taxon_id": 27718
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 621 verifiable observations, amphibians rank 8.",
+      "seasonality": {},
+      "taxon_id": 733747
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 584 verifiable observations, amphibians rank 9.",
+      "seasonality": {},
+      "taxon_id": 24495
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 535 verifiable observations, amphibians rank 10.",
+      "seasonality": {},
+      "taxon_id": 134985
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 487 verifiable observations, amphibians rank 11.",
+      "seasonality": {},
+      "taxon_id": 1558164
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 422 verifiable observations, amphibians rank 12.",
+      "seasonality": {},
+      "taxon_id": 476387
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 418 verifiable observations, amphibians rank 13.",
+      "seasonality": {},
+      "taxon_id": 26851
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 380 verifiable observations, amphibians rank 14.",
+      "seasonality": {},
+      "taxon_id": 25618
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 376 verifiable observations, amphibians rank 15.",
+      "seasonality": {},
+      "taxon_id": 70647
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 340 verifiable observations, amphibians rank 16.",
+      "seasonality": {},
+      "taxon_id": 1377804
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 316 verifiable observations, amphibians rank 17.",
+      "seasonality": {},
+      "taxon_id": 25312
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 291 verifiable observations, amphibians rank 18.",
+      "seasonality": {},
+      "taxon_id": 25676
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 277 verifiable observations, amphibians rank 19.",
+      "seasonality": {},
+      "taxon_id": 1668965
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 241 verifiable observations, amphibians rank 20.",
+      "seasonality": {},
+      "taxon_id": 21505
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 174 verifiable observations, amphibians rank 21.",
+      "seasonality": {},
+      "taxon_id": 24501
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 106 verifiable observations, amphibians rank 22.",
+      "seasonality": {},
+      "taxon_id": 27723
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 102 verifiable observations, amphibians rank 23.",
+      "seasonality": {},
+      "taxon_id": 66330
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 77 verifiable observations, regional total 77).",
+      "seasonality": {},
+      "taxon_id": 25520
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 77 verifiable observations, amphibians rank 24.",
+      "seasonality": {},
+      "taxon_id": 64364
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 49 verifiable observations, regional total 49).",
+      "seasonality": {},
+      "taxon_id": 70941
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 32 verifiable observations, regional total 32).",
+      "seasonality": {},
+      "taxon_id": 1668966
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 19 verifiable observations, regional total 19).",
+      "seasonality": {},
+      "taxon_id": 198778
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 11 verifiable observations, regional total 15).",
+      "seasonality": {},
+      "taxon_id": 135060
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 105875 verifiable observations, birds rank 1.",
+      "seasonality": {},
+      "taxon_id": 6930
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 100424 verifiable observations, birds rank 2.",
+      "seasonality": {},
+      "taxon_id": 203153
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 71763 verifiable observations, birds rank 3.",
+      "seasonality": {},
+      "taxon_id": 144757
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 70970 verifiable observations, birds rank 4.",
+      "seasonality": {},
+      "taxon_id": 12707
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential selected for the Siberia and Boreal Asia guide (66112 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 17871
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 64832 verifiable observations, birds rank 6.",
+      "seasonality": {},
+      "taxon_id": 13851
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential selected for the Siberia and Boreal Asia guide (60634 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 9462
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 57501 verifiable observations, birds rank 8.",
+      "seasonality": {},
+      "taxon_id": 10070
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 56229 verifiable observations, birds rank 9.",
+      "seasonality": {},
+      "taxon_id": 13695
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 52872 verifiable observations, birds rank 10.",
+      "seasonality": {},
+      "taxon_id": 891696
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 47623 verifiable observations, birds rank 11.",
+      "seasonality": {},
+      "taxon_id": 144510
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 46615 verifiable observations, birds rank 12.",
+      "seasonality": {},
+      "taxon_id": 144849
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 46054 verifiable observations, birds rank 13.",
+      "seasonality": {},
+      "taxon_id": 5268
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 41737 verifiable observations, birds rank 14.",
+      "seasonality": {},
+      "taxon_id": 14850
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 41427 verifiable observations, birds rank 15.",
+      "seasonality": {},
+      "taxon_id": 13858
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 41403 verifiable observations, birds rank 16.",
+      "seasonality": {},
+      "taxon_id": 4954
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 40262 verifiable observations, birds rank 17.",
+      "seasonality": {},
+      "taxon_id": 14824
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 38718 verifiable observations, birds rank 18.",
+      "seasonality": {},
+      "taxon_id": 145360
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 35843 verifiable observations, birds rank 19.",
+      "seasonality": {},
+      "taxon_id": 9398
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 34951 verifiable observations, birds rank 20.",
+      "seasonality": {},
+      "taxon_id": 4208
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 32573 verifiable observations, birds rank 21.",
+      "seasonality": {},
+      "taxon_id": 8010
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 30127 verifiable observations, birds rank 22.",
+      "seasonality": {},
+      "taxon_id": 482
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 29929 verifiable observations, birds rank 23.",
+      "seasonality": {},
+      "taxon_id": 8088
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 29067 verifiable observations, birds rank 24.",
+      "seasonality": {},
+      "taxon_id": 204472
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential selected for the Siberia and Boreal Asia guide (29057 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 7429
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 29042 verifiable observations, birds rank 26.",
+      "seasonality": {},
+      "taxon_id": 144812
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 28351 verifiable observations, birds rank 27.",
+      "seasonality": {},
+      "taxon_id": 336399
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 24837 verifiable observations, birds rank 28.",
+      "seasonality": {},
+      "taxon_id": 12716
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 23934 verifiable observations, birds rank 29.",
+      "seasonality": {},
+      "taxon_id": 8029
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 23765 verifiable observations, birds rank 30.",
+      "seasonality": {},
+      "taxon_id": 9195
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 23665 verifiable observations, birds rank 31.",
+      "seasonality": {},
+      "taxon_id": 145300
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 22802 verifiable observations, birds rank 32.",
+      "seasonality": {},
+      "taxon_id": 7046
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 22695 verifiable observations, birds rank 33.",
+      "seasonality": {},
+      "taxon_id": 13071
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 22576 verifiable observations, birds rank 34.",
+      "seasonality": {},
+      "taxon_id": 3048
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 22415 verifiable observations, birds rank 35.",
+      "seasonality": {},
+      "taxon_id": 6921
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 22017 verifiable observations, birds rank 36.",
+      "seasonality": {},
+      "taxon_id": 13711
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 22006 verifiable observations, birds rank 37.",
+      "seasonality": {},
+      "taxon_id": 13094
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 21824 verifiable observations, birds rank 38.",
+      "seasonality": {},
+      "taxon_id": 6990
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 21786 verifiable observations, birds rank 39.",
+      "seasonality": {},
+      "taxon_id": 11901
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 21479 verifiable observations, birds rank 40.",
+      "seasonality": {},
+      "taxon_id": 4857
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 21465 verifiable observations, birds rank 41.",
+      "seasonality": {},
+      "taxon_id": 472766
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 21289 verifiable observations, birds rank 42.",
+      "seasonality": {},
+      "taxon_id": 117016
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 21287 verifiable observations, birds rank 43.",
+      "seasonality": {},
+      "taxon_id": 7278
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 21179 verifiable observations, birds rank 44.",
+      "seasonality": {},
+      "taxon_id": 4356
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 20610 verifiable observations, birds rank 45.",
+      "seasonality": {},
+      "taxon_id": 5173
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 20275 verifiable observations, birds rank 46.",
+      "seasonality": {},
+      "taxon_id": 1720562
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 19991 verifiable observations, birds rank 47.",
+      "seasonality": {},
+      "taxon_id": 204545
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 19617 verifiable observations, birds rank 48.",
+      "seasonality": {},
+      "taxon_id": 12908
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 19595 verifiable observations, birds rank 49.",
+      "seasonality": {},
+      "taxon_id": 558634
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 19420 verifiable observations, birds rank 50.",
+      "seasonality": {},
+      "taxon_id": 7068
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 18336 verifiable observations, birds rank 51.",
+      "seasonality": {},
+      "taxon_id": 4450
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 18331 verifiable observations, birds rank 52.",
+      "seasonality": {},
+      "taxon_id": 12748
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 17520 verifiable observations, birds rank 53.",
+      "seasonality": {},
+      "taxon_id": 1289470
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 17356 verifiable observations, birds rank 54.",
+      "seasonality": {},
+      "taxon_id": 12038
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 16950 verifiable observations, birds rank 55.",
+      "seasonality": {},
+      "taxon_id": 145303
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 16909 verifiable observations, birds rank 56.",
+      "seasonality": {},
+      "taxon_id": 5106
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 16471 verifiable observations, birds rank 57.",
+      "seasonality": {},
+      "taxon_id": 204533
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 16065 verifiable observations, birds rank 58.",
+      "seasonality": {},
+      "taxon_id": 9801
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 16024 verifiable observations, birds rank 59.",
+      "seasonality": {},
+      "taxon_id": 4270
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 15904 verifiable observations, birds rank 60.",
+      "seasonality": {},
+      "taxon_id": 12822
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 15875 verifiable observations, birds rank 61.",
+      "seasonality": {},
+      "taxon_id": 12992
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 15639 verifiable observations, birds rank 62.",
+      "seasonality": {},
+      "taxon_id": 7450
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 14884 verifiable observations, birds rank 63.",
+      "seasonality": {},
+      "taxon_id": 144823
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 14578 verifiable observations, birds rank 64.",
+      "seasonality": {},
+      "taxon_id": 3978
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 14396 verifiable observations, birds rank 65.",
+      "seasonality": {},
+      "taxon_id": 201193
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 14209 verifiable observations, birds rank 66.",
+      "seasonality": {},
+      "taxon_id": 5309
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 13847 verifiable observations, birds rank 67.",
+      "seasonality": {},
+      "taxon_id": 558439
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 13684 verifiable observations, birds rank 68.",
+      "seasonality": {},
+      "taxon_id": 117055
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 13525 verifiable observations, birds rank 69.",
+      "seasonality": {},
+      "taxon_id": 7045
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 13485 verifiable observations, birds rank 70.",
+      "seasonality": {},
+      "taxon_id": 6937
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 13347 verifiable observations, birds rank 71.",
+      "seasonality": {},
+      "taxon_id": 144455
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 13211 verifiable observations, birds rank 72.",
+      "seasonality": {},
+      "taxon_id": 12971
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 12986 verifiable observations, birds rank 73.",
+      "seasonality": {},
+      "taxon_id": 558441
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 12803 verifiable observations, birds rank 74.",
+      "seasonality": {},
+      "taxon_id": 17943
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 12316 verifiable observations, birds rank 75.",
+      "seasonality": {},
+      "taxon_id": 339593
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 11952 verifiable observations, birds rank 76.",
+      "seasonality": {},
+      "taxon_id": 116797
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 11902 verifiable observations, birds rank 77.",
+      "seasonality": {},
+      "taxon_id": 558438
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 11806 verifiable observations, birds rank 78.",
+      "seasonality": {},
+      "taxon_id": 12749
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 11767 verifiable observations, birds rank 79.",
+      "seasonality": {},
+      "taxon_id": 3888
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 11690 verifiable observations, birds rank 80.",
+      "seasonality": {},
+      "taxon_id": 204512
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 11405 verifiable observations, birds rank 81.",
+      "seasonality": {},
+      "taxon_id": 13687
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 11110 verifiable observations, birds rank 82.",
+      "seasonality": {},
+      "taxon_id": 9639
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 11036 verifiable observations, birds rank 83.",
+      "seasonality": {},
+      "taxon_id": 18301
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 10975 verifiable observations, birds rank 84.",
+      "seasonality": {},
+      "taxon_id": 558429
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 10726 verifiable observations, birds rank 85.",
+      "seasonality": {},
+      "taxon_id": 17835
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 10696 verifiable observations, birds rank 86.",
+      "seasonality": {},
+      "taxon_id": 201282
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 10615 verifiable observations, birds rank 87.",
+      "seasonality": {},
+      "taxon_id": 13000
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 10238 verifiable observations, birds rank 88.",
+      "seasonality": {},
+      "taxon_id": 10069
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 10234 verifiable observations, birds rank 89.",
+      "seasonality": {},
+      "taxon_id": 7347
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 9964 verifiable observations, birds rank 90.",
+      "seasonality": {},
+      "taxon_id": 792977
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 9852 verifiable observations, birds rank 91.",
+      "seasonality": {},
+      "taxon_id": 1907
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 9823 verifiable observations, birds rank 92.",
+      "seasonality": {},
+      "taxon_id": 558596
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 9535 verifiable observations, birds rank 93.",
+      "seasonality": {},
+      "taxon_id": 7004
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 9478 verifiable observations, birds rank 94.",
+      "seasonality": {},
+      "taxon_id": 3879
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 9412 verifiable observations, birds rank 95.",
+      "seasonality": {},
+      "taxon_id": 1580336
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 9090 verifiable observations, birds rank 96.",
+      "seasonality": {},
+      "taxon_id": 41
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 8982 verifiable observations, birds rank 97.",
+      "seasonality": {},
+      "taxon_id": 3885
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 8939 verifiable observations, birds rank 98.",
+      "seasonality": {},
+      "taxon_id": 4389
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 8804 verifiable observations, birds rank 99.",
+      "seasonality": {},
+      "taxon_id": 559064
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 8778 verifiable observations, birds rank 100.",
+      "seasonality": {},
+      "taxon_id": 793469
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 8749 verifiable observations, birds rank 101.",
+      "seasonality": {},
+      "taxon_id": 5200
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 8718 verifiable observations, birds rank 102.",
+      "seasonality": {},
+      "taxon_id": 6638
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 8696 verifiable observations, birds rank 103.",
+      "seasonality": {},
+      "taxon_id": 7019
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 8556 verifiable observations, birds rank 104.",
+      "seasonality": {},
+      "taxon_id": 13075
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential selected for the Siberia and Boreal Asia guide (8421 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 6916
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 8288 verifiable observations, birds rank 106.",
+      "seasonality": {},
+      "taxon_id": 559070
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 8151 verifiable observations, birds rank 107.",
+      "seasonality": {},
+      "taxon_id": 3947
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 7968 verifiable observations, birds rank 108.",
+      "seasonality": {},
+      "taxon_id": 1289484
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 7570 verifiable observations, birds rank 109.",
+      "seasonality": {},
+      "taxon_id": 11941
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 7306 verifiable observations, birds rank 110.",
+      "seasonality": {},
+      "taxon_id": 116804
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 7128 verifiable observations, birds rank 111.",
+      "seasonality": {},
+      "taxon_id": 4733
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 7068 verifiable observations, birds rank 112.",
+      "seasonality": {},
+      "taxon_id": 5167
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 7064 verifiable observations, birds rank 113.",
+      "seasonality": {},
+      "taxon_id": 2969
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 6990 verifiable observations, birds rank 114.",
+      "seasonality": {},
+      "taxon_id": 792985
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 6867 verifiable observations, birds rank 115.",
+      "seasonality": {},
+      "taxon_id": 10411
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 6799 verifiable observations, birds rank 116.",
+      "seasonality": {},
+      "taxon_id": 2191
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 6781 verifiable observations, birds rank 117.",
+      "seasonality": {},
+      "taxon_id": 831
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 6744 verifiable observations, birds rank 118.",
+      "seasonality": {},
+      "taxon_id": 4643
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 6674 verifiable observations, birds rank 119.",
+      "seasonality": {},
+      "taxon_id": 1579015
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 6580 verifiable observations, birds rank 120.",
+      "seasonality": {},
+      "taxon_id": 144809
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 6560 verifiable observations, birds rank 121.",
+      "seasonality": {},
+      "taxon_id": 19910
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 6271 verifiable observations, birds rank 122.",
+      "seasonality": {},
+      "taxon_id": 201178
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 6206 verifiable observations, birds rank 123.",
+      "seasonality": {},
+      "taxon_id": 3878
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 6198 verifiable observations, birds rank 124.",
+      "seasonality": {},
+      "taxon_id": 5325
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 6068 verifiable observations, birds rank 125.",
+      "seasonality": {},
+      "taxon_id": 318836
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 5889 verifiable observations, birds rank 126.",
+      "seasonality": {},
+      "taxon_id": 20307
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 5849 verifiable observations, birds rank 127.",
+      "seasonality": {},
+      "taxon_id": 1720028
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 5606 verifiable observations, birds rank 128.",
+      "seasonality": {},
+      "taxon_id": 4843
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 5596 verifiable observations, birds rank 129.",
+      "seasonality": {},
+      "taxon_id": 6933
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 5584 verifiable observations, birds rank 130.",
+      "seasonality": {},
+      "taxon_id": 4381
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 5504 verifiable observations, birds rank 131.",
+      "seasonality": {},
+      "taxon_id": 4205
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 5297 verifiable observations, birds rank 132.",
+      "seasonality": {},
+      "taxon_id": 15282
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 5158 verifiable observations, birds rank 133.",
+      "seasonality": {},
+      "taxon_id": 4512
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 5106 verifiable observations, birds rank 134.",
+      "seasonality": {},
+      "taxon_id": 1289697
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 5073 verifiable observations, birds rank 135.",
+      "seasonality": {},
+      "taxon_id": 18448
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4835 verifiable observations, birds rank 136.",
+      "seasonality": {},
+      "taxon_id": 4801
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4789 verifiable observations, birds rank 137.",
+      "seasonality": {},
+      "taxon_id": 4209
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4757 verifiable observations, birds rank 138.",
+      "seasonality": {},
+      "taxon_id": 116802
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4715 verifiable observations, birds rank 139.",
+      "seasonality": {},
+      "taxon_id": 64705
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4674 verifiable observations, birds rank 140.",
+      "seasonality": {},
+      "taxon_id": 204552
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4634 verifiable observations, birds rank 141.",
+      "seasonality": {},
+      "taxon_id": 7192
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4613 verifiable observations, birds rank 142.",
+      "seasonality": {},
+      "taxon_id": 13676
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4494 verifiable observations, birds rank 143.",
+      "seasonality": {},
+      "taxon_id": 3857
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4405 verifiable observations, birds rank 144.",
+      "seasonality": {},
+      "taxon_id": 20969
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4326 verifiable observations, birds rank 145.",
+      "seasonality": {},
+      "taxon_id": 3033
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4316 verifiable observations, birds rank 146.",
+      "seasonality": {},
+      "taxon_id": 13729
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4313 verifiable observations, birds rank 147.",
+      "seasonality": {},
+      "taxon_id": 3881
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4299 verifiable observations, birds rank 148.",
+      "seasonality": {},
+      "taxon_id": 3838
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4243 verifiable observations, birds rank 149.",
+      "seasonality": {},
+      "taxon_id": 2599
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4132 verifiable observations, birds rank 150.",
+      "seasonality": {},
+      "taxon_id": 117059
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4121 verifiable observations, birds rank 151.",
+      "seasonality": {},
+      "taxon_id": 9771
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4093 verifiable observations, birds rank 152.",
+      "seasonality": {},
+      "taxon_id": 204556
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4083 verifiable observations, birds rank 153.",
+      "seasonality": {},
+      "taxon_id": 144851
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4081 verifiable observations, birds rank 154.",
+      "seasonality": {},
+      "taxon_id": 7067
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4072 verifiable observations, birds rank 155.",
+      "seasonality": {},
+      "taxon_id": 144830
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3966 verifiable observations, birds rank 156.",
+      "seasonality": {},
+      "taxon_id": 5071
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3913 verifiable observations, birds rank 157.",
+      "seasonality": {},
+      "taxon_id": 4835
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3893 verifiable observations, birds rank 158.",
+      "seasonality": {},
+      "taxon_id": 3896
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3891 verifiable observations, birds rank 159.",
+      "seasonality": {},
+      "taxon_id": 3837
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3833 verifiable observations, birds rank 161.",
+      "seasonality": {},
+      "taxon_id": 15302
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3833 verifiable observations, birds rank 160.",
+      "seasonality": {},
+      "taxon_id": 117048
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3787 verifiable observations, birds rank 162.",
+      "seasonality": {},
+      "taxon_id": 12735
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3771 verifiable observations, birds rank 163.",
+      "seasonality": {},
+      "taxon_id": 13688
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3765 verifiable observations, birds rank 164.",
+      "seasonality": {},
+      "taxon_id": 558443
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3632 verifiable observations, birds rank 165.",
+      "seasonality": {},
+      "taxon_id": 6996
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3509 verifiable observations, birds rank 166.",
+      "seasonality": {},
+      "taxon_id": 20315
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3482 verifiable observations, birds rank 167.",
+      "seasonality": {},
+      "taxon_id": 116999
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3417 verifiable observations, birds rank 168.",
+      "seasonality": {},
+      "taxon_id": 19898
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3354 verifiable observations, birds rank 169.",
+      "seasonality": {},
+      "taxon_id": 9196
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3083 verifiable observations, birds rank 170.",
+      "seasonality": {},
+      "taxon_id": 17867
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3052 verifiable observations, birds rank 171.",
+      "seasonality": {},
+      "taxon_id": 2927
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3011 verifiable observations, birds rank 172.",
+      "seasonality": {},
+      "taxon_id": 4623
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 2934 verifiable observations, birds rank 173.",
+      "seasonality": {},
+      "taxon_id": 3969
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 2914 verifiable observations, birds rank 174.",
+      "seasonality": {},
+      "taxon_id": 443
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 2897 verifiable observations, birds rank 175.",
+      "seasonality": {},
+      "taxon_id": 7294
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 247 verifiable observations, regional total 2837).",
+      "seasonality": {},
+      "taxon_id": 5083
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 913 verifiable observations, regional total 2780).",
+      "seasonality": {},
+      "taxon_id": 145086
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 97 verifiable observations, regional total 2539).",
+      "seasonality": {},
+      "taxon_id": 204496
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 330 verifiable observations, regional total 2416).",
+      "seasonality": {},
+      "taxon_id": 48
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 118 verifiable observations, regional total 2371).",
+      "seasonality": {},
+      "taxon_id": 9210
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 66 verifiable observations, regional total 2314).",
+      "seasonality": {},
+      "taxon_id": 7018
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 238 verifiable observations, regional total 2215).",
+      "seasonality": {},
+      "taxon_id": 12837
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 83 verifiable observations, regional total 2124).",
+      "seasonality": {},
+      "taxon_id": 4514
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 451 verifiable observations, regional total 2083).",
+      "seasonality": {},
+      "taxon_id": 5382
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Curated Amur-Ussuri forest-river duck (Mandarin Duck native to Primorye and Amur basin; 2078 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 7106
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 348 verifiable observations, regional total 2042).",
+      "seasonality": {},
+      "taxon_id": 5225
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Curated boreal taiga owl (Great Gray Owl across Siberian taiga; 2023 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 19890
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 85 verifiable observations, regional total 1822).",
+      "seasonality": {},
+      "taxon_id": 4883
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 141 verifiable observations, regional total 1800).",
+      "seasonality": {},
+      "taxon_id": 12830
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 1013 verifiable observations, regional total 1770).",
+      "seasonality": {},
+      "taxon_id": 13713
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 178 verifiable observations, regional total 1560).",
+      "seasonality": {},
+      "taxon_id": 480198
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 1150 verifiable observations, regional total 1560).",
+      "seasonality": {},
+      "taxon_id": 1720555
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated boreal taiga owl (Northern Hawk Owl across Siberia; 1522 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 20372
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 737 verifiable observations, regional total 1489).",
+      "seasonality": {},
+      "taxon_id": 145064
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 1468 verifiable observations, regional total 1467).",
+      "seasonality": {},
+      "taxon_id": 4370
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 1389 verifiable observations, regional total 1464).",
+      "seasonality": {},
+      "taxon_id": 4366
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 110 verifiable observations, regional total 1439).",
+      "seasonality": {},
+      "taxon_id": 12993
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 1003 verifiable observations, regional total 1402).",
+      "seasonality": {},
+      "taxon_id": 12021
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated northern coastal sea duck (Common Eider along Barents, White and Bering seas; 1394 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 7024
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 64 verifiable observations, regional total 1386).",
+      "seasonality": {},
+      "taxon_id": 1720550
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 809 verifiable observations, regional total 1384).",
+      "seasonality": {},
+      "taxon_id": 13724
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 217 verifiable observations, regional total 1316).",
+      "seasonality": {},
+      "taxon_id": 8349
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 669 verifiable observations, regional total 1280).",
+      "seasonality": {},
+      "taxon_id": 1720533
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 100 verifiable observations, regional total 1260).",
+      "seasonality": {},
+      "taxon_id": 5074
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 638 verifiable observations, regional total 1154).",
+      "seasonality": {},
+      "taxon_id": 210941
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 635 verifiable observations, regional total 1074).",
+      "seasonality": {},
+      "taxon_id": 202491
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 803 verifiable observations, regional total 994).",
+      "seasonality": {},
+      "taxon_id": 486630
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated boreal and tundra grouse (Willow Ptarmigan across Russia and northern Mongolia; 967 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 931
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 801 verifiable observations, regional total 942).",
+      "seasonality": {},
+      "taxon_id": 1286913
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 857 verifiable observations, regional total 917).",
+      "seasonality": {},
+      "taxon_id": 3854
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 884 verifiable observations, regional total 905).",
+      "seasonality": {},
+      "taxon_id": 1289605
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 698 verifiable observations, regional total 897).",
+      "seasonality": {},
+      "taxon_id": 72785
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 696 verifiable observations, regional total 889).",
+      "seasonality": {},
+      "taxon_id": 7111
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 93 verifiable observations, regional total 832).",
+      "seasonality": {},
+      "taxon_id": 3731
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 789 verifiable observations, regional total 809).",
+      "seasonality": {},
+      "taxon_id": 8026
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 750 verifiable observations, regional total 790).",
+      "seasonality": {},
+      "taxon_id": 145361
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 90 verifiable observations, regional total 784).",
+      "seasonality": {},
+      "taxon_id": 14076
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 778 verifiable observations, regional total 778).",
+      "seasonality": {},
+      "taxon_id": 4293
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 96 verifiable observations, regional total 736).",
+      "seasonality": {},
+      "taxon_id": 13994
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional Icon selected for the Siberia and Boreal Asia guide (723 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 5304
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 64 verifiable observations, regional total 714).",
+      "seasonality": {},
+      "taxon_id": 3039
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 69 verifiable observations, regional total 701).",
+      "seasonality": {},
+      "taxon_id": 68519
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated boreal taiga resident (Siberian Jay across northern Eurasia; 692 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 8334
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 138 verifiable observations, regional total 680).",
+      "seasonality": {},
+      "taxon_id": 12042
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated Arctic tundra flagship (Snowy Owl across Russian Arctic tundra; 679 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 144594
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 636 verifiable observations, regional total 662).",
+      "seasonality": {},
+      "taxon_id": 144489
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated boreal and steppe apex owl (Eurasian Eagle-Owl across Russia and Mongolia; 643 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 20059
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated boreal taiga resident (Siberian Tit across northern Siberia and Mongolia; 631 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 144822
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 67 verifiable observations, regional total 629).",
+      "seasonality": {},
+      "taxon_id": 979659
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 131 verifiable observations, regional total 624).",
+      "seasonality": {},
+      "taxon_id": 1578721
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 153 verifiable observations, regional total 609).",
+      "seasonality": {},
+      "taxon_id": 7008
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 136 verifiable observations, regional total 591).",
+      "seasonality": {},
+      "taxon_id": 4691
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 83 verifiable observations, regional total 575).",
+      "seasonality": {},
+      "taxon_id": 203819
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated eastern Siberian duck (Falcated Duck across Siberia, Amur and Mongolia; 483 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 558440
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated boreal taiga owl (Boreal Owl across Siberian forests; 477 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 20359
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated North Pacific seabird (Tufted Puffin across Kamchatka, Kurils and Sea of Okhotsk; 437 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 4509
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 145 verifiable observations, regional total 432).",
+      "seasonality": {},
+      "taxon_id": 12842
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated Arctic and alpine tundra grouse (Rock Ptarmigan across Siberia, Arctic islands and Altai; 427 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 949
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 154 verifiable observations, regional total 423).",
+      "seasonality": {},
+      "taxon_id": 204544
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 66 verifiable observations, regional total 378).",
+      "seasonality": {},
+      "taxon_id": 4686
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 70 verifiable observations, regional total 369).",
+      "seasonality": {},
+      "taxon_id": 1506149
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (3030 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 109062
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (2367 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 424997
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (1538 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 55387
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (1212 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 437871
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (1087 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 92984
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (1066 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 112118
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (1055 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 69989
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (861 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 113003
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (798 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 1316269
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (577 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 101887
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (497 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 48156
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (331 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 104525
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (249 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 114177
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (219 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 613166
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (208 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 48403
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (151 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 104813
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (142 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 96744
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (142 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 112581
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (115 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 613167
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (85 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 107570
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (67 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 83170
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (67 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 114127
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (61 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 47639
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (58 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 63740
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (54 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 47518
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (54 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 107572
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (53 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 93189
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (51 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 620189
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (51 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 620224
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (50 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 360829
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (48 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 340557
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (48 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 857044
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (35 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 69922
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (35 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 187548
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (34 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 187316
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (32 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 218966
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (31 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 51361
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (31 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 60603
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (31 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 117571
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (31 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 188404
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (29 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 47516
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (26 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 614159
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (26 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 620211
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (25 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 47640
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (21 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 214055
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (20 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 186849
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (20 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 620191
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (19 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 372260
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (18 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 111974
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (18 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 335456
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (16 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 614139
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (16 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 620538
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (15 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 188459
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (15 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 614161
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (14 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 362574
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (13 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 98476
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (13 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 213519
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (12 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 48648
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (12 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 68077
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (12 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 180029
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (11 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 128282
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (11 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 612161
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (11 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 620201
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (11 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 620244
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (10 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 620243
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (8 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 98468
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (8 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 613297
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential selected for the Siberia and Boreal Asia guide (28614 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 46001
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 7931 verifiable observations, mammals rank 2.",
+      "seasonality": {},
+      "taxon_id": 42069
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 7579 verifiable observations, mammals rank 3.",
+      "seasonality": {},
+      "taxon_id": 522193
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 7099 verifiable observations, mammals rank 5.",
+      "seasonality": {},
+      "taxon_id": 43793
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential selected for the Siberia and Boreal Asia guide (4943 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 42183
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4566 verifiable observations, mammals rank 7.",
+      "seasonality": {},
+      "taxon_id": 43048
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential selected for the Siberia and Boreal Asia guide (3852 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 55908
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential selected for the Siberia and Boreal Asia guide (3802 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 520585
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3148 verifiable observations, mammals rank 12.",
+      "seasonality": {},
+      "taxon_id": 45568
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 2774 verifiable observations, mammals rank 13.",
+      "seasonality": {},
+      "taxon_id": 46970
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 2741 verifiable observations, mammals rank 14.",
+      "seasonality": {},
+      "taxon_id": 43128
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 2508 verifiable observations, mammals rank 15.",
+      "seasonality": {},
+      "taxon_id": 42134
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 2071 verifiable observations, mammals rank 16.",
+      "seasonality": {},
+      "taxon_id": 42184
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 1913 verifiable observations, mammals rank 17.",
+      "seasonality": {},
+      "taxon_id": 46079
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 1784 verifiable observations, mammals rank 18.",
+      "seasonality": {},
+      "taxon_id": 41641
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 1750 verifiable observations, mammals rank 19.",
+      "seasonality": {},
+      "taxon_id": 180004
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 1524 verifiable observations, mammals rank 21.",
+      "seasonality": {},
+      "taxon_id": 1431273
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 1451 verifiable observations, mammals rank 22.",
+      "seasonality": {},
+      "taxon_id": 46414
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 1261 verifiable observations, mammals rank 24.",
+      "seasonality": {},
+      "taxon_id": 855311
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 1055 verifiable observations, mammals rank 25.",
+      "seasonality": {},
+      "taxon_id": 41796
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 1045 verifiable observations, mammals rank 26.",
+      "seasonality": {},
+      "taxon_id": 569428
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 1036 verifiable observations, mammals rank 27.",
+      "seasonality": {},
+      "taxon_id": 855297
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 850 verifiable observations, mammals rank 28.",
+      "seasonality": {},
+      "taxon_id": 43042
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 643 verifiable observations, mammals rank 30.",
+      "seasonality": {},
+      "taxon_id": 46048
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 634 verifiable observations, mammals rank 31.",
+      "seasonality": {},
+      "taxon_id": 41714
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 616 verifiable observations, mammals rank 32.",
+      "seasonality": {},
+      "taxon_id": 74558
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 577 verifiable observations, mammals rank 33.",
+      "seasonality": {},
+      "taxon_id": 41850
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 544 verifiable observations, mammals rank 34.",
+      "seasonality": {},
+      "taxon_id": 850031
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 527 verifiable observations, mammals rank 35.",
+      "seasonality": {},
+      "taxon_id": 42048
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 459 verifiable observations, mammals rank 36.",
+      "seasonality": {},
+      "taxon_id": 41808
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 434 verifiable observations, mammals rank 37.",
+      "seasonality": {},
+      "taxon_id": 40446
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 425 verifiable observations, mammals rank 38.",
+      "seasonality": {},
+      "taxon_id": 1596132
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 409 verifiable observations, mammals rank 39.",
+      "seasonality": {},
+      "taxon_id": 44535
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 387 verifiable observations, mammals rank 40.",
+      "seasonality": {},
+      "taxon_id": 45561
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 379 verifiable observations, mammals rank 41.",
+      "seasonality": {},
+      "taxon_id": 41566
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 374 verifiable observations, mammals rank 42.",
+      "seasonality": {},
+      "taxon_id": 43180
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 373 verifiable observations, mammals rank 43.",
+      "seasonality": {},
+      "taxon_id": 1696537
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 372 verifiable observations, mammals rank 44.",
+      "seasonality": {},
+      "taxon_id": 67819
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 366 verifiable observations, mammals rank 45.",
+      "seasonality": {},
+      "taxon_id": 45836
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 362 verifiable observations, mammals rank 46.",
+      "seasonality": {},
+      "taxon_id": 46061
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 326 verifiable observations, mammals rank 47.",
+      "seasonality": {},
+      "taxon_id": 46083
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 320 verifiable observations, mammals rank 48.",
+      "seasonality": {},
+      "taxon_id": 1279889
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 319 verifiable observations, mammals rank 49.",
+      "seasonality": {},
+      "taxon_id": 42199
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 311 verifiable observations, mammals rank 50.",
+      "seasonality": {},
+      "taxon_id": 46471
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 306 verifiable observations, mammals rank 51.",
+      "seasonality": {},
+      "taxon_id": 46080
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 304 verifiable observations, mammals rank 52.",
+      "seasonality": {},
+      "taxon_id": 42351
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 285 verifiable observations, mammals rank 53.",
+      "seasonality": {},
+      "taxon_id": 43138
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 279 verifiable observations, mammals rank 54.",
+      "seasonality": {},
+      "taxon_id": 180001
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 275 verifiable observations, mammals rank 55.",
+      "seasonality": {},
+      "taxon_id": 41755
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 271 verifiable observations, mammals rank 56.",
+      "seasonality": {},
+      "taxon_id": 43024
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 269 verifiable observations, mammals rank 58.",
+      "seasonality": {},
+      "taxon_id": 41979
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 269 verifiable observations, mammals rank 57.",
+      "seasonality": {},
+      "taxon_id": 42210
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 267 verifiable observations, mammals rank 59.",
+      "seasonality": {},
+      "taxon_id": 45550
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 259 verifiable observations, mammals rank 61.",
+      "seasonality": {},
+      "taxon_id": 44280
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 257 verifiable observations, mammals rank 62.",
+      "seasonality": {},
+      "taxon_id": 42349
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 255 verifiable observations, mammals rank 63.",
+      "seasonality": {},
+      "taxon_id": 46146
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 247 verifiable observations, mammals rank 64.",
+      "seasonality": {},
+      "taxon_id": 45316
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 245 verifiable observations, mammals rank 65.",
+      "seasonality": {},
+      "taxon_id": 233598
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 244 verifiable observations, mammals rank 66.",
+      "seasonality": {},
+      "taxon_id": 42392
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 243 verifiable observations, mammals rank 67.",
+      "seasonality": {},
+      "taxon_id": 46859
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 234 verifiable observations, mammals rank 68.",
+      "seasonality": {},
+      "taxon_id": 42378
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 203 verifiable observations, mammals rank 69.",
+      "seasonality": {},
+      "taxon_id": 849664
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 197 verifiable observations, mammals rank 71.",
+      "seasonality": {},
+      "taxon_id": 41720
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 191 verifiable observations, mammals rank 72.",
+      "seasonality": {},
+      "taxon_id": 40416
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 187 verifiable observations, mammals rank 74.",
+      "seasonality": {},
+      "taxon_id": 45080
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 187 verifiable observations, mammals rank 73.",
+      "seasonality": {},
+      "taxon_id": 204113
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 178 verifiable observations, mammals rank 76.",
+      "seasonality": {},
+      "taxon_id": 42371
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 166 verifiable observations, mammals rank 77.",
+      "seasonality": {},
+      "taxon_id": 41812
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 165 verifiable observations, mammals rank 78.",
+      "seasonality": {},
+      "taxon_id": 74928
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 156 verifiable observations, mammals rank 80.",
+      "seasonality": {},
+      "taxon_id": 41691
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 156 verifiable observations, mammals rank 79.",
+      "seasonality": {},
+      "taxon_id": 43178
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 153 verifiable observations, mammals rank 81.",
+      "seasonality": {},
+      "taxon_id": 46631
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 149 verifiable observations, regional total 152).",
+      "seasonality": {},
+      "taxon_id": 44672
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional Icon selected for the Siberia and Boreal Asia guide (146 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 41795
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 142 verifiable observations, regional total 142).",
+      "seasonality": {},
+      "taxon_id": 41478
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 51 verifiable observations, regional total 131).",
+      "seasonality": {},
+      "taxon_id": 1431272
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 125 verifiable observations, regional total 125).",
+      "seasonality": {},
+      "taxon_id": 568727
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Regional Icon selected for the Siberia and Boreal Asia guide (124 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 41689
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 35 verifiable observations, regional total 107).",
+      "seasonality": {},
+      "taxon_id": 41461
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 79 verifiable observations, regional total 107).",
+      "seasonality": {},
+      "taxon_id": 41644
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 31 verifiable observations, regional total 105).",
+      "seasonality": {},
+      "taxon_id": 416518
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 95 verifiable observations, regional total 95).",
+      "seasonality": {},
+      "taxon_id": 46085
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 37 verifiable observations, regional total 95).",
+      "seasonality": {},
+      "taxon_id": 1431628
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 40 verifiable observations, regional total 94).",
+      "seasonality": {},
+      "taxon_id": 41813
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 94 verifiable observations, regional total 94).",
+      "seasonality": {},
+      "taxon_id": 45090
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 88 verifiable observations, regional total 91).",
+      "seasonality": {},
+      "taxon_id": 42412
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 43 verifiable observations, regional total 84).",
+      "seasonality": {},
+      "taxon_id": 41708
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 50 verifiable observations, regional total 81).",
+      "seasonality": {},
+      "taxon_id": 42144
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 38 verifiable observations, regional total 77).",
+      "seasonality": {},
+      "taxon_id": 887383
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 72 verifiable observations, regional total 72).",
+      "seasonality": {},
+      "taxon_id": 41757
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional Icon selected for the Siberia and Boreal Asia guide (66 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 74831
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 29 verifiable observations, regional total 64).",
+      "seasonality": {},
+      "taxon_id": 1594998
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 33 verifiable observations, regional total 63).",
+      "seasonality": {},
+      "taxon_id": 204114
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 61 verifiable observations, regional total 61).",
+      "seasonality": {},
+      "taxon_id": 42193
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 52 verifiable observations, regional total 54).",
+      "seasonality": {},
+      "taxon_id": 41521
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 33 verifiable observations, regional total 53).",
+      "seasonality": {},
+      "taxon_id": 44673
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Curated steppe carnivore (Corsac Fox across Mongolia and southern Siberia; 48 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 42065
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 44 verifiable observations, regional total 44).",
+      "seasonality": {},
+      "taxon_id": 46039
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 31 verifiable observations, regional total 39).",
+      "seasonality": {},
+      "taxon_id": 43032
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 21 verifiable observations, regional total 34).",
+      "seasonality": {},
+      "taxon_id": 43878
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated boreal taiga flagship (Wolverine across Siberia and northern Mongolia; 33 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 41852
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 27 verifiable observations, regional total 29).",
+      "seasonality": {},
+      "taxon_id": 43047
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated Arctic marine flagship (Walrus across Russian Arctic and Bering coasts; 23 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 41766
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 18 verifiable observations, regional total 18).",
+      "seasonality": {},
+      "taxon_id": 45832
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated Arctic marine flagship (Bowhead Whale in Sea of Okhotsk and Russian Arctic waters; 18 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 74103
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 18 verifiable observations, regional total 18).",
+      "seasonality": {},
+      "taxon_id": 75094
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 17 verifiable observations, regional total 17).",
+      "seasonality": {},
+      "taxon_id": 45424
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 16 verifiable observations, regional total 16).",
+      "seasonality": {},
+      "taxon_id": 43333
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 14 verifiable observations, regional total 14).",
+      "seasonality": {},
+      "taxon_id": 45430
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 13 verifiable observations, regional total 13).",
+      "seasonality": {},
+      "taxon_id": 44931
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 13 verifiable observations, regional total 13).",
+      "seasonality": {},
+      "taxon_id": 74138
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 10 verifiable observations, regional total 11).",
+      "seasonality": {},
+      "taxon_id": 45076
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 9696 verifiable observations, reptiles rank 1.",
+      "seasonality": {},
+      "taxon_id": 966787
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Regional Essential selected for the Siberia and Boreal Asia guide (8308 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 35453
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 6011 verifiable observations, reptiles rank 3.",
+      "seasonality": {},
+      "taxon_id": 35912
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 4147 verifiable observations, reptiles rank 4.",
+      "seasonality": {},
+      "taxon_id": 966698
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 3068 verifiable observations, reptiles rank 5.",
+      "seasonality": {},
+      "taxon_id": 145895
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 1444 verifiable observations, reptiles rank 6.",
+      "seasonality": {},
+      "taxon_id": 39867
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 1108 verifiable observations, reptiles rank 7.",
+      "seasonality": {},
+      "taxon_id": 64346
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 994 verifiable observations, reptiles rank 9.",
+      "seasonality": {},
+      "taxon_id": 73749
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 819 verifiable observations, reptiles rank 10.",
+      "seasonality": {},
+      "taxon_id": 30282
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 747 verifiable observations, reptiles rank 11.",
+      "seasonality": {},
+      "taxon_id": 26904
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 649 verifiable observations, reptiles rank 12.",
+      "seasonality": {},
+      "taxon_id": 31440
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 478 verifiable observations, reptiles rank 13.",
+      "seasonality": {},
+      "taxon_id": 114991
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 420 verifiable observations, reptiles rank 14.",
+      "seasonality": {},
+      "taxon_id": 99496
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 382 verifiable observations, reptiles rank 15.",
+      "seasonality": {},
+      "taxon_id": 40023
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 306 verifiable observations, reptiles rank 16.",
+      "seasonality": {},
+      "taxon_id": 31062
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 285 verifiable observations, reptiles rank 17.",
+      "seasonality": {},
+      "taxon_id": 31975
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 264 verifiable observations, reptiles rank 18.",
+      "seasonality": {},
+      "taxon_id": 31056
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 254 verifiable observations, reptiles rank 19.",
+      "seasonality": {},
+      "taxon_id": 31473
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 253 verifiable observations, reptiles rank 20.",
+      "seasonality": {},
+      "taxon_id": 36012
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 222 verifiable observations, reptiles rank 21.",
+      "seasonality": {},
+      "taxon_id": 35870
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 215 verifiable observations, reptiles rank 22.",
+      "seasonality": {},
+      "taxon_id": 318730
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 211 verifiable observations, reptiles rank 23.",
+      "seasonality": {},
+      "taxon_id": 35383
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 210 verifiable observations, reptiles rank 24.",
+      "seasonality": {},
+      "taxon_id": 36023
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 194 verifiable observations, reptiles rank 25.",
+      "seasonality": {},
+      "taxon_id": 31445
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 184 verifiable observations, reptiles rank 26.",
+      "seasonality": {},
+      "taxon_id": 30231
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 161 verifiable observations, reptiles rank 27.",
+      "seasonality": {},
+      "taxon_id": 101505
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 161 verifiable observations, reptiles rank 28.",
+      "seasonality": {},
+      "taxon_id": 114990
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 139 verifiable observations, reptiles rank 29.",
+      "seasonality": {},
+      "taxon_id": 35387
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 114 verifiable observations, reptiles rank 30.",
+      "seasonality": {},
+      "taxon_id": 343021
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 90 verifiable observations, reptiles rank 31.",
+      "seasonality": {},
+      "taxon_id": 53523
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 89 verifiable observations, reptiles rank 33.",
+      "seasonality": {},
+      "taxon_id": 30285
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed regional candidate; two-country iNaturalist snapshot: 89 verifiable observations, reptiles rank 32.",
+      "seasonality": {},
+      "taxon_id": 73748
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 74 verifiable observations, regional total 77).",
+      "seasonality": {},
+      "taxon_id": 36034
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 75 verifiable observations, regional total 75).",
+      "seasonality": {},
+      "taxon_id": 68339
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 71 verifiable observations, regional total 71).",
+      "seasonality": {},
+      "taxon_id": 1545858
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 64 verifiable observations, regional total 64).",
+      "seasonality": {},
+      "taxon_id": 35495
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 51 verifiable observations, regional total 51).",
+      "seasonality": {},
+      "taxon_id": 36016
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 39 verifiable observations, regional total 39).",
+      "seasonality": {},
+      "taxon_id": 510952
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 26 verifiable observations, regional total 37).",
+      "seasonality": {},
+      "taxon_id": 34663
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 28 verifiable observations, regional total 28).",
+      "seasonality": {},
+      "taxon_id": 318747
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 21 verifiable observations, regional total 21).",
+      "seasonality": {},
+      "taxon_id": 318735
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 18 verifiable observations, regional total 18).",
+      "seasonality": {},
+      "taxon_id": 33576
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 15 verifiable observations, regional total 15).",
+      "seasonality": {},
+      "taxon_id": 68340
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 13 verifiable observations, regional total 14).",
+      "seasonality": {},
+      "taxon_id": 30236
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 14 verifiable observations, regional total 14).",
+      "seasonality": {},
+      "taxon_id": 30280
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 14 verifiable observations, regional total 14).",
+      "seasonality": {},
+      "taxon_id": 606468
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 11 verifiable observations, regional total 11).",
+      "seasonality": {},
+      "taxon_id": 28977
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 10 verifiable observations, regional total 11).",
+      "seasonality": {},
+      "taxon_id": 109018
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 11 verifiable observations, regional total 11).",
+      "seasonality": {},
+      "taxon_id": 318767
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 10 verifiable observations, regional total 11).",
+      "seasonality": {},
+      "taxon_id": 540015
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed sub-regional representative (Asian Russia focused iNaturalist snapshot: 10 verifiable observations, regional total 10).",
+      "seasonality": {},
+      "taxon_id": 113754
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional elasmobranch allowlist entry (14 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 48397
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional elasmobranch allowlist entry (7 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 47276
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional elasmobranch allowlist entry (5 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 62739
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional elasmobranch allowlist entry (3 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 48402
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional elasmobranch allowlist entry (3 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 52306
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional elasmobranch allowlist entry (3 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 607478
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional elasmobranch allowlist entry (2 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 201523
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional elasmobranch allowlist entry (1 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 112841
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional elasmobranch allowlist entry (1 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 112842
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated Siberian taiga-bog flagship (Hooded Crane breeding in Yakutia and Amur; 82 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 26
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated Amur wetland flagship (Red-crowned Crane in Amur-Ussuri wetlands; 265 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 39
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated steppe flagship (Great Bustard across Mongolian and southern Russian steppes; 49 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 77
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 86 verifiable observations, regional total 294).",
+      "seasonality": {},
+      "taxon_id": 846
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated North Pacific seabird (Horned Puffin across Chukotka, Kamchatka and Sea of Okhotsk; 228 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 4508
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated Bering-Okhotsk seabird (Crested Auklet in large Far Eastern colonies; 72 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 4542
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated High-Arctic Siberian specialty (Ross's Gull breeding in northeastern Yakutia and Chukotka deltas; 14 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 4557
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated Arctic predator (Gyrfalcon across Russian tundra and Kamchatka).",
+      "seasonality": {},
+      "taxon_id": 4657
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 85 verifiable observations, regional total 104).",
+      "seasonality": {},
+      "taxon_id": 5367
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated Russian Far East river specialist (Scaly-sided Merganser in Primorye and Amur rivers; 97 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 7002
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 70 verifiable observations, regional total 154).",
+      "seasonality": {},
+      "taxon_id": 7014
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated Arctic sea duck (Spectacled Eider on East Siberian and Chukotka tundra coasts; 36 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 7029
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated Arctic sea duck (King Eider across Russian Arctic coasts; 288 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 7030
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated Arctic sea duck (Steller's Eider along Arctic Siberia and Kamchatka; 128 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 7164
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 118 verifiable observations, regional total 224).",
+      "seasonality": {},
+      "taxon_id": 7368
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 78 verifiable observations, regional total 78).",
+      "seasonality": {},
+      "taxon_id": 8502
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated North Pacific marine flagship (Sea Otter in Kamchatka and the Kuril Islands; 4 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 41860
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional flagship (Amur and Caucasian Leopard in Russia; 50 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 41963
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Regional Icon selected for the Siberia and Boreal Asia guide (5 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 41967
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated regional flagship (Pallas's Cat / Manul across Mongolian and southern Siberian steppes; 9 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 42029
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated East Siberian mountain flagship (Snow Sheep across Yakutia, Chukotka and Kamchatka; 8 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 42388
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 9 verifiable observations, regional total 9).",
+      "seasonality": {},
+      "taxon_id": 43895
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (7 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 53692
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (5 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 53701
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (5 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 54191
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Curated regional flagship (Wild / Przewalski's Horse in Mongolian steppe reserves; 264 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 62629
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated Far Eastern flagship (Blakiston's Fish-Owl in Primorye, Sakhalin and the Kurils; 25 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 72965
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (5 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 93179
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 140 verifiable observations, regional total 264).",
+      "seasonality": {},
+      "taxon_id": 117119
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated Arctic-Siberian flagship (Siberian Crane breeding in Yakutia tundra; 60 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 144289
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated Mongolian and Daurian salt-lake gull (Relict Gull in Mongolia and Transbaikalia).",
+      "seasonality": {},
+      "taxon_id": 144518
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 69 verifiable observations, regional total 247).",
+      "seasonality": {},
+      "taxon_id": 145292
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated Far Eastern spruce-fir taiga endemic (Siberian Grouse in Amur, Khabarovsk and Sakhalin; 65 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 201028
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated eastern larch-taiga grouse (Black-billed Capercaillie across eastern Siberia and northern Mongolia; 59 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 367471
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 81 verifiable observations, regional total 341).",
+      "seasonality": {},
+      "taxon_id": 508057
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 110 verifiable observations, regional total 241).",
+      "seasonality": {},
+      "taxon_id": 546382
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated Siberian wetland duck (Baikal Teal across eastern Siberia; 100 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 558428
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Curated Chukotka tundra endemic breeder (Spoon-billed Sandpiper; 19 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 979640
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Reviewed sub-regional representative (Mongolia focused iNaturalist snapshot: 73 verifiable observations, regional total 182).",
+      "seasonality": {},
+      "taxon_id": 1505629
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Curated regional fish allowlist entry; photographable freshwater, anadromous or coastal fish (3 regional verifiable observations).",
+      "seasonality": {},
+      "taxon_id": 1718070
+    }
+  ]
+}

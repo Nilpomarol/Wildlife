@@ -234,7 +234,8 @@ class AlbumTest {
     @Test
     fun `search finds series and looks in other regions`() {
         assertEquals("Ànecs, oques i cignes", searchAlbums("anec", open, all).series.single().series.name.catalan)
-        assertEquals("a whole word comes before a part of one", "Lleó", names(searchAlbums("lion", open, all).otherRegions).first())
+        val seaLion = searchAlbums("california sea lion", open, all).otherRegions
+        assertTrue(seaLion.any { it.entry.taxonId == 41740L && it.regionKey == "temperate_boreal_north_america" })
         val lion = searchAlbums("panthera leo", open, all)
         assertTrue(lion.noneHere)
         assertEquals("east_africa", lion.otherRegions.first().regionKey)

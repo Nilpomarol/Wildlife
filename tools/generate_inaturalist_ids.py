@@ -23,7 +23,7 @@ ASSIGNMENTS = ROOT / "catalogues/country_territory_assignments.yaml"
 CHANGES = ROOT / "catalogues/taxon_changes.yaml"
 
 # Countries that iNaturalist does not list as countries.
-EXTRA_PLACES = {6848: "PR", 7316: "GU", 8355: "MP", 8548: "AS", 10319: "VI"}
+EXTRA_PLACES = {6848: "PR", 7316: "GU", 7887: "Taiwan", 8355: "MP", 8548: "AS", 10319: "VI"}
 
 # Countries that the approved assignments split into parts, all within one region.
 PLACE_TO_MAP_UNIT = {

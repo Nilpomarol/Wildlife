@@ -9,7 +9,7 @@ import sqlite3
 from collections.abc import Iterable
 from dataclasses import dataclass
 from datetime import date
-from urllib.parse import urlparse
+from urllib.parse import urlparse, urlunparse
 
 
 CONTENT_SCHEMA_VERSION = 6
@@ -19,14 +19,25 @@ MEDIA_TYPES = {"photo", "silhouette"}
 MEDIA_VARIANTS = {"thumbnail", "detail"}
 MEDIA_MIME_TYPES = {"image/jpeg", "image/png", "image/webp"}
 MATCH_RANKS = {"species", "genus", "family", "order", "group"}
+WIKIMEDIA_ORIGINAL_HOST = "upload.wikimedia.org"
+WIKIMEDIA_RESIZED_HOST = "thumb.wikimedia.org"
 PROVIDER_HOSTS = {
-    "wikimedia_commons": {"upload.wikimedia.org"},
+    "wikimedia_commons": {WIKIMEDIA_ORIGINAL_HOST, WIKIMEDIA_RESIZED_HOST},
     "inaturalist": {
         "inaturalist-open-data.s3.amazonaws.com",
         "static.inaturalist.org",
     },
     "phylopic": {"api.phylopic.org", "images.phylopic.org"},
 }
+
+
+def wikimedia_image_url(url: str) -> str:
+    """Resized pictures live on their own host; the originals' host refuses most requests for them."""
+    parsed = urlparse(url)
+    if parsed.netloc not in PROVIDER_HOSTS["wikimedia_commons"]:
+        return url
+    resized = parsed.path.startswith("/wikipedia/commons/thumb/")
+    return urlunparse(parsed._replace(netloc=WIKIMEDIA_RESIZED_HOST if resized else WIKIMEDIA_ORIGINAL_HOST))
 
 
 def fail(message: str) -> None:
@@ -334,6 +345,12 @@ def validate_media(
         variants = item.get("variants", [])
         if not isinstance(variants, list):
             fail(f"media {asset_id} variants must be a list")
+        if provider == "wikimedia_commons":  # A merged draft can still carry the old host.
+            variants = item["variants"] = [
+                {**row, "direct_url": wikimedia_image_url(row["direct_url"])}
+                if isinstance(row.get("direct_url"), str) else row
+                for row in variants
+            ]
         seen_variants: set[str] = set()
         for variant in variants:
             variant_name = required_string(variant, "variant", f"media {asset_id} variant")

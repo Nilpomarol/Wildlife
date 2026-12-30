@@ -73,7 +73,7 @@ private fun Page(content: @Composable ColumnScope.() -> Unit) = Column(
     content = content,
 )
 
-/** The posters of the three regions at several moments, the ranks and the awards. */
+/** Region posters at different levels of progress, the ranks and the awards. */
 @Composable
 internal fun ArtPieces() = Page {
     RegionRow(AlbumRegions.MEDITERRANEAN, 300, listOf("300 de 798 espècies", "Icones 3 de 5, imprescindibles 10 de 10"), {}, here = true)
@@ -87,6 +87,9 @@ internal fun ArtPieces() = Page {
         AlbumRegions.EAST_AFRICA to listOf(300, 30),
         AlbumRegions.CARIBBEAN to listOf(300, 0),
     ).forEach { (region, counts) ->
+        AlbumRegions.NORTH_AMERICA to listOf(300, 0),
+        AlbumRegions.BOREAL_EUROPE to listOf(300, 0),
+        AlbumRegions.SIBERIA_BOREAL_ASIA to listOf(300, 0),
         RegionTheme(region) {
             Row(
                 Modifier.background(AlbumTheme.colors.page).padding(WildlifeSpacing.Small),

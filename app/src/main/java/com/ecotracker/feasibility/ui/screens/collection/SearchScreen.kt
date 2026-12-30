@@ -128,7 +128,11 @@ private fun searchIn(regionKey: String): String = stringResource(
         AlbumRegions.EAST_AFRICA -> R.string.search_in_east_africa
         AlbumRegions.CARIBBEAN -> R.string.search_in_caribbean
         AlbumRegions.TEMPERATE_EUROPE -> R.string.search_in_temperate_europe
+        AlbumRegions.BOREAL_EUROPE -> R.string.search_in_boreal_europe
+        AlbumRegions.SIBERIA_BOREAL_ASIA -> R.string.search_in_siberia_boreal_asia
         AlbumRegions.SOUTHERN_AFRICA -> R.string.search_in_southern_africa
+        AlbumRegions.TEMPERATE_EAST_ASIA -> R.string.search_in_temperate_east_asia
+        AlbumRegions.NORTH_AMERICA -> R.string.search_in_temperate_boreal_north_america
         else -> R.string.search
     },
 )
