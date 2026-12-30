@@ -31,6 +31,7 @@ import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.R
+import com.wildlife.feasibility.ShortCredit
 import com.wildlife.feasibility.game.RANK_STEPS
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.game.posterLayers
@@ -86,10 +87,10 @@ internal fun ArtPieces() = Page {
         AlbumRegions.MEDITERRANEAN to listOf(300, 60),
         AlbumRegions.EAST_AFRICA to listOf(300, 30),
         AlbumRegions.CARIBBEAN to listOf(300, 0),
-    ).forEach { (region, counts) ->
         AlbumRegions.NORTH_AMERICA to listOf(300, 0),
         AlbumRegions.BOREAL_EUROPE to listOf(300, 0),
         AlbumRegions.SIBERIA_BOREAL_ASIA to listOf(300, 0),
+    ).forEach { (region, counts) ->
         RegionTheme(region) {
             Row(
                 Modifier.background(AlbumTheme.colors.page).padding(WildlifeSpacing.Small),
@@ -159,6 +160,14 @@ internal fun CardPieces() = Page {
         Box(Modifier.padding(horizontal = WildlifeSpacing.Screen).width(240.dp)) {
             LargeCard(it, "Erithacus rubecula") { UserPhoto(it.photoUrl, it.group, Modifier.fillMaxWidth().height(200.dp)) }
             EarnedStamp(it)
+        }
+    }
+    SectionHeader("La gran, amb qui ha fet la foto")
+    species.first { !it.found }.let {
+        Box(Modifier.padding(horizontal = WildlifeSpacing.Screen).width(240.dp)) {
+            LargeCard(it, "Lynx pardinus", credit = ShortCredit("Anna Roca", "CC BY-SA")) {
+                UserPhoto(null, it.group, Modifier.fillMaxWidth().height(200.dp))
+            }
         }
     }
     SectionHeader("Un carrusel", action = "Totes", onAction = {})

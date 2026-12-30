@@ -50,6 +50,7 @@ import coil.compose.AsyncImage
 import com.wildlife.feasibility.CataloguePhotoPolicy
 import com.wildlife.feasibility.INaturalistApp.WEB_URL
 import com.wildlife.feasibility.R
+import com.wildlife.feasibility.ShortCredit
 import com.wildlife.feasibility.data.SpeciesImage
 import com.wildlife.feasibility.ui.album.AlbumIcons
 import com.wildlife.feasibility.ui.album.AreaMap
@@ -228,7 +229,7 @@ private fun Card(page: SpeciesPage, turned: Boolean, onUrl: (String) -> Unit) {
             },
             // It is always there, so the photo is ready before the card turns.
             back = {
-                Side(page, page.referenceCredit?.let { stringResource(R.string.species_photo_credit, it) }) {
+                Side(page, null, page.shortCredit) {
                     if (referenceFailed) {
                         Column(Modifier.padding(WildlifeSpacing.Screen), horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
@@ -238,7 +239,11 @@ private fun Card(page: SpeciesPage, turned: Boolean, onUrl: (String) -> Unit) {
                             TextLink(stringResource(R.string.retry), { referenceFailed = false })
                         }
                     } else {
-                        Photo(page.referencePhoto?.url, stringResource(R.string.species_reference_photo)) { referenceFailed = true }
+                        Photo(
+                            page.referencePhoto?.url, stringResource(R.string.species_reference_photo),
+                            // The head of the animal is nearly always in the upper part.
+                            if (page.referencePhoto?.upright == true) Alignment.TopCenter else Alignment.Center,
+                        ) { referenceFailed = true }
                     }
                 }
             },
@@ -257,8 +262,11 @@ private fun Card(page: SpeciesPage, turned: Boolean, onUrl: (String) -> Unit) {
 }
 
 @Composable
-private fun Side(page: SpeciesPage, line: String?, picture: @Composable () -> Unit) =
-    LargeCard(page.card, page.scientificName, family = page.family, line = line.orEmpty(), rarity = page.card.rarity, marks = { Marks(page) }) {
+private fun Side(page: SpeciesPage, line: String?, credit: ShortCredit? = null, picture: @Composable () -> Unit) =
+    LargeCard(
+        page.card, page.scientificName, family = page.family, line = line.orEmpty().takeIf { credit == null },
+        lineStyle = AlbumTheme.type.credit, credit = credit, rarity = page.card.rarity, marks = { Marks(page) },
+    ) {
         Box(
             Modifier
                 .fillMaxWidth()
@@ -288,8 +296,10 @@ private fun Marks(page: SpeciesPage) = FlowRow(
 }
 
 @Composable
-private fun Photo(url: String?, description: String?, onFailed: () -> Unit) = AsyncImage(
-    url, description, Modifier.fillMaxSize().background(AlbumTheme.colors.slot),
+private fun Photo(
+    url: String?, description: String?, alignment: Alignment = Alignment.Center, onFailed: () -> Unit,
+) = AsyncImage(
+    url, description, Modifier.fillMaxSize().background(AlbumTheme.colors.slot), alignment = alignment,
     contentScale = ContentScale.Crop, onError = { onFailed() },
 )
 

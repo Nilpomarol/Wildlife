@@ -20,18 +20,23 @@ import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.SpanStyle
+import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.EncounterRarity
+import com.wildlife.feasibility.R
+import com.wildlife.feasibility.ShortCredit
 import com.wildlife.feasibility.ui.theme.AlbumDimens
 import com.wildlife.feasibility.ui.theme.AlbumShapes
 import com.wildlife.feasibility.ui.theme.AlbumTheme
@@ -57,6 +62,8 @@ internal fun Modifier.largeCard(card: SpeciesCardModel): Modifier {
  * @param scientificName null when it is already the name of the card.
  * @param family goes after the scientific name.
  * @param line something else about it, such as the day and the place. It has one line.
+ * @param lineStyle smaller when the line comes after the scientific name.
+ * @param credit who made the picture, in place of [line]. A long name is cut, never the licence.
  * @param rarity goes at the bottom right of the picture, where the small cards have its leaves.
  * @param leavesShown how many of its leaves have arrived, in a celebration.
  * @param marks other words on the picture, at its bottom left.
@@ -68,6 +75,8 @@ internal fun LargeCard(
     modifier: Modifier = Modifier,
     family: String? = null,
     line: String? = null,
+    lineStyle: TextStyle = AlbumTheme.type.body,
+    credit: ShortCredit? = null,
     rarity: EncounterRarity? = null,
     leavesShown: () -> Float = ALL_LEAVES,
     marks: @Composable () -> Unit = {},
@@ -128,12 +137,31 @@ internal fun LargeCard(
                 }
                 if (line != null) {
                     Text(
-                        line, style = AlbumTheme.type.body, color = soft,
+                        line, style = lineStyle, color = soft,
                         maxLines = if (LocalDensity.current.fontScale < LARGE_TEXT) 1 else Int.MAX_VALUE,
                         overflow = TextOverflow.Ellipsis,
                     )
                 }
+                if (credit != null) CreditLine(credit, soft)
             }
+        }
+    }
+}
+
+@Composable
+private fun CreditLine(credit: ShortCredit, color: Color) {
+    val style = AlbumTheme.type.credit
+    val author = stringResource(R.string.species_photo_credit, credit.author ?: credit.licence)
+    val licence = if (credit.author == null) "" else " / ${credit.licence}"
+    if (LocalDensity.current.fontScale >= LARGE_TEXT) {
+        Text(author + licence, style = style, color = color)
+    } else {
+        Row {
+            Text(
+                author, Modifier.weight(1f, fill = false).alignByBaseline(), style = style, color = color,
+                maxLines = 1, overflow = TextOverflow.Ellipsis,
+            )
+            if (licence.isNotEmpty()) Text(licence, Modifier.alignByBaseline(), style = style, color = color, maxLines = 1, softWrap = false)
         }
     }
 }
@@ -156,7 +184,7 @@ internal fun LargeCardLoading(text: String, modifier: Modifier = Modifier) {
             }
             Text("", Modifier.fillMaxWidth(0.6f).then(bar), style = AlbumTheme.type.cardNameLarge)
             Text("", Modifier.fillMaxWidth(0.4f).then(bar), style = AlbumTheme.type.body)
-            Text("", style = AlbumTheme.type.body)
+            Text("", style = AlbumTheme.type.credit)
         }
     }
 }

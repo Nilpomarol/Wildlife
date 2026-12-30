@@ -1,5 +1,8 @@
 package com.wildlife.feasibility
 
+/** Who made a photo and its licence, without the words around them. [author] is null when no name is given. */
+data class ShortCredit(val author: String?, val licence: String)
+
 object CataloguePhotoPolicy {
     private val reusableLicences = setOf("pdm", "cc0", "cc-by", "cc-by-sa")
 
@@ -35,6 +38,29 @@ object CataloguePhotoPolicy {
         }
     }
 
+    /** The credit of a large card: the whole one is on the photo when it is open. */
+    fun shortCredit(url: String?, attribution: String?, licenceCode: String?): ShortCredit? {
+        if (creditedUrl(url, attribution, licenceCode) == null) return null
+        return ShortCredit(authorIn(attribution), displayLicence(licenceCode) ?: return null)
+    }
+
+    /** The name in an attribution such as "(c) Name, some rights reserved (CC BY), uploaded by Name". */
+    private fun authorIn(attribution: String?): String? {
+        val raw = attribution?.trim().orEmpty().removePrefix("(c)").removePrefix("(C)").removePrefix("©").trim()
+        // With CC0, iNaturalist names only who uploaded it.
+        val name = if (raw.startsWith("no rights reserved", ignoreCase = true)) {
+            raw.substringAfter("uploaded by ", "")
+        } else {
+            raw.replace(RIGHTS, "")
+        }
+        return name.trim().takeIf(String::isNotBlank)
+    }
+
+    /** What iNaturalist writes after the name, in any language. */
+    private val RIGHTS = Regex(
+        """,\s*(?:(?:some|no) rights reserved|[^,]*\((?:CC|public domain)).*$""", RegexOption.IGNORE_CASE,
+    )
+
     /**
      * The credit shortened to fit one narrow line, as "Jorg Hempel / CC-BY-SA".
      *
@@ -46,16 +72,8 @@ object CataloguePhotoPolicy {
      */
     fun compactCredit(attribution: String?, licenceCode: String?): String? {
         val licence = compactDisplayLicence(licenceCode) ?: return null
-        val raw = attribution?.trim()?.takeIf(String::isNotBlank) ?: return null
-        val author = raw
-            .removePrefix("(c)").removePrefix("(C)").removePrefix("©")
-            .trim()
-            .substringBefore(',')
-            .substringBefore(" some rights reserved")
-            .substringBefore(" no rights reserved")
-            .trim()
-            .takeIf(String::isNotBlank)
-            ?: return licence
+        if (attribution.isNullOrBlank()) return null
+        val author = authorIn(attribution)?.substringBefore(',')?.trim()?.takeIf(String::isNotBlank) ?: return licence
         return "$author / $licence"
     }
 
