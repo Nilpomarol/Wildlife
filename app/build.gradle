@@ -12,11 +12,12 @@ android {
     compileSdk 35
 
     defaultConfig {
-        applicationId 'com.wildlife.feasibility'
+        applicationId 'com.wildlife'
         minSdk 26
         targetSdk 35
         versionCode 1
-        versionName '0.1-feasibility'
+        versionName '0.1.0'
+        manifestPlaceholders = [appLabel: 'Wildlife']
         testInstrumentationRunner 'androidx.test.runner.AndroidJUnitRunner'
     }
 
@@ -46,7 +47,13 @@ android {
     }
 
     buildTypes {
+        // Its own app on the phone, next to the one that is shared.
+        debug {
+            applicationIdSuffix '.feasibility'
+            manifestPlaceholders = [appLabel: 'Wildlife dev']
+        }
         release {
+            applicationIdSuffix '.app'
             minifyEnabled true
             shrinkResources true
             proguardFiles getDefaultProguardFile('proguard-android-optimize.txt')
@@ -54,6 +61,11 @@ android {
             // Phones only; the debug build also covers emulators.
             ndk { abiFilters 'arm64-v8a', 'armeabi-v7a' }
         }
+    }
+
+    // Read from the middle of the file, a tile at a time. They are already compressed.
+    androidResources {
+        noCompress 'tiles'
     }
 
     buildFeatures {
@@ -103,6 +115,7 @@ dependencies {
     debugImplementation 'androidx.compose.ui:ui-tooling'
 
     implementation 'io.coil-kt:coil-compose:2.7.0'
+    implementation 'org.maplibre.gl:android-sdk:13.0.2'
     testImplementation 'junit:junit:4.13.2'
     testImplementation 'org.robolectric:robolectric:4.14.1'
     testImplementation 'androidx.test.ext:junit:1.2.1'
@@ -153,4 +166,12 @@ tasks.register('verifyCatalogueContent') {
     }
 }
 
-tasks.named('preBuild').configure { dependsOn('verifyCatalogueContent') }
+// The families, orders and classes of each series, for species that no catalogue has.
+def seriesRules = tasks.register('seriesRules', Copy) {
+    from rootProject.file('catalogues/series.yaml')
+    into layout.buildDirectory.dir('generated/seriesRules')
+    rename { 'series-rules.json' }
+}
+android.sourceSets.main.assets.srcDir(layout.buildDirectory.dir('generated/seriesRules'))
+
+tasks.named('preBuild').configure { dependsOn('verifyCatalogueContent', seriesRules) }

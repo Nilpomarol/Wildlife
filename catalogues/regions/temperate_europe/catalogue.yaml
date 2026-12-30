@@ -1,0 +1,2776 @@
+{
+  "catalogue_version": "temperate-europe-draft-f863bb915e-2",
+  "content_rules_version": "wildlife-catalogue-v1",
+  "rarity_model_version": "observer-counts-reviewed-2026-12-29",
+  "region": "temperate_europe",
+  "schema_version": 1,
+  "status": "draft",
+  "taxa": [
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 1 with 71354 observations. Editorial regional checklist selection.",
+      "seasonality": {},
+      "taxon_id": 326296
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 2 with 62451 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 25591
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 3 with 23399 observations. Editorial regional checklist selection.",
+      "seasonality": {},
+      "taxon_id": 27726
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 4 with 20807 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 556656
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 5 with 10901 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 25669
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 6 with 9685 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 64377
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 7 with 9367 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 134693
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 8 with 8331 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1319807
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 9 with 8036 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 556621
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 10 with 7609 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 65450
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 11 with 7174 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 424147
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 12 with 6191 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 27718
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 13 with 5308 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 66322
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 14 with 4769 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 24045
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 15 with 3921 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1453013
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 16 with 3533 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 24473
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 17 with 3308 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 25488
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 18 with 3247 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 27735
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 19 with 3042 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 25312
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 20 with 2316 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 548418
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 21 with 2219 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 24495
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 22 with 1959 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 27712
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 23 with 1527 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 27519
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 24 with 1270 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 27717
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 25 with 1256 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1558164
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 26 with 1170 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 24479
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 27 with 788 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 25311
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 28 with 471 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 64373
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 29 with 361 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 27730
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 30 with 308 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 24484
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 31 with 265 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 27798
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 32 with 241 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 23998
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 33 with 218 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1725771
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 34 with 211 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 66331
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 35 with 210 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 65425
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, amphibians evidence rank 36 with 175 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 70647
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 1 with 149068 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 6930
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 2 with 120934 observations. Editorial regional checklist selection.",
+      "seasonality": {},
+      "taxon_id": 12716
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 3 with 109414 observations. Editorial regional checklist selection.",
+      "seasonality": {},
+      "taxon_id": 13094
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 4 with 109226 observations. Editorial regional checklist selection.",
+      "seasonality": {},
+      "taxon_id": 4954
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 5 with 99792 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3048
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 6 with 93623 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 6921
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 7 with 90622 observations. Editorial regional checklist selection.",
+      "seasonality": {},
+      "taxon_id": 203153
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 8 with 86612 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 144510
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 9 with 81279 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 204472
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 10 with 80479 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 144849
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 11 with 78293 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 10070
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 12 with 76765 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 482
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 13 with 73966 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 13858
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 14 with 71857 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 204496
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 15 with 71307 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 891696
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 16 with 69920 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4270
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 17 with 63744 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 201282
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 18 with 62908 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 14850
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 19 with 61532 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 472766
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 20 with 60028 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 204533
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 21 with 57968 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 17871
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 22 with 57339 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7018
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 23 with 50749 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 336399
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 24 with 48793 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 9398
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 25 with 48785 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 13695
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 26 with 47046 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7089
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 27 with 46066 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7046
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 28 with 44174 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4208
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 29 with 41509 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 8088
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 30 with 41151 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 72486
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 31 with 37221 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 5267
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 32 with 35738 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 12748
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 33 with 35600 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 13000
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 34 with 35460 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 981
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 35 with 34758 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 14824
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 36 with 34697 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 117016
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 37 with 33520 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 2969
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 38 with 33239 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 15282
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 39 with 32719 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7278
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 40 with 32581 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 201192
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 41 with 32289 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 11901
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 42 with 29769 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4943
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 43 with 29754 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4857
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 44 with 29404 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 144757
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 45 with 29208 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1720028
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 46 with 28764 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 145360
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 47 with 28153 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 144455
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 48 with 27670 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 13988
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 49 with 27575 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4843
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 50 with 26209 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7004
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 51 with 25295 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 8029
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 52 with 25012 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4733
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 53 with 22733 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 9195
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 54 with 22619 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 558634
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 55 with 21263 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 558439
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 56 with 21042 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 144243
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 57 with 20718 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 2599
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 58 with 20082 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 12707
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 59 with 20010 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 13688
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 60 with 19902 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4237
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 61 with 19750 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 6937
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 62 with 19490 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7067
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 63 with 19412 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 41
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 64 with 19361 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 5173
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 65 with 18465 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 5106
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 66 with 18463 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4381
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 67 with 18152 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1720562
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 68 with 17875 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 13729
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 69 with 17429 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 18911
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 70 with 17397 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 12038
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 71 with 17378 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3879
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 72 with 17368 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7045
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 73 with 16909 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3896
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 74 with 16791 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 9462
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 75 with 16243 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 13851
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 76 with 15857 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 558438
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 77 with 15682 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 59202
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 78 with 15605 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 144823
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 79 with 15336 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 793469
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 80 with 15315 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 558441
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 81 with 15030 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 8010
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 82 with 14970 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 12822
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 83 with 14886 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7106
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 84 with 14183 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 12735
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 85 with 14180 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7347
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 86 with 14065 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1289470
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 87 with 13744 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 64705
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 88 with 13572 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 144809
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 89 with 13417 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4450
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 90 with 13227 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3938
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 91 with 13191 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 145303
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 92 with 12834 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4356
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 93 with 12388 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4368
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 94 with 12257 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 19898
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 95 with 11951 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 5268
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 96 with 11801 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 12992
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 97 with 11593 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 6638
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 98 with 11050 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3947
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 99 with 10998 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7122
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 100 with 10637 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3978
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 101 with 10633 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4883
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 102 with 10562 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 6990
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 103 with 10546 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3857
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 104 with 10492 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 12971
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 105 with 10377 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 12749
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 106 with 10171 observations. Editorial regional checklist selection.",
+      "seasonality": {},
+      "taxon_id": 5309
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 107 with 9744 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 9801
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 108 with 9572 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4801
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 109 with 9451 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7101
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 110 with 9349 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7450
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 111 with 9209 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 318836
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 112 with 9182 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7462
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 113 with 9162 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3802
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 114 with 9147 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 117055
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 115 with 9114 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7647
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 116 with 8799 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7024
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 117 with 8741 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3731
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 118 with 8630 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1907
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 119 with 8442 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 339593
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 120 with 8363 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 17835
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 121 with 8179 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 9236
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 122 with 8068 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 204545
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 123 with 7865 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 2191
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 124 with 7562 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 5366
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 125 with 7526 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 10069
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 126 with 7488 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 116804
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 127 with 7474 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3033
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 128 with 7309 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 204512
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 129 with 7292 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 73222
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 130 with 7245 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3849
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 131 with 7145 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 204455
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 132 with 7118 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4835
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 133 with 6952 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 13079
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 134 with 6886 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1289604
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 135 with 6797 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 411086
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 136 with 6777 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 145291
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 137 with 6730 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 8350
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 138 with 6703 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 13734
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 139 with 6682 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1580336
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 140 with 6615 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 144830
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 141 with 6574 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4647
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 142 with 6566 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 117097
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 143 with 6535 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 12908
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 144 with 6451 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 20307
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 145 with 6396 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4519
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 146 with 6242 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 20969
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 147 with 6228 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3878
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 148 with 6074 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 792985
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 149 with 5961 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7019
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 150 with 5824 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3885
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 151 with 5786 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 11941
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 152 with 5644 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 6933
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 153 with 5331 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4389
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 154 with 5283 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 6916
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 155 with 5209 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 116999
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 156 with 5193 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 13711
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 157 with 5163 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 144541
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 158 with 5036 observations. Editorial regional checklist selection.",
+      "seasonality": {},
+      "taxon_id": 4504
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 159 with 5006 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 144517
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 160 with 4861 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3888
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 161 with 4824 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 204556
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 162 with 4726 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4501
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 163 with 4592 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 5325
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 164 with 4539 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1289484
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 165 with 4519 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 559064
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 166 with 4508 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4180
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 167 with 4421 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7087
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 168 with 4403 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 13713
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 169 with 4282 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4494
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 170 with 4049 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4981
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 171 with 4042 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4643
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 172 with 3983 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 9192
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 173 with 3925 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 19998
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 174 with 3924 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4889
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 176 with 3837 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 204456
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 177 with 3817 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 513926
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 178 with 3801 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4892
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 179 with 3750 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 20445
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 180 with 3694 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 6996
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 181 with 3678 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3756
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 182 with 3647 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4736
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 183 with 3598 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3951
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 184 with 3590 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 867
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 185 with 3523 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3882
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 186 with 3522 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 201233
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 187 with 3500 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 831
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 188 with 3496 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7068
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 189 with 3443 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 15302
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 190 with 3379 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 10411
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 191 with 3351 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 5242
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 192 with 3222 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4951
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 193 with 3175 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 558429
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 194 with 3071 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4205
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 195 with 3023 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 792977
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 196 with 3019 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7007
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 197 with 3011 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3901
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 198 with 3001 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 559070
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 199 with 2944 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 2938
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 200 with 2937 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 8349
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 201 with 2887 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 13071
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 202 with 2855 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7363
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 203 with 2813 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1579015
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 204 with 2782 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 204552
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 205 with 2767 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 5074
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 206 with 2592 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 117000
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 207 with 2584 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1289472
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 208 with 2463 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 20059
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 209 with 2402 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 116802
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 210 with 2399 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 13996
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 211 with 2330 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 144812
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 212 with 2316 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 116858
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 213 with 2254 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3845
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 214 with 2253 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 144788
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 215 with 2243 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7697
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 216 with 2240 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 18448
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 217 with 2225 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 3931
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 218 with 2184 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 7192
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 219 with 2133 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 4418
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 220 with 2072 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 144423
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, birds evidence rank 221 with 2053 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 20315
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 1 with 6881 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 53911
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 2 with 6572 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 113003
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 3 with 5892 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 109062
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 4 with 4648 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 47518
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 5 with 4586 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 55387
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 6 with 4217 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 112118
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 7 with 3943 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 210294
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 8 with 3720 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 48403
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 9 with 3716 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 69989
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 11 with 2122 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 94105
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 12 with 1906 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 118667
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 14 with 1815 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 92984
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 15 with 1801 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 118669
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 16 with 1800 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 118704
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 17 with 1731 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 52554
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 19 with 1650 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 118619
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 20 with 1647 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 118685
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 23 with 1450 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 93611
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 24 with 1428 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 109315
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 25 with 1421 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 130386
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 26 with 1396 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 101585
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 28 with 1335 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 114177
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 29 with 1309 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 118706
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 31 with 1296 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 446242
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 33 with 1207 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 99269
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 34 with 1179 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 118589
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 39 with 1045 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 109631
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 40 with 1042 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 95099
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 41 with 1042 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 113533
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 44 with 995 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 103911
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 48 with 950 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 112581
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 52 with 891 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 152974
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 54 with 881 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 95147
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 55 with 879 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 84969
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 56 with 857 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 118692
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 57 with 857 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 103912
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 59 with 834 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 1316614
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 60 with 833 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 342287
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 68 with 731 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 320326
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 70 with 695 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 47635
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 73 with 653 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 332553
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 75 with 630 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 97345
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 76 with 630 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 118624
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 78 with 603 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 47523
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, fish evidence rank 80 with 550 observations. Editorial fish allowlist.",
+      "seasonality": {},
+      "taxon_id": 118717
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 1 with 58356 observations. Editorial regional checklist selection.",
+      "seasonality": {},
+      "taxon_id": 42184
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 2 with 41491 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 46001
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 3 with 32458 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 43042
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 4 with 29466 observations. Editorial regional checklist selection.",
+      "seasonality": {},
+      "taxon_id": 42069
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 5 with 29415 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 46017
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 6 with 28473 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 43128
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 7 with 22044 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 43151
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 8 with 19009 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 43793
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 9 with 17110 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 43997
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 10 with 16781 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 46970
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 11 with 12535 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 855297
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 12 with 12440 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 204113
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 13 with 11605 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 44576
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 14 with 11010 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 42134
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 15 with 8572 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 46082
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 16 with 8093 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 42161
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 17 with 7915 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 45562
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 18 with 7432 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 41733
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 19 with 7233 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 42347
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 20 with 6344 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1431273
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 21 with 5384 observations. Editorial regional checklist selection.",
+      "seasonality": {},
+      "taxon_id": 42357
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 22 with 5057 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 46414
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 23 with 4634 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 41708
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 24 with 4546 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 41800
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 25 with 4471 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 41850
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 26 with 4434 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 42187
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 27 with 3785 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 40364
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 28 with 3721 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 43048
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 29 with 3346 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 41663
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 30 with 3219 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 44705
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 31 with 2976 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 41796
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 32 with 2807 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 42048
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 34 with 2335 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 45763
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 35 with 2129 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 44282
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 36 with 2037 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 41808
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 37 with 1992 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 569428
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 38 with 1939 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 46640
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 39 with 1825 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 46037
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 40 with 1756 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 40695
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 41 with 1750 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 45550
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 42 with 1746 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 74383
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 43 with 1703 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 74908
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 44 with 1645 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 44280
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 45 with 1555 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 67819
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 46 with 1543 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 42210
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 47 with 1525 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 41440
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 48 with 1507 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 45568
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 49 with 1464 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 41482
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 50 with 1399 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 522193
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 51 with 1348 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 46471
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 52 with 1346 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 40572
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 53 with 1330 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 40416
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 54 with 1249 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 45836
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 55 with 1193 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1596127
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 56 with 1179 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 424254
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 57 with 1176 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 45863
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 58 with 1108 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 41812
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 59 with 1068 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 45316
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 60 with 1039 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 1264432
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 61 with 999 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 45856
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 62 with 960 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 41526
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 65 with 743 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 46859
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 66 with 734 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 40581
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 67 with 713 observations. Editorial regional checklist selection.",
+      "seasonality": {},
+      "taxon_id": 1696537
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 68 with 678 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 40645
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 69 with 673 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 40291
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 70 with 631 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 40281
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 71 with 620 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 855311
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 72 with 584 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 210400
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 73 with 555 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 925661
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 74 with 550 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 55908
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 75 with 549 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 42193
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 76 with 508 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 41641
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 77 with 488 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 40446
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 78 with 481 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 40573
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 79 with 476 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 40391
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 80 with 474 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 520585
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 81 with 467 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 44575
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 82 with 421 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 922459
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 83 with 409 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 40415
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, mammals evidence rank 87 with 284 observations. Editorial regional checklist selection.",
+      "seasonality": {},
+      "taxon_id": 41979
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 1 with 57963 observations. Editorial regional checklist selection.",
+      "seasonality": {},
+      "taxon_id": 55990
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 2 with 40492 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 343021
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 3 with 25254 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 35912
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 4 with 21616 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 35453
+    },
+    {
+      "encounter_rarity": "common",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 5 with 16352 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 966787
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 6 with 12641 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 35900
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 7 with 10403 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 966698
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 8 with 9743 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 33602
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 9 with 9177 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 851211
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 10 with 7785 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 35854
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 11 with 7352 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 26904
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 12 with 6196 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 74009
+    },
+    {
+      "encounter_rarity": "uncommon",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 14 with 3649 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 73823
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 15 with 3409 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 39867
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 16 with 3339 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 29351
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 17 with 3256 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 30929
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 18 with 2738 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 64346
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 19 with 2562 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 35530
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 20 with 2131 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 29449
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 21 with 2049 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 35666
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 22 with 1944 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 73972
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 23 with 988 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 337045
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 24 with 978 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 493904
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 25 with 963 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 145895
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 26 with 907 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 540328
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 27 with 861 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 26888
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 28 with 839 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 35519
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 29 with 694 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 71212
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 30 with 570 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 73644
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 31 with 497 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 34435
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 33 with 436 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 343020
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 34 with 380 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 34673
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 35 with 318 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 37213
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 37 with 198 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 73920
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 38 with 172 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 73828
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 39 with 157 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 30917
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "iNaturalist verifiable observation counts for the 20 approved Temperate Europe places, reptiles evidence rank 40 with 156 observations. Regional draft candidate selection.",
+      "seasonality": {},
+      "taxon_id": 30901
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Upland, Alpine and open-country bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 835 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 77
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Upland, Alpine and open-country bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 567 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 443
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Upland, Alpine and open-country bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 900 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 804
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Upland, Alpine and open-country bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 832 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 949
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Woodland, forest and winter bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 689 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 1026
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Editorial review: Familiar Rock Pigeon species; count only sightings eligible under the wild-observation rules. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 919 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 3017
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Coastal, offshore and passage bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 1943 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 3856
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Coastal, offshore and passage bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 925 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 4093
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Coastal, offshore and passage bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 1596 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 4449
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Coastal, offshore and passage bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 1718 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 4627
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Upland, Alpine and open-country bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 763 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 4672
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Reedbed, wetland and eastern European waterbird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 2035 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 5033
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Upland, Alpine and open-country bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 1001 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 5379
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Woodland, forest and winter bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 2016 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 7429
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Upland, Alpine and open-country bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 1953 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 12740
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Woodland, forest and winter bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 172 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 14832
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Upland, Alpine and open-country bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 788 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 14840
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Woodland, forest and winter bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 1104 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 19410
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Woodland, forest and winter bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 345 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 19910
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Regional amphibians of the Danube basin, Carpathians and western Alps. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 130 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 27705
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Regional amphibians of the Danube basin, Carpathians and western Alps. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 100 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 27732
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Editorial review: Distinctive marine mammals recorded in regional waters. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 102 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 41521
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Editorial review: Distinctive marine mammals recorded in regional waters. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 195 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 41550
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Recognisable river or lake fish, including migratory Atlantic Salmon. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 535 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 48156
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Recognisable river or lake fish, including migratory Atlantic Salmon. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 328 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 48648
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Recognisable Atlantic, Mediterranean or estuary fish. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 134 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 49601
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Editorial review: Recognisable Atlantic, Mediterranean or estuary fish. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 236 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 55396
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Editorial review: Recognisable Atlantic, Mediterranean or estuary fish. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 287 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 63740
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Regional amphibians of the Danube basin, Carpathians and western Alps. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 108 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 64381
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Recognisable river or lake fish, including migratory Atlantic Salmon. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 271 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 96744
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Editorial review: Recognisable Atlantic, Mediterranean or estuary fish. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 391 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 97990
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Recognisable Atlantic, Mediterranean or estuary fish. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 1503 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 100119
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Recognisable Atlantic, Mediterranean or estuary fish. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 536 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 102821
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Recognisable Atlantic, Mediterranean or estuary fish. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 1077 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 110042
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Recognisable river or lake fish, including migratory Atlantic Salmon. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 425 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 114127
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Woodland, forest and winter bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 1971 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 117048
+    },
+    {
+      "encounter_rarity": "unknown",
+      "inclusion_provenance": "Editorial review: Recognisable Atlantic, Mediterranean or estuary fish. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 245 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 118678
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Reedbed, wetland and eastern European waterbird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 1594 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 144512
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Coastal, offshore and passage bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 1979 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 144529
+    },
+    {
+      "encounter_rarity": "very_rare",
+      "inclusion_provenance": "Editorial review: Reedbed, wetland and eastern European waterbird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 1590 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 979813
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Woodland, forest and winter bird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 1043 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 1289697
+    },
+    {
+      "encounter_rarity": "rare",
+      "inclusion_provenance": "Editorial review: Reedbed, wetland and eastern European waterbird coverage. iNaturalist verifiable observation counts for the 20 approved Temperate Europe places: 1512 observations in the candidate snapshot.",
+      "seasonality": {},
+      "taxon_id": 1578961
+    }
+  ]
+}

@@ -64,7 +64,7 @@ class PublishedContentValidationTest(unittest.TestCase):
         second = validate(strict=False)
 
         self.assertEqual(first["source_digest"], second["source_digest"])
-        self.assertEqual(2_405, len(first["published_taxon_ids"]))
+        self.assertEqual(2_762, len(first["published_taxon_ids"]))
         self.assertGreater(len(first["missing_descriptions"]), 0)
         self.assertLess(len(first["missing_descriptions"]), len(first["published_taxon_ids"]))
         self.assertGreater(len(first["missing_conservation"]), 0)

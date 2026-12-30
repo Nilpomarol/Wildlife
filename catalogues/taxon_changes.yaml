@@ -1,4 +1,53 @@
 {
-  "schema_version": 1,
-  "changes": []
+  "changes": [
+    {
+      "accepted_taxon_id": 1720562,
+      "change_type": "renamed",
+      "previous_taxon_id": 9201,
+      "source_revision": "inaturalist-taxon:1720562:2026-12-27"
+    },
+    {
+      "accepted_taxon_id": 1696537,
+      "change_type": "renamed",
+      "previous_taxon_id": 42407,
+      "source_revision": "inaturalist-taxon:42407:2026-12-29"
+    },
+    {
+      "accepted_taxon_id": 1720264,
+      "change_type": "renamed",
+      "previous_taxon_id": 9202,
+      "source_revision": "inaturalist-taxon:1720264:2026-12-27"
+    },
+    {
+      "accepted_taxon_id": 1720219,
+      "change_type": "renamed",
+      "previous_taxon_id": 9203,
+      "source_revision": "inaturalist-taxon:1720219:2026-12-27"
+    },
+    {
+      "accepted_taxon_id": 1713187,
+      "change_type": "renamed",
+      "previous_taxon_id": 128191,
+      "source_revision": "inaturalist-taxon:1713187:2026-12-27"
+    },
+    {
+      "accepted_taxon_id": 1720028,
+      "change_type": "renamed",
+      "previous_taxon_id": 145363,
+      "source_revision": "inaturalist-taxon:1720028:2026-12-27"
+    },
+    {
+      "accepted_taxon_id": 1727614,
+      "change_type": "renamed",
+      "previous_taxon_id": 1177489,
+      "source_revision": "inaturalist-taxon:1727614:2026-12-27"
+    },
+    {
+      "accepted_taxon_id": 1725771,
+      "change_type": "split",
+      "previous_taxon_id": 1633756,
+      "source_revision": "inaturalist-taxon:1725771:2026-12-27"
+    }
+  ],
+  "schema_version": 1
 }

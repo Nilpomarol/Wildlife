@@ -4,6 +4,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
+import androidx.compose.ui.semantics.SemanticsProperties
 import androidx.compose.ui.test.SemanticsMatcher
 import androidx.compose.ui.test.assert
 import androidx.compose.ui.test.junit4.createComposeRule
@@ -12,11 +13,17 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performImeAction
+import androidx.compose.ui.test.performScrollTo
 import androidx.compose.ui.test.performTextInput
-import androidx.compose.ui.semantics.SemanticsProperties
+import com.wildlife.feasibility.data.RemoteUser
+import com.wildlife.feasibility.ui.album.WildlifeSheetContent
+import com.wildlife.feasibility.ui.screens.account.CreateAccount
+import com.wildlife.feasibility.ui.screens.account.Found
+import com.wildlife.feasibility.ui.screens.account.LinkActions
 import com.wildlife.feasibility.ui.screens.account.LinkProblem
 import com.wildlife.feasibility.ui.screens.account.LinkScreen
 import com.wildlife.feasibility.ui.screens.account.LinkUiState
+import com.wildlife.feasibility.ui.theme.AlbumTheme
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -38,19 +45,20 @@ class AccountScreenshotTest {
         "empty" to LinkUiState(problem = LinkProblem.EMPTY),
         "not-found" to LinkUiState("oscell", problem = LinkProblem.NOT_FOUND),
         "not-reached" to LinkUiState("ocell", problem = LinkProblem.NOT_REACHED),
+        "found" to LinkUiState("ocell", found = RemoteUser(1, "ocell", "Ocell de Prova", null, 1_284)),
     )
 
     @Test
     @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi")
-    fun phone() = capture("", states.keys, themes = listOf(false, true))
+    fun phone() = capture("", states.keys + "create", themes = listOf(false, true))
 
     @Test
     @Config(sdk = [34], qualifiers = "en-w360dp-h640dp-xhdpi")
-    fun smallPhoneInEnglish() = capture("-small-en", listOf("start", "not-found"))
+    fun smallPhoneInEnglish() = capture("-small-en", listOf("start", "not-found", "found", "create"))
 
     @Test
     @Config(sdk = [34], qualifiers = "ca-w412dp-h1400dp-xhdpi")
-    fun veryLargeText() = capture("-very-large", listOf("start", "not-found"), 1.8f)
+    fun veryLargeText() = capture("-very-large", listOf("start", "not-found", "found", "create"), 1.8f)
 
     @Test
     @Config(sdk = [34], qualifiers = "ca-w892dp-h412dp-land-xhdpi")
@@ -61,7 +69,20 @@ class AccountScreenshotTest {
     fun aNameIsWrittenAndSent() {
         var state by mutableStateOf(LinkUiState())
         var sent = 0
-        composeRule.setContent { LinkScreen(state, { state = LinkUiState(it) }, { sent++ }, {}) }
+        val done = mutableListOf<String>()
+        composeRule.setContent {
+            LinkScreen(
+                state,
+                LinkActions(
+                    onUsername = { state = LinkUiState(it) }, onFind = { sent++ }, onYes = { done += "yes" },
+                    onNo = {
+                        done += "no"
+                        state = state.copy(found = null)
+                    },
+                    onCreateAccount = { done += "create" },
+                ),
+            )
+        }
         val field = composeRule.onNodeWithContentDescription("Nom d’usuari")
 
         field.performTextInput("ocell")
@@ -74,6 +95,15 @@ class AccountScreenshotTest {
         val message = "iNaturalist no té cap usuari que es digui «ocell». Revisa com està escrit."
         composeRule.onNodeWithText(message).assertExists()
         field.assert(SemanticsMatcher.expectValue(SemanticsProperties.Error, message))
+
+        state = LinkUiState("ocell", found = RemoteUser(1, "ocell"))
+        composeRule.onNodeWithText("@ocell").assertExists()
+        composeRule.onNodeWithText("Sí, soc jo").performClick()
+        composeRule.onNodeWithText("No, el torno a escriure").performClick()
+        composeRule.onNodeWithText("Ets tu?").assertDoesNotExist()
+        composeRule.onNodeWithText("Crea un compte").performScrollTo().performClick()
+        composeRule.onNodeWithText("Ves al formulari").performClick()
+        assertEquals(listOf("yes", "no", "create"), done)
     }
 
     private fun capture(
@@ -82,7 +112,17 @@ class AccountScreenshotTest {
         var shown by mutableStateOf(names.first() to false)
         composeRule.setContent {
             key(shown) {
-                ScaledFont(fontScale) { SystemTheme(dark = shown.second) { LinkScreen(states.getValue(shown.first), {}, {}, {}) } }
+                ScaledFont(fontScale) {
+                    SystemTheme(dark = shown.second) {
+                        val state = states[shown.first]
+                        // A sheet is a window of its own, which the picture of the page leaves out.
+                        AlbumTheme {
+                            if (shown.first == "create") WildlifeSheetContent("Crea un compte a iNaturalist") { CreateAccount({}, {}) }
+                            else if (state?.found != null) WildlifeSheetContent("Ets tu?") { Found(state.found!!, LinkActions()) }
+                            else LinkScreen(state!!, LinkActions())
+                        }
+                    }
+                }
             }
         }
         for (name in names) for (dark in themes) {

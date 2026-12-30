@@ -27,7 +27,8 @@ class PlaceLabeler(private val context: Context) {
                 while (true) {
                     try {
                         repository.findPlaceNames(observations, hidden, language) { key, latitude, longitude ->
-                            geocoder.name(key, language, latitude, longitude)
+                            // The name is of the whole square of the key, so the exact place need not be told.
+                            geocoder.name(key, language, NearbyDiscoveryStore.coarsen(latitude), NearbyDiscoveryStore.coarsen(longitude))
                         }
                         break
                     } catch (_: IOException) {
@@ -35,6 +36,18 @@ class PlaceLabeler(private val context: Context) {
                     }
                 }
             }
+    }
+
+    /** The name of the place where the phone is, asked with it rounded. Null when the phone cannot tell now. */
+    fun nameOf(latitude: Double, longitude: Double): String? {
+        if (!Geocoder.isPresent()) return null
+        val language = context.withAppSettings().getString(R.string.language)
+        return try {
+            Geocoder(context, Locale.forLanguageTag(language))
+                .name("", language, NearbyDiscoveryStore.coarsen(latitude), NearbyDiscoveryStore.coarsen(longitude)).label
+        } catch (_: IOException) {
+            null
+        }
     }
 
     @Suppress("DEPRECATION")

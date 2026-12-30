@@ -42,6 +42,11 @@ class NearbyCachePolicyTest {
     }
 
     @Test
+    fun `an answer from before the search was only for animals is replaced`() {
+        assertFalse(isFresh(cached().copy(onlyAnimals = false)))
+    }
+
+    @Test
     fun `moving beyond the threshold invalidates the answer`() {
         // ~11 km north: comfortably past the 5 km threshold.
         assertFalse(isFresh(cached(), latitude = barcelona.first + 0.1))

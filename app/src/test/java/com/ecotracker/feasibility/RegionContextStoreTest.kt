@@ -89,4 +89,11 @@ class RegionContextStoreTest {
         assertEquals(CurrentRegionSource.LAST_KNOWN_FIX, store.currentRegion().source)
         assertEquals("mediterranean_europe", store.currentRegionKey(installed))
     }
+
+    @Test fun `the app has the colours of where the phone is, or of the latest sighting`() {
+        assertEquals("caribbean", appRegion("caribbean", loading = false, latestSighting = "east_africa", last = null))
+        assertEquals("east_africa", appRegion(null, loading = false, latestSighting = "east_africa", last = "caribbean"))
+        assertEquals("caribbean", appRegion(null, loading = true, latestSighting = null, last = "caribbean"))
+        assertNull(appRegion(null, loading = false, latestSighting = null, last = "caribbean"))
+    }
 }

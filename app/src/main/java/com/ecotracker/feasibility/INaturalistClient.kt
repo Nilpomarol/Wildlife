@@ -11,7 +11,7 @@ class INaturalistClient(
         longitude: Double,
         radiusKm: Int = 25,
         month: Int,
-        limit: Int = 100,
+        limit: Int = 200,
     ): List<NearbySpecies> {
         require(latitude in -90.0..90.0 && longitude in -180.0..180.0)
         require(radiusKm in 1..200)
@@ -25,6 +25,8 @@ class INaturalistClient(
                     "radius" to radiusKm.toString(),
                     "month" to month.toString(),
                     "quality_grade" to "research",
+                    // Without this, plants and insects take most of the places.
+                    "taxon_id" to ALBUM_ANIMALS,
                     "hrank" to "species",
                     "lrank" to "species",
                     "locale" to "ca",
@@ -77,6 +79,9 @@ class INaturalistClient(
     }
 
     companion object {
+        /** Birds, mammals, reptiles, amphibians, and fish in two groups: ray-finned, and sharks and rays. */
+        private const val ALBUM_ANIMALS = "3,40151,26036,20978,47178,47273"
+
         private val REQUEST_POLICY = ReadOnlyRequestPolicy(
             serviceName = "iNaturalist",
             userAgent = WildlifeNetworkIdentity.BIOLOGICAL_DATA_USER_AGENT,

@@ -37,6 +37,8 @@ data class NearbyResults(
     /** First those of the goal, and then the most reported. */
     val toFind: List<Reported>,
     val found: List<AlbumEntry>,
+    /** The town, when the phone knows it. */
+    val place: String? = null,
 )
 
 /** Species that are not in the [album] are left out. */
@@ -52,6 +54,7 @@ internal fun nearbyResults(
     return NearbyResults(
         regionKey = album.regionKey,
         radiusKm = last.radiusKm,
+        place = last.place,
         month = last.month,
         searchedOn = Instant.ofEpochMilli(last.fetchedAtMs).atZone(ZoneId.systemDefault()).toLocalDate(),
         toFind = seen.filter { (entry, _) -> !entry.found }

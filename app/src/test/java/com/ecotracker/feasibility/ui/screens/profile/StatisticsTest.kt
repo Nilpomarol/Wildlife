@@ -7,6 +7,7 @@ import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.data.Snapshot
 import com.wildlife.feasibility.data.testObservation
 import com.wildlife.feasibility.game.calculateProgress
+import com.wildlife.feasibility.ui.screens.collection.face
 import com.wildlife.feasibility.ui.screens.nearby.NearbyResults
 import com.wildlife.feasibility.ui.screens.nearby.Reported
 import com.wildlife.feasibility.ui.screens.records.Records
@@ -65,6 +66,24 @@ class StatisticsTest {
     }
 
     @Test
+    fun `years, best days and species seen once`() {
+        val records = records(
+            seen("2024-03-10"), seen("2026-03-10"), seen("2026-03-10", HOOPOE), seen("2026-03-10", LYNX), seen(null, KESTREL),
+        )
+        val statistics = statistics(records, today)
+        assertEquals(listOf(2024 to 1, 2025 to 0, 2026 to 2), statistics.years)
+        assertEquals(listOf(LocalDate.of(2026, 3, 10) to 2), statistics.bestDays.map { it.day to it.new })
+        assertEquals(setOf(HOOPOE, LYNX, KESTREL), records.seenOnce.mapTo(HashSet()) { it.card.taxonId })
+    }
+
+    @Test
+    fun `a series has the drawing of one of its own species`() {
+        val vultures = records(seen("2025-05-01", KESTREL)).goals.single { it.seriesKey != null && it.entries.any { entry -> entry.taxonId == KESTREL } }
+        assertEquals(true, vultures.entries.face.silhouette?.exact)
+        assertTrue(vultures.entries.face.essential || vultures.entries.face.icon)
+    }
+
+    @Test
     fun `steps are round and in order`() {
         assertEquals(listOf(0, 1, 2, 3, 4), listOf(0, 1, 10, 40, 100).map { heatStep(it, 100) })
         assertEquals(listOf(5, 5, 10, 25, 50, 250), listOf(3, 24, 49, 96, 240, 1200).map(::gridStep))
@@ -95,6 +114,7 @@ class StatisticsTest {
     private companion object {
         const val ROBIN = 13094L
         const val HOOPOE = 20969L
+        const val KESTREL = 472766L
         const val LYNX = 41975L
         const val SPAIN = 6774L
         const val KENYA = 7042L

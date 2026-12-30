@@ -14,6 +14,7 @@ import androidx.compose.ui.test.assertCountEquals
 import androidx.compose.ui.test.click
 import androidx.compose.ui.test.hasContentDescription
 import androidx.compose.ui.test.hasScrollToIndexAction
+import androidx.compose.ui.test.hasSetTextAction
 import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.isSelectable
 import androidx.compose.ui.test.isSelected
@@ -25,6 +26,7 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performScrollToNode
+import androidx.compose.ui.test.performTextReplacement
 import androidx.compose.ui.test.performTouchInput
 import androidx.test.core.app.ApplicationProvider
 import com.wildlife.feasibility.LocalDataInventory
@@ -36,21 +38,28 @@ import com.wildlife.feasibility.data.PlaceName
 import com.wildlife.feasibility.data.Snapshot
 import com.wildlife.feasibility.data.testObservation
 import com.wildlife.feasibility.game.calculateProgress
+import com.wildlife.feasibility.ui.album.AWARD_STARS
+import com.wildlife.feasibility.ui.album.Award
 import com.wildlife.feasibility.ui.album.Rank
 import com.wildlife.feasibility.ui.album.WildlifeSheetContent
+import com.wildlife.feasibility.ui.screens.celebration.CelebrationTrial
 import com.wildlife.feasibility.ui.screens.collection.AlbumBackground
-import com.wildlife.feasibility.ui.screens.profile.AccountScreen
-import com.wildlife.feasibility.ui.screens.profile.AwardsScreen
-import com.wildlife.feasibility.ui.screens.profile.Confirmation
-import com.wildlife.feasibility.ui.screens.profile.DataScreen
 import com.wildlife.feasibility.ui.screens.nearby.NearbyResults
 import com.wildlife.feasibility.ui.screens.nearby.Reported
+import com.wildlife.feasibility.ui.screens.profile.AwardExplained
+import com.wildlife.feasibility.ui.screens.profile.AwardsScreen
+import com.wildlife.feasibility.ui.screens.profile.Confirmation
+import com.wildlife.feasibility.ui.screens.profile.CreditsScreen
+import com.wildlife.feasibility.ui.screens.profile.DataScreen
+import com.wildlife.feasibility.ui.screens.profile.DeleteForm
 import com.wildlife.feasibility.ui.screens.profile.GoalsScreen
+import com.wildlife.feasibility.ui.screens.profile.NameForm
 import com.wildlife.feasibility.ui.screens.profile.ProfileScreen
+import com.wildlife.feasibility.ui.screens.profile.Ranks
+import com.wildlife.feasibility.ui.screens.profile.SeenOnceScreen
 import com.wildlife.feasibility.ui.screens.profile.SettingsActions
 import com.wildlife.feasibility.ui.screens.profile.SettingsScreen
 import com.wildlife.feasibility.ui.screens.profile.StatisticsScreen
-import com.wildlife.feasibility.ui.screens.profile.TitleChoices
 import com.wildlife.feasibility.ui.screens.records.RecordsActions
 import com.wildlife.feasibility.ui.screens.records.RecordsActivity
 import com.wildlife.feasibility.ui.screens.records.RecordsUiState
@@ -115,17 +124,19 @@ class CardScreenshotTest {
     private val explorer by lazy { state(seen("mediterranean_europe", SPAIN, 100, 1)) }
     private val none by lazy { state(emptyList()) }
 
+    private fun RecordsUiState.award(award: Award) = records!!.awards.first { it.award == award }
+
     private class Shot(val name: String, val content: @Composable () -> Unit)
 
-    private fun profile(name: String, title: Rank? = null, state: () -> RecordsUiState) =
-        Shot(name) { state().let { ProfileScreen(it.copy(title = title ?: it.rank), RecordsActions(), NOW_MS) } }
+    private fun profile(name: String, state: () -> RecordsUiState) =
+        Shot(name) { ProfileScreen(state(), RecordsActions(), RecordsActivity(nowMs = NOW_MS)) }
 
     private fun settings(name: String, localData: LocalDataInventory? = phoneData, state: () -> RecordsUiState) = Shot(name) {
-        SettingsScreen(state(), ThemeChoice.SYSTEM, null, localData, RecordsActions(), SettingsActions(), NOW_MS)
+        SettingsScreen(state(), ThemeChoice.SYSTEM, null, true, localData, localData != null, RecordsActions(), SettingsActions(onTryCelebration = {}), NOW_MS)
     }
 
     private fun data(name: String, activity: RecordsActivity = RecordsActivity(nowMs = NOW_MS), state: () -> RecordsUiState) =
-        Shot(name) { DataScreen(state(), activity, RecordsActions()) }
+        Shot(name) { DataScreen(state(), activity, RecordsActions(), SettingsActions()) }
 
     /** What a sheet has inside, because a picture of the page leaves the sheet out. */
     private fun sheet(name: String, title: Int, content: @Composable () -> Unit) = Shot(name) {
@@ -140,13 +151,18 @@ class CardScreenshotTest {
     }
 
     private val main = listOf(
-        profile("profile", Rank.Naturalist) { full }, Shot("awards") { AwardsScreen(full, RecordsActions()) },
+        profile("profile") { full }, Shot("awards") { AwardsScreen(full, RecordsActions()) },
         Shot("statistics") { StatisticsScreen(full, RecordsActions()) }, Shot("goals") { GoalsScreen(full, nearby, RecordsActions()) },
-        settings("settings") { full }, data("data") { full },
-        Shot("account") { AccountScreen(full, RecordsActions(), SettingsActions(), NOW_MS) },
-        sheet("sheet-title", R.string.settings_choose_title) { TitleChoices(Rank.LegendaryRanger, Rank.Naturalist) {} },
-        sheet("sheet-delete", R.string.delete_question) {
-            Confirmation(R.string.delete_text, R.string.delete_keep, R.string.delete_all, {}, {})
+        Shot("once") { SeenOnceScreen(full, RecordsActions()) }, settings("settings") { full }, data("data") { full },
+        Shot("credits") { CreditsScreen({}, {}) },
+        sheet("sheet-ranks", R.string.ranks_title) { Ranks(Rank.Tracker) },
+        sheet("sheet-name", R.string.name_title) { NameForm("Nora", "ocell") {} },
+        sheet("sheet-award", R.string.award_land_birds) { AwardExplained(full.award(Award.LandBirds), RecordsActions()) },
+        sheet("sheet-award-year", R.string.award_all_year) { AwardExplained(few.award(Award.AllYear), RecordsActions()) },
+        sheet("sheet-award-region", R.string.region_mediterranean_europe) { AwardExplained(full.award(Award.Region), RecordsActions()) },
+        sheet("sheet-delete", R.string.delete_question) { DeleteForm({}, {}) },
+        sheet("sheet-images", R.string.settings_images) {
+            Confirmation(R.string.images_text, R.string.images_keep, R.string.images_free, {}, {})
         },
     )
 
@@ -159,10 +175,11 @@ class CardScreenshotTest {
     fun others() = capture(
         "",
         listOf(
-            profile("none") { none }, profile("not-linked") { none.copy(login = null) }, profile("few") { few },
+            profile("none") { none }, profile("not-linked") { none.copy(login = null, name = null) }, profile("few") { few },
+            profile("old-data") { few.copy(syncedAtMs = NOW_MS - 9 * DAY_MS) },
             profile("loading") { RecordsUiState() }, profile("failed") { RecordsUiState(loading = false, failed = true) },
             Shot("statistics-few") { StatisticsScreen(few, RecordsActions()) }, Shot("goals-few") { GoalsScreen(few, null, RecordsActions()) },
-            settings("settings-not-linked") { none.copy(login = null) },
+            settings("settings-not-linked") { none.copy(login = null, name = null) },
             settings("settings-failed", null) { RecordsUiState(loading = false, failed = true) },
             data("data-old") { few.copy(syncedAtMs = NOW_MS - 3 * DAY_MS) },
             data("data-failed", RecordsActivity(syncFailed = true, nowMs = NOW_MS)) { few.copy(syncedAtMs = NOW_MS - 9 * DAY_MS) },
@@ -195,27 +212,38 @@ class CardScreenshotTest {
                 RecordsActions(
                     onSettings = { opened += "settings" }, onBack = { opened += "back" }, onPlaces = { opened += "places" },
                     onAwards = { opened += "awards" }, onRegion = { opened += it }, onGoal = { opened += "goal" },
-                    onGoals = { opened += "goals" }, onStatistics = { opened += "statistics" }, onData = { opened += "data" },
+                    onName = { opened += it }, onGoals = { opened += "goals" }, onStatistics = { opened += "statistics" }, onData = { opened += "data" },
                 ),
             )
         }
         val page = composeRule.onAllNodes(hasScrollToIndexAction()).onFirst()
         composeRule.onNodeWithContentDescription("Configuració").performClick()
         composeRule.onNodeWithContentDescription("Enrere").performClick()
-        page.performScrollToNode(hasText("països"))
+        composeRule.onNodeWithText("ocell").performClick()
+        composeRule.onNode(hasSetTextAction()).performTextReplacement("Nora")
+        composeRule.onNodeWithText("Desa").performClick()
         composeRule.onNodeWithText("països").performClick()
         composeRule.onNodeWithText("espècies").performClick()
         page.performScrollToNode(hasText("El teu objectiu"))
         composeRule.onNodeWithText("Canvia").performClick()
-        composeRule.onNodeWithText("Te’n falten", substring = true).performClick()
-        page.performScrollToNode(hasText("Pàgina d’icones"))
-        composeRule.onNodeWithText(" de ${full.records!!.awards.size}", substring = true).performClick()
-        composeRule.onAllNodesWithText("Pàgina d’icones").onFirst().performClick()
-        page.performScrollToNode(hasText("Totes les estadístiques"))
-        composeRule.onNodeWithText("Totes les estadístiques").performClick()
-        page.performScrollToNode(hasText("Dades d’iNaturalist"))
-        composeRule.onNodeWithText("Dades d’iNaturalist").performClick()
-        assertEquals(listOf("settings", "back", "places", "statistics", "goals", "goal", "awards", "mediterranean_europe", "statistics", "data"), opened)
+        composeRule.onNodeWithText("Imprescindibles, ", substring = true).performClick()
+        page.performScrollToNode(hasText("Insígnies"))
+        composeRule.onNodeWithText(" de ${full.records!!.awards.size * AWARD_STARS} estrelles", substring = true).performClick()
+        page.performScrollToNode(hasText("Estadístiques"))
+        composeRule.onNodeWithText("Estadístiques").performClick()
+        composeRule.onNodeWithText("iNaturalist").performClick()
+        assertEquals(listOf("settings", "back", "Nora", "places", "statistics", "goals", "goal", "awards", "statistics", "data"), opened)
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi")
+    fun theBadgeOfARegionLeadsToIt() {
+        val opened = mutableListOf<String>()
+        composeRule.setContent { AwardsScreen(full, RecordsActions(onRegion = { opened += it })) }
+        composeRule.onAllNodes(hasScrollToIndexAction()).onFirst().performScrollToNode(hasText("Europa mediterrània"))
+        composeRule.onNodeWithText("Europa mediterrània").performClick()
+        composeRule.onNodeWithText("Mira ", substring = true).performClick()
+        assertEquals(listOf("mediterranean_europe"), opened)
     }
 
     @Test
@@ -242,35 +270,37 @@ class CardScreenshotTest {
     @Config(sdk = [34], qualifiers = "ca-w412dp-h2100dp-xhdpi")
     fun settingsAreChangedAndNothingIsDeletedByMistake() {
         val done = mutableListOf<Any?>()
-        val actions = RecordsActions(
-            onAccount = { done += "account" }, onData = { done += "data" }, onNotInAlbum = { done += "not in album" },
-            onNotOnMap = { done += "not on map" }, onSync = { done += "sync" },
-        )
+        val actions = RecordsActions(onData = { done += "data" }, onSync = { done += "sync" }, onBack = { done += "back" })
         val settings = SettingsActions(
-            onTheme = { done += it }, onLanguage = { done += it }, onTitle = { done += it },
+            onTheme = { done += it }, onLanguage = { done += it }, onHomeMap = { done += "map $it" }, onPermissions = { done += "permissions" },
+            onFreeImages = { done += "images" }, onCredits = { done += "credits" }, onPublicProfile = { done += "profile" },
             onCopyReport = { done += "report" }, onDelete = { done += "delete" }, onUnlink = { done += "unlink" },
+            onTryCelebration = { done += it }, onTryRegions = { done += "regions" },
         )
         var page by mutableStateOf(0)
         composeRule.setContent {
-            when (page) {
-                0 -> SettingsScreen(full, ThemeChoice.SYSTEM, "ca", phoneData, actions, settings, NOW_MS)
-                1 -> AccountScreen(full, actions, settings, NOW_MS)
-                else -> DataScreen(full, RecordsActivity(nowMs = NOW_MS), actions)
-            }
+            if (page == 0) SettingsScreen(full, ThemeChoice.DARK, "ca", true, phoneData, true, actions, settings, NOW_MS)
+            else DataScreen(full, RecordsActivity(nowMs = NOW_MS), actions, settings)
         }
         fun press(vararg texts: String) = texts.forEach { composeRule.onNodeWithText(it).performClick() }
 
-        press("Fosc", "Idioma", "Com el telèfon", "Títol", "Explorador/a", "Compte", "Actualització", "No són a l’àlbum", "Fora del mapa")
-        press("Copia l’informe de prova", "Esborra les dades de Wildlife", "Conserva-les")
-        assertEquals(
-            listOf(ThemeChoice.DARK, null, Rank.Explorer, "account", "data", "not in album", "not on map", "report"), done,
-        )
+        press("Clar", "Com el telèfon", "Idioma", "English", "Portada d’Inici", "Última espècie", "iNaturalist", "Ubicació", "Imatges desades", "Conserva-les")
+        press("Imatges desades", "Allibera l’espai", "Fonts i llicències", "Copia l’informe d’errors", "Prova celebracions i regions", "Icona nova")
+        press("Prova celebracions i regions", "Mapa amb regions completes")
         press("Esborra les dades de Wildlife", "Esborra-ho tot")
+        composeRule.onNode(hasSetTextAction()).performTextReplacement("esborr")
+        press("Esborra-ho tot", "Conserva-les")
+        assertEquals(
+            listOf(ThemeChoice.LIGHT, ThemeChoice.SYSTEM, "en", "map false", "data", "permissions", "images", "credits", "report", CelebrationTrial.ICON, "regions"),
+            done,
+        )
+        press("Esborra les dades de Wildlife")
+        composeRule.onNode(hasSetTextAction()).performTextReplacement("esborra ")
+        press("Esborra-ho tot")
         page = 1
+        press("Actualitza ara", "Perfil públic a iNaturalist")
         press("Desenllaça el compte", "Continua enllaçat", "Desenllaça el compte", "Desenllaça")
-        page = 2
-        press("Actualitza ara", "No són a l’àlbum")
-        assertEquals(listOf("delete", "unlink", "sync", "not in album"), done.drop(8))
+        assertEquals(listOf("delete", "sync", "profile", "unlink"), done.drop(11))
     }
 
     private fun capture(suffix: String, shots: List<Shot>, fontScale: Float = 1f, themes: List<Boolean> = listOf(false, true)) {

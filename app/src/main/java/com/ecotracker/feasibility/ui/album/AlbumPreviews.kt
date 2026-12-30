@@ -15,6 +15,7 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
@@ -28,17 +29,19 @@ import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
+import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.game.posterLayers
+import com.wildlife.feasibility.ui.theme.AlbumDimens
 import com.wildlife.feasibility.ui.theme.AlbumRegions
 import com.wildlife.feasibility.ui.theme.AlbumShapes
 import com.wildlife.feasibility.ui.theme.AlbumTheme
-import com.wildlife.feasibility.ui.theme.AlwaysDark
 import com.wildlife.feasibility.ui.theme.CelebrationTheme
 import com.wildlife.feasibility.ui.theme.CompletedPageTheme
 import com.wildlife.feasibility.ui.theme.RegionTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
+import com.wildlife.feasibility.ui.theme.celebrationColors
 import java.util.Locale
 
 /*
@@ -53,6 +56,8 @@ import java.util.Locale
 @Preview(heightDp = 1500) @Composable private fun ControlsLight() = AlbumTheme(dark = false) { ControlPieces() }
 @Preview(heightDp = 1500) @Composable private fun ControlsDark() = AlbumTheme(dark = true) { ControlPieces() }
 
+@Preview(heightDp = 700) @Composable private fun PhotosLight() = AlbumTheme(dark = false) { PhotoPieces() }
+@Preview(heightDp = 700) @Composable private fun PhotosDark() = AlbumTheme(dark = true) { PhotoPieces() }
 @Preview(heightDp = 1200) @Composable private fun ListsLight() = AlbumTheme(dark = false) { ListPieces() }
 @Preview(heightDp = 1200) @Composable private fun ListsDark() = AlbumTheme(dark = true) { ListPieces() }
 
@@ -70,6 +75,12 @@ private fun Page(content: @Composable ColumnScope.() -> Unit) = Column(
 /** The posters of the three regions at several moments, the ranks and the awards. */
 @Composable
 internal fun ArtPieces() = Page {
+    RegionRow(AlbumRegions.MEDITERRANEAN, 300, listOf("300 de 798 espècies", "Icones 3 de 5, imprescindibles 10 de 10"), {}, here = true)
+    RegionRow(AlbumRegions.CARIBBEAN, 0, listOf("800 espècies per trobar"), {})
+    Row(Modifier.padding(horizontal = WildlifeSpacing.Screen), Arrangement.spacedBy(WildlifeSpacing.Small)) {
+        SearchButton("Cerca una regió o una espècie", {}, Modifier.weight(1f))
+        SmallButton(AlbumIcons.INaturalist, "Obre iNaturalist", "Obre iNaturalist", {})
+    }
     listOf(
         AlbumRegions.MEDITERRANEAN to listOf(300, 60),
         AlbumRegions.EAST_AFRICA to listOf(300, 30),
@@ -105,14 +116,18 @@ internal fun ArtPieces() = Page {
     Row(Modifier.padding(horizontal = WildlifeSpacing.Screen)) {
         Rank.entries.forEach { RankEmblem(it, Modifier.weight(1f).padding(2.dp), reached = it <= Rank.Tracker) }
     }
-    SectionHeader("Distincions")
-    Award.entries.chunked(3).forEachIndexed { row, awards ->
+    SectionHeader("Insígnies")
+    Award.entries.chunked(3).forEach { awards ->
         Row(Modifier.padding(horizontal = WildlifeSpacing.Screen, vertical = WildlifeSpacing.Small)) {
-            awards.forEach { AwardBadge(it, if (row == 0) 5 else 3, 5, Modifier.weight(1f), detail = "Europa mediterrània") }
+            awards.forEach { award ->
+                val stars = award.ordinal % (AWARD_STARS + 1)
+                val region = AlbumRegions.EAST_AFRICA.takeIf { award == Award.Region }
+                AwardBadge(award, stars, (4 to 10).takeIf { stars < AWARD_STARS }, Modifier.weight(1f), regionKey = region)
+            }
         }
     }
     Row(Modifier.padding(horizontal = WildlifeSpacing.Screen)) {
-        Award.entries.forEach { AwardDisc(it, true, Modifier.weight(1f).height(56.dp)) }
+        for (stars in 0..AWARD_STARS) AwardEmblem(Award.Region, stars, Modifier.weight(1f), AlbumRegions.TEMPERATE_EUROPE)
     }
 }
 
@@ -135,17 +150,25 @@ internal fun CardPieces() = Page {
             UserPhoto(it.photoUrl, it.group, Modifier.fillMaxWidth().height(200.dp))
         }
     }
-    SectionHeader("De cinc en cinc")
-    Five(species.drop(1).take(5))
+    SectionHeader("Un carrusel", action = "Totes", onAction = {})
+    Carousel(species, SpeciesCardModel::taxonId, AlbumDimens.CarouselCard) { it, modifier -> SpeciesCard(it, {}, modifier) }
+    SectionHeader("Un carrusel curt")
+    Carousel(species.take(2), SpeciesCardModel::taxonId, AlbumDimens.CarouselSmall, onAll = {}) { it, modifier -> SpeciesCard(it, {}, modifier) }
+    Row(Modifier.padding(WildlifeSpacing.Screen), Arrangement.spacedBy(WildlifeSpacing.Small)) {
+        DoorButton(AlbumIcons.Chart, "Estadístiques", "Anys, mesos i dies", {}, Modifier.weight(1f))
+        DoorButton(AlbumIcons.INaturalist, "iNaturalist", "Al dia", {}, Modifier.weight(1f))
+    }
+    ProgressDoor("Ànecs, oques i cignes", 17, 33, {}) { Icon(AlbumIcons.Paw, null) }
+    StepList(
+        listOf(Step(AlbumIcons.Photos, "Tria les fotos", "D’un sol animal."), Step(AlbumIcons.Globe, "Entra a la teva regió", "Quan sigui pública.")),
+        Modifier.padding(WildlifeSpacing.Screen),
+    )
+    StepLine(listOf("Compartida", "Pública", "A la regió"), done = 1)
+    for (color in listOf(0f, 0.4f, 1f)) RegionLandscape(Modifier.padding(WildlifeSpacing.Small).fillMaxWidth().height(100.dp), color)
     CompletedPageTheme {
-        Column(
-            Modifier
-                .padding(WildlifeSpacing.Small)
-                .background(AlbumTheme.colors.page, AlbumShapes.Panel)
-                .padding(vertical = WildlifeSpacing.Card),
-        ) {
-            Text("Pàgina completa", Modifier.padding(start = 16.dp, bottom = 12.dp), style = AlbumTheme.type.series)
-            Five(species.filter { it.photoUrl != null }.take(5).mapIndexed { i, it -> it.copy(found = true, icon = i < 3) })
+        Column(Modifier.padding(WildlifeSpacing.Small).background(AlbumTheme.colors.page, AlbumShapes.Card).padding(vertical = WildlifeSpacing.Card)) {
+            SectionHeader("Pàgina completa", small = true, progress = 5 to 5)
+            Cards(species.filter { it.photoUrl != null }.take(three.count).mapIndexed { i, it -> it.copy(found = true, icon = i < 2) }, three)
         }
     }
     SectionHeader("Text molt gran")
@@ -156,36 +179,36 @@ internal fun CardPieces() = Page {
 private fun Cards(species: List<SpeciesCardModel>, columns: SpeciesColumns) =
     SpeciesCardRow(species, columns, {}, Modifier.padding(horizontal = WildlifeSpacing.Screen))
 
-@Composable
-private fun Five(species: List<SpeciesCardModel>) {
-    val columns = rememberSpeciesColumns(5)
-    species.chunked(columns.count).forEach { Cards(it, columns) }
-}
-
 /** What Collection, the regions and the search are made of: series, regions, results and the map. */
 @Composable
 internal fun ListPieces() = Page {
     val species = sampleSpecies()
     val three = rememberSpeciesColumns(3)
-    SeriesHeader("Ungulats i elefants", found = 2, total = 9)
+    SectionHeader("Ungulats i elefants", small = true, progress = 2 to 9)
     SpeciesCardRow(
-        species.take(three.count - 1), three, {}, Modifier.padding(horizontal = WildlifeSpacing.Screen), rest = 7,
-    )
-    SeriesHeader("Rapinyaires diürnes", found = 12, total = 30)
-    species.take(3).forEach {
-        SpeciesRow(it, AnnotatedString("Europa mediterrània"), {}, match = 0..2)
+        species.take(three.count - 1), three, {}, Modifier.padding(horizontal = WildlifeSpacing.Screen),
+    ) { RestCard(7, {}, it, three.size) }
+    SpeciesCardRow(species.take(three.count - 1), three, {}, Modifier.padding(horizontal = WildlifeSpacing.Screen)) {
+        RestCard(null, {}, it, three.size)
     }
-    LandMap(
-        MapWindow.World, "Mapa", Modifier.fillMaxWidth().height(260.dp).padding(vertical = WildlifeSpacing.Card),
-        regions = mapOf(
-            AlbumRegions.MEDITERRANEAN to RegionOnMap.Found, AlbumRegions.CARIBBEAN to RegionOnMap.ToFind,
+    SectionHeader("Rapinyaires diürnes", small = true, progress = 12 to 30, open = true) {}
+    SectionHeader("Limícoles", small = true, progress = 3 to 35, open = false) {}
+    SectionHeader("Completa", small = true, progress = 5 to 5)
+    SectionHeader("2025", detail = "12 espècies noves")
+    SectionHeader("Doñana i Andújar", detail = "3-5 maig 2025") {}
+    species.take(3).forEach {
+        SpeciesRow(it, AnnotatedString("Europa mediterrània"), {}, match = listOf(0..2))
+    }
+    AreaMap(
+        MapMarks(
+            own = mapOf(GeoPoint(2.2f, 41.4f) to null), stars = true, common = List(5) { CommonArea(GeoPoint(-6.4f + it, 37f), it) },
         ),
-        points = listOf(GeoPoint(2.2f, 41.4f)),
+        "Mapa", "Cada punt és una zona d’uns 10 km, no el lloc exacte.",
     )
     PhotoMap(
         listOf(
-            MapPhoto(GeoPoint(2.2f, 41.4f), null, "birds", 12, wide = false),
-            MapPhoto(GeoPoint(-6.4f, 37f), null, "mammals", 1, wide = true),
+            MapPhoto(GeoPoint(2.2f, 41.4f), null, "birds", 12, wide = false, place = "Barcelona"),
+            MapPhoto(GeoPoint(-6.4f, 37f), null, "mammals", 1, wide = true, place = "Doñana"),
         ),
         "Mapa amb fotos", { "Lloc" }, { _, _ -> true }, Modifier.fillMaxWidth().height(260.dp),
     )
@@ -203,7 +226,7 @@ internal fun ListPieces() = Page {
         listOf(1, 1, 0, 0, 4, 2, 0, 0, 0, 0, 1, 0), "Mesos", Locale("ca"),
         Modifier.padding(horizontal = WildlifeSpacing.Screen),
     )
-    WildlifeLoading("S’està obrint l’àlbum…")
+    WildlifeLoading("S’està obrint la regió…")
 }
 
 /** Buttons, tabs, filters, strips and messages, and the two pages with colours of their own. */
@@ -212,6 +235,7 @@ internal fun ControlPieces() = Page {
     var tab by remember { mutableIntStateOf(0) }
     var filter by remember { mutableIntStateOf(1) }
     val side = Modifier.padding(horizontal = WildlifeSpacing.Screen)
+    MainPageTitle("Aquesta setmana fa 2 anys", Rank.Tracker, 0.6f, {}, Notice(AlbumIcons.Clock, "Dades de fa 9 dies"))
     SectionHeader("Acabades d’afegir", action = "Col·lecció")
     FilterRow(
         listOf(
@@ -224,7 +248,8 @@ internal fun ControlPieces() = Page {
         filter, { filter = it },
     )
     SegmentedTabs(listOf("Totes", "Trobades", "Per trobar"), tab, { tab = it }, side.padding(vertical = 12.dp))
-    WildlifeButton("Obre l’àlbum", {}, side)
+    IconTabs(listOf(AlbumIcons.TwoColumns to "Targetes", AlbumIcons.Index to "Quadrets"), tab % 2, { tab = it }, side)
+    WildlifeButton("Obre la regió", {}, side)
     WildlifeButton("Afegeix fotos", {}, side.padding(vertical = 12.dp), secondary = true)
     Row(side.fillMaxWidth(), Arrangement.SpaceBetween, Alignment.CenterVertically) {
         listOf(AlbumIcons.Back, AlbumIcons.Search, AlbumIcons.Settings, AlbumIcons.Map, AlbumIcons.Timeline)
@@ -236,12 +261,18 @@ internal fun ControlPieces() = Page {
         ProgressDots(7, 12)
         TextLink("Fes servir el web", {})
     }
+    Row(side.fillMaxWidth(), Arrangement.SpaceBetween) {
+        listOf(0f, 0.25f, 0.5f, 0.75f, 1f).forEach { PageDots(3, { it }) }
+    }
     WildlifeStrip(AlbumIcons.Offline, "Sense connexió. Pots veure tot el que ja és al telèfon.", side.padding(top = 12.dp))
     WildlifeStrip(AlbumIcons.Clock, "Dades de fa 9 dies", side.padding(top = 8.dp), action = "Per què?")
     Column(side.padding(top = 12.dp)) {
-        FactRow(AlbumIcons.Star, "Imprescindible d’aquest àlbum")
+        FactRow(AlbumIcons.Star, "Imprescindible de la regió")
         FactRow(AlbumIcons.Index, "Tords, pit-rojos i papamosques: 8 de 30") {}
     }
+        ListRow("Ubicació", "Permesa", icon = AlbumIcons.Place, note = "Per saber a quina regió ets") {}
+    ListRow("Esborra les dades de Wildlife", icon = AlbumIcons.Bin, danger = true) {}
+    WildlifeButton("Esborra-ho tot", {}, Modifier.padding(WildlifeSpacing.Screen), danger = true)
     WildlifeMessage(
         "Encara no hi ha cap sortida",
         "Aquí hi haurà cada visita a un lloc, amb les fotos i les espècies d’aquell dia.",
@@ -252,8 +283,18 @@ internal fun ControlPieces() = Page {
             SegmentedTabs(listOf("Tres columnes", "Dues"), 0, {}, onPanel = true)
         }
     }
-    AlwaysDark { ColouredPage("Trobada", "Dissabte 24 de desembre, 10.42") }
-    CelebrationTheme { ColouredPage("Àguila cuabarrada", "La primera que trobes") }
+    SearchField("fals", {}, "Cerca els teus animals", side.padding(top = 12.dp), onClose = {})
+    Column(side.background(AlbumTheme.colors.surface, AlbumShapes.Large).padding(horizontal = WildlifeSpacing.Screen)) {
+        ChoiceTitle("Columnes", Modifier.padding(top = WildlifeSpacing.Small))
+        ChoiceRow("Dues", true, {}) { Icon(AlbumIcons.TwoColumns, null) }
+        ChoiceRow("Tres", false, {}) { Icon(AlbumIcons.ThreeColumns, null) }
+    }
+    IconPanel(
+        AlbumIcons.NoMap, "Sense ubicació pública", "No surt al mapa.", side.padding(top = 12.dp),
+    )
+    IconPanel(AlbumIcons.Route, "Delta de l’Ebre", "Sortida · 3 de maig de 2026", side.padding(vertical = 12.dp), onClick = {})
+    Pill(AlbumIcons.Paw, "Espècie nova", side.padding(bottom = 12.dp), end = "+100")
+    CelebrationTheme(celebrationColors(null)) { ColouredPage("Àguila cuabarrada", "La primera que trobes") }
 }
 
 @Composable
@@ -280,12 +321,12 @@ private fun sampleSpecies(): List<SpeciesCardModel> {
                 silhouette = catalogue?.images?.get(id)?.silhouette(),
             )
         listOf(
-            card(2599, 192, "Blauet", "birds", found = true),
-            card(41975, 364, "Linx ibèric", "mammals", found = true, icon = true),
-            card(73222, 90, "Flamenc rosat", "birds", found = false),
-            card(42350, 378, "Cabra salvatge", "mammals", found = false),
+            card(2599, 192, "Blauet", "birds", found = true).copy(essential = true),
+            card(41975, 364, "Linx ibèric", "mammals", found = true, icon = true).copy(rarity = EncounterRarity.VERY_RARE),
+            card(73222, 90, "Flamenc rosat", "birds", found = false).copy(essential = true),
+            card(42350, 378, "Cabra salvatge", "mammals", found = false, icon = true),
             card(2191, 194, "Abellerol", "birds", found = false),
-            card(27726, 605, "Salamandra", "amphibians", found = true),
+            card(27726, 605, "Salamandra", "amphibians", found = true).copy(rarity = EncounterRarity.RARE),
             card(7278, 253, "Mallerenga cuallarga o senyoreta", "birds", found = true),
             card(1473498, 529, "Podarcis lusitanicus", "reptiles", found = false).copy(nameIsScientific = true),
             card(100119, 759, "Anfós", "fish", found = true).copy(photoUrl = null),
@@ -293,4 +334,21 @@ private fun sampleSpecies(): List<SpeciesCardModel> {
             card(144467, 38, "Àguila cuabarrada", "birds", found = true, icon = true),
         )
     }
+}
+
+@Composable
+private fun PhotoPieces() = Column(Modifier.background(AlbumTheme.colors.page).padding(16.dp), Arrangement.spacedBy(12.dp)) {
+    PhotoCard(1.5f, photo = { UserPhoto(null, "birds", Modifier.fillMaxSize()) }) {
+        Column(Modifier.padding(12.dp)) {
+            Text("Doñana", style = AlbumTheme.type.pageTitle)
+            Fact(AlbumIcons.Calendar, "18 de gener de 2026")
+        }
+        NumberStrip(
+            listOf(
+                StripNumber(AlbumIcons.Photos, 4, "observacions"), StripNumber(AlbumIcons.Paw, 2, "espècies"),
+                StripNumber(AlbumIcons.Album, 1, "nova"),
+            ),
+        )
+    }
+    PhotoTile(null, "birds", "Pit-roig", listOf("Nova", "Sense foto"), "obrir", {}, Modifier.fillMaxWidth().height(140.dp))
 }

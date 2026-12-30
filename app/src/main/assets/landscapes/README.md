@@ -1,0 +1,5 @@
+# Landscapes of the regions
+
+One folder for each region, with its key as the name, and six pictures of 1440 × 600 with nothing behind: the sky, the mountains, land and water, the trees, the animals and the plants in front. `ui/album/RegionPoster.kt` puts them one over another, all at the same size and with the same crop.
+
+Original illustrations that the owner gave on 29 December 2026. The places are imagined: a cove like the ones of the Costa Brava, the savanna at the foot of Kilimanjaro, a bay like the one of the Pitons in Saint Lucia, a valley with red deer in autumn, and a sunset in the Okavango delta.

@@ -17,9 +17,9 @@ import androidx.compose.ui.test.onNodeWithContentDescription
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
-import androidx.compose.ui.test.performTouchInput
 import androidx.compose.ui.unit.dp
 import androidx.test.core.app.ApplicationProvider
+import com.github.takahirom.roborazzi.captureScreenRoboImage
 import com.wildlife.feasibility.CachedNearbyDiscovery
 import com.wildlife.feasibility.NearbySpecies
 import com.wildlife.feasibility.data.Catalogue
@@ -65,7 +65,7 @@ class NearbyScreenshotTest {
         val albums = albums(Snapshot(null, seen, content, calculateProgress(seen, content)), catalogue)
         val reported = (taxa.filterIndexed { i, _ -> i % 40 == 3 } + taxa.filter { it % 7 == 0L }.take(5))
             .mapIndexed { i, id -> NearbySpecies(id, null, "", null, 900 / (i + 1)) }
-        val answer = CachedNearbyDiscovery(41.39, 2.17, 25, 12, 1_766_100_000_000, reported, "mediterranean_europe")
+        val answer = CachedNearbyDiscovery(41.39, 2.17, 25, 12, 1_766_100_000_000, reported, "mediterranean_europe", "Barcelona")
         val goal = goal(albums, "mediterranean_europe", null)!!
         val inGoal = goal.missing.take(2).mapIndexed { i, it -> NearbySpecies(it.taxonId, null, "", null, 6 - i) }
         NearbyUiState(
@@ -121,12 +121,29 @@ class NearbyScreenshotTest {
     fun theBarOpensItsPagesAndTheCamera() {
         val opened = mutableListOf<String>()
         composeRule.setContent { Page(before, onTab = { opened += it.route }, onCapture = { opened += "camera" }) }
-        listOf("Records", "Col·lecció").forEach { composeRule.onNodeWithText(it, useUnmergedTree = true).performClick() }
-        // Also the part of the camera that is above the bar.
-        composeRule.onNodeWithContentDescription("Afegeix una trobada").assertHeightIsAtLeast(48.dp)
-            .performTouchInput { down(topCenter.copy(y = 8f)); up() }
-        assertEquals(listOf("home", "collection", "camera"), opened)
+        listOf("Inici", "Animals", "Regions").forEach { composeRule.onNodeWithText(it, useUnmergedTree = true).performClick() }
+        val add = composeRule.onNodeWithContentDescription("Afegeix una observació").assertHeightIsAtLeast(48.dp).performClick()
+        assertEquals(listOf("home", "animals", "collection", "camera"), opened)
+        val screen = composeRule.onRoot().fetchSemanticsNode().boundsInRoot
+        assertEquals("in the centre", screen.center.x, add.fetchSemanticsNode().boundsInRoot.center.x, 1f)
         composeRule.onNode(androidx.compose.ui.test.isSelected()).assertIsSelected()
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi")
+    fun theMenuChangesTheDistanceAndSearchesAgain() {
+        val searched = mutableListOf<Int?>()
+        composeRule.setContent { Page(full, NearbyActions(onSearch = { searched += it })) }
+        fun choose(text: String) {
+            composeRule.onNodeWithContentDescription("Distància i cerca").performClick()
+            composeRule.waitForIdle()
+            if (searched.isEmpty()) captureScreenRoboImage("build/screenshots/nearby-menu.png")
+            composeRule.onNodeWithText(text).performClick()
+        }
+        choose("10\u00A0km")
+        choose("25\u00A0km")
+        choose("Torna a buscar")
+        assertEquals("the distance it has is not searched again", listOf<Int?>(10, 25), searched)
     }
 
     private fun capture(suffix: String, states: Map<String, NearbyUiState>, fontScale: Float = 1f) {

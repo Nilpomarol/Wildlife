@@ -13,8 +13,11 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -25,6 +28,7 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeJoin
 import androidx.compose.ui.graphics.drawscope.Stroke
@@ -40,56 +44,139 @@ import androidx.compose.ui.text.drawText
 import androidx.compose.ui.text.rememberTextMeasurer
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.R
+import com.wildlife.feasibility.game.GameRules
+import com.wildlife.feasibility.ui.album.Carousel
 import com.wildlife.feasibility.ui.album.LARGE_TEXT
+import com.wildlife.feasibility.ui.album.SectionHeader
+import com.wildlife.feasibility.ui.album.SightingCard
 import com.wildlife.feasibility.ui.album.rememberSpeciesColumns
 import com.wildlife.feasibility.ui.album.speciesGrid
 import com.wildlife.feasibility.ui.screens.collection.appLocale
 import com.wildlife.feasibility.ui.screens.collection.monthsText
 import com.wildlife.feasibility.ui.screens.collection.pageEnd
-import com.wildlife.feasibility.ui.screens.records.GroupHeader
+import com.wildlife.feasibility.ui.screens.collection.shortText
 import com.wildlife.feasibility.ui.screens.records.RecordsActions
 import com.wildlife.feasibility.ui.screens.records.RecordsPage
 import com.wildlife.feasibility.ui.screens.records.RecordsUiState
+import com.wildlife.feasibility.ui.screens.records.SeenSpeciesCard
+import com.wildlife.feasibility.ui.screens.records.title
+import com.wildlife.feasibility.ui.theme.AlbumDimens
 import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 import java.time.Month
 import java.time.YearMonth
 import java.time.format.TextStyle
+import kotlin.math.PI
 import kotlin.math.ceil
 import kotlin.math.roundToInt
 
 /** `docs/style.md` §10.9. */
 @Composable
 fun StatisticsScreen(state: RecordsUiState, actions: RecordsActions) =
-    RecordsPage(stringResource(R.string.statistics_title), state, actions, regionKey = null) { records ->
+    RecordsPage(stringResource(R.string.statistics_title), state, actions) { records ->
         val statistics = remember(records, state.today) { statistics(records, state.today) }
         val columns = rememberSpeciesColumns(3)
         val regulars = statistics.regulars.map { (sighting, count) ->
-            sighting.card!!.copy(line = pluralStringResource(R.plurals.sightings, count, count))
+            sighting.card!!.copy(line = null, times = count)
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = pageEnd()) {
             if (statistics.growth.isNotEmpty()) {
                 item("growth") {
-                    GroupHeader(stringResource(R.string.statistics_growth), number(records.speciesCount))
+                    SectionHeader(stringResource(R.string.statistics_growth), detail = number(records.speciesCount))
                     Growth(statistics.growth)
                 }
+                if (statistics.years.size > 1) {
+                    item("years") {
+                        SectionHeader(stringResource(R.string.statistics_years))
+                        NewByYear(statistics.years)
+                    }
+                }
+                if (statistics.bestDays.isNotEmpty()) {
+                    item("days") {
+                        SectionHeader(stringResource(R.string.statistics_days))
+                        Carousel(statistics.bestDays, { it.day.toString() }, AlbumDimens.CarouselWide) { day, modifier ->
+                            SightingCard(
+                                day.best.photoUrl, day.best.group, day.day.shortText(appLocale()), listOf(day.outing.title()),
+                                stringResource(R.string.outing_open), { actions.onOuting(day.outing.id) }, modifier,
+                                silhouette = day.best.card?.silhouette,
+                                label = pluralStringResource(R.plurals.new_species, day.new, day.new), compact = true,
+                            )
+                        }
+                    }
+                }
                 item("months") {
-                    GroupHeader(stringResource(R.string.statistics_months), "")
+                    SectionHeader(stringResource(R.string.statistics_months))
                     GroupsByMonth(statistics.groups)
                 }
             }
             if (regulars.isNotEmpty()) {
-                item("regulars") { GroupHeader(stringResource(R.string.statistics_regulars), "") }
+                item("regulars") { SectionHeader(stringResource(R.string.statistics_regulars)) }
                 speciesGrid("regulars", regulars, columns) { card ->
                     val sighting = statistics.regulars.first { it.first.card!!.taxonId == card.taxonId }.first
                     actions.onSpecies(card.taxonId, card.name, sighting.regionKey)
                 }
             }
+            val once = records.seenOnce
+            if (once.isNotEmpty()) {
+                item("once") {
+                    SectionHeader(
+                        stringResource(R.string.statistics_once), action = number(once.size), onAction = actions.onSeenOnce,
+                    )
+                    Carousel(
+                        once.take(FEW), { it.card.taxonId }, AlbumDimens.CarouselSmall,
+                        onAll = actions.onSeenOnce.takeIf { once.size > FEW },
+                    ) { species, modifier -> SeenSpeciesCard(species, actions, modifier, oneLine = true) }
+                }
+            }
             if (state.progress != null && state.progress.rewards.isNotEmpty()) {
-                item("xp") { XpSources(xpSources(state.progress.rewards)) }
+                item("xp") { Experience(xpSources(state.progress.rewards).toMap()) }
             }
         }
     }
+
+/** The species with a single sighting: good ones to look for again. */
+@Composable
+fun SeenOnceScreen(state: RecordsUiState, actions: RecordsActions) =
+    RecordsPage(stringResource(R.string.statistics_once), state, actions) { records ->
+        val locale = appLocale()
+        val once = remember(records, locale) { records.seenOnce.map { it.card.copy(number = null, line = it.firstDay?.shortText(locale)) } }
+        val columns = rememberSpeciesColumns(3)
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = pageEnd()) {
+            speciesGrid("once", once, columns) { actions.onSpecies(it.taxonId, it.name, null) }
+        }
+    }
+
+/** One bar for each year with its number on top. The best one is solid. */
+@Composable
+private fun NewByYear(years: List<Pair<Int, Int>>) {
+    val colors = AlbumTheme.colors
+    val most = years.maxOf { it.second }
+    Row(
+        Modifier.fillMaxWidth().padding(horizontal = WildlifeSpacing.Screen),
+        Arrangement.spacedBy(if (years.size > MANY_YEARS) 2.dp else WildlifeSpacing.Small), Alignment.Bottom,
+    ) {
+        years.forEach { (year, new) ->
+            val spoken = "$year: " + pluralStringResource(R.plurals.new_species, new, new)
+            Column(
+                Modifier.weight(1f).clearAndSetSemantics { contentDescription = spoken },
+                Arrangement.spacedBy(WildlifeSpacing.Micro), Alignment.CenterHorizontally,
+            ) {
+                Text(number(new), style = AlbumTheme.type.label, maxLines = 1, softWrap = false)
+                Spacer(
+                    Modifier.widthIn(max = 48.dp).fillMaxWidth().height((96.dp * new / most).coerceAtLeast(2.dp))
+                        .background(if (new == most) colors.accent else colors.accent.copy(alpha = 0.45f), RoundedCornerShape(topStart = 4.dp, topEnd = 4.dp)),
+                )
+                Text(
+                    if (years.size > MANY_YEARS) "%02d".format(year % 100) else year.toString(),
+                    style = AlbumTheme.type.credit, color = colors.inkSoft, maxLines = 1, softWrap = false,
+                )
+            }
+        }
+    }
+}
+
+/** From here only two digits of each year fit. */
+private const val MANY_YEARS = 7
 
 /** Touching it or sliding over it tells the number of any month. */
 @Composable
@@ -226,6 +313,76 @@ private fun GroupsByMonth(groups: List<Pair<Int, List<Int>>>) = Column(
     }
     Text(
         stringResource(R.string.statistics_months_text), Modifier.padding(top = WildlifeSpacing.Small),
+        style = AlbumTheme.type.small, color = colors.inkSoft,
+    )
+}
+
+/** Every kind of XP keeps its place and its colour, whatever the numbers are. */
+private val XP_SOURCES = listOf(
+    R.string.xp_new_species, R.string.xp_regional, R.string.xp_confirmed, R.string.xp_sightings, R.string.xp_icons,
+)
+
+/** A ring with the total inside, and next to it the names and the numbers. With large text they go under it. */
+@Composable
+private fun Experience(sources: Map<Int, Int>) = Column {
+    SectionHeader(stringResource(R.string.xp_title))
+    val colors = AlbumTheme.colors
+    val total = sources.values.sum()
+    val parts = XP_SOURCES.zip(colors.chart).mapNotNull { (label, color) -> sources[label]?.let { Triple(label, color, it) } }
+    val ring: @Composable () -> Unit = {
+        Box(Modifier.size(136.dp * LocalDensity.current.fontScale.coerceAtLeast(1f)), Alignment.Center) {
+            Canvas(Modifier.fillMaxSize()) {
+                val width = 20.dp.toPx()
+                val gap = if (parts.size > 1) 360f * 2.dp.toPx() / (PI.toFloat() * (size.width - width)) else 0f
+                var start = -90f
+                parts.forEach { (_, color, xp) ->
+                    val angle = 360f * xp / total
+                    drawArc(
+                        color, start + gap / 2, (angle - gap).coerceAtLeast(1f), useCenter = false,
+                        Offset(width / 2, width / 2), Size(size.width - width, size.height - width), style = Stroke(width),
+                    )
+                    start += angle
+                }
+            }
+            Column(Modifier.semantics(mergeDescendants = true) {}, horizontalAlignment = Alignment.CenterHorizontally) {
+                Text(number(total), style = AlbumTheme.type.section)
+                Text("XP", style = AlbumTheme.type.small, color = colors.inkSoft)
+            }
+        }
+    }
+    val list: @Composable (Modifier) -> Unit = { modifier ->
+        Column(modifier, Arrangement.spacedBy(WildlifeSpacing.Small)) {
+            parts.forEach { (label, color, xp) ->
+                Row(
+                    Modifier.semantics(mergeDescendants = true) {},
+                    Arrangement.spacedBy(WildlifeSpacing.Small), Alignment.CenterVertically,
+                ) {
+                    Spacer(Modifier.size(WildlifeSpacing.Card).background(color, CircleShape))
+                    Text(stringResource(label), Modifier.weight(1f), style = AlbumTheme.type.small)
+                    Text(number(xp), style = AlbumTheme.type.label)
+                }
+            }
+        }
+    }
+    val room = Modifier.fillMaxWidth().padding(horizontal = WildlifeSpacing.Screen)
+    if (LocalDensity.current.fontScale >= LARGE_TEXT) {
+        Column(room, Arrangement.spacedBy(WildlifeSpacing.Screen), Alignment.CenterHorizontally) {
+            ring()
+            list(Modifier.fillMaxWidth())
+        }
+    } else {
+        Row(room, Arrangement.spacedBy(WildlifeSpacing.Screen), Alignment.CenterVertically) {
+            ring()
+            list(Modifier.weight(1f).widthIn(max = 360.dp))
+        }
+    }
+    val rules = remember { GameRules() }
+    Text(
+        stringResource(
+            R.string.xp_regional_text, number(rules.regionalDiscovery),
+            number(rules.regionalDiscovery + rules.regionalRarity.values.max()),
+        ),
+        Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(top = WildlifeSpacing.Card),
         style = AlbumTheme.type.small, color = colors.inkSoft,
     )
 }

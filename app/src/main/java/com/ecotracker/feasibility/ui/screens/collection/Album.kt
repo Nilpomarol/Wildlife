@@ -3,16 +3,15 @@ package com.wildlife.feasibility.ui.screens.collection
 import androidx.compose.runtime.Immutable
 import com.wildlife.feasibility.AlbumSeries
 import com.wildlife.feasibility.CatalogueText
+import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.InstalledRegionalTaxon
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.data.Snapshot
 import com.wildlife.feasibility.game.GameContent
 import com.wildlife.feasibility.taxonGroupForClass
-import com.wildlife.feasibility.ui.album.GeoPoint
 import com.wildlife.feasibility.ui.album.SpeciesCardModel
 import com.wildlife.feasibility.ui.album.silhouette
-import com.wildlife.feasibility.ui.screens.map.mapArea
 import java.time.LocalDate
 
 /** One species of an album and what the user has seen of it in that region. */
@@ -22,7 +21,7 @@ data class AlbumEntry(
     val scientificName: String,
     /** Common names other than the one on the card. */
     val otherNames: List<String> = emptyList(),
-    /** Null for a species outside the catalogue. */
+    /** Null for a species that no series of this album has a place for. */
     val seriesKey: String? = null,
     val sightings: Int = 0,
     /** The day it was found, or null when no sighting has a date. */
@@ -41,6 +40,15 @@ data class SeriesProgress(val series: AlbumSeries, val entries: List<AlbumEntry>
     val total: Int get() = entries.size
 }
 
+/** The species whose drawing stands for a series: one with a drawing of its own, and the best known of them. */
+internal val List<AlbumEntry>.face: SpeciesCardModel
+    get() = minWith(
+        compareBy(
+            { it.card.silhouette?.exact != true }, { it.card.silhouette == null }, { !it.card.icon && !it.card.essential },
+            { it.card.rarity?.takeIf { rarity -> rarity != EncounterRarity.UNKNOWN }?.ordinal ?: Int.MAX_VALUE },
+        ),
+    ).card
+
 /** One region: every species of its catalogue, and apart from them the others the user saw there. */
 @Immutable
 data class Album(
@@ -52,32 +60,25 @@ data class Album(
     val series: List<SeriesProgress>,
     val essentials: List<AlbumEntry>,
     val icons: List<AlbumEntry>,
-    val firstFoundOn: LocalDate?,
-    /** The middle of each area of about 10 km with sightings. Never an exact place. */
-    val places: List<GeoPoint>,
+    /** The ones that this catalogue does not have, but something in [outside] belongs to. */
+    val seriesOutside: List<SeriesProgress> = emptyList(),
 ) {
     val found: Int = entries.count(AlbumEntry::found)
     val total: Int get() = entries.size
 
-    /** @param group null for all of them. */
-    fun foundIn(group: String?): Int = entries.count { it.found && (group == null || it.card.group == group) }
-
-    /** The series closest to completion, among those with something found. */
-    fun mostAdvanced(limit: Int): List<SeriesProgress> =
-        series.filter { it.found > 0 }.sortedByDescending { it.found.toFloat() / it.total }.take(limit)
+    /** How many of the catalogue the page shows with that filter. [group] is null for all of them. */
+    fun count(group: String?, filter: FoundFilter): Int =
+        entries.count { (group == null || it.card.group == group) && (filter == FoundFilter.ALL || it.found == (filter == FoundFilter.FOUND)) }
 }
-
-/** Species seen in regions that have no album yet. */
-@Immutable
-data class WithoutAlbum(val regions: List<CatalogueText> = emptyList(), val species: List<AlbumEntry> = emptyList())
 
 /**
  * The album of every region. A sighting counts only in the region where it was made. Captive
  * animals do not count, and a sighting without a species is not a card.
  */
-internal fun albums(snapshot: Snapshot, catalogue: Catalogue, hiddenFromMap: Set<String> = emptySet()): List<Album> {
+internal fun albums(snapshot: Snapshot, catalogue: Catalogue): List<Album> {
     val sightingsByRegion = snapshot.collected().groupBy(snapshot.content::regionOf)
     val namedTaxa = catalogue.namedTaxa()
+    val groupOfSeries = catalogue.series.associate { it.key to it.group }
     return snapshot.content.guides.map { guide ->
         val sightings = sightingsByRegion[guide.regionKey].orEmpty()
         val byTaxon = sightings.groupBy { snapshot.content.guideTaxon(guide, it) }
@@ -93,6 +94,8 @@ internal fun albums(snapshot: Snapshot, catalogue: Catalogue, hiddenFromMap: Set
                     nameIsScientific = taxon.hasNoCommonName,
                     photoUrl = own.bestPhoto(),
                     icon = taxon.taxonId in guide.icons,
+                    essential = taxon.taxonId in guide.essentials,
+                    rarity = taxon.rarity,
                     silhouette = catalogue.images[taxon.taxonId]?.silhouette(),
                 ),
                 scientificName = taxon.scientificName,
@@ -104,27 +107,47 @@ internal fun albums(snapshot: Snapshot, catalogue: Catalogue, hiddenFromMap: Set
         }
         val byId = entries.associateBy(AlbumEntry::taxonId)
         val bySeries = entries.groupBy(AlbumEntry::seriesKey)
+        val outside = withoutNumber(byTaxon[null].orEmpty(), snapshot.content, namedTaxa).map { entry ->
+            val series = snapshot.seriesOf(entry.taxonId, namedTaxa, catalogue)
+            entry.copy(seriesKey = series.takeIf { groupOfSeries[it] == entry.card.group })
+        }
+        val outsideSeries = outside.mapTo(HashSet(), AlbumEntry::seriesKey) - bySeries.keys
         Album(
             regionKey = guide.regionKey,
             entries = entries,
-            outside = withoutNumber(byTaxon[null].orEmpty(), snapshot.content, namedTaxa),
+            outside = outside,
+            seriesOutside = catalogue.series.filter { it.key in outsideSeries }.map { SeriesProgress(it, emptyList()) },
             series = catalogue.series.mapNotNull { series -> bySeries[series.key]?.let { SeriesProgress(series, it) } },
             essentials = guide.essentials.mapNotNull(byId::get),
             icons = guide.icons.mapNotNull(byId::get),
-            firstFoundOn = byTaxon.filterKeys { it != null }.values.flatten().firstDay(),
-            places = sightings.mapNotNull { it.mapArea(hiddenFromMap) }.distinct(),
         )
     }
 }
 
-internal fun withoutAlbum(snapshot: Snapshot, catalogue: Catalogue): WithoutAlbum {
-    val open = snapshot.content.guides.map { it.regionKey }.toSet()
-    val sightings = snapshot.collected()
-        .groupBy(snapshot.content::regionOf)
-        .filterKeys { it != null && it !in open }
-    return WithoutAlbum(
-        regions = sightings.keys.mapNotNull(catalogue.regionTexts::get).sortedBy { it.catalan },
-        species = withoutNumber(sightings.values.flatten(), snapshot.content, catalogue.namedTaxa()),
+/** A region of the world, and how many species the user has seen there, in a catalogue or not. */
+@Immutable
+data class MapRegion(val key: String, val name: CatalogueText, val species: Int)
+
+internal fun mapRegions(snapshot: Snapshot, catalogue: Catalogue): List<MapRegion> {
+    val seen = snapshot.collected().groupBy(snapshot.content::regionOf)
+        .mapValues { (_, own) -> own.mapTo(HashSet()) { snapshot.content.collectionTaxon(it) }.size }
+    return catalogue.regionTexts.map { (key, name) -> MapRegion(key, name, seen[key] ?: 0) }
+}
+
+/**
+ * With lists that are complete, to see how the map shows them without finding every animal. Only in
+ * debug builds. Nothing is stored.
+ */
+internal fun CollectionUiState.withCompleteRegions(): CollectionUiState {
+    fun List<AlbumEntry>.first(many: Int) = mapIndexed { i, entry -> if (i < many) entry.copy(card = entry.card.copy(found = true)) else entry }
+    return copy(
+        albums = albums.mapIndexed { i, album ->
+            album.copy(
+                entries = album.entries.first(listOf(300, 120).getOrElse(i) { 30 }),
+                icons = if (i == 1) album.icons else album.icons.first(album.icons.size),
+                essentials = if (i == 2) album.essentials else album.essentials.first(album.essentials.size),
+            )
+        },
     )
 }
 
@@ -132,6 +155,10 @@ private fun Snapshot.collected() = observations.filter { !it.captive && it.speci
 
 internal fun Catalogue.namedTaxa(): Map<Long, InstalledRegionalTaxon> =
     guides.flatMap { taxa(it.regionKey) }.associateBy { it.taxonId }
+
+/** Where a species goes, also when it is in no catalogue. */
+internal fun Snapshot.seriesOf(taxonId: Long, namedTaxa: Map<Long, InstalledRegionalTaxon>, catalogue: Catalogue): String? =
+    namedTaxa[taxonId]?.seriesKey ?: lineages[taxonId]?.let(catalogue::seriesOf)
 
 /** Species that are in no album, one entry for each. */
 internal fun withoutNumber(

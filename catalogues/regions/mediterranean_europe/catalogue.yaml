@@ -204,7 +204,7 @@
       "seasonality": {
         "en": "year-round"
       },
-      "taxon_id": 1633756
+      "taxon_id": 1725771
     },
     {
       "encounter_rarity": "rare",
@@ -1252,7 +1252,7 @@
       "seasonality": {
         "en": "year-round"
       },
-      "taxon_id": 145363
+      "taxon_id": 1720028
     },
     {
       "encounter_rarity": "common",
@@ -1916,7 +1916,7 @@
       "seasonality": {
         "en": "year-round"
       },
-      "taxon_id": 9201
+      "taxon_id": 1720562
     },
     {
       "encounter_rarity": "uncommon",
@@ -3116,7 +3116,7 @@
       "seasonality": {
         "en": "year-round"
       },
-      "taxon_id": 9203
+      "taxon_id": 1720219
     },
     {
       "encounter_rarity": "very_rare",
@@ -5412,7 +5412,7 @@
       "seasonality": {
         "en": "year-round"
       },
-      "taxon_id": 1177489
+      "taxon_id": 1727614
     },
     {
       "encounter_rarity": "very_rare",

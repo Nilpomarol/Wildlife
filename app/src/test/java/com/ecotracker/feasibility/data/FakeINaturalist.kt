@@ -52,7 +52,8 @@ internal class FakeINaturalist {
             return page(1, listOf(JSONObject().put("id", user.value).put("login", user.key)))
         }
         if ("/taxa/" in url.path) {
-            return species[url.path.substringAfterLast('/').toLong()]?.let { page(1, listOf(it)) }
+            return url.path.substringAfterLast('/').split(',').mapNotNull { species[it.toLong()] }
+                .takeIf { it.isNotEmpty() }?.let { page(it.size, it) }
         }
         val since = query["updated_since"]?.let { Instant.parse(it) } ?: Instant.MIN
         val matches = observations.values.filter {

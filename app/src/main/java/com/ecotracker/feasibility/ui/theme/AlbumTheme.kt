@@ -26,7 +26,14 @@ object AlbumTheme {
         @Composable @ReadOnlyComposable get() = LocalAlbumType.current
 }
 
-/** The look of every screen: `docs/style.md`. */
+/** The region that gives its colours to the pages that are about none: `docs/style.md` §3.2. */
+val LocalAppRegion = staticCompositionLocalOf<String?> { null }
+
+/**
+ * The look of every screen: `docs/style.md`.
+ *
+ * @param regionKey for a page about one region. The others have the colours of [LocalAppRegion].
+ */
 @Composable
 fun AlbumTheme(
     regionKey: String? = null,
@@ -35,7 +42,7 @@ fun AlbumTheme(
 ) {
     val compact = LocalConfiguration.current.smallestScreenWidthDp < COMPACT_WIDTH_DP
     CompositionLocalProvider(LocalAlbumType provides remember(compact) { albumTypography(compact) }) {
-        AlbumPageColors(albumColors(regionKey, dark), dark, content)
+        AlbumPageColors(albumColors(regionKey ?: LocalAppRegion.current, dark), dark, content)
     }
 }
 
@@ -58,14 +65,9 @@ fun CompletedPageTheme(content: @Composable () -> Unit) {
     AlbumPageColors(page.colors.completedPage(page.dark), dark = true, content)
 }
 
-/** One sighting, dark in both themes. */
+/** A page of a celebration, the same in both themes. */
 @Composable
-fun AlwaysDark(content: @Composable () -> Unit) = AlbumPageColors(SightingColors, dark = true, content)
-
-/** The celebration, the same in both themes. */
-@Composable
-fun CelebrationTheme(content: @Composable () -> Unit) =
-    AlbumPageColors(CelebrationColors, dark = false, content)
+internal fun CelebrationTheme(colors: AlbumColors, content: @Composable () -> Unit) = AlbumPageColors(colors, dark = false, content)
 
 @Composable
 private fun AlbumPageColors(colors: AlbumColors, dark: Boolean, content: @Composable () -> Unit) {

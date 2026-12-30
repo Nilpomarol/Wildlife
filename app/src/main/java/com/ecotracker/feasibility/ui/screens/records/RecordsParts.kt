@@ -2,83 +2,106 @@ package com.wildlife.feasibility.ui.screens.records
 
 import android.content.res.Configuration
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.WindowInsets
 import androidx.compose.foundation.layout.aspectRatio
+import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.heightIn
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.statusBars
 import androidx.compose.foundation.layout.statusBarsPadding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.windowInsetsTopHeight
-import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.platform.LocalConfiguration
-import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.R
+import com.wildlife.feasibility.data.hasExactPlace
 import com.wildlife.feasibility.ui.album.AlbumIcons
-import com.wildlife.feasibility.ui.album.LARGE_TEXT
+import com.wildlife.feasibility.ui.album.AreaMap
+import com.wildlife.feasibility.ui.album.MapMarks
+import com.wildlife.feasibility.ui.album.CardTitle
+import com.wildlife.feasibility.ui.album.Fact
+import com.wildlife.feasibility.ui.album.IconCircle
+import com.wildlife.feasibility.ui.album.MostlyWhole
+import com.wildlife.feasibility.ui.album.NumberStrip
+import com.wildlife.feasibility.ui.album.OutlinedLabel
+import com.wildlife.feasibility.ui.album.PageCard
+import com.wildlife.feasibility.ui.album.PageTitle
+import com.wildlife.feasibility.ui.album.ProgressBar
 import com.wildlife.feasibility.ui.album.SightingCard
+import com.wildlife.feasibility.ui.album.Silhouette
+import com.wildlife.feasibility.ui.album.SpeciesCard
+import com.wildlife.feasibility.ui.album.SpeciesCardSize
+import com.wildlife.feasibility.ui.album.StripNumber
 import com.wildlife.feasibility.ui.album.UserPhoto
 import com.wildlife.feasibility.ui.album.WildlifeLoading
+import com.wildlife.feasibility.ui.album.regionName
 import com.wildlife.feasibility.ui.screens.collection.AlbumBackground
-import com.wildlife.feasibility.ui.screens.collection.PageBar
+import com.wildlife.feasibility.ui.screens.collection.appLocale
+import com.wildlife.feasibility.ui.screens.collection.partText
+import com.wildlife.feasibility.ui.screens.collection.shortText
+import com.wildlife.feasibility.ui.screens.collection.text
 import com.wildlife.feasibility.ui.theme.AlbumDimens
 import com.wildlife.feasibility.ui.theme.AlbumShapes
 import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
+import java.time.LocalDate
 
 /** Where Records, its pages and the profile can lead. */
 data class RecordsActions(
     val onSpecies: (taxonId: Long, name: String, regionKey: String?) -> Unit = { _, _, _ -> },
     val onSighting: (uuid: String) -> Unit = {},
-    /** Another sighting in the place of the open one, so that back does not go through all of them. */
-    val onOtherSighting: (uuid: String) -> Unit = {},
     val onOuting: (id: String) -> Unit = {},
-    val onPhotos: () -> Unit = {},
+    /** The map of everything. */
     val onPlaces: () -> Unit = {},
-    val onTimeline: () -> Unit = {},
     val onPlace: (id: String) -> Unit = {},
     val onNotOnMap: () -> Unit = {},
     val onNotInAlbum: () -> Unit = {},
-    val onCollection: () -> Unit = {},
+    val onWaiting: () -> Unit = {},
+    val onAnimals: () -> Unit = {},
+    val onRegions: () -> Unit = {},
     val onNearby: () -> Unit = {},
     val onGoal: (Goal) -> Unit = {},
     /** The page to choose another one. */
     val onGoals: () -> Unit = {},
     val onChooseGoal: (Goal) -> Unit = {},
     val onProfile: () -> Unit = {},
+    /** The name on the profile. Empty for the one of iNaturalist. */
+    val onName: (String) -> Unit = {},
     val onAwards: () -> Unit = {},
     val onStatistics: () -> Unit = {},
+    val onSeenOnce: () -> Unit = {},
     val onSettings: () -> Unit = {},
-    val onAccount: () -> Unit = {},
     /** The page that explains how recent the data is. */
     val onData: () -> Unit = {},
     val onRegion: (regionKey: String) -> Unit = {},
     val onCapture: () -> Unit = {},
     val onLink: () -> Unit = {},
     val onCreateAccount: () -> Unit = {},
+    /** Finds the region of the phone. */
+    val onLocate: () -> Unit = {},
     val onSync: () -> Unit = {},
     val onINaturalist: () -> Unit = {},
     val onHideShared: () -> Unit = {},
@@ -88,37 +111,66 @@ data class RecordsActions(
     val onBack: () -> Unit = {},
 )
 
-/** An outing as a cover: [tall] for the trips. */
+/** An outing as a cover. */
 @Composable
-internal fun OutingCover(outing: RecordOuting, onClick: () -> Unit, modifier: Modifier = Modifier, tall: Boolean = false) =
+internal fun OutingCover(
+    outing: RecordOuting, onClick: () -> Unit, modifier: Modifier,
+    title: String = outing.title(), line: String = outing.coverDate(),
+) =
     SightingCard(
         outing.best.photoUrl, outing.best.group,
-        title = outing.title(),
-        lines = listOf(outing.coverDate()),
+        title = title,
+        lines = listOf(line),
         onClickLabel = stringResource(R.string.outing_open),
         onClick = onClick,
-        // Room for the shadow.
-        modifier = modifier.padding(bottom = WildlifeSpacing.Micro).width(if (tall) 238.dp else 172.dp),
-        photoRatio = if (tall) 0.86f else 1.28f,
-        titleStyle = if (tall) AlbumTheme.type.section else AlbumTheme.type.cardNameTwo,
+        modifier = modifier,
     )
 
-/** One dot per page, with the open one filled. What it means is said by the pages themselves. */
+/**
+ * A species of the user, as in their albums, with the day it was first seen. Outside the home it also says
+ * how many times, if there were more.
+ *
+ * @param year false under a heading that already says it.
+ */
 @Composable
-internal fun PageDots(count: Int, open: Int, modifier: Modifier = Modifier) {
-    if (count < 2) return
-    val ink = AlbumTheme.colors.ink
-    Row(modifier, Arrangement.spacedBy(WildlifeSpacing.Small)) {
-        repeat(count) {
-            Spacer(
-                Modifier.size(9.dp).then(
-                    if (it == open) Modifier.background(ink, CircleShape)
-                    else Modifier.border(AlbumDimens.Dash, ink, CircleShape),
-                ),
-            )
-        }
-    }
+internal fun SeenSpeciesCard(
+    seen: SeenSpecies, actions: RecordsActions, modifier: Modifier, size: SpeciesCardSize = SpeciesCardSize.Two, oneLine: Boolean = false, year: Boolean = true,
+) {
+    val times = seen.sightings.size.takeIf { it > 1 && size != SpeciesCardSize.Two }
+    SpeciesCard(
+        // Together with other regions, the number in one album says nothing.
+        seen.card.copy(
+            number = null, line = seen.firstDay.cardText(year), lineEnd = times?.let { pluralStringResource(R.plurals.times_seen, it, it) },
+        ),
+        { actions.onSpecies(seen.card.taxonId, seen.card.name, null) }, modifier, size, oneLine,
+    )
 }
+
+@Composable
+private fun LocalDate?.cardText(year: Boolean): String = when {
+    this == null -> stringResource(R.string.species_no_date)
+    year -> shortText(appLocale())
+    else -> partText("dMMM", appLocale())
+}
+
+/**
+ * One sighting with its day and its place. A captive animal says so on its photo.
+ *
+ * @param year false under a heading that already says it.
+ */
+@Composable
+internal fun SeenSightingCard(sighting: Sighting, actions: RecordsActions, modifier: Modifier, year: Boolean = true) = SightingCard(
+    sighting.photoUrl, sighting.group,
+    title = sighting.title(),
+    lines = listOf(listOfNotNull(sighting.day.cardText(year), sighting.placeName ?: sighting.regionText?.text()).joinToString()),
+    onClickLabel = stringResource(R.string.species_open_sighting),
+    onClick = { actions.onSighting(sighting.uuid) },
+    modifier = modifier,
+    titleStyle = AlbumTheme.type.cardName.styled(sighting),
+    silhouette = sighting.card?.silhouette,
+    label = stringResource(R.string.sighting_captive).takeIf { sighting.observation.captive },
+    compact = true,
+)
 
 /** Keeps the clock legible while a page scrolls under it. */
 @Composable
@@ -135,9 +187,8 @@ internal fun RecordsPage(
     title: String,
     state: RecordsUiState,
     actions: RecordsActions,
-    regionKey: String? = state.records?.latestRegion,
     content: @Composable (Records) -> Unit,
-) = PlainPage(title, actions.onBack, regionKey) {
+) = PlainPage(title, actions.onBack) {
     if (state.records != null) content(state.records)
     else if (state.loading) WildlifeLoading(stringResource(R.string.records_loading))
 }
@@ -147,93 +198,66 @@ internal fun RecordsPage(
 internal fun PlainPage(
     title: String,
     onBack: () -> Unit,
-    regionKey: String? = null,
     content: @Composable ColumnScope.() -> Unit,
-) = AlbumTheme(regionKey) {
+) = AlbumTheme {
     AlbumBackground {
         Column(Modifier.statusBarsPadding()) {
-            PageBar(title, AlbumIcons.Back, stringResource(R.string.back), onBack)
+            PageTitle(title, before = { IconCircle(AlbumIcons.Back, stringResource(R.string.back), onBack) })
             content()
         }
     }
 }
 
-/** The room of the back button on a page that has no picture under it. */
+/** The photo on top of a page. In landscape it leaves room for the name. */
 @Composable
-internal fun underBack() = Modifier.statusBarsPadding().padding(top = AlbumDimens.Target + WildlifeSpacing.Small)
-
-/** The photo on top of an outing or a place. */
-@Composable
-internal fun largePhotoHeight(): Dp {
-    val phone = LocalConfiguration.current
-    return when {
-        phone.orientation == Configuration.ORIENTATION_LANDSCAPE -> 240.dp
-        phone.smallestScreenWidthDp < 400 -> 360.dp
-        else -> 460.dp
-    }
+internal fun PagePhoto(url: String?, group: String, silhouette: Silhouette? = null) {
+    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
+    UserPhoto(
+        url, group,
+        Modifier.fillMaxWidth().then(if (landscape) Modifier.height(240.dp) else Modifier.aspectRatio(AlbumDimens.PHOTO_RATIO)),
+        large = true, silhouette = silhouette,
+    )
 }
 
-/** A small photo with the edge of a card, at the start of a row. */
+/** A small photo at the start of a row. */
 @Composable
 internal fun Thumbnail(sighting: Sighting, size: Dp) = UserPhoto(
     sighting.photoUrl, sighting.group,
-    Modifier
-        .size(size)
-        .shadow(AlbumDimens.CardElevation, AlbumShapes.Card)
-        .background(AlbumTheme.colors.card, AlbumShapes.Card)
-        .padding(3.dp)
-        .clip(AlbumShapes.CardPhoto),
+    Modifier.size(size).clip(AlbumShapes.Card),
 )
 
-/** The name of a group of photos, with something about it on the right, or below with large text. */
+/** The top of an outing or a place: its best photo, its name, when it was and its numbers. The photo opens its sighting, and the name [place], when it is of only one. */
 @Composable
-internal fun GroupHeader(title: String, detail: String, onClick: (() -> Unit)? = null) {
-    val row = Modifier
-        .fillMaxWidth()
-        .padding(top = WildlifeSpacing.Card)
-        .then(
-            if (onClick == null) Modifier
-            else Modifier.clickable(onClickLabel = stringResource(R.string.outing_open), role = Role.Button, onClick = onClick),
+internal fun CoverCard(
+    best: Sighting, title: String, date: String?, numbers: List<StripNumber>, actions: RecordsActions, place: RecordPlace? = null,
+) = PageCard(
+    best.observation.photoRatio.takeIf { best.photoUrl != null },
+    photo = {
+        UserPhoto(
+            best.photoUrl, best.group,
+            Modifier.fillMaxSize().clickable(onClickLabel = stringResource(R.string.species_open_sighting), role = Role.Button) {
+                actions.onSighting(best.uuid)
+            },
+            large = true, description = best.title(), contentScale = MostlyWhole, silhouette = best.card?.silhouette,
         )
-        .heightIn(min = AlbumDimens.Target)
-        .padding(horizontal = WildlifeSpacing.Screen, vertical = WildlifeSpacing.Small)
-    val name = Modifier.semantics { heading() }
-    val small = AlbumTheme.type.small.copy(color = AlbumTheme.colors.inkSoft)
-    if (LocalDensity.current.fontScale >= LARGE_TEXT) {
-        Column(row) {
-            Text(title, name, style = AlbumTheme.type.section)
-            if (detail.isNotEmpty()) Text(detail, style = small)
-        }
-    } else {
-        Row(row, Arrangement.spacedBy(WildlifeSpacing.Card)) {
-            Text(title, name.weight(1f).alignByBaseline(), style = AlbumTheme.type.section)
-            Text(detail, Modifier.alignByBaseline(), style = small)
-        }
+    },
+) {
+    CardTitle(title, stringResource(R.string.place_open), place?.let { { actions.onPlace(it.id) } })
+    Box(Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(bottom = WildlifeSpacing.Small)) {
+        date?.let { Fact(AlbumIcons.Calendar, it) }
     }
+    NumberStrip(numbers.filter { it.number > 0 })
 }
 
-/** One of the rows of [photoRows]. */
+/** Where some sightings were. Nothing when none is on the map. */
 @Composable
-internal fun PhotoRow(photos: List<Sighting>, rowWidth: Float, onSighting: (String) -> Unit) = Row(
-    Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(bottom = 6.dp).fillMaxWidth(),
-    horizontalArrangement = Arrangement.spacedBy(6.dp),
-) {
-    photos.forEach { sighting ->
-        UserPhoto(
-            sighting.photoUrl, sighting.group,
-            Modifier
-                .weight(sighting.ratio)
-                .aspectRatio(sighting.ratio)
-                .clip(AlbumShapes.Card)
-                .clickable(onClickLabel = stringResource(R.string.species_open_sighting), role = Role.Button) {
-                    onSighting(sighting.uuid)
-                },
-            description = sighting.title(),
-        )
-    }
-    // A last row with little in it would be much higher than the others.
-    val missing = rowWidth / 1.25f - photos.map(Sighting::ratio).sum()
-    if (missing > 0.05f) Spacer(Modifier.weight(missing))
+internal fun SightingsMap(sightings: List<Sighting>, records: Records) {
+    val areas = remember(sightings, records) { records.areas(sightings) }
+    if (areas.isEmpty()) return
+    AreaMap(
+        MapMarks(own = areas), pluralStringResource(R.plurals.outing_map_description, areas.size, areas.size),
+        stringResource(if (sightings.all { it.observation.hasExactPlace }) R.string.region_map_note else R.string.species_map_approximate),
+    )
 }
 
 /** One sighting in a list. A captive animal says so in an outlined label. */
@@ -244,33 +268,36 @@ internal fun SightingRow(
     Modifier.fillMaxWidth().padding(end = if (action == null) 0.dp else WildlifeSpacing.Small),
     verticalAlignment = Alignment.CenterVertically,
 ) {
-    Row(
-        Modifier
-            .weight(1f)
-            .clickable(onClickLabel = stringResource(R.string.species_open_sighting), role = Role.Button) {
-                onSighting(sighting.uuid)
-            }
-            .padding(horizontal = WildlifeSpacing.Screen, vertical = 6.dp),
-        horizontalArrangement = Arrangement.spacedBy(14.dp),
-        verticalAlignment = Alignment.CenterVertically,
-    ) {
-        Thumbnail(sighting, 64.dp)
-        Column {
-            Text(sighting.title(), style = AlbumTheme.type.cardNameTwo.styled(sighting))
-            if (sighting.observation.captive) {
-                Text(
-                    stringResource(R.string.sighting_captive),
-                    Modifier
-                        .padding(vertical = WildlifeSpacing.Micro)
-                        .border(AlbumDimens.Dash, AlbumTheme.colors.inkSoft, AlbumShapes.CardFive)
-                        .padding(horizontal = 6.dp, vertical = 1.dp),
-                    style = AlbumTheme.type.credit,
-                )
-            }
-            Text(line, style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft)
-        }
-    }
+    SightingRow(
+        sighting.photoUrl, sighting.group, sighting.title(), line, { onSighting(sighting.uuid) }, Modifier.weight(1f),
+        AlbumTheme.type.cardNameTwo.styled(sighting), sighting.observation.captive,
+    )
     action?.invoke()
+}
+
+@Composable
+internal fun SightingRow(
+    photoUrl: String?, group: String, title: String, line: String, onClick: () -> Unit, modifier: Modifier = Modifier,
+    titleStyle: TextStyle = AlbumTheme.type.cardNameTwo, captive: Boolean = false,
+) = Row(
+    modifier
+        .fillMaxWidth()
+        .clickable(onClickLabel = stringResource(R.string.species_open_sighting), role = Role.Button, onClick = onClick)
+        .padding(horizontal = WildlifeSpacing.Screen, vertical = WildlifeSpacing.Small),
+    horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Card),
+    verticalAlignment = Alignment.CenterVertically,
+) {
+    UserPhoto(photoUrl, group, Modifier.size(64.dp).clip(AlbumShapes.Card))
+    Column {
+        Text(title, style = titleStyle)
+        if (captive) {
+            OutlinedLabel(
+                stringResource(R.string.sighting_captive), AlbumTheme.colors.inkSoft,
+                Modifier.padding(vertical = WildlifeSpacing.Micro),
+            )
+        }
+        if (line.isNotEmpty()) Text(line, style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft)
+    }
 }
 
 /** Scientific names are in italics. */
@@ -280,9 +307,22 @@ internal fun TextStyle.styled(sighting: Sighting): TextStyle =
 /** Very long or very high photos are cut, so that a row does not depend on one of them. */
 internal val Sighting.ratio: Float get() = (observation.photoRatio ?: 1.33f).coerceIn(0.7f, 1.9f)
 
-/** How many times wider than high a full row of photos is. */
+/**
+ * How far the goal is, and which one it is.
+ *
+ * @param count true when nothing next to it says the numbers.
+ */
 @Composable
-internal fun photoRowWidth(): Float =
-    (LocalConfiguration.current.screenWidthDp - 2 * WildlifeSpacing.Screen.value) / PHOTO_HEIGHT
-
-private const val PHOTO_HEIGHT = 150f
+internal fun GoalBar(goal: Goal, modifier: Modifier = Modifier, count: Boolean = false) = Column(
+    modifier.padding(horizontal = WildlifeSpacing.Screen), Arrangement.spacedBy(WildlifeSpacing.Small),
+) {
+    val done = goal.entries.size - goal.missing.size
+    ProgressBar(done.toFloat() / goal.entries.size)
+    Row(horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
+        Text(
+            listOf(goal.series?.text() ?: stringResource(R.string.essentials), regionName(goal.regionKey)).joinToString(),
+            Modifier.weight(1f), style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft,
+        )
+        if (count) Text(stringResource(R.string.count_of, done, goal.entries.size), style = AlbumTheme.type.label)
+    }
+}

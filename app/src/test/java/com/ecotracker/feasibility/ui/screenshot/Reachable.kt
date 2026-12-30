@@ -38,8 +38,10 @@ private fun SemanticsNode.problem(page: SemanticsNode): String? {
     val layouts = mutableListOf<TextLayoutResult>()
     config.getOrNull(SemanticsActions.GetTextLayoutResult)?.action?.invoke(layouts)
     return "cut: $text".takeIf {
-        layouts.any { (0 until it.lineCount).any(it::isLineEllipsized) || it.multiParagraph.didExceedMaxLines }
+        // A long text may open with a link under it.
+        layouts.any { it.layoutInput.maxLines < LONG_TEXT && ((0 until it.lineCount).any(it::isLineEllipsized) || it.multiParagraph.didExceedMaxLines) }
     }
 }
 
 private const val TARGET_DP = 48f
+private const val LONG_TEXT = 4

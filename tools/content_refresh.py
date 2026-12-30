@@ -63,6 +63,8 @@ LICENCE_CODES = {
 def stable_commons_direct_url(value: str) -> str:
     """Remove only MediaWiki's documented tracking decoration from an upload URL."""
     parsed = urllib.parse.urlparse(value)
+    if parsed.netloc == "thumb.wikimedia.org":  # The API's newer host; upload has the same paths.
+        parsed = parsed._replace(netloc="upload.wikimedia.org")
     query = urllib.parse.parse_qs(parsed.query, keep_blank_values=True)
     if parsed.scheme != "https" or parsed.hostname != "upload.wikimedia.org":
         raise ValueError(f"Commons returned an unapproved image URL: {value}")
@@ -249,12 +251,13 @@ class CachedHttpClient:
         cache = self.cache_root / "raw" / namespace / f"{key}.json.gz"
         legacy_cache = cache.with_suffix("")
         if cache.exists() and not self.refresh:
-            self._record_cache_hit()
             value = read_json(cache)
-            normalized = normalizer(value) if normalizer else value
-            if normalized != value:
-                atomic_write(cache, gzip.compress(canonical_json_bytes(normalized), compresslevel=9, mtime=0))
-            return normalized
+            if "error" not in value:
+                self._record_cache_hit()
+                normalized = normalizer(value) if normalizer else value
+                if normalized != value:
+                    atomic_write(cache, gzip.compress(canonical_json_bytes(normalized), compresslevel=9, mtime=0))
+                return normalized
         if legacy_cache.exists() and not self.refresh:
             self._record_cache_hit()
             value = read_json(legacy_cache)
@@ -262,12 +265,20 @@ class CachedHttpClient:
             atomic_write(cache, gzip.compress(canonical_json_bytes(value), compresslevel=9, mtime=0))
             legacy_cache.unlink()
             return value
-        response = self._request(url, MAX_JSON_BYTES)
-        if response.content_type not in ALLOWED_JSON_MIME_TYPES:
-            raise ValueError(f"Expected JSON from {url}, received {response.content_type}")
-        value = json.loads(response.payload)
-        if not isinstance(value, dict):
-            raise ValueError(f"Expected a JSON object from {url}")
+        for attempt in range(4):
+            response = self._request(url, MAX_JSON_BYTES)
+            if response.content_type not in ALLOWED_JSON_MIME_TYPES:
+                raise ValueError(f"Expected JSON from {url}, received {response.content_type}")
+            value = json.loads(response.payload)
+            if not isinstance(value, dict):
+                raise ValueError(f"Expected a JSON object from {url}")
+            # MediaWiki reports "too busy" in a successful response. Caching it would hide the photos.
+            if "error" not in value:
+                break
+            if attempt < 3:
+                time.sleep(2 ** (attempt + 1))
+        else:
+            raise ValueError(f"The provider returned an error for {url}: {value['error']}")
         value = normalizer(value) if normalizer else value
         atomic_write(cache, gzip.compress(canonical_json_bytes(value), compresslevel=9, mtime=0))
         return value

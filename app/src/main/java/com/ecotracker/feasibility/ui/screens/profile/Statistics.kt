@@ -2,7 +2,9 @@ package com.wildlife.feasibility.ui.screens.profile
 
 import androidx.compose.runtime.Immutable
 import com.wildlife.feasibility.ui.screens.collection.GROUPS
+import com.wildlife.feasibility.ui.screens.records.RecordOuting
 import com.wildlife.feasibility.ui.screens.records.Records
+import com.wildlife.feasibility.ui.screens.records.SeenSpecies
 import com.wildlife.feasibility.ui.screens.records.Sighting
 import com.wildlife.feasibility.ui.screens.records.bestFirst
 import java.time.LocalDate
@@ -14,11 +16,19 @@ import kotlin.math.sqrt
 internal class Statistics(
     /** The species found by the end of each month, from the January of the first year until now. */
     val growth: List<Pair<YearMonth, Int>>,
+    /** How many species were found in each year, from the first one until now. */
+    val years: List<Pair<Int, Int>>,
+    /** The days with the most new species, the best first. */
+    val bestDays: List<BestDay>,
     /** For each group of [GROUPS], the different species seen in each month, all years together. */
     val groups: List<Pair<Int, List<Int>>>,
     /** The species seen most and how many times. */
     val regulars: List<Pair<Sighting, Int>>,
 )
+
+/** @param best the photo that stands for the day. */
+@Immutable
+internal class BestDay(val day: LocalDate, val new: Int, val best: Sighting, val outing: RecordOuting)
 
 internal fun statistics(records: Records, today: LocalDate): Statistics {
     val species = records.sightings.filter { it.card != null }.groupBy { it.card!!.taxonId }
@@ -36,6 +46,16 @@ internal fun statistics(records: Records, today: LocalDate): Statistics {
     }
     return Statistics(
         growth,
+        years = growth.groupBy { it.first.year }.map { (year, months) -> year to months.last().second }
+            .let { byYear -> byYear.mapIndexed { i, (year, found) -> year to found - (byYear.getOrNull(i - 1)?.second ?: 0) } },
+        bestDays = records.species.filter { it.firstDay != null }.groupBy { it.firstDay!! }
+            .filterValues { it.size >= NEW_IN_A_GOOD_DAY }.toList()
+            .sortedWith(compareByDescending<Pair<LocalDate, List<SeenSpecies>>> { it.second.size }.thenByDescending { it.first })
+            .take(BEST_DAYS)
+            .mapNotNull { (day, new) ->
+                val best = new.map { species -> species.sightings.first { it.day == day } }.bestFirst().first()
+                records.outing(best.uuid)?.let { BestDay(day, new.size, best, it) }
+            },
         groups = GROUPS.map { (group, name) ->
             val own = dated.filter { it.group == group }
             name to List(12) { month ->
@@ -49,6 +69,9 @@ internal fun statistics(records: Records, today: LocalDate): Statistics {
     )
 }
 
+/** The species with a single sighting, the last one first. */
+internal val Records.seenOnce: List<SeenSpecies> get() = species.filter { it.sightings.size == 1 }
+
 /** From 0, nothing, to 4, close to the [most]. The root keeps small numbers apart. */
 internal fun heatStep(count: Int, most: Int): Int =
     if (count == 0) 0 else 1 + (3.99 * sqrt(count.toDouble() / most)).toInt()
@@ -57,5 +80,7 @@ internal fun heatStep(count: Int, most: Int): Int =
 internal fun gridStep(most: Int): Int =
     generateSequence(10) { it * 10 }.flatMap { listOf(it / 2, it, it * 5 / 2) }.first { most / it <= 4 }
 
+private const val NEW_IN_A_GOOD_DAY = 2
+private const val BEST_DAYS = 3
 private const val REGULAR_SIGHTINGS = 3
 private const val REGULARS = 3

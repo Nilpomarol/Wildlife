@@ -4,6 +4,7 @@ import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.wildlife.feasibility.AlbumSeries
 import com.wildlife.feasibility.CatalogueText
+import com.wildlife.feasibility.data.Lineage
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.data.Snapshot
@@ -63,13 +64,8 @@ class AlbumTest {
     }
 
     @Test
-    fun `species of a region without an album are kept apart`() {
-        val snapshot = snapshot(testObservation(1, ROBIN, GERMANY), testObservation(2, ROBIN))
-        val other = withoutAlbum(snapshot, catalogue)
-        assertEquals(listOf("Europa temperada"), other.regions.map { it.catalan })
-        assertEquals("Pit-roig", other.species.single().card.name)
-        assertEquals(0, albums(snapshot, catalogue).sumOf { it.found })
-    }
+    fun `species of a region without an album are in no album`() =
+        assertEquals(0, albums(snapshot(testObservation(1, ROBIN, AUSTRALIA)), catalogue).sumOf { it.found + it.outside.size })
 
     @Test
     fun `the card has the newest confirmed photo and the day it was found`() {
@@ -85,12 +81,38 @@ class AlbumTest {
     }
 
     @Test
-    fun `places are areas and leave out what the user hides`() {
-        val seen = testObservation(1, ROBIN, SPAIN).copy(latitude = 41.3874, longitude = 2.1686)
-        val place = albums(snapshot(seen), catalogue).first().places.single()
-        assertEquals(41.35f, place.latitude, 0.001f)
-        assertEquals(2.15f, place.longitude, 0.001f)
-        assertTrue(albums(snapshot(seen), catalogue, setOf(seen.uuid)).first().places.isEmpty())
+    fun `species outside the catalogue go to the series of their family, order or class`() {
+        fun series(iconicTaxon: String, taxonClass: String, order: String?, family: String?, id: Long = UNLISTED): String? {
+            val seen = snapshot(testObservation(1, id, SPAIN).copy(iconicTaxon = iconicTaxon, scientificName = "Unlisted one"))
+            val lineages = mapOf(id to Lineage(id, taxonClass, order, family))
+            return albums(seen.copy(lineages = lineages), catalogue).first { it.regionKey == "mediterranean_europe" }.outside.single().seriesKey
+        }
+        assertEquals("a seal is no carnivore here", "cete", series("Mammalia", "Mammalia", "Carnivora", "Phocidae"))
+        assertEquals("carn", series("Mammalia", "Mammalia", "Carnivora", "Herpestidae"))
+        assertEquals("avx", series("Aves", "Aves", "Sphenisciformes", "Spheniscidae"))
+        assertNull("no album has insects", series("Insecta", "Insecta", "Odonata", "Libellulidae"))
+        assertEquals("another catalogue has the lion", "carn", series("Mammalia", "", null, null, id = LION))
+        assertNull("until its family is known", album("mediterranean_europe", testObservation(1, UNLISTED, SPAIN).copy(iconicTaxon = "Aves")).outside.single().seriesKey)
+    }
+
+    @Test
+    fun `squares show every species of a series, whatever the order and what is collapsed`() {
+        val album = small(ducks, listOf(entry(19, "ducks", found = true), entry(20, "ducks", found = true).copy(seriesKey = null)))
+        assertEquals(
+            listOf("series-ducks: 4 6 19 1 2 3 5 7 8 9", "outside: 20"),
+            rows(album, order = AlbumOrder.NAME, collapsed = setOf("ducks"), squares = true),
+        )
+        assertEquals(listOf("series-ducks: 1 2 3 5 7 8 9"), rows(album, filter = FoundFilter.TO_FIND, squares = true))
+    }
+
+    @Test
+    fun `a series of nothing in the catalogue has its own heading`() {
+        val penguin = entry(19, "ducks", found = true).copy(seriesKey = "penguins")
+        val penguins = SeriesProgress(AlbumSeries("penguins", "birds", CatalogueText("Pingüins", "Penguins")), emptyList())
+        val album = small(ducks + owls, listOf(penguin)).copy(seriesOutside = listOf(penguins))
+        assertEquals(listOf("ducks", "4 6 +7", "penguins", "19", "owls", "10 11 +7"), rows(album))
+        assertEquals(listOf("ducks", "4 6 +7", "penguins", "owls", "10 11 +7"), rows(album, collapsed = setOf("penguins")))
+        assertEquals("the series the user closed", listOf("ducks", "penguins", "19", "owls"), rows(album, collapsed = setOf("ducks", "owls")))
     }
 
     // What the page shows, with a small album.
@@ -107,18 +129,20 @@ class AlbumTest {
         entries.groupBy { it.seriesKey!! }.map { (key, own) ->
             SeriesProgress(AlbumSeries(key, own.first().card.group, CatalogueText("Sèrie $key", "Series $key")), own)
         },
-        emptyList(), emptyList(), null, emptyList(),
+        emptyList(), emptyList(),
     )
 
     private fun rows(
         album: Album, group: String? = null, filter: FoundFilter = FoundFilter.ALL,
         order: AlbumOrder = AlbumOrder.SERIES, opened: Set<String> = emptySet(), columns: Int = 3,
-    ) = albumRows(album, group, filter, order, opened, columns).map { row ->
+        collapsed: Set<String> = emptySet(), squares: Boolean = false,
+    ) = albumRows(album, group, filter, order, opened, columns, collapsed, squares).map { row ->
         when (row) {
             is AlbumRow.SeriesHeading -> row.progress.series.key
             is AlbumRow.OutsideHeading -> "outside"
+            is AlbumRow.Squares -> "${row.heading.key}: ${row.entries.joinToString(" ") { it.taxonId.toString() }}"
             is AlbumRow.Cards -> row.entries.map { it.taxonId.toString() }
-                .plus(listOfNotNull(row.rest.takeIf { it > 0 }?.let { "+$it" })).joinToString(" ")
+                .plus(listOfNotNull(row.rest.takeIf { it > 0 }?.let { "+$it" }, "less".takeIf { row.closes })).joinToString(" ")
         }
     }
 
@@ -131,7 +155,7 @@ class AlbumTest {
         assertEquals(listOf("owls", "10 11 +7"), rows(small(owls)))
         assertEquals("one column, for very large text", listOf("ducks", "4", "6", "+7"), rows(small(ducks), columns = 1))
         assertEquals("nothing is hidden when it fits", listOf("ducks", "4 6 1"), rows(small(listOf(ducks[0], ducks[3], ducks[5]))))
-        assertEquals(listOf("ducks", "4 6 1", "2 3 5", "7 8 9"), rows(small(ducks), opened = setOf("ducks")))
+        assertEquals(listOf("ducks", "4 6 1", "2 3 5", "7 8 9", "less"), rows(small(ducks), opened = setOf("ducks")))
     }
 
     @Test
@@ -148,12 +172,14 @@ class AlbumTest {
     @Test
     fun `groups, orders and species without a number`() {
         val bats = listOf(entry(20, "bats", found = true, name = "Àvia", sightings = 9))
-        val album = small(ducks + bats, outside = listOf(entry(30, "none", found = true).let { it.copy(card = it.card.copy(number = null)) }))
+        val album = small(ducks + bats, outside = listOf(entry(30, "none", found = true).copy(seriesKey = null)))
         assertEquals(listOf("bats", "20"), rows(album, group = "mammals"))
-        assertEquals(listOf("20 6 4"), rows(album, order = AlbumOrder.NEWEST))
+        assertEquals(listOf("30 20 6", "4"), rows(album, order = AlbumOrder.NEWEST))
         assertEquals("20", rows(album, order = AlbumOrder.MOST_SEEN).first().substringBefore(' '))
         assertEquals("1", rows(album, order = AlbumOrder.NAME).first().substringBefore(' '))
         assertEquals("outside", rows(album).dropLast(1).last())
+        val placed = album.copy(outside = album.outside.map { it.copy(seriesKey = "ducks") })
+        assertEquals("in its series, which counts the same", listOf("ducks", "4 6 30", "1 2 +5"), rows(placed, group = "birds"))
         assertTrue("what is missing has no date", "ducks" in rows(album, filter = FoundFilter.TO_FIND, order = AlbumOrder.NEWEST))
         assertTrue(rows(small(owls), filter = FoundFilter.FOUND).isEmpty())
     }
@@ -179,7 +205,7 @@ class AlbumTest {
         val results = searchAlbums("ANEC coll", open, all)
         assertEquals("Ànec collverd", names(results.toFind).first())
         assertEquals(listOf("Pit-roig"), names(searchAlbums("pit-roig", open, all).found))
-        assertEquals(0..3, searchAlbums("ànec", open, all).toFind.first().letters)
+        assertEquals(listOf(0..3), searchAlbums("ànec", open, all).toFind.first().letters)
     }
 
     @Test
@@ -201,18 +227,54 @@ class AlbumTest {
     }
 
     @Test
+    fun `a search everywhere gives each species once with the regions that have it`() {
+        val results = searchEverywhere("a", all)
+        val hits = results.found + results.toFind
+        assertEquals(hits.size, hits.distinctBy { it.entry.taxonId }.size)
+        assertTrue("some species live in two regions", hits.any { it.inCatalogues.size > 1 })
+        assertEquals(listOf("east_africa", "southern_africa"), searchEverywhere("panthera leo", all).toFind.first().inCatalogues)
+        assertEquals("mediterranean_europe", searchEverywhere("pit-roig", all).found.single().regionKey)
+        assertTrue(startsWord("Àfrica oriental", "orient") && !startsWord("Àfrica oriental", "frica"))
+    }
+
+    @Test
+    fun `the words can go in any order`() {
+        val hit = searchAlbums("collverd anec", open, all).toFind.first()
+        assertEquals("Ànec collverd" to listOf(5..12, 0..3), hit.entry.card.name to hit.letters)
+        assertTrue("every word has to be there", searchAlbums("collverd xyz", open, all).nothing)
+    }
+
+    @Test
+    fun `a wrong letter is forgiven only when nothing has that name`() {
+        val regions = mapOf("caribbean" to "Carib", "mediterranean_europe" to "Europa mediterrània", "east_africa" to "Àfrica oriental")
+        fun look(query: String, here: Album? = open) = search(query, here, all, regions)
+        for (wrong in listOf("colverd", "collverrd", "collberd", "colvlerd", "anec colverd")) {
+            val results = look(wrong)
+            assertTrue(wrong, results.guessed && "Ànec collverd" in names(results.toFind))
+        }
+        assertEquals(false, look("collverd").guessed)
+        assertTrue("three letters are too few", look("xoc").nothing || !look("xoc").guessed)
+        assertTrue(look("xyzxyz").nothing && !look("xyzxyz").moreElsewhere)
+        assertEquals("a region is only in the other search", listOf("caribbean"), look("carib", null).regions.map(Album::regionKey))
+        assertTrue(look("orientxyz").nothing)
+        assertTrue("the lion is in another region", look("panthera leo").otherRegions.isNotEmpty())
+        assertTrue(look("a").moreElsewhere)
+    }
+
+    @Test
     fun `letters to underline are the ones of the text as it is written`() {
         val name = SearchText("Gal·lineta d’aigua")
-        assertEquals(0..7, name.find("galline")!!.letters)
-        assertEquals("aigua", name.text.substring(name.find("aigua")!!.letters))
-        assertEquals("d’aigua", name.text.substring(name.find("d'aigua")!!.letters))
+        assertEquals(listOf(0..7), name.find("galline")!!.letters)
+        assertEquals("aigua", name.text.substring(name.find("aigua")!!.letters.single()))
+        assertEquals("d’aigua", name.text.substring(name.find("d'aigua")!!.letters.single()))
         assertNull("two letters inside a word say nothing", name.find("ne"))
     }
 
     private companion object {
         const val ROBIN = 13094L
         const val UNLISTED = 999_999_999L
+        const val LION = 41_964L
         const val SPAIN = 6774L
-        const val GERMANY = 7207L
+        const val AUSTRALIA = 6744L
     }
 }

@@ -21,6 +21,27 @@
         { "key": "amphibians", "taxon_id": 20978, "target": 60 }
       ]
     },
+    "temperate_europe": {
+      "places": [
+        { "id": 6718, "name": "Ireland" }, { "id": 6753, "name": "France" },
+        { "id": 6857, "name": "United Kingdom" }, { "id": 7008, "name": "Belgium" },
+        { "id": 7207, "name": "Germany" }, { "id": 7236, "name": "Switzerland" },
+        { "id": 7399, "name": "Hungary" }, { "id": 7506, "name": "Netherlands" },
+        { "id": 7800, "name": "Poland" }, { "id": 8050, "name": "Latvia" },
+        { "id": 8051, "name": "Denmark" }, { "id": 8057, "name": "Austria" },
+        { "id": 8147, "name": "Luxembourg" }, { "id": 8263, "name": "Liechtenstein" },
+        { "id": 8264, "name": "Czechia" }, { "id": 8266, "name": "Lithuania" },
+        { "id": 8267, "name": "Slovakia" }, { "id": 10291, "name": "Guernsey" },
+        { "id": 10294, "name": "Isle of Man" }, { "id": 10296, "name": "Jersey" }
+      ],
+      "groups": [
+        { "key": "mammals", "taxon_id": 40151, "target": 80 },
+        { "key": "birds", "taxon_id": 3, "target": 220 },
+        { "key": "reptiles", "taxon_id": 26036, "target": 45 },
+        { "key": "fish", "taxon_id": 47178, "target": 70 },
+        { "key": "amphibians", "taxon_id": 20978, "target": 45 }
+      ]
+    },
     "east_africa": {
       "places": [
         { "id": 6846, "name": "Ethiopia" }, { "id": 7042, "name": "Kenya" },
@@ -34,6 +55,24 @@
         { "key": "reptiles", "taxon_id": 26036, "target": 110 },
         { "key": "fish", "taxon_id": 47178, "target": 160 },
         { "key": "amphibians", "taxon_id": 20978, "target": 80 }
+      ]
+    },
+    "southern_africa": {
+      "places": [
+        { "id": 6685, "name": "Saint Helena" }, { "id": 6986, "name": "South Africa" },
+        { "id": 7100, "name": "Angola" }, { "id": 7105, "name": "Botswana" },
+        { "id": 7113, "name": "Malawi" }, { "id": 7134, "name": "Mozambique" },
+        { "id": 7140, "name": "Namibia" }, { "id": 7143, "name": "Eswatini" },
+        { "id": 7145, "name": "Zambia" }, { "id": 7146, "name": "Zimbabwe" },
+        { "id": 8489, "name": "Lesotho" }
+      ],
+      "groups": [
+        { "key": "mammals", "taxon_id": 40151, "target": 100 },
+        { "key": "birds", "taxon_id": 3, "target": 240 },
+        { "key": "reptiles", "taxon_id": 26036, "target": 70 },
+        { "key": "fish", "taxon_id": 47178, "target": 55 },
+        { "key": "sharks_rays", "taxon_id": 196614, "target": 10 },
+        { "key": "amphibians", "taxon_id": 20978, "target": 45 }
       ]
     },
     "caribbean": {

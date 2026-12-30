@@ -1,4 +1,389 @@
 {
-  "schema_version": 1,
-  "rejections": []
+  "rejections": [
+    {
+      "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798585304270,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pipit_maritime_(Anthus_petrosus)_(1).jpg",
+      "taxon_id": 13734
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196482,
+      "source_url": "https://commons.wikimedia.org/wiki/File:119_Sociable_weaver_nests_on_an_Acacia_tree_in_the_Kalahari_Desert_of_Namibia_Photo_by_Giles_Laurent.jpg",
+      "taxon_id": 13956
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584298544,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Philetairus_socius_347504086.jpg",
+      "taxon_id": 13956
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584328159,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Philetairus_socius_347504091.jpg",
+      "taxon_id": 13956
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798583873968,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Grasvogel_(Sphenoeacus_afer).jpeg",
+      "taxon_id": 15717
+    },
+    {
+      "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798585304270,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bombina_bombina_near_Mykhailo-Laryne_village.jpg",
+      "taxon_id": 24495
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196482,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Breviceps_adspersus_63238489.jpg",
+      "taxon_id": 25001
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196483,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cacosternum_boettgeri_293698678.png",
+      "taxon_id": 25411
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196483,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bradypodion_ventrale_distribution.png",
+      "taxon_id": 32944
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798583873968,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bradypodion_damaranum_distribution.png",
+      "taxon_id": 32972
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196484,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Acontias_meleagris_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ12600063.tif",
+      "taxon_id": 37301
+    },
+    {
+      "catalogue_generation_id": "catalogue-v30-20261227T081526Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798329600000,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lasiurus_borealis,_Museo_Alfredo_Dug%C3%A8s_(UG).jpg",
+      "taxon_id": 40522
+    },
+    {
+      "catalogue_generation_id": "catalogue-v30-20261227T081526Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798329600000,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Noctilio_leporinus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ20800007.tif",
+      "taxon_id": 41200
+    },
+    {
+      "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798585304271,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Eism%C3%B6we_(larus_hyperboreus),_2._Kalenderjahr,_frisst_toten_Seehund_(phoca_vitulina)_-_Spiekeroog,_Nationalpark_Nieders%C3%A4chsisches_Wattenmeer.jpg",
+      "taxon_id": 41708
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196484,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gestreepte_bunzing_of_zorilla_(Ictonyx_striatus)_Zorilla_Le_zorille_(titel_op_object),_RP-T-BR-2017-1-2-44.jpg",
+      "taxon_id": 41822
+    },
+    {
+      "catalogue_generation_id": "catalogue-v29-20261225T205958Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798329600000,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Madrid_MNCN-Lince_iberico.jpg",
+      "taxon_id": 41975
+    },
+    {
+      "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798585304271,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Muntjac_or_barking_or_rib-faced_deer_mammals_muntiacus_reevesi.jpg",
+      "taxon_id": 42187
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196485,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Oryx_gazella_tracks_-_Flickr_-_aspidoscelis.jpg",
+      "taxon_id": 42308
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196485,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hippotragus_niger_niger_308766739.jpg",
+      "taxon_id": 42334
+    },
+    {
+      "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798585304271,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Hal_-_Pleuronectes_platessa_-_1.jpg",
+      "taxon_id": 47523
+    },
+    {
+      "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798585304272,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cottus_gobio_colourless_cave_dwelling_variant.jpg",
+      "taxon_id": 47635
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584328160,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Giorgio_Liberale_-_Bottlenosed_skate_-_WGA12973.jpg",
+      "taxon_id": 61753
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196486,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rostroraja_alba.jpg",
+      "taxon_id": 61753
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584298544,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rostroraja_alba_gran_canaria.jpg",
+      "taxon_id": 61753
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798583873969,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dusky-throated_frog_Amietia_fuscigula_(Dum%C3%A9ril_%26_Bibron_1841)_IMG_7141.jpg",
+      "taxon_id": 64912
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196486,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Vandijkophrynus_angusticeps_206305209.png",
+      "taxon_id": 67258
+    },
+    {
+      "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798585304272,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Common_tern_(Sterna_hirundo)_with_common_roach_(Rutilus_rutilus)_Haff_Reimech.jpg",
+      "taxon_id": 69989
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196486,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Callorhinchus_capensis_15206957.jpg",
+      "taxon_id": 96474
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584298545,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Callorhinchus_capensis_15206958.jpg",
+      "taxon_id": 96474
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584328160,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Callorhinchus_capensis_90037671.jpg",
+      "taxon_id": 96474
+    },
+    {
+      "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798585304272,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Carassius_carassius_CZ_01.jpg",
+      "taxon_id": 96744
+    },
+    {
+      "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798585304273,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Clupea_harengus_Atlantic.jpg",
+      "taxon_id": 97990
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196486,
+      "source_url": "https://commons.wikimedia.org/wiki/File:PZSL1907Plate18.png",
+      "taxon_id": 103851
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196488,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lithognathus_lithognathus_(Witte_steenbaars)_Caapse_Steen_braasem_(titel_op_object),_RP-T-1914-17-113.jpg",
+      "taxon_id": 104749
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196488,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Poroderma_pantherinum01.jpg",
+      "taxon_id": 110144
+    },
+    {
+      "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798585103225,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Thymallus_thymallus_P%C3%A9nzes_p%C3%A9r.jpg",
+      "taxon_id": 114127
+    },
+    {
+      "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798585304273,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Atlantic_mackerel_(Scomber_scombrus).jpg",
+      "taxon_id": 118678
+    },
+    {
+      "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798585304273,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Anser_serrirostris_-_Mickey_Wu_-_604441933.jpeg",
+      "taxon_id": 144423
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196489,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cinnyris_chalybeus_chalybeus_441934758.jpg",
+      "taxon_id": 145157
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196489,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Naturalis_Biodiversity_Center_-_RMNH.ART.321_-_Argyrosomus_japonicus_(Temminck)_-_Kawahara_Keiga_-_1823_-_1829_-_Siebold_Collection_-_pencil_drawing_-_water_colour.jpeg",
+      "taxon_id": 203918
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196490,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Zosterops_virens,_verspreiding,_a.png",
+      "taxon_id": 472770
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798583873969,
+      "source_url": "https://commons.wikimedia.org/wiki/File:African_pied_starling_Lamprotornis_bicolor_IMG_7574c.jpg",
+      "taxon_id": 517007
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584298545,
+      "source_url": "https://commons.wikimedia.org/wiki/File:African_pied_starling_Lamprotornis_bicolor_IMG_7578c.jpg",
+      "taxon_id": 517007
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584328161,
+      "source_url": "https://commons.wikimedia.org/wiki/File:African_pied_starling_Lamprotornis_bicolor_IMG_7586c.jpg",
+      "taxon_id": 517007
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196490,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rochus_van_Veen_Gelbbauchgirlitz_auf_einem_Ast_stehend.jpg",
+      "taxon_id": 527609
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584298545,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Yellow_Canary,_Chobe_National_Park,_Botswana.jpg",
+      "taxon_id": 527609
+    },
+    {
+      "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798584196491,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rocksucker_at_Rocky_Bay_DSC00480.JPG",
+      "taxon_id": 614223
+    },
+    {
+      "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798585304274,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Bochum_-_Botanischer_Garten_-_Pelophylax_lessonae_01_ies.jpg",
+      "taxon_id": 1558164
+    }
+  ],
+  "schema_version": 1
 }

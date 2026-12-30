@@ -68,6 +68,52 @@
         5081
       ],
       "region": "mediterranean_europe"
+    },
+    {
+      "catalogue_version": "temperate-europe-draft-f863bb915e-2",
+      "essentials": [
+        12716,
+        13094,
+        203153,
+        4954,
+        42069,
+        42184,
+        25591,
+        27726,
+        35453,
+        6930
+      ],
+      "icons": [
+        41979,
+        1696537,
+        42357,
+        4504,
+        5309
+      ],
+      "region": "temperate_europe"
+    },
+    {
+      "catalogue_version": "southern-africa-draft-62378311ff",
+      "essentials": [
+        42283,
+        42278,
+        43335,
+        57556,
+        42122,
+        1428,
+        204531,
+        1505670,
+        71085,
+        26656
+      ],
+      "icons": [
+        3813,
+        47,
+        41943,
+        43350,
+        41571
+      ],
+      "region": "southern_africa"
     }
   ],
   "schema_version": 1

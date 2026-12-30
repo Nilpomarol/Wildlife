@@ -17,7 +17,6 @@ import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.foundation.layout.navigationBars
-import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
@@ -53,16 +52,17 @@ import com.wildlife.feasibility.ui.theme.AlbumShapes
 import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 
-/** The three main pages, in the order of the bar. */
+/** The main pages, in the order of the bar. */
 enum class WildlifeDestination(val route: String, @StringRes val label: Int, internal val icon: ImageVector) {
-    RECORDS("home", R.string.tab_records, AlbumIcons.Photos),
-    COLLECTION("collection", R.string.tab_collection, AlbumIcons.Album),
+    HOME("home", R.string.tab_home, AlbumIcons.Home),
+    ANIMALS("animals", R.string.tab_animals, AlbumIcons.Paw),
+    REGIONS("collection", R.string.tab_regions, AlbumIcons.Globe),
     NEARBY("nearby", R.string.tab_nearby, AlbumIcons.Compass),
 }
 
 /**
  * The bar of the main pages: `docs/style.md` §9. It is under the page, or on its left in landscape.
- * The camera is a button and not a page, so it is never the selected one.
+ * The button in the centre adds a sighting. It is not a page, so it is never the selected one.
  */
 @Composable
 fun WildlifeBar(
@@ -73,7 +73,7 @@ fun WildlifeBar(
 ) {
     val room = barRoom()
     val nav = AlbumTheme.colors.nav
-    // The three names have to fit side by side, so they stop growing before the rest of the texts.
+    // The names have to fit side by side, so they stop growing before the rest of the texts.
     val density = LocalDensity.current
     CompositionLocalProvider(
         LocalDensity provides Density(density.density, density.fontScale.coerceAtMost(LARGEST_LABEL)),
@@ -96,7 +96,7 @@ fun WildlifeBar(
                     horizontalAlignment = Alignment.CenterHorizontally,
                 ) {
                     WildlifeDestination.entries.forEach { tab ->
-                        if (tab.ordinal == CAMERA_PLACE) CameraButton(onCapture)
+                        if (tab.ordinal == CENTRE) AddButton(onCapture)
                         Tab(tab, tab == selected, { onSelect(tab) }, Modifier.weight(1f).fillMaxWidth())
                     }
                 }
@@ -112,8 +112,9 @@ fun WildlifeBar(
                     .selectableGroup(),
             ) {
                 WildlifeDestination.entries.forEach { tab ->
-                    if (tab.ordinal == CAMERA_PLACE) {
-                        CameraButton(onCapture, Modifier.padding(horizontal = 10.dp).offset(y = -CAMERA_RISE))
+                    if (tab.ordinal == CENTRE) {
+                        // As wide as a tab, so that it is in the centre of the screen.
+                        Box(Modifier.weight(1f).fillMaxHeight(), Alignment.Center) { AddButton(onCapture) }
                     }
                     Tab(tab, tab == selected, { onSelect(tab) }, Modifier.weight(1f).fillMaxHeight())
                 }
@@ -137,7 +138,7 @@ private fun Tab(tab: WildlifeDestination, selected: Boolean, onSelect: () -> Uni
     Column(
         modifier
             .heightIn(min = AlbumDimens.Target)
-            .clip(AlbumShapes.Control)
+            .clip(AlbumShapes.Large)
             .selectable(selected, role = Role.Tab, onClick = onSelect),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Micro, Alignment.CenterVertically),
@@ -160,14 +161,14 @@ private fun Tab(tab: WildlifeDestination, selected: Boolean, onSelect: () -> Uni
 }
 
 @Composable
-private fun CameraButton(onClick: () -> Unit, modifier: Modifier = Modifier) = Box(
-    modifier
-        .size(64.dp)
+private fun AddButton(onClick: () -> Unit) = Box(
+    Modifier
+        .size(AlbumDimens.ButtonHeight)
         .clip(CircleShape)
         .background(AlbumFixedColors.Camera)
         .clickable(role = Role.Button, onClick = onClick),
     contentAlignment = Alignment.Center,
-) { Icon(AlbumIcons.Camera, stringResource(R.string.add_sighting), Modifier.size(29.dp), tint = AlbumFixedColors.OnStrong) }
+) { Icon(AlbumIcons.Plus, stringResource(R.string.add_sighting), Modifier.size(WildlifeSpacing.Section), tint = AlbumFixedColors.OnStrong) }
 
 @Composable
 private fun isLandscape() = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
@@ -181,8 +182,7 @@ private val BAR = 86.dp
 /** The least height of a tab. */
 private val TAB = 62.dp
 private val RAIL = 92.dp
-private val CAMERA_RISE = 12.dp
 
-/** The camera goes before this tab. */
-private const val CAMERA_PLACE = 2
+/** The button goes before this tab. */
+private val CENTRE = WildlifeDestination.entries.size / 2
 private const val LARGEST_LABEL = 1.3f

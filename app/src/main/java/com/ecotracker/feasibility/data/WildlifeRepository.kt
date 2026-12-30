@@ -1,11 +1,13 @@
 package com.wildlife.feasibility.data
 
 import android.content.Context
+import com.wildlife.feasibility.RemoteDataException
 import com.wildlife.feasibility.game.Celebration
 import com.wildlife.feasibility.game.GameContent
 import com.wildlife.feasibility.game.Progress
 import com.wildlife.feasibility.game.calculateProgress
 import com.wildlife.feasibility.game.nextCelebration
+import com.wildlife.feasibility.taxonGroupForClass
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.flow.Flow
@@ -33,6 +35,8 @@ data class Snapshot(
     val observations: List<Observation>,
     val content: GameContent,
     val progress: Progress,
+    /** Of the species that no catalogue has. */
+    val lineages: Map<Long, Lineage> = emptyMap(),
 )
 
 /** How many observations of the first download are here already. */
@@ -67,11 +71,20 @@ class WildlifeRepository internal constructor(
     val downloading: StateFlow<Download?> = firstDownload.asStateFlow()
 
     val account: Flow<Account?> = dao.observeAccount()
-    val observations: Flow<List<Observation>> = dao.observeObservations().distinctUntilChanged()
+    val observations: Flow<List<Observation>> =
+        combine(dao.observeObservations(), dao.observePhotoPlaces()) { observations, places ->
+            val byTime = places.associateBy(PhotoPlace::takenAt)
+            if (byTime.isEmpty()) observations else observations.map { it.withOwnPlace(byTime) }
+        }.distinctUntilChanged()
 
     /** Progress is recalculated from scratch whenever the observations change. */
-    val snapshot: Flow<Snapshot> = combine(account, observations) { account, observations ->
-        Snapshot(account, observations, gameContent, calculateProgress(observations, gameContent))
+    val snapshot: Flow<Snapshot> = combine(
+        account, observations, dao.observeLineages().distinctUntilChanged(),
+    ) { account, observations, lineages ->
+        Snapshot(
+            account, observations, gameContent, calculateProgress(observations, gameContent),
+            lineages.associateBy(Lineage::taxonId),
+        )
     }.flowOn(Dispatchers.Default)
 
     /** UUIDs of the observations the user keeps off their own map. */
@@ -107,6 +120,9 @@ class WildlifeRepository internal constructor(
                 }
             }
     }
+
+    /** Kept only on this phone, for when iNaturalist does not publish the exact place. */
+    suspend fun savePhotoPlaces(places: List<PhotoPlace>) = dao.savePhotoPlaces(places)
 
     /** What to celebrate now, if anything. It stays until [celebrationSeen]. */
     val celebration: Flow<Celebration?> =
@@ -147,16 +163,15 @@ class WildlifeRepository internal constructor(
         api.species(taxonId, clock())?.let { dao.saveSpecies(it) }
     }
 
-    /**
-     * Follows a public iNaturalist account. Returns null if the username does not exist.
-     * Switching to a different account removes the previous account's local copy.
-     */
-    suspend fun linkAccount(username: String): Account? {
+    /** The public iNaturalist account with this username, or null if there is none. */
+    suspend fun findAccount(username: String): RemoteUser? {
         val name = username.trim().removePrefix("@")
         if (name.isEmpty()) return null
-        val user = withContext(Dispatchers.IO) { api.findUser(name) } ?: return null
-        return dao.switchAccount(user.id, user.login)
+        return withContext(Dispatchers.IO) { api.findUser(name) }
     }
+
+    /** Follows [user], once the person has said it is theirs. Another account removes the local copy of the previous one. */
+    suspend fun linkAccount(user: RemoteUser): Account = dao.switchAccount(user.id, user.login)
 
     /** Stops following the account and deletes its local copy. iNaturalist is not affected. */
     suspend fun unlinkAccount() = dao.clear()
@@ -171,7 +186,7 @@ class WildlifeRepository internal constructor(
      * Brings the local copy up to date. Returns null if no account is linked.
      *
      * Everything is downloaded before anything is saved, so a failed sync throws
-     * [com.wildlife.feasibility.RemoteDataException] and leaves the existing data untouched.
+     * [RemoteDataException] and leaves the existing data untouched.
      */
     suspend fun sync(): SyncResult? = syncLock.withLock {
         val account = dao.account() ?: return null
@@ -191,6 +206,7 @@ class WildlifeRepository internal constructor(
             account.userId, changes.observations, changes.removedIds, clock(), changes.full,
         )
         if (!saved) return null
+        findLineages()
         SyncResult(
             added = changes.observations.count { it.id !in known && it.id !in changes.removedIds },
             removed = changes.removedIds.count { it in known },
@@ -198,6 +214,25 @@ class WildlifeRepository internal constructor(
                 it.qualityGrade == "research" && it.id in known && grades[it.id] != "research"
             },
         )
+    }
+
+    /** Only for animals seen in a region with a catalogue that no catalogue has. What fails now is asked again in the next sync. */
+    private suspend fun findLineages() {
+        val known = dao.observeLineages().first().mapTo(HashSet(), Lineage::taxonId)
+        observations.first()
+            .filter { !it.captive && it.speciesId != null && taxonGroupForClass(it.iconicTaxon) != null }
+            .filter { gameContent.guideOf(it) != null }
+            .mapNotNull(gameContent::collectionTaxon).distinct()
+            .filter { taxon -> taxon !in known && gameContent.guides.none { taxon in it.rarity } }
+            .chunked(ObservationApi.LINEAGES_AT_ONCE)
+            .forEach { taxa ->
+                val lineages = try {
+                    withContext(Dispatchers.IO) { api.lineages(taxa) }
+                } catch (_: RemoteDataException) {
+                    return
+                }
+                dao.saveLineages(lineages)
+            }
     }
 
     /** An occasional full download picks up renamed species, which do not count as updates. */

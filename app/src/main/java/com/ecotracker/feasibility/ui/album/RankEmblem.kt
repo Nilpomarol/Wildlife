@@ -3,6 +3,7 @@ package com.wildlife.feasibility.ui.album
 import androidx.annotation.StringRes
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.aspectRatio
@@ -10,10 +11,12 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.shape.CircleShape
+import androidx.compose.material3.Icon
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.Immutable
+import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Rect
@@ -28,6 +31,7 @@ import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.graphics.luminance
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -106,22 +110,45 @@ fun RankEmblem(
     }
 }
 
+/**
+ * Something about the data that the user may want to know, such as its age. It is a mark on the emblem
+ * and a sentence in the profile.
+ *
+ * @param why the page about the data explains it.
+ */
+@Immutable
+class Notice(val icon: ImageVector, val text: String, val why: Boolean = false)
+
 /** The emblem on the main pages. It opens the profile, which has no place in the bar. */
 @Composable
-fun RankButton(rank: Rank, progress: Float, onProfile: () -> Unit, modifier: Modifier = Modifier) {
-    val label = stringResource(R.string.open_card, stringResource(rank.title))
-    Box(
-        modifier
-            .padding(WildlifeSpacing.Small)
-            .size(EMBLEM)
-            .shadow(AlbumDimens.CardElevation, CircleShape)
-            .background(AlbumTheme.colors.card, CircleShape)
-            .clip(CircleShape)
-            .clickable(role = Role.Button, onClick = onProfile)
-            .padding(3.dp)
-            .clearAndSetSemantics { contentDescription = label },
-    ) { RankEmblem(rank, Modifier.fillMaxSize(), progress) }
+fun RankButton(rank: Rank, progress: Float, onProfile: () -> Unit, modifier: Modifier = Modifier, notice: Notice? = null) {
+    val colors = AlbumTheme.colors
+    val label = stringResource(R.string.open_card, stringResource(rank.title)) + notice?.let { ". ${it.text}" }.orEmpty()
+    Box(modifier.padding(WildlifeSpacing.Small)) {
+        Box(
+            Modifier
+                .size(EMBLEM)
+                .background(colors.card, CircleShape)
+                .clip(CircleShape)
+                .clickable(role = Role.Button, onClick = onProfile)
+                .padding(3.dp)
+                .clearAndSetSemantics { contentDescription = label },
+        ) { RankEmblem(rank, Modifier.fillMaxSize(), progress) }
+        if (notice != null) {
+            Icon(
+                notice.icon, null,
+                Modifier.align(Alignment.BottomEnd).background(colors.button, CircleShape)
+                    .border(AlbumDimens.Outline, colors.page, CircleShape).size(24.dp).padding(5.dp),
+                tint = colors.onButton,
+            )
+        }
+    }
 }
+
+/** The name of a main page, with the emblem at its right. */
+@Composable
+internal fun MainPageTitle(title: String, rank: Rank, progress: Float, onProfile: () -> Unit, notice: Notice? = null) =
+    PageTitle(title, after = { RankButton(rank, progress, onProfile, notice = notice) })
 
 internal val EMBLEM = 56.dp
 

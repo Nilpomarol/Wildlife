@@ -7,12 +7,10 @@ import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.test.junit4.createComposeRule
 import androidx.compose.ui.test.onRoot
-import androidx.test.core.app.ApplicationProvider
 import com.wildlife.feasibility.ui.album.ArtPieces
 import com.wildlife.feasibility.ui.album.CardPieces
 import com.wildlife.feasibility.ui.album.ControlPieces
 import com.wildlife.feasibility.ui.album.ListPieces
-import com.wildlife.feasibility.ui.album.readLandShapes
 import com.wildlife.feasibility.ui.theme.AlbumTheme
 import org.junit.Rule
 import org.junit.Test
@@ -55,7 +53,6 @@ class AlbumPiecesScreenshotTest {
             "art" to { ArtPieces() }, "cards" to { CardPieces() }, "controls" to { ControlPieces() },
             "lists" to { ListPieces() },
         )
-        readLandShapes(ApplicationProvider.getApplicationContext())
         var shown by mutableStateOf(pages.first() to false)
         composeRule.setContent {
             key(shown) { ScaledFont(fontScale) { AlbumTheme(dark = shown.second) { shown.first.second() } } }

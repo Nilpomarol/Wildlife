@@ -12,6 +12,7 @@ import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clip
 import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.graphics.graphicsLayer
 import androidx.compose.ui.semantics.Role
@@ -21,17 +22,19 @@ import com.wildlife.feasibility.ui.theme.AlbumMotion
 import com.wildlife.feasibility.ui.theme.AlbumShapes
 
 /**
- * A large card with two sides of the same size. With reduced motion it changes sides without
- * turning. What is on the [back] must also be on the page, for whoever does not turn it.
+ * A large card with two sides of the same size, so that turning it moves nothing else. With reduced
+ * motion it changes sides without turning.
  *
- * @param turnLabel what a tap does, for screen readers.
+ * @param raised true for something the user has.
+ * @param onClick what a tap does, if anything. The control that turns the card is next to it.
  */
 @Composable
 fun FlipCard(
     turned: Boolean,
-    onTurn: () -> Unit,
-    turnLabel: String,
+    raised: Boolean,
     modifier: Modifier = Modifier,
+    clickLabel: String? = null,
+    onClick: (() -> Unit)? = null,
     front: @Composable () -> Unit,
     back: @Composable () -> Unit,
 ) {
@@ -44,8 +47,11 @@ fun FlipCard(
                 rotationY = turn.value * 180f
                 cameraDistance = 16f * density
             }
-            .shadow(AlbumDimens.CardElevation, AlbumShapes.Page)
-            .clickable(onClickLabel = turnLabel, role = Role.Button, onClick = onTurn),
+            .then(if (raised) Modifier.shadow(AlbumDimens.CardElevation, AlbumShapes.Large) else Modifier)
+            .then(
+                if (onClick == null) Modifier
+                else Modifier.clip(AlbumShapes.Large).clickable(onClickLabel = clickLabel, role = Role.Button, onClick = onClick),
+            ),
     ) {
         Side(visible = !showsBack) { front() }
         Side(Modifier.graphicsLayer { rotationY = 180f }, visible = showsBack) { back() }

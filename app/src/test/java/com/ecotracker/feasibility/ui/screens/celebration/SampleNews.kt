@@ -1,6 +1,7 @@
 package com.wildlife.feasibility.ui.screens.celebration
 
 import androidx.test.core.app.ApplicationProvider
+import com.wildlife.feasibility.ChosenGoal
 import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.data.Account
 import com.wildlife.feasibility.data.Catalogue
@@ -24,9 +25,16 @@ internal class SampleNews {
     /** Species of the Mediterranean album that are neither Essentials nor Icons. */
     val ordinary = catalogue.taxa(MEDITERRANEAN).map { it.taxonId } - guide.essentials.toSet() - guide.icons.toSet() - ROBIN
     val lessSeen = ordinary.first { guide.rarity[it] == EncounterRarity.VERY_RARE }
+    val common = ordinary.first { guide.rarity[it] == EncounterRarity.COMMON }
     val essentials = guide.essentials.toList()
     val icons = guide.icons.toList()
     val longestName = catalogue.taxa(MEDITERRANEAN).filter { it.taxonId in ordinary }.maxBy { it.commonName.length }.taxonId
+    /** The smallest series of the Mediterranean and its species. */
+    val smallSeries: Pair<String, List<Long>> by lazy {
+        val empty = Snapshot(null, emptyList(), content, calculateProgress(emptyList(), content))
+        records(empty, catalogue).albums.first { it.regionKey == MEDITERRANEAN }.series.filter { it.total > 2 }.minBy { it.total }
+            .let { series -> series.series.key to series.entries.map { it.taxonId } }
+    }
     val african = catalogue.taxa(AFRICA).map { it.taxonId }
     private val africanPlace = content.placeRegions.entries.first { it.value == AFRICA }.key
     private val placeWithoutAlbum = content.placeRegions.entries.first { (_, region) -> content.guides.none { it.regionKey == region } }.key
@@ -48,7 +56,12 @@ internal class SampleNews {
     fun celebrate(
         before: List<Observation>, new: List<Observation> = emptyList(), confirmed: List<Observation> = emptyList(),
         historySeen: Boolean = true, recordsOf: List<Observation>? = null,
-    ): CelebrationUi? {
+    ): CelebrationUi? = steps(before, new, confirmed, historySeen, recordsOf)?.first()
+
+    fun steps(
+        before: List<Observation>, new: List<Observation> = emptyList(), confirmed: List<Observation> = emptyList(),
+        historySeen: Boolean = true, recordsOf: List<Observation>? = null, goal: ChosenGoal? = null,
+    ): List<CelebrationUi>? {
         val all = (before + new).map { if (it in confirmed) it.copy(qualityGrade = "research") else it }
             .sortedByDescending(Observation::observedOn)
         val news = new.map { News(it.id, NewsType.PUBLIC) } + confirmed.map { News(it.id, NewsType.RESEARCH_GRADE) }
@@ -57,6 +70,7 @@ internal class SampleNews {
         val records = records(
             Snapshot(account, shown, content, calculateProgress(shown, content)), catalogue,
             placeNames = mapOf("41.40,2.20" to PlaceName("41.40,2.20", "ca", "Sant Cugat del Vallès", null, null, null)),
+            chosenGoal = goal,
         )
         return celebrationUi(nextCelebration(account, all, news) { content }!!, records)
     }

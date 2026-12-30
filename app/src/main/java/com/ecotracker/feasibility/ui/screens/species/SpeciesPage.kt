@@ -1,8 +1,10 @@
 package com.wildlife.feasibility.ui.screens.species
 
+import androidx.compose.foundation.layout.size
 import androidx.compose.runtime.Immutable
 import com.wildlife.feasibility.CataloguePhotoPolicy
 import com.wildlife.feasibility.CatalogueText
+import com.wildlife.feasibility.ObservationDensityCell
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.Observation
 import com.wildlife.feasibility.data.PlaceName
@@ -12,6 +14,7 @@ import com.wildlife.feasibility.data.SpeciesInfo
 import com.wildlife.feasibility.data.placeKey
 import com.wildlife.feasibility.game.GameContent
 import com.wildlife.feasibility.taxonGroupForClass
+import com.wildlife.feasibility.ui.album.CommonArea
 import com.wildlife.feasibility.ui.album.GeoPoint
 import com.wildlife.feasibility.ui.album.SpeciesCardModel
 import com.wildlife.feasibility.ui.album.silhouette
@@ -53,6 +56,53 @@ data class SpeciesSeries(val key: String, val name: CatalogueText, val found: In
 @Immutable
 data class ReportedNearby(val count: Int, val radiusKm: Int)
 
+/**
+ * Where other people see the species.
+ *
+ * @param corners the part of the world that was asked about.
+ * @param areas null while it is not known.
+ * @param failed true when it could not be asked.
+ * @param pastYear true for only the observations of the past year.
+ */
+@Immutable
+data class CommonAreas(
+    val corners: List<GeoPoint>, val areas: List<CommonArea>? = null, val failed: Boolean = false, val pastYear: Boolean = false,
+) {
+    /**
+     * What the map has to show: nearly all of the [areas] inside the [corners], because a lost bird
+     * far away would make everything small.
+     */
+    fun inView(own: List<GeoPoint>): List<GeoPoint> {
+        fun within(degrees: (GeoPoint) -> Float) = corners.minOf(degrees)..corners.maxOf(degrees)
+        val (across, up) = within(GeoPoint::longitude) to within(GeoPoint::latitude)
+        val inside = areas.orEmpty().filter { it.middle.longitude in across && it.middle.latitude in up }
+        if (inside.isEmpty()) return own.ifEmpty { corners }
+        fun ends(degrees: (GeoPoint) -> Float) = inside.map { degrees(it.middle) }.sorted()
+            .let { it[it.size / FAR_AWAY] to it[it.lastIndex - it.size / FAR_AWAY] }
+        val (west, east) = ends(GeoPoint::longitude)
+        val (south, north) = ends(GeoPoint::latitude)
+        return own + GeoPoint(west, south) + GeoPoint(east, north)
+    }
+}
+
+/** One of so many places at each side may be left out of the map. */
+private const val FAR_AWAY = 25
+
+/**
+ * Each place next to the others and not by its number, so that a species with thousands of
+ * observations shows where there are most as well as one with a few.
+ */
+internal fun commonAreas(cells: List<ObservationDensityCell>): List<CommonArea> {
+    val fewer = cells.map { it.count }.sorted().withIndex().groupingBy { it.value }.fold(cells.size) { first, (i, _) -> minOf(first, i) }
+    return cells.map { cell ->
+        val part = fewer.getValue(cell.count).toFloat() / cells.size
+        CommonArea(GeoPoint(cell.longitude.toFloat(), cell.latitude.toFloat()), COMMON_STEPS.count { part >= it })
+    }
+}
+
+/** How many of the places have fewer observations than one of each step after the first. */
+private val COMMON_STEPS = listOf(0.35f, 0.6f, 0.8f, 0.93f)
+
 /** Everything the species page says. What is not known is null and is left out. */
 @Immutable
 data class SpeciesPage(
@@ -61,21 +111,16 @@ data class SpeciesPage(
     val scientificName: String?,
     /** The album the page belongs to, or null for a species seen only outside of them. */
     val regionKey: String?,
-    /** Species found in that album, for its landscape. */
-    val foundInRegion: Int = 0,
-    val essential: Boolean = false,
     val series: SpeciesSeries? = null,
     val noNumber: NoNumber? = null,
     /** In the region of the page, or anywhere if it has none. The newest first. */
     val sightings: List<SpeciesSighting> = emptyList(),
-    /** Sightings in other regions. */
-    val elsewhere: Int = 0,
+    /** The same in other regions. */
+    val elsewhere: List<SpeciesSighting> = emptyList(),
     /** The middle of each area of about 10 km with sightings. Never an exact place. */
     val areas: List<GeoPoint> = emptyList(),
     /** True when iNaturalist publishes only a wide area for some of [areas]. */
     val someApproximate: Boolean = false,
-    /** Different areas, or null when some places are not known well enough to count them. */
-    val placeCount: Int? = null,
     val family: String? = null,
     val summary: String? = null,
     val wikipediaUrl: String? = null,
@@ -127,7 +172,7 @@ internal fun speciesPage(
     )
     val own = if (region == null) everywhere else everywhere.filter { content.regionOf(it) == region }
 
-    val album = albums(snapshot, catalogue, hiddenFromMap).firstOrNull { it.regionKey == region }
+    val album = albums(snapshot, catalogue).firstOrNull { it.regionKey == region }
     val entry = album?.entries?.firstOrNull { it.taxonId == taxonId }
         ?: withoutNumber(own, content, catalogue.namedTaxa()).firstOrNull()
     val card = entry?.card?.copy(taxonId = taxonId) ?: run {
@@ -144,13 +189,10 @@ internal fun speciesPage(
     }
     val onMap = own.filter { it.mapArea(hiddenFromMap) != null }
     val areas = onMap.mapNotNull { it.mapArea() }.distinct()
-    val sightings = own.map { it.toSighting(hiddenFromMap, placeNames) }
     return SpeciesPage(
         card = card,
         scientificName = (info?.scientificName ?: entry?.scientificName)?.takeIf { it != card.name && it.isNotEmpty() },
         regionKey = region,
-        foundInRegion = album?.found ?: 0,
-        essential = album?.essentials.orEmpty().any { it.taxonId == taxonId },
         series = album?.series?.firstOrNull { it.series.key == entry?.seriesKey }
             ?.let { SpeciesSeries(it.series.key, it.series.name, it.found, it.total) },
         noNumber = when {
@@ -160,11 +202,10 @@ internal fun speciesPage(
             own.any { content.regionOf(it) != null } -> NoNumber.REGION_WITHOUT_ALBUM
             else -> NoNumber.UNKNOWN_REGION
         },
-        sightings = sightings,
-        elsewhere = everywhere.size - own.size,
+        sightings = own.map { it.toSighting(hiddenFromMap, placeNames) },
+        elsewhere = (everywhere - own.toSet()).map { it.toSighting(hiddenFromMap, placeNames) },
         areas = areas,
         someApproximate = onMap.any(Observation::obscured),
-        placeCount = areas.size.takeIf { sightings.isNotEmpty() && sightings.all { it.placeKey != null } },
         family = info?.family,
         summary = info?.summary,
         wikipediaUrl = info?.wikipediaUrl,

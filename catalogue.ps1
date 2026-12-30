@@ -1,6 +1,6 @@
 [CmdletBinding()]
 param(
-    [ValidateSet('run', 'build', 'verify', 'import-rejections')]
+    [ValidateSet('run', 'build', 'verify', 'import-rejections', 'rarity')]
     [string]$Command = 'run',
     [switch]$Offline,
     [switch]$Refresh,

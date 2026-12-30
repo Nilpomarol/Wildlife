@@ -56,7 +56,7 @@ com.wildlife.feasibility
 │   ├── art            the drawings in assets/
 │   ├── navigation
 │   └── screens
-│       ├── records        home, outings, sightings, places, photos
+│       ├── records        home, animals, outings, sightings, places
 │       ├── collection     species by region, regions
 │       ├── species
 │       ├── nearby
@@ -69,50 +69,65 @@ This is a migration target, not permission for an unrelated repository-wide move
 
 ## 4. Theme contract
 
-`AlbumTheme` owns every visual value of the new look. Raw colours, fonts, corners and spacing appear only in `ui/theme`, in the files that start with `Album`. General spacing is `WildlifeSpacing`. Each screen wraps itself in `AlbumTheme`; nothing around the app does it.
+`AlbumTheme` owns every visual value of the new look. Raw colours, fonts, corners and spacing appear only in `ui/theme`, in the files that start with `Album`. General spacing is `WildlifeSpacing`. Each screen wraps itself in `AlbumTheme`; nothing around the app does it. A page about a region passes its key; the others get `LocalAppRegion`, which each activity provides from `appRegion()`: where the phone is, or the region of the latest sighting. `RegionContextStore.appRegion` keeps the last one for the next start and for the capture and account activities.
 
 - **Mode:** light, dark or follow system. Follow system is the default, and the user can choose another in Settings. `AppSettings` keeps the theme and the language, and `Context.withAppSettings()` applies both to a whole activity in `attachBaseContext`. The three activities do it.
-- **`AlbumColors`** holds the roles in `style.md` §3, with one instance per theme and region. `RegionTheme(regionKey)` provides the region's page and poster colours to everything inside it. A component asks for `page` or `number`; it never checks which region or theme it is in.
+- **`AlbumColors`** holds the roles in `style.md` §3, with one instance per theme and region. `RegionTheme(regionKey)` provides the region's page colours to everything inside it. A component asks for `page` or `number`; it never checks which region or theme it is in.
 - **Material `ColorScheme`** is filled from the same roles, so standard dialogs, forms and menus match.
 - **Type, shapes, spacing, elevation and motion** follow `style.md` §5, §6 and §11.
-- `AlwaysDark` wraps the sighting page, `CelebrationTheme` the celebration and `CompletedPageTheme` a finished page of Essentials or Icons.
+- `CelebrationTheme` wraps the celebration, with `celebrationColors(regionKey)`, `ListCompleteColors` or `NewRankColors`, and `CompletedPageTheme` a finished page of Essentials or Icons.
 - **Texts** are in `res/values` (Catalan, the default) and `res/values-en`.
 
 ## 5. Components
 
 Look in `ui/album` before creating anything. A pattern used on two screens is one component with parameters.
 
-**Built on 25 December 2026:** `SpeciesCard`, `SpeciesSilhouette`, `SpeciesGrid`, `SeriesHeader`, `SpeciesRow`, `ProgressDots`, `RegionPoster`, `RegionCard`, `LandMap`, `RankEmblem`, `AwardBadge`, the controls, `WildlifeStrip`, `WildlifeMessage` and `WildlifeLoading`. `FlipCard`, `MonthStrip` and `SightingCard` came with the species page, `PhotoMap` with the map, and `WildlifeBar` and `RankButton` with Nearby, on 26 December 2026. The others come with the first screen that needs them. `AlbumPreviews.kt` shows every piece, and `AlbumPiecesScreenshotTest` makes the pictures.
+**Built on 25 December 2026:** `SpeciesCard`, `SpeciesSilhouette`, `SpeciesGrid`, `SpeciesRow`, `ProgressDots`, `RegionPoster`, `RegionCard`, `RankEmblem`, `AwardBadge`, the controls, `WildlifeStrip`, `WildlifeMessage` and `WildlifeLoading`. `FlipCard`, `MonthStrip` and `SightingCard` came with the species page, `PhotoMap` with the map, and `WildlifeBar` and `RankButton` with Nearby, on 26 December 2026. The others come with the first screen that needs them. `AlbumPreviews.kt` shows every piece, and `AlbumPiecesScreenshotTest` makes the pictures.
 
 | Component | Contract |
 |---|---|
-| `SpeciesCard` | One component for found, Icon and missing, in the three, two and five-column sizes. Takes a ready model: photo or silhouette, number, name, optional line. No repository, rule or rarity inside |
+| `SpeciesCard` | One component for found and missing, in the grid, carousel, row and thumbnail sizes. Takes a ready model: photo or silhouette, number, name, optional line, whether it is an Icon or an Essential (the colour of its frame) and its rarity (diamonds). No repository or rule inside |
 | `SpeciesSilhouette` | Draws an exact shape solid and any other pale with an outline. Falls back to the animal group. Never empty |
-| `SpeciesGrid` | Rows for a `LazyColumn`, with stable keys. Three or two columns, or five for Essentials and Icons; fewer with large text, six or four in landscape |
-| `SeriesHeader` | Name, dots and count of a series, of the Essentials and of the Icons. The cards under it are `SpeciesCardRow`, which can end with the "+N to find" tile |
+| `SpeciesGrid` | Rows for a `LazyColumn`, with stable keys. Three or two columns; fewer with large text. Its last space can be a `RestCard`, which opens or closes the rest of a series, six or four in landscape |
+| `SectionHeader` | The only heading inside a page: a name with, on its right, a detail, a link, or dots and a count. `small` for a part inside another, such as a series. The cards under a series are `SpeciesCardRow`, which can end with the "+N to find" tile |
+| `PageTitle`, `PictureTitle` | The two tops of a page: its name with a button before or after it, or its name under a picture with the lines about it. `PagePhoto` is that picture when it is a photo |
 | `ProgressDots` | 2 to 12 steps; above that, the count alone |
 | `ProgressBar` | A filled part of a line. The number is always next to it |
-| `ProgressLine` | A name, its count and a bar, for the series of a region and the goals to choose from |
-| `RegionPoster` | `regionKey` and layers reached, 0 to 6. Its shapes are read once and kept. `newest` is how much of the newest layer has risen into place |
-| `RegionCard` | A region's poster, name and one line, always in that region's colours |
-| `LandMap` | A still map from the bundled land shapes: regions that can be tapped, or points. It works offline. What can be tapped on it must also be next to it as a normal control |
+| `ProgressChoice` | One of several things to complete, such as a goal: a drawing, its name, its count and a bar. The chosen one is on a card with a tick |
+| `RegionLandscape` | The landscape in pale grey, or with its colours up to a point |
+| `StepList`, `StepLine` | What will happen, one step under another with its icon; and how far something has gone, side by side with ticks |
+| `ProgressDoor` | The same row when it opens the page of that thing, with an arrow |
+| `RegionPoster` | `regionKey` and layers reached, 0 to 6. It puts the six pictures of `assets/landscapes/REGION/` one over another, as large as it needs them, and keeps the last ones. A new region is a folder there and its key in `LANDSCAPE_REGIONS` |
+| `RegionCard` | A region's poster in its own colours, with the name and one line under it, without a frame. `small` when several share a row |
+| `RegionRow` | A region in a list: small landscape, name, one or two lines about it, and whether the phone is there |
+| `WildlifeMap` | The map under all the others: MapLibre with a style of `MapStyle.kt`, the buttons, the credit and the dot of the phone. Composables go over it with `Modifier.over(state, point, size)`. In tests and previews, which cannot run MapLibre, the land is one colour and the rest is the same. What can be tapped on it must also be next to it as a normal control |
 | `RankEmblem` | Rank and optional progress ring |
-| `AwardBadge` | Award and progress |
+| `DoorButton` | A filled button to another page, with an icon and two lines. Two go side by side; one alone can have an arrow |
+| `AwardBadge`, `AwardEmblem`, `AwardStar` | Award and stars, with the landscape of the region if it is of one. The badge has the name and the count and opens the explanation; the emblem is only the drawing, and can light its new stars. `ChangingAward` is the emblem while it changes on the page of a celebration |
 | `UserPhoto` | One of the user's photos, or the drawing of its group. Asks for the large size when it fills the screen, and keeps the usual one if that is all there is |
-| `AreaMap` | `LandMap` around some areas, with the note about how exact it is. A protected place is a wide circle |
-| `PhotoMap` | `LandMap` that can be moved and enlarged, with the user's photos on it. Photos closer than 50dp are one group with a count. It has buttons for everything a gesture does, and whatever it opens is also in the list under it |
+| `AreaMap`, `StillMap`, `RegionsPicture` | `RegionsPicture` is the map of the regions as a picture, for Home, and `RegionsKey` says what its colours and edges mean, there and on the map of Regions. A small still map around some areas (`MapMarks`), with the note about how exact it is. It is a picture, so it can be in a list, and it opens the whole map. `common` adds where other people see a species, `zones` are the protected places |
+| `PhotoMap` | `WildlifeMap` with the user's photos on it. Photos closer than 52dp are one group with a count. `top` says what is over it. It has buttons for everything a gesture does, and whatever it opens is also in the list with it |
+| `MapWithSheet` | A map on the whole page with a list in a sheet over its lower half, and next to it in landscape: Regions and the map of Animals |
 | `MonthStrip` | Twelve small bars, with a text equivalent |
-| `FlipCard` | Species card with two sides; the back is also readable without turning it |
-| `SightingCard` | One sighting, or the cover of an outing: photo, title and lines. Without a photo it has the group drawing |
-| `WildlifeButton`, `WildlifeTextField`, `SegmentedTabs`, `FilterRow`, `IconCircle`, `SectionHeader`, `WildlifeSheet` | Controls in `style.md` §9 |
-| `LargeCard` | One species as large as the screen allows: a picture in a slot, its number and its names. Used by the species page and the celebration of a new species |
+| `FlipCard` | A card with two sides of the same size, turned by a control next to it. A tap can do something else |
+| `PhotoViewer` | One or more photos on the whole screen: a finger goes to the next, two enlarge it. With its credit |
+| `SightingCard` | One sighting, the cover of an outing or a species that others saw: 4:3 photo, title and lines, without a frame. `toFind` puts the dashed edge of its space in the album around the photo, for Nearby, and `wide` makes the photo 16:9. `compact` is the tighter one of Animals, with one line for each text and a `label` over the photo. Without a photo it has the group drawing |
+| `WideCardRow` | A row of species, sightings or regions with 4:3 photos (`AlbumDimens.PHOTO_RATIO`), for the regions to pick. In Animals and Nearby they are `SpeciesCardSize.Compact`, with 3:2 photos (`PHOTO_RATIO_COMPACT`) |
+| `Carousel` | The only row that moves sideways with cards: `style.md` §7.6. Gives each card its size, from the three `AlbumDimens.Carousel…` widths. With `onAll` it ends in a card that opens the whole list. It is lazy, so it also works with hundreds |
+| `WildlifeButton`, `SmallButton`, `WildlifeTextField`, `SearchField`, `SearchButton`, `SegmentedTabs`, `IconTabs`, `FilterRow`, `IconCircle`, `WildlifeMenu`, `WildlifeSheet` | Controls in `style.md` §9 |
+| `LargeCard` | One species as large as the screen allows: a picture in a slot, its number and its names. Used by the home, the species page and the celebration of a new species. It can have a line and open something |
 | `FactRow` | One line of a short list of things to know: icon and sentence, which can lead somewhere |
-| `WildlifeBar` | Three tabs and the camera; a rail on the left in landscape. The camera opens an Activity, so it is announced as a button, not a tab. It is drawn once, over the pages; a main page leaves it `barRoom()` |
-| `RankButton` | The emblem at the top right of the three tabs. It opens the profile |
+| `WildlifeBar` | Four tabs and the add button in the centre; a rail on the left in landscape. The button opens an Activity, so it is announced as a button, not a tab. It is drawn once, over the pages; a main page leaves it `barRoom()` |
+| `RankButton` | The emblem at the top right of the main pages. It opens the profile. `MainPageTitle` is the name of a page with it. A `Notice` is a mark on it, for old data or no connection; `RecordsUiState.notice()` decides it for the home and the profile |
 | `WildlifeStrip` | One line on a page with content: icon, sentence and an optional action |
-| `WildlifeMessage` | One block for a page without content: heading, sentence and an optional button |
+| `PhotoCard`, `PageCard`, `NumberStrip`, `Fact` | A photo with what is known of it in one card. `PageCard` is the one on top of an observation, an outing and a place. `NumberStrip` closes it, and the card of the profile, with up to three numbers that may open a page, and `Fact` is a short line with an icon |
+| `PhotoTile` | A photo among others, with its name over the lower edge and labels in the corner |
+| `Pill` | An icon and a few words in a rounded shape, with an optional value at the end and the colours of a state. For the state of an observation and the reasons of the XP. It opens nothing |
+| `IconPanel` | An icon in a circle, a title and a text, for something that deserves more than a line. It can open something or have an action |
+| `WildlifeMessage` | One block for a page without content: heading, sentence and an optional button. With `icon` it is a whole page, in the middle |
 | `WildlifeLoading` | Still pale cards and one sentence |
-| `SpeciesRow` | Search result: small card, number, name with the match underlined, second line |
+| `LargeCardLoading` | The still shape of a `LargeCard`, as high as the real one. Used by the species page |
+| `SpeciesRow` | Search result: small card, number, name with the match underlined, second line, and "Icon" or "Essential" in words |
 
 These existing pieces lose their purpose and are deleted with the last screen that uses them: `RangerHeader`, `RecordHead`, `FieldStamp`, `RecordLine`, `JournalButton`, the encounter-rarity and regional standing marks, and the painted background.
 
@@ -145,7 +160,7 @@ Its title comes from its place names, and its dates and counts from its sighting
 - **Away**, sightings belong to the same outing while the next is at most 2 days later and there is none near home in between. From two days on it is called a trip. No distance limit, so Kenya and Tanzania stay together.
 - **Without a home**, days in a row, at most 2 apart, are one trip if they have places more than 50 km from each other. All the others follow the rule for near home. The owner decided this on 26 December 2026: with someone who mostly records on trips, home is not known and each trip was split into many outings.
 - **Hidden locations** (iNaturalist moves them on purpose) join the outing of that day and never decide the home or split an outing.
-- **On Records**, trips first. "Outings close to home" shows those with 3 sightings or more, or all of them if there are none: 1,221 of 1,741 have fewer.
+- **Not on the home** since 27 December 2026. Animals can be grouped by them.
 
 Changing the numbers changes little: 121 trips with 50 km, 126 with 30 and 114 with 75; 121 with 2 days, 118 with 3 and 112 with 4.
 
@@ -191,7 +206,7 @@ Reading one more public field keeps the app read-only. The user's text is shown 
 
 ### 6.4 Species names
 
-**In the catalogue and the app since 25 December 2026.** Every species shows its Catalan name, or else the English one, or else the scientific one. There are Catalan names for 591 of 798 species in the Mediterranean, 179 of 925 in East Africa and 148 of 800 in the Caribbean. They come from iNaturalist, except the monk seal, from the Catalan Wikipedia.
+**In the catalogue and the app since 25 December 2026.** Every species shows its Catalan name, or else the English one, or else the scientific one. On 30 December 2026, 1,891 of the 2,762 species have a Catalan name: 672 of 798 in the Mediterranean, 429 of 461 in Temperate Europe, 637 of 925 in East Africa, 502 of 800 in the Caribbean and 340 of 536 in Southern Africa. iNaturalist gave 829 and the articles of the Catalan Wikipedia and Wikidata the rest, each with its source. The others stay in English: none is written by hand (owner's decision). They come from iNaturalist, except the monk seal, from the Catalan Wikipedia.
 
 They are in `catalogues/taxa.yaml`: `common_names.ca`, and the page each one comes from in `common_name_sources.ca`. The build fails if one is there without the other. Each build lists the species still without one in `catalogues/generated/missing-catalan-names.csv`, Essentials and Icons first.
 
@@ -203,24 +218,48 @@ Each species keeps the relationship its silhouette has to it: exact, genus, fami
 
 Prefer a typical animal of the same **series** over one of the same order. In the catalogue, 17 whales and dolphins fall back to an order-level shape, and that order also contains the hoofed land mammals. Review by eye the exact shapes too: the Masai and reticulated giraffe drawings are only pieces of coat pattern in PhyloPic. Whether the app shows them today has not been checked.
 
-### 6.6 Memories, goal and awards
+### 6.6 Home, goal and awards
 
-- **Memory of the day:** the first that applies of: an outing on this date in an earlier year, a large trip, a first sighting of an Icon, a place not visited for a long time, the latest outing. It changes once a day, not each time the app opens. All sentences are templates over stored facts.
+- **Animal on top of the home, agreed on 27 December 2026:** the best photo of a day like today in another year, or else of up to three days before or after, or else the species that entered last. `highlight()` chooses it. It replaced the five kinds of memory, which were about outings.
 - **Goal, agreed on 25 December 2026:** one at a time, no deadline, no XP. Until the user chooses, it is the Essentials page of the region of the latest sighting. Once that page is complete, it is the fullest series with at least 8 species. A chosen goal stays until it is complete or changed. Saved on the device.
-- **Awards, agreed on 25 December 2026:** the Essentials and Icons pages exist in the game rules. Four more give no XP. They were tried on 22 public accounts with sightings in Spain, from 8 to 1,492 sightings:
+- **Awards, rethought on 29 December 2026:** badges with three stars, which give no XP. There is always a next star close by, and the third is for the few. They replaced the six awards of 25 December. The levels were tried on 43 public accounts with sightings in Spain, from 1 to 447 species, chosen at random by how active they are:
 
-| Award | Rule | Accounts that earn it |
-|---|---|---|
-| Ten of a series | 10 species of one series in one region | 8 |
-| Four seasons | Sightings of any kind at one place in all four seasons, in any year | 7 |
-| All five groups | A bird, a mammal, a reptile, an amphibian and a fish | 6 |
-| Old friends | The same species in 3 different years | 8 |
+| Award | What it counts | Levels | Accounts with 1, 2 and 3 stars |
+|---|---|---|---|
+| Birds of prey | Species of the series `rapd` and `noct` | 3, 10, 20 | 14, 6, 1 |
+| Water birds | `anec`, `garsa`, `grua` and `limi` | 5, 15, 40 | 18, 9, 4 |
+| Seabirds | `gavi` and `mari` | 3, 8, 20 | 16, 5, 1 |
+| Woodland and field birds | Every other bird | 10, 30, 75 | 20, 6, 3 |
+| Kingfishers and woodpeckers | `blau`, also counted above | 1, 4, 10 | 18, 5, 2 |
+| Mammals | All but `cete` | 3, 10, 25 | 23, 10, 2 |
+| Carnivores | `carn`, also mammals | 1, 3, 6 | 18, 8, 3 |
+| Hoofed animals and elephants | `ungu`, also mammals | 1, 3, 8 | 17, 7, 2 |
+| Marine mammals | `cete` | 1, 3, 5 | 6, 2, 1 |
+| Reptiles | All | 3, 8, 15 | 26, 14, 5 |
+| Snakes | `serp`, also reptiles | 1, 3, 6 | 28, 4, 1 |
+| Turtles and crocodiles | `tort`, also reptiles | 1, 2, 3 | 13, 6, 4 |
+| Amphibians | All | 2, 5, 10 | 24, 13, 3 |
+| Fish | All | 3, 10, 25 | 9, 4, 2 |
+| One for each region | 25 species of its catalogue, all its Essentials and all its Icons, in any order | one star each | 20 have the 25 species, 1 all the Essentials of a region and none all its Icons |
+| All year | Different months with a sighting of any kind, in any year | 4, 8, 12 | 34, 23, 9 |
+| Every week | The longest run of weeks with a sighting of any kind, from Monday to Sunday | 3, 6, 12 | 25, 8, 3 |
+| Old friends | Different years with the same species | 2, 3, 5 | 25, 12, 3 |
+| Favourite spot | Species at one place with a name. The trial used squares of about 10 km | 10, 25, 50 | 21, 8, 3 |
+| New corners | Different areas of about 10 km. A place that iNaturalist hides does not count, because the public one is random | 10, 30, 75 | 22, 13, 4 |
+| Big day | Species in one day | 5, 10, 20 | 21, 9, 2 |
+| Great year | Species found for the first time in one year | 10, 40, 100 | 29, 9, 2 |
+| Night watch | Species seen from 21:00 to 5:00, by the hour of the place | 3, 10, 20 | 20, 9, 3 |
+| Early bird | Species seen from 5:00 to 9:00 | 3, 10, 30 | 13, 5, 3 |
+| Rarely seen | Species that are rare or very rare where they were found | 1, 5, 15 | 27, 11, 3 |
+| Threatened | Species that the catalogue has as VU, EN or CR on the IUCN Red List (`Catalogue.threatened`) | 1, 4, 10 | 23, 9, 3 |
+| Confirmed | Research grade observations | 10, 50, 200 | 32, 18, 8 |
+| Travels | Regions of the world with a sighting | 2, 4, 8 | 22, 7, 1 |
 
-A complete series (0 of 22) and the same species in 5 years (3 of 22) were tried and left out as too hard.
+The trial of mammals also counted the marine ones. A third star of 25 birds of prey (0 of 43) and one of 6 marine mammals (0 of 43) were too hard. The five animal groups were left out, because the kinds of animals already say it. Eleven more came on 30 December 2026. Bats, owls and complete series were left out of them, because almost nobody would win a second star, and countries, because they are too close to Travels.
 
 ### 6.7 Rarity
 
-No screen reads `encounterRarity`. The field stays in the catalogue. The XP rules give up to 150 XP for it.
+Since 27 December 2026 the large card of the home and of the species page names `encounterRarity`, as the stamp of a celebration does when a species is rare, and a found species has one diamond if it is rare and two if it is very rare (`SpeciesCardModel.rarity`, in the region of its album). An unknown level shows nothing. The XP rules give up to 150 XP for it.
 
 **Decided on 25 December 2026:** the bonus stays, and the data is made reliable first. The new levels and amounts below were agreed the same day and are in the catalogue and the app. A refresh keeps them, and a new species has no level until someone reviews it.
 
@@ -263,7 +302,7 @@ Fewer than 10 people means no level. "Widespread" is the number of squares that 
 
 Layout and content are in `style.md` §10. This section has the behaviour that must survive.
 
-### Records (home)
+### Home and Animals
 
 - Reads only stored data, so it opens at once and offline.
 - Without an account or sightings it explains how to begin, as in `style.md` §10.12.
@@ -272,65 +311,75 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 
 **Part (a) built on 26 December 2026** in `ui/screens/records`:
 
-- `records()` turns the snapshot, the hidden sightings and the place names into everything that the home, an outing and a sighting show. `memories()` and `goal()` choose from it. They are pure functions, tested in `RecordsTest`. `RecordsViewModel` keeps one copy for the three pages.
-- **Memories:** up to three, each from a different outing, in the order of §6.6. When several outings would do, the day decides, so the page is the same until tomorrow. They only change when the user swipes. The page takes the colours of the memory's region. A region without an album has no landscape, only a plain strip.
+- `records()` turns the snapshot, the hidden sightings and the place names into everything that the home, an outing and a sighting show. `highlight()` and `goal()` choose from it. They are pure functions, tested in `RecordsTest`. `RecordsViewModel` keeps one copy for the three pages.
+- **The home** takes the colours of the region of the app. The regions and the species to find nearby come from the albums and from the last search of Nearby: the home never searches. It begins with the map, or with the animal if the user chose that in Settings (`AppSettings.homeMap`).
+- **Animals** (`AnimalsScreen`) has three views, `AnimalsView`. `RecordsViewModel` keeps the open one, because the profile opens the map. `Records.animalCards()` gives the cards and `animalParts()` groups them by year or outing, and `named()` finds them by any name; all are pure functions, tested in `RecordsTest`. `AppSettings.columns` keeps the columns, also for Regions. `PhotoMap` tells which areas are on screen (`onVisible`), and `Records.placesIn()` gives their places.
+- **Species** is `Records.species`: one entry for each species with a card, by the day of its first sighting. Captive animals and sightings without a species are only in the sightings.
 - **Outings are not stored,** so the `outing` route takes any of their sightings. An open page survives a sync that changes the outing.
 - **Goal:** "Canvia" opens the page to choose another one. Its line opens the page or the series to complete.
 - **Just added** are the species whose first observation reached iNaturalist last, whenever they were seen.
 - An outing where no species has an album says "Seen for the first time", not "New in the album". A trip across two months shows both.
 - After 7 days without an update, one line says how old the data is and can update it.
-- **A sighting** shows the hour of the place where it was made. Its location has four cases: an area of about 10 km, the wide area of a protected animal, none, or hidden by the user, who can show it again there. Another sighting of the same species takes the place of the open one, so that back does not go through all of them.
-- The counts open the photos, the map with the places and the timeline. The first download shows how many observations are here, with a bar.
+- **A sighting** shows the hour of the place where it was made. Its location has four cases: an area of about 10 km, the wide area of a protected animal, none, or hidden by the user, who can show it again there.
+- The first download shows how many observations are here, with a bar.
 
-### Collection and regions
+### Regions
 
-- It replaced the old Collection and Explore's species guide.
-- Opens on the region where the phone is. The user can open another for that session. Without a location it opens the last known region and says so; it never picks one silently.
+- `CollectionScreen` is the only page of a region, since 27 December 2026. Whatever leads to a region uses `onOpenAlbum`, with a series to go to or none. The `regions` page (`RegionsScreen`) is where another region is chosen: `PhotoMap` with a `BottomSheetScaffold` over it.
+- `RegionHead` is the first item of the list. The list has the same first items in every region (`ROWS_START`), because a jump to a series counts them.
+- A jump to a series clears the filters. Changing region does not.
+- Opens on the region where the phone is. The user can open another for that session. Without a location it opens the last known region, or the one of the latest sighting, and says so; it never picks one silently.
 - A sighting counts only in the region where it was made.
-- Extra discoveries are shown apart, without a number, and never change the total, the Essentials or the Icons.
-- Species from regions without a catalogue stay in the user's history and are mentioned on the regions page.
+- Extra discoveries have no number and say that they are outside the catalogue. `albums()` puts each in its series: the one another catalogue gives it, or else the one of its family, order or class in `catalogues/series.yaml`, which the build copies into the app. `sync()` asks iNaturalist for those once, 30 species per request, and keeps them in the table `lineage`. It asks only for animals seen in a region with a catalogue that no catalogue has. Until the answer is there, and for what has no series, they go at the end. They never change the total, the Essentials or the Icons.
+- Species from regions without a catalogue stay in the user's history: they are in Animals and in the profile.
 - Captive animals do not count. Sightings without a species are not cards. Both remain visible in their outing and on one shared page, with the reason: see `style.md` §10.16.
-- Search covers the open region and works offline. It compares names without accents and also looks at the other regions.
+- `SearchScreen` is one page with two routes, which differ in what its switch starts with. `search` in `AlbumSearch.kt` decides everything it shows: `searchAlbums` for one region, `searchEverywhere` for all of them, and only if nothing matches, the same with one wrong letter (`SearchText.guess`). It works offline.
+- `RecentSearchStore` keeps the last six species opened from the search, on the device. `recentHits` finds them in the open region or else in another, and deleting the local data clears it.
+- `List<AlbumEntry>.face` is the species whose silhouette stands for a group, in the search and in the goals.
 - Works without a linked account: every species is still to find.
-- Which album opens (`RegionContextStore.openAlbum`): the one the user chose this session, the region where the phone is, the last known region, the last album opened. If there is none, the page asks. The location permission is asked only when the user taps the button for it.
+- Which album opens (`RegionContextStore.openAlbum`): the one the user chose this session, the region where the phone is, the last known region, the last album opened, the region of the latest sighting. If there is none, the page looks for the region of the phone, which asks for the permission, and lets the user choose.
 - The photo of a card is the user's newest research-grade one, or else the newest.
 - A series shows what was found and fills its last row with missing species. The "+N" tile opens the rest. Ordered by date or by times seen, the page has only found species.
-- The map of a region shows areas of about 10 km, never exact places, and leaves out sightings the user hides from the map.
 - Sightings at sea or without a public region belong to no album. They keep their sighting page and their outing.
-- Order and columns are kept while the app is open.
+- The order is kept while the app is open, and the columns always.
 
 ### Species
 
 **Built on 26 December 2026** in `ui/screens/species`. It is a route of the shell, no longer an Activity of its own.
 
 - `speciesPage` combines the album, the guide, earlier downloads and the user's sightings, and the page opens with what is stored.
-- The page belongs to one album: the one it was opened from, or else where the species was seen, or else where it can be found. Only the sightings of that region count there, and one sentence says how many there are in other regions.
+- The page belongs to one album: the one it was opened from, or else where the species was seen, or else where it can be found. Only the sightings of that region count there. The others are in a row of their own.
 - A species without a number says why. A place that is hidden or approximate never gets a name.
 - The nearby count is the one of the last stored search, for as long as that search is recent. The page never searches.
 - Conservation is shown only when the source is the IUCN, and from Near Threatened to Extinct.
 - A sighting opens its own page, which has the link to iNaturalist.
-- The old page's global distribution map is not in `style.md` §10.4, so it is not here. `ObservationDensityStore` stays until the owner decides about it.
+- The map also shows where other people see the species: every research-grade observation, or the ones of the past year. A switch over the map chooses, for every species (`AppSettings.pastYear`). `ObservationDensityStore` asks iNaturalist's public grid (`GET /v1/grid/{zoom}/{x}/{y}.grid.json`), which has them already counted in squares, about 50 km in Europe. It asks for the tiles that cover the region, or 5° around the user's own areas when there is no album: 12 at most, one a second. Each tile stays on the phone by itself and shows at once; after 30 days it is asked for again, for the next time. What is outside the region is drawn too, so that it does not end in a straight line, but the map fits nearly all of what is inside (`CommonAreas.inView`). The colour goes by how many of the places have fewer (`commonAreas`), in five steps. Without a connection it says that it is not known.
 - A species the user has found leads with **their** photo. A missing one leads with the silhouette. The licensed reference photo appears when asked for, or directly when coming from Nearby. This replaces the current order, which puts the reference photo first.
-- Author and licence are shown with the reference photo and can be tapped.
+- Author and licence are on the card with the reference photo, on one line. On the whole screen they are complete and can be tapped.
 - A species outside the guides gets the same page with less on it. Family, description, conservation and photo are added from iNaturalist when online and kept for 30 days. The guide's own facts always win.
 - A failed download is one line with **Try again**.
 
-### Outing, sighting, place, photos, timeline
+### Outing, sighting, place
 
 - A sighting links to its species, place and outing, and to the public record on iNaturalist.
 - The app never edits or deletes an observation.
 - Community confirmation is a sentence with an icon, not a stamp.
 - **Place:** the sightings to which the phone gives the same name in the same country, or only their region when it knows no name. Sightings with an approximate place are in none. Like an outing, a place is never stored, and any of its sightings leads to it.
-- **Photos:** by year (the best 7), by outing (the best 9 of a trip and 5 of the others) or all. By year and by outing, photos that would not fill the last row stay out. From 8 outings on, the ones with fewer than 5 sightings are only in the timeline and in all the photos.
-- `not-in-album` opens from the end of an outing, and `not-on-map` from the map. Settings leads to both, and the data page to the first.
-- One place shows when the data was last updated and allows a retry: see `style.md` §10.14. It is `DataScreen`, opened from Profile, Settings, the account page and the line of Records.
+- The pages of photos and of the timeline were replaced by the sightings of Animals on 27 December 2026.
+- `not-on-map` opens from the map. Settings leads to it and to `not-in-album`, and the data page to the second.
+- One place shows when the data was last updated and allows a retry: see `style.md` §10.14. It is `DataScreen`, opened from Profile, Settings and the notice on top of the profile.
 
 ### Map
 
-- **Changed on 26 December 2026, for the owner to confirm:** the map is `PhotoMap`, drawn by the app from its own land shapes like every other map, and MapLibre is no longer in the app. It requests no map tiles.
-- It opens with everything in view. Touching a group opens its sighting or its place. When it has more than one place, the map comes closer. The closest view is 1.5° high, because the land has no more detail.
+- **Agreed with the owner on 28 December 2026:** every map is drawn by MapLibre (`WildlifeMap`) with the app's own style and letters. The data is OpenStreetMap from OpenFreeMap, and the relief is the open Terrain Tiles on Amazon.
+- **Three sources, in this order** (`MapTiles`): what is saved for the user's places, the world inside the app (zoom 0 to 6), and internet, with a cache of 100 MB. MapLibre asks for `https://map.invalid/…` and an interceptor answers from them, so no other request leaves the app. Without any of them, MapLibre keeps the less detailed square.
+- **The world inside the app** is `assets/map`, about 46 MB, made by `tools/generate_world_map.py`. It keeps only the layers that the style draws, so a new layer in the style may need a new run.
+- **The user's places are saved by themselves.** `MapSaver` keeps the squares up to 50 km around each area, and around the phone when it may know where it is, up to zoom 9. It waits for Wi-Fi and runs when the app opens or an update adds something. Unlinking or deleting everything deletes them.
+- **What others receive:** OpenFreeMap and Amazon see which area is asked for, like any map. They never get the account, the sightings or the position of the phone.
+- Small maps are pictures from `MapSnapshotter`, which fails if one square is missing, so they use only the world inside the app.
+- It opens with everything in view. Touching a group opens its sighting or its place. When it has more than one place, the map comes closer.
 - Photos are placed at the centre of a **0.1° cell**, about 10 km, never at the exact point. The small map on a sighting follows the same rule and says that the place is approximate.
-- Hidden, approximate and user-hidden locations are three separate states in words. The user can still hide a sighting from the map. See `style.md` §10.17.
+- To save a whole region from its page, as agreed for later, the squares need a place to download them from. OpenFreeMap does not allow it.
 - Regional progress leaves this map and moves to the regions page.
 - The exact boundary file still decides which region a sighting belongs to. The simplified one is only for drawing.
 
@@ -339,7 +388,9 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - Asks for the location only when the user acts, for the first search.
 - Uses the current region's guide, whatever region Collection has open.
 - The species of the goal come first, then the most reported in this month, counting every year. The text says so and never calls it rarity.
-- Those the user already has are a second list. When there is nothing new, a button searches up to 50 km; the automatic refresh goes back to 25 km.
+- Those the user already has are a carousel. The menu chooses 10, 25 or 50 km, and the automatic refresh keeps that distance. When there is nothing new, a button searches up to 50 km.
+- The search asks only for birds, mammals, reptiles, amphibians and fish (`taxon_id`), up to 200 species in one request. Before, plants and insects took most of 100 places: in Rome in May, 18 species of the album were left instead of 168. A stored search from then (`onlyAnimals` is false) is replaced when the page opens.
+- `PlaceLabeler.nameOf` asks the phone for the town, with the place rounded to 0.01°, after the results are shown. It is stored with them. The text before the first search says so.
 - `nearbyResults` compares the reports with the album of the region **where the search was made**, which is stored with them.
 - It has five problems or empty cases, each with its own text: no permission, no location, no album in the region, no connection and nothing new. With earlier results, the problem is one line above them.
 - Reference photos need a reusable licence and show author and licence with the photo. Otherwise the silhouette is used. This replaces the "silhouettes by default" rule for Nearby only.
@@ -352,45 +403,54 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 
 ### Capture and celebration
 
-- **Sharing photos built on 26 December 2026.** `CaptureScreen` is one step between the gallery and the official iNaturalist app. It first says what will happen, then opens the system file picker, shows the photos and whether they have date and location, and shares the original files. It copies no photo.
-- `ShareStore` remembers when photos were shared and the address of the first one, with Android's permission to read it, for the panel "On its way" in Records. Both go away when a new observation arrives, when the user hides the panel, after 24 hours or when the local data is deleted.
-- The panel is part of the first item of the Records list. As an item of its own, the list would keep it out of view when it appears.
-- One photo with a date and one with a location are enough, because iNaturalist takes them from any of the photos. `missing()` decides the warning.
+- **Sharing photos built on 26 December 2026, and again with the owner on 28 December.** `CaptureScreen` is one step between the gallery and the official iNaturalist app. It opens the system file picker, shows the photos with their day and place, and shares the original files in the order of the page. It copies no photo.
+- `ShareStore` remembers when photos were shared and the address of the first one, with Android's permission to read it, for the panel "On its way" in Home. Both go away when a new observation arrives, when the user hides the panel, after 24 hours or when the local data is deleted.
+- **The location of the photos.** Android removes it from what the picker gives to an app without `ACCESS_MEDIA_LOCATION`. The page asks for it before opening the picker, and the picker opens whatever the answer is. iNaturalist has its own permission, so it receives the location anyway.
+- **The place is kept on the phone** (`photo_place`: the minute and the exact place), when the photos are shared. `Observation.withOwnPlace` uses it for the observation of that same minute **only when iNaturalist hides the place or moves it**, up to 35 km. A place that iNaturalist publishes wins. It is deleted with the account and with the local data. The only thing that leaves the phone is the square of about 1 km, to ask for the name of the place.
+- The panel is under the large card, as an item of its own.
+- One photo with a date and one with a location are enough, because iNaturalist takes them from any of the photos. `doubt()` decides whether to ask if they are of the same animal.
 - Use `ACTION_OPEN_DOCUMENT`, never the Android photo picker, which removes the location.
 - Without iNaturalist installed, offer to install it or open the website. Never write through the API.
-- The celebration belongs to the app shell and can appear over any main screen. It has three contents: a summary of past sightings (once), one sighting, or several. `style.md` §10.10 decides which are a full page and which a sheet. It shows `Celebration`, which the repository derives from unseen news. Closing it marks exactly what was shown as seen.
-- **Celebrations built on 26 December 2026.** `celebrationUi()` turns a `Celebration` and the `Records` into one of five forms: three pages (`NewSpecies`, `Several`, `Past`) and two sheets (`Update`, `Updates`). It is null until `Records` has the same sightings, so the two never disagree. It appears only over a main page: on any other it waits.
+- The celebration belongs to the app shell and can appear over any main screen; on any other it waits. It shows `Celebration`, which the repository derives from unseen news. Closing it marks exactly what was shown as seen.
+- **Rebuilt on 28 December 2026.** `celebrationUi()` turns a `Celebration` and the `Records` into a list of steps, shown one after another by `Celebrate`: first a `NewSpecies` for each of three new Icons or Essentials at most (`OWN_PAGES`), then one page or sheet about the other sightings (`NewSpecies`, `Several`, `Past`, `Update` or `Updates`), then a `ListComplete` for each finished list, then one `NewAward` at most, then a `NewRank`. It is null until `Records` has the same sightings, so the two never disagree.
+- The XP of a finished list is on its own page and not in the first step. `Reached` is one more star of an award or the goal; it goes on a page or sheet that already shows. Only the best award has a `NewAward` page: the one with all its stars, or else a region or a new one that no finished list already shows.
 - A sighting is a new species when it earned that reward, not when it is the oldest by date.
-- `CelebrationPage` takes the time since it began as a parameter. The moments of `style.md` §11 are the `MotionStep`s of `AlbumMotion`. Turning the phone does not begin the motion again. The button does nothing but skip until it can be seen.
-- The page covers the bar, and hides what is behind from screen readers. Its button is always in view and the rest scrolls.
-- The XP has one line per reason. The bonus of a species that fewer people see has its own, "Seen by fewer people" (owner's decision, 26 December 2026).
-- States: new, community confirmed, captive (no XP), not identified yet, no photo and large text.
+- `CelebrationScore` gives every part of a page its `MotionStep`, one after another, with the durations of `AlbumMotion`. `CelebrationPage` takes the time since it began as a parameter. Turning the phone does not begin the motion again. The button does nothing but skip until it can be seen.
+- The page covers the bar, and hides what is behind from screen readers. Its button is always in view and the rest scrolls. Confetti, rays and the stamp are silent; the card says the same.
+- The bonus of a species that fewer people see is its own reason, "Seen by fewer people" (owner's decision, 26 December 2026).
+- `celebrationTrial()` opens any of them from the settings of a debug build, and stores nothing.
 
 ### Profile, settings and account
 
 - Profile owns rank, XP, awards, goal and statistics. Home shows only the emblem.
 - **Part (a) built on 26 December 2026** in `ui/screens/profile`: `ProfileScreen` and `AwardsScreen`. Both show `RecordsViewModel`'s state; `awards()` and `xpSources()` are pure functions, tested in `AwardsTest`.
-- Essentials and Icons have an award in each region with something found. A place needs a name to count for the four seasons, because without one it is the whole region.
-- The XP by source adds up to the total. The rarity bonus is counted with the regional discoveries, with a sentence under them that explains it with the amounts of the rules.
+- **Polished on 28 December 2026.** `RankCard` puts together the name, the emblem, the XP and the numbers. The title to wear is gone. `ProgressionStore` keeps instead the name that the user writes, one per iNaturalist account. It is never sent, and deleting the local data clears it.
+- **To add an award:** an entry in `Award` with its `AwardGroup`, name, explanation, unit, three levels, colour and silhouette, and its rule in `awards()`. The page, the profile, the sheet and the celebration need no change. A new `AwardGroup` is a new section.
+- `GoalBar` is the bar of the goal on the home and on the profile. `Goal.face` chooses the species whose silhouette stands for a series: one with a drawing of its own, an Icon or an Essential if there is one, and the most common.
+- `SeenOnceScreen` lists the species with a single sighting. The statistics open it.
+- Each region with something found has an award; with none, the first one shows. A place needs a name to be the favourite spot, because without one it is the whole region. `Sighting.seriesKey` says of which kind a species is, also outside every catalogue.
+- The XP by source adds up to the total. The rarity bonus is counted with the regional discoveries, with a sentence under them that explains it with the amounts of the rules. The Icons and the complete lists are one source, so that the ring has five parts at most.
 - **Part (b) built on 26 December 2026:** `GoalsScreen` and `StatisticsScreen`. `goalChoices()` and `statistics()` are pure functions, tested in `StatisticsTest`.
-- `GoalStore` keeps the chosen goal in its own preferences, and deleting the local data clears it. Records, Profile and Nearby follow it.
+- `GoalStore` keeps the chosen goal in its own preferences, and deleting the local data clears it. Home, Profile and Nearby follow it.
 - The goals are listed by region, first that of the latest sighting. In each: its Essentials, and up to seven series already begun. The ones with the most missing species in the last search of this month go first, and then the fullest.
 - Statistics count neither captive animals nor sightings without a species. A sighting without a date is not in the chart or in the table.
-- **Part (c) built on 26 December 2026:** `SettingsScreen`, `AccountScreen` and `DataScreen`. The previous profile is gone.
-- An earned rank can be chosen as the user's title, in Settings. `wornTitle()` ignores one that is no longer reached.
-- Settings holds theme, language, account, stored data, the privacy-safe report and deletion. Deleting asks for confirmation and removes only Wildlife's data from the phone. The theme and the language stay, because they say nothing about the user.
+- **Part (c) built on 26 December 2026 and polished on 28 December:** `SettingsScreen`, `DataScreen` (the iNaturalist page, which includes the account) and `CreditsScreen`. The previous profile is gone.
+- Settings holds theme, language, iNaturalist, the location permission, stored images, sources, the privacy-safe report and deletion. `DeleteForm` asks to type a word, and removes only Wildlife's data from the phone. The theme and the language stay, because they say nothing about the user. `LocalDataManager.freeImages` deletes only images, which download again.
+- A new source of data, texts or images also goes in the list of `CreditsScreen`.
 - Unlinking or deleting first stops an update that is running. Unlinking also forgets which sightings were hidden from the map, and its question says so.
 - The data is up to date during the first day after an update. Later, its age is said in days.
 - "Waiting" counts only what iNaturalist marks as needing an identification. An observation that can never be confirmed, such as a captive animal, is only in the total.
-- Rows are `ListRow`, and the options of a sheet are `ChoiceRow`, both in `ui/album/Controls.kt`.
-- Settings does not lead to the user's home or to the credits yet: neither has a design.
+- Rows are `ListRow`, with an icon, a note and a red variant for deleting, and the options of a sheet are `ChoiceRow`, both in `ui/album/Controls.kt`.
+- Settings does not lead to the user's home yet: it has no design.
 
 ### First launch and linking
 
-- **Built on 26 December 2026.** `LinkScreen` asks for a username only and explains what is read. The error is about the name as it was sent, and goes away when the user types.
-- It is the only page in `AccountLinkActivity`, because Records and sharing photos both open it. It closes when the account is linked, and Records downloads the observations. A linked account is managed in `AccountScreen`.
+- **Built on 26 December 2026, and again with the owner on 28 December.** `LinkScreen` asks for a username. `WildlifeRepository.findAccount` looks for it and saves nothing; `linkAccount` follows it once the user has said, on the sheet with its photo, that it is theirs. The error is about the name as it was sent, and goes away when the user types.
+- `CreateAccountSheet` explains how to create an account. Home and the page for linking open the same one.
+- `RegionLandscape(color)` is the landscape of a page with nothing to show yet. It removes the colours from the finished picture instead of drawing it in another way, so it works with any drawing that takes its place.
+- It is the only page in `AccountLinkActivity`, because Home and sharing photos both open it. It closes when the account is linked, and Home downloads the observations. A linked account is managed in `DataScreen`.
 - `WildlifeRepository.downloading` says how many observations of the first download are here. It has no value in later updates.
-- Text is written in `WildlifeTextField`, in `ui/album/Controls.kt`: the search and the username use it.
+- Text is written in `WildlifeTextField`, in `ui/album/Controls.kt`: the username uses it, and `SearchField` is its slim form for the search of a region and of Animals.
 
 ## 8. Photography and attribution
 
@@ -415,13 +475,13 @@ Where each kind of image appears:
 
 | Place | Image |
 |---|---|
-| Records, outings, sightings, map | The user's own photos |
+| Home, Animals, outings, sightings, map | The user's own photos |
 | Collection, species the user has | The user's own photo |
 | Collection, species still to find | Silhouette |
 | Species page | As above; the reference photo on request |
 | Nearby | Licensed reference photo with author and licence, otherwise the silhouette |
 
-A sighting without a usable photo shows the licensed reference photo or the silhouette, and never presents it as the user's. Images are downloaded only when shown. One Coil loader keeps them in a 250 MB cache in Android's cache folder and identifies the app to every image host. Do not silently fall back to an unlicensed URL, an AI-generated animal or an unrelated generic animal image. Silhouettes, including the animals in the posters, need their author and licence in the credits.
+A sighting without a usable photo shows the licensed reference photo or the silhouette, and never presents it as the user's. Images are downloaded only when shown, and the reference photo when its species page opens. One Coil loader keeps them in a 1 GB cache in Android's cache folder and identifies the app to every image host. Do not silently fall back to an unlicensed URL, an AI-generated animal or an unrelated generic animal image. Silhouettes, including the animals in the posters, need their author and licence in the credits.
 
 User observation photos can represent observed cards subject to privacy and local caching rules. Reference catalogue photos and user photos are different sources and must remain distinguishable in data.
 
@@ -450,7 +510,7 @@ Awaiting species-level identification
 Image unavailable / silhouette
 ```
 
-Rarity is not shown. See section 6.7.
+Rarity is shown only as section 6.7 says.
 
 Regional projections additionally support:
 
@@ -467,19 +527,22 @@ Regional standing, conservation, observed state and verification are independent
 
 ## 10. Navigation
 
-One `Scaffold`, Navigation Compose and a bottom bar with **Records, Col·lecció, camera, A prop**. The app opens on Records.
+One `Scaffold`, Navigation Compose and a bottom bar with **Inici, Animals, +, Regions, A prop**. The app opens on Inici.
 
 | Destination | Owns |
 |---|---|
-| Records (`home`) | Memories, trips, recent additions, and the way into photos, places and outings |
-| Col·lecció (`collection`) | Species by region, regions, Essentials and Icons |
-| Camera | Opens `CaptureActivity` and returns to where the user was |
+| Inici (`home`) | One animal, the total, and a few things of each of the other pages |
+| Animals (`animals`) | Everything seen in any region, as species, as sightings or on the map |
+| Regions (`collection`) | One page per region: Essentials, Icons, map and species, with the others at the top |
+| + | Opens `CaptureActivity` and returns to where the user was |
 | A prop (`nearby`) | What has been seen around here |
 
-Secondary pages: `outing`, `sighting`, `species`, `place`, `photos`, `map`, `timeline`, `regions`, `region`, `album-index`, `search`, `data`, `not-in-album`, `not-on-map`, `settings`, `account`, `profile`, `awards`, `stats`, `goals`. They have a back button and no bottom bar. Back returns to the same scroll position. Linking an account is an activity of its own, `AccountLinkActivity`.
+Secondary pages: `outing`, `sighting`, `species`, `place`, `regions`, `search`, `data`, `waiting`, `not-in-album`, `not-on-map`, `settings`, `credits`, `profile`, `awards`, `stats`, `seen-once`, `goals`. They have a back button and no bottom bar. Linking an account is an activity of its own, `AccountLinkActivity`.
 
-- Tabs keep their position and filters when switching.
-- The rank emblem on the three tabs opens the profile. There is no profile tab.
+- **Back** always returns to the page the user came from, as they left it: the same position, filters, view of Animals and region. No page decides where Back goes.
+- `ui/navigation/Opening.kt` has the only ways to open a main page. `openTab` is for the bar: each tab keeps its place, and what links opened over it goes away. `openFromLink` and `openRegion` are for links: the page opens over the one with the link. From Home both are the same, and Back from a tab goes to Home.
+- Tabs keep their position and filters when switching. Regions shows the region that was open last.
+- The rank emblem on the four tabs opens the profile. There is no profile tab.
 - `explore` and `observations` are gone; their content is in Collection, Nearby and the outings.
 - A number or control has one owner. Home may show a teaser that links to it.
 
@@ -505,7 +568,7 @@ Every decision in §6 is closed. Each step is one or a few small pull requests f
 
 Order: 1 before 3 because the cards need numbers, series and names; 2 before every screen; 5 before 6. Steps 4, 5 and 8 do not depend on each other.
 
-Small decision left: which species without a Catalan name are worth naming by hand (1c).
+No species is named by hand (owner's decision, 30 December 2026).
 
 ## 12. UI definition of done
 

@@ -1,0 +1,462 @@
+taxon_id,name,scientific_name,observers,current,suggested,review_reason,approved,decision_note
+41,Common Crane,Grus grus,5165,unknown,uncommon,,uncommon,
+77,Great Bustard,Otis tarda,545,unknown,very_rare,,very_rare,
+443,Corn Crake,Crex crex,397,unknown,very_rare,,very_rare,
+482,Eurasian Coot,Fulica atra,24781,unknown,common,,common,
+804,Common Quail,Coturnix coturnix,532,unknown,very_rare,,very_rare,
+831,Gray Partridge,Perdix perdix,1661,unknown,rare,,rare,
+867,Red-legged Partridge,Alectoris rufa,2058,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+949,Rock Ptarmigan,Lagopus muta,701,unknown,rare,,rare,
+981,Ring-necked Pheasant,Phasianus colchicus,13679,unknown,common,,common,
+1026,Western Capercaillie,Tetrao urogallus,329,unknown,very_rare,,very_rare,
+1907,Common Cuckoo,Cuculus canorus,4055,unknown,uncommon,,uncommon,
+2191,European Bee-eater,Merops apiaster,2570,unknown,uncommon,,uncommon,
+2599,Common Kingfisher,Alcedo atthis,7050,unknown,common,,common,
+2938,European Turtle-Dove,Streptopelia turtur,1379,unknown,rare,,rare,
+2969,Eurasian Collared-Dove,Streptopelia decaocto,10943,unknown,common,,common,
+3017,Rock Pigeon,Columba livia,20500,unknown,common,,unknown,Rock Pigeon reports can mix wild populations and feral domestic forms. Withhold the rarity bonus.
+3033,Stock Dove,Columba oenas,2456,unknown,uncommon,,uncommon,
+3048,Common Wood-Pigeon,Columba palumbus,28477,unknown,common,,common,
+3731,Eurasian Spoonbill,Platalea leucorodia,3203,unknown,uncommon,,uncommon,
+3756,Glossy Ibis,Plegadis falcinellus,1526,unknown,rare,,rare,
+3802,Northern Gannet,Morus bassanus,3609,unknown,uncommon,,uncommon,
+3845,Red Knot,Calidris canutus,1067,unknown,rare,,rare,
+3849,Sanderling,Calidris alba,3142,unknown,uncommon,,uncommon,
+3856,Purple Sandpiper,Calidris maritima,955,unknown,rare,,rare,
+3857,Dunlin,Calidris alpina,3096,unknown,uncommon,,uncommon,
+3878,Common Greenshank,Tringa nebularia,2166,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+3879,Common Redshank,Tringa totanus,4421,unknown,uncommon,,uncommon,
+3882,Spotted Redshank,Tringa erythropus,1413,unknown,rare,,rare,
+3885,Green Sandpiper,Tringa ochropus,1996,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+3888,Wood Sandpiper,Tringa glareola,1584,unknown,rare,,rare,
+3896,Eurasian Curlew,Numenius arquata,4975,unknown,uncommon,,uncommon,
+3901,Eurasian Whimbrel,Numenius phaeopus,1508,unknown,rare,,rare,
+3931,Eurasian Woodcock,Scolopax rusticola,1625,unknown,rare,,rare,
+3938,Ruddy Turnstone,Arenaria interpres,5822,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+3947,Black-tailed Godwit,Limosa limosa,3115,unknown,uncommon,,uncommon,
+3951,Bar-tailed Godwit,Limosa lapponica,1491,unknown,rare,,rare,
+3978,Common Sandpiper,Actitis hypoleucos,3532,unknown,uncommon,,uncommon,
+4093,Manx Shearwater,Puffinus puffinus,435,unknown,very_rare,,very_rare,
+4180,Northern Fulmar,Fulmarus glacialis,2036,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+4205,Eared Grebe,Podiceps nigricollis,1326,unknown,rare,,rare,
+4208,Great Crested Grebe,Podiceps cristatus,12095,unknown,common,,common,
+4237,Little Grebe,Tachybaptus ruficollis,5083,unknown,uncommon,,uncommon,
+4270,Great Cormorant,Phalacrocorax carbo,17745,unknown,common,,common,
+4356,Common Gull,Larus canus,3769,unknown,uncommon,,uncommon,
+4368,Great Black-backed Gull,Larus marinus,4152,unknown,uncommon,,uncommon,
+4381,Lesser Black-backed Gull,Larus fuscus,6076,unknown,uncommon,near threshold,common,Twenty-one observers below the boundary. The RSPB describes regular year-round coastal encounters in the UK. https://www.rspb.org.uk/birds-and-wildlife/lesser-black-backed-gull
+4389,Caspian Gull,Larus cachinnans,1361,unknown,rare,,rare,
+4418,Black Guillemot,Cepphus grylle,1243,unknown,rare,,rare,
+4449,Arctic Tern,Sterna paradisaea,847,unknown,rare,,rare,
+4450,Common Tern,Sterna hirundo,3926,unknown,uncommon,,uncommon,
+4494,Black-legged Kittiwake,Rissa tridactyla,1906,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+4501,Razorbill,Alca torda,2348,unknown,uncommon,,uncommon,
+4504,Atlantic Puffin,Fratercula arctica,2451,unknown,uncommon,icons,uncommon,The observer tier reflects seasonal breeding colonies and the regional coastal distribution.
+4519,Common Murre,Uria aalge,2882,unknown,uncommon,,uncommon,
+4627,Red-throated Loon,Gavia stellata,862,unknown,rare,,rare,
+4643,Eurasian Hobby,Falco subbuteo,1674,unknown,rare,,rare,
+4647,Peregrine Falcon,Falco peregrinus,2865,unknown,uncommon,,uncommon,
+4672,Merlin,Falco columbarius,471,unknown,very_rare,,very_rare,
+4733,White Stork,Ciconia ciconia,11445,unknown,common,,common,
+4736,Black Stork,Ciconia nigra,2066,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+4801,Common Ringed Plover,Charadrius hiaticula,3298,unknown,uncommon,,uncommon,
+4835,Black-winged Stilt,Himantopus himantopus,2432,unknown,uncommon,,uncommon,
+4843,Eurasian Oystercatcher,Haematopus ostralegus,8844,unknown,common,,common,
+4857,Northern Lapwing,Vanellus vanellus,7030,unknown,common,,common,
+4883,Pied Avocet,Recurvirostra avosetta,3336,unknown,uncommon,,uncommon,
+4889,European Golden-Plover,Pluvialis apricaria,1600,unknown,rare,,rare,
+4892,Black-bellied Plover,Pluvialis squatarola,1420,unknown,rare,,rare,
+4943,Little Egret,Egretta garzetta,8653,unknown,common,,common,
+4951,Purple Heron,Ardea purpurea,1315,unknown,rare,,rare,
+4954,Grey Heron,Ardea cinerea,30583,unknown,common,essentials,common,Familiar waterside species with a substantial regional observer count.
+4981,Black-crowned Night Heron,Nycticorax nycticorax,1785,unknown,rare,,rare,
+5033,Eurasian Bittern,Botaurus stellaris,1018,unknown,rare,,rare,
+5074,Golden Eagle,Aquila chrysaetos,1412,unknown,rare,,rare,
+5106,Eurasian Sparrowhawk,Accipiter nisus,8519,unknown,common,,common,
+5173,Western Marsh Harrier,Circus aeruginosus,4436,unknown,uncommon,,uncommon,
+5242,Short-toed Snake-Eagle,Circaetus gallicus,1380,unknown,rare,,rare,
+5267,Red Kite,Milvus milvus,11448,unknown,common,,common,
+5268,Black Kite,Milvus migrans,3533,unknown,uncommon,,uncommon,
+5309,White-tailed Eagle,Haliaeetus albicilla,3413,unknown,uncommon,icons,uncommon,A regional Icon with enough eligible observers to support the suggested tier.
+5325,European Honey-buzzard,Pernis apivorus,1932,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+5366,Eurasian Griffon,Gyps fulvus,2602,unknown,uncommon,,uncommon,
+5379,Bearded Vulture,Gypaetus barbatus,1178,unknown,rare,,rare,
+6638,Common Swift,Apus apus,4119,unknown,uncommon,,uncommon,
+6916,Whooper Swan,Cygnus cygnus,2008,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+6921,Mute Swan,Cygnus olor,29656,unknown,common,,common,
+6930,Mallard,Anas platyrhynchos,40429,unknown,common,essentials,common,Strong regional evidence for a familiar waterside bird.
+6933,Northern Pintail,Anas acuta,1923,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+6937,Green-winged Teal,Anas crecca,4513,unknown,uncommon,,uncommon,
+6990,Common Goldeneye,Bucephala clangula,2756,unknown,uncommon,,uncommon,
+6996,Red-breasted Merganser,Mergus serrator,1597,unknown,rare,,rare,
+7004,Common Merganser,Mergus merganser,8509,unknown,common,,common,
+7007,Pink-footed Goose,Anser brachyrhynchus,998,unknown,rare,,rare,
+7018,Greylag Goose,Anser anser,18283,unknown,common,,common,
+7019,Greater White-fronted Goose,Anser albifrons,1663,unknown,rare,,rare,
+7024,Common Eider,Somateria mollissima,3460,unknown,uncommon,,uncommon,
+7045,Common Pochard,Aythya ferina,4547,unknown,uncommon,,uncommon,
+7046,Tufted Duck,Aythya fuligula,11571,unknown,common,,common,
+7067,Common Shelduck,Tadorna tadorna,5626,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+7068,Ruddy Shelduck,Tadorna ferruginea,1560,unknown,rare,,unknown,Established or captive-origin introduction in parts of the region. Withhold the rarity bonus.
+7087,Brant,Branta bernicla,2609,unknown,uncommon,,uncommon,
+7089,Canada Goose,Branta canadensis,17045,unknown,common,,common,
+7101,Barnacle Goose,Branta leucopsis,3825,unknown,uncommon,,uncommon,
+7106,Mandarin Duck,Aix galericulata,7856,unknown,common,,common,
+7122,Red-crested Pochard,Netta rufina,4413,unknown,uncommon,,uncommon,
+7192,Smew,Mergellus albellus,939,unknown,rare,,rare,
+7278,Long-tailed Tit,Aegithalos caudatus,10148,unknown,common,,common,
+7347,Eurasian Skylark,Alauda arvensis,4650,unknown,uncommon,,uncommon,
+7363,Woodlark,Lullula arborea,1287,unknown,rare,,rare,
+7429,Bohemian Waxwing,Bombycilla garrulus,1079,unknown,rare,,rare,
+7450,Eurasian Treecreeper,Certhia familiaris,4210,unknown,uncommon,,uncommon,
+7462,Short-toed Treecreeper,Certhia brachydactyla,3474,unknown,uncommon,,uncommon,
+7647,White-throated Dipper,Cinclus cinclus,4251,unknown,uncommon,,uncommon,
+7697,Zitting Cisticola,Cisticola juncidis,924,unknown,rare,,rare,
+8010,Common Raven,Corvus corax,5220,unknown,uncommon,,uncommon,
+8029,Rook,Corvus frugilegus,9820,unknown,common,,common,
+8088,Eurasian Jay,Garrulus glandarius,15297,unknown,common,,common,
+8349,Red-billed Chough,Pyrrhocorax pyrrhocorax,1562,unknown,rare,,rare,
+8350,Yellow-billed Chough,Pyrrhocorax graculus,4144,unknown,uncommon,,uncommon,
+9192,Cirl Bunting,Emberiza cirlus,1486,unknown,rare,,rare,
+9195,Yellowhammer,Emberiza citrinella,6268,unknown,common,near threshold,common,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+9236,European Serin,Serinus serinus,2811,unknown,uncommon,,uncommon,
+9398,European Goldfinch,Carduelis carduelis,14042,unknown,common,,common,
+9462,Eurasian Bullfinch,Pyrrhula pyrrhula,6852,unknown,common,,common,
+9801,Hawfinch,Coccothraustes coccothraustes,3646,unknown,uncommon,,uncommon,
+10069,Brambling,Fringilla montifringilla,2772,unknown,uncommon,,uncommon,
+10070,Common Chaffinch,Fringilla coelebs,18877,unknown,common,,common,
+10411,Red Crossbill,Loxia curvirostra,1658,unknown,rare,,rare,
+11901,Barn Swallow,Hirundo rustica,11178,unknown,common,,common,
+11941,Bank Swallow,Riparia riparia,2559,unknown,uncommon,,uncommon,
+12038,Red-backed Shrike,Lanius collurio,4510,unknown,uncommon,,uncommon,
+12707,Fieldfare,Turdus pilaris,7000,unknown,common,,common,
+12716,Eurasian Blackbird,Turdus merula,33288,unknown,common,essentials,common,Garden and woodland bird with a substantial regional observer count.
+12735,Mistle Thrush,Turdus viscivorus,5399,unknown,uncommon,,uncommon,
+12740,Ring Ouzel,Turdus torquatus,1208,unknown,rare,,rare,
+12748,Song Thrush,Turdus philomelos,13079,unknown,common,,common,
+12749,Redwing,Turdus iliacus,3479,unknown,uncommon,,uncommon,
+12822,Northern Wheatear,Oenanthe oenanthe,4938,unknown,uncommon,,uncommon,
+12908,Whinchat,Saxicola rubetra,2253,unknown,uncommon,,uncommon,
+12971,Spotted Flycatcher,Muscicapa striata,3954,unknown,uncommon,,uncommon,
+12992,Common Redstart,Phoenicurus phoenicurus,4741,unknown,uncommon,,uncommon,
+13000,Black Redstart,Phoenicurus ochruros,9867,unknown,common,,common,
+13071,Bluethroat,Luscinia svecica,1389,unknown,rare,,rare,
+13079,Common Nightingale,Luscinia megarhynchos,2875,unknown,uncommon,,uncommon,
+13094,European Robin,Erithacus rubecula,28361,unknown,common,essentials,common,Familiar garden and woodland bird with a substantial regional observer count.
+13688,Grey Wagtail,Motacilla cinerea,7828,unknown,common,,common,
+13695,White Wagtail,Motacilla alba,18202,unknown,common,,common,
+13711,Tree Pipit,Anthus trivialis,2069,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+13713,Water Pipit,Anthus spinoletta,1559,unknown,rare,,rare,
+13729,Meadow Pipit,Anthus pratensis,4608,unknown,uncommon,,uncommon,
+13734,Rock Pipit,Anthus petrosus,2844,unknown,uncommon,,uncommon,
+13851,Eurasian Tree Sparrow,Passer montanus,4738,unknown,uncommon,,uncommon,
+13858,House Sparrow,Passer domesticus,20412,unknown,common,,common,
+13988,Dunnock,Prunella modularis,8948,unknown,common,,common,
+13996,Alpine Accentor,Prunella collaris,1534,unknown,rare,,rare,
+14824,Eurasian Nuthatch,Sitta europaea,10602,unknown,common,,common,
+14832,Corsican Nuthatch,Sitta whiteheadi,107,unknown,very_rare,,very_rare,
+14840,Wallcreeper,Tichodroma muraria,576,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+14850,European Starling,Sturnus vulgaris,18804,unknown,common,,common,
+15282,Eurasian Blackcap,Sylvia atricapilla,9484,unknown,common,,common,
+15302,Garden Warbler,Sylvia borin,1707,unknown,rare,,rare,
+17835,Black Woodpecker,Dryocopus martius,3668,unknown,uncommon,,uncommon,
+17871,Great Spotted Woodpecker,Dendrocopos major,16155,unknown,common,,common,
+18448,Eurasian Wryneck,Jynx torquilla,1196,unknown,rare,,rare,
+18911,Rose-ringed Parakeet,Psittacula krameri,7527,unknown,common,,common,
+19410,Eurasian Nightjar,Caprimulgus europaeus,746,unknown,rare,,rare,
+19898,Tawny Owl,Strix aluco,6608,unknown,common,near threshold,common,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+19910,Ural Owl,Strix uralensis,196,unknown,very_rare,,very_rare,
+19998,Little Owl,Athene noctua,1994,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+20059,Eurasian Eagle-Owl,Bubo bubo,1317,unknown,rare,,rare,
+20307,Long-eared Owl,Asio otus,3588,unknown,uncommon,,uncommon,
+20315,Short-eared Owl,Asio flammeus,1134,unknown,rare,,rare,
+20445,Western Barn Owl,Tyto alba,2271,unknown,uncommon,,uncommon,
+20969,Common Hoopoe,Upupa epops,3703,unknown,uncommon,,uncommon,
+23998,Sardinian Tree Frog,Hyla sarda,168,unknown,very_rare,,very_rare,
+24045,Mediterranean Tree Frog,Hyla meridionalis,1946,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+24473,Common Midwife Toad,Alytes obstetricans,1331,unknown,rare,,rare,
+24479,Mediterranean Painted Frog,Discoglossus pictus,502,unknown,very_rare,,very_rare,
+24484,Tyrrhenian Painted Frog,Discoglossus sardus,168,unknown,very_rare,,very_rare,
+24495,European Fire-Bellied Toad,Bombina bombina,1050,unknown,rare,,rare,
+25311,Iberian Spadefoot,Pelobates cultripes,247,unknown,very_rare,,very_rare,
+25312,Common Spadefoot,Pelobates fuscus,767,unknown,rare,,rare,
+25488,Moor Frog,Rana arvalis,1649,unknown,rare,,rare,
+25591,European Common Frog,Rana temporaria,27324,unknown,common,essentials,common,Widespread pond and wetland species with substantial regional evidence.
+25669,Agile Frog,Rana dalmatina,4703,unknown,uncommon,,uncommon,
+26888,Southern Smooth Snake,Coronella girondica,597,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+26904,Smooth Snake,Coronella austriaca,4501,unknown,uncommon,,uncommon,
+27519,Strinati's Cave Salamander,Speleomantes strinatii,103,unknown,very_rare,,very_rare,
+27705,Danube Crested Newt,Triturus dobrogicus,85,unknown,very_rare,,very_rare,
+27712,Marbled Newt,Triturus marmoratus,923,unknown,rare,,rare,
+27717,Italian Crested Newt,Triturus carnifex,534,unknown,very_rare,,very_rare,
+27718,Great Crested Newt,Triturus cristatus,3189,unknown,uncommon,,uncommon,
+27726,Fire Salamander,Salamandra salamandra,10537,unknown,common,essentials,common,The regional observer count supports its inclusion as a woodland Essential.
+27730,Corsican Fire Salamander,Salamandra corsica,218,unknown,very_rare,,very_rare,
+27732,Lanza's Alpine Salamander,Salamandra lanzai,52,unknown,very_rare,,very_rare,
+27735,Alpine Salamander,Salamandra atra,2119,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+27798,Corsican brook salamander,Euproctus montanus,153,unknown,very_rare,,very_rare,
+29351,Viperine Snake,Natrix maura,1650,unknown,rare,,rare,
+29449,Western Montpellier Snake,Malpolon monspessulanus,1103,unknown,rare,,rare,
+30901,Meadow Viper,Vipera ursinii,115,unknown,very_rare,,very_rare,
+30917,Seoane's Viper,Vipera seoanei,71,unknown,very_rare,,very_rare,
+30929,Asp Viper,Vipera aspis,1628,unknown,rare,,rare,
+33602,Moorish Gecko,Tarentola mauritanica,4363,unknown,uncommon,,uncommon,
+34435,Mediterranean House Gecko,Hemidactylus turcicus,215,unknown,very_rare,,very_rare,
+34673,European Leaf-toed Gecko,Euleptes europaea,86,unknown,very_rare,,very_rare,
+35453,Viviparous Lizard,Zootoca vivipara,10442,unknown,common,essentials,common,Regional evidence includes a high observer count. This lizard also occurs in Ireland.
+35519,Large Psammodromus,Psammodromus algirus,383,unknown,very_rare,,very_rare,
+35530,Tyrrhenian Wall Lizard,Podarcis tiliguerta,1001,unknown,rare,,rare,
+35666,Catalonian Wall Lizard,Podarcis liolepis,749,unknown,rare,,rare,
+35854,Green Lizard,Lacerta viridis,2651,unknown,uncommon,,uncommon,
+35900,Western Green Lizard,Lacerta bilineata,4950,unknown,uncommon,,uncommon,
+35912,Sand Lizard,Lacerta agilis,9878,unknown,common,,common,
+37213,Western Three-toed Skink,Chalcides striatus,200,unknown,very_rare,,very_rare,
+39867,European Pond Turtle,Emys orbicularis,1754,unknown,rare,,rare,
+40281,Geoffroy's Bat,Myotis emarginatus,412,unknown,very_rare,,very_rare,
+40291,Mouse-eared Bat,Myotis myotis,327,unknown,very_rare,,very_rare,
+40364,Common Pipistrelle,Pipistrellus pipistrellus,1203,unknown,rare,,rare,
+40391,Nathusius' Pipistrelle,Pipistrellus nathusii,206,unknown,very_rare,,very_rare,
+40415,Grey Long-eared Bat,Plecotus austriacus,293,unknown,very_rare,,very_rare,
+40416,Brown Long-eared Bat,Plecotus auritus,859,unknown,rare,,rare,
+40446,Particoloured Bat,Vespertilio murinus,313,unknown,very_rare,,very_rare,
+40572,Common Noctule,Nyctalus noctula,578,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+40573,Lesser Noctule,Nyctalus leisleri,189,unknown,very_rare,,very_rare,
+40581,Western Barbastelle,Barbastella barbastellus,351,unknown,very_rare,,very_rare,
+40645,Greater Horseshoe Bat,Rhinolophus ferrumequinum,371,unknown,very_rare,,very_rare,
+40695,Lesser Horseshoe Bat,Rhinolophus hipposideros,982,unknown,rare,,rare,
+41440,Harbour Porpoise,Phocoena phocoena,1059,unknown,rare,,rare,
+41482,Common Bottlenose Dolphin,Tursiops truncatus,935,unknown,rare,,rare,
+41521,Orca,Orcinus orca,71,unknown,very_rare,,unknown,Retain the marine species. Check detections from planned offshore trips before assigning rarity.
+41526,Common Dolphin,Delphinus delphis,709,unknown,rare,,rare,
+41550,Common Minke Whale,Balaenoptera acutorostrata,169,unknown,very_rare,,unknown,Regional reports may include strandings. Withhold the tier until living encounters are reviewed.
+41641,Brown Bear,Ursus arctos,211,unknown,very_rare,,very_rare,
+41663,Common Raccoon,Procyon lotor,1363,unknown,rare,,unknown,Established or captive-origin introduction in parts of the region. Withhold the rarity bonus.
+41708,Harbor Seal,Phoca vitulina,3601,unknown,uncommon,,uncommon,
+41733,Grey Seal,Halichoerus grypus,5146,unknown,uncommon,,uncommon,
+41796,Eurasian Pine Marten,Martes martes,1765,unknown,rare,,rare,
+41800,Stone Marten,Martes foina,2529,unknown,uncommon,,uncommon,
+41808,Eurasian Stoat,Mustela erminea,1588,unknown,rare,,rare,
+41812,Western Polecat,Mustela putorius,831,unknown,rare,,rare,
+41850,Eurasian Otter,Lutra lutra,2163,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+41979,Eurasian Lynx,Lynx lynx,157,unknown,very_rare,icons,very_rare,Few eligible observers across the region support a difficult encounter.
+42048,Gray Wolf,Canis lupus,702,unknown,rare,,rare,
+42069,Red Fox,Vulpes vulpes,12794,unknown,common,essentials,common,The filtered regional observer count remains high after excluding tracks and scat.
+42134,Wild Boar,Sus scrofa,4371,unknown,uncommon,,uncommon,
+42161,European Fallow Deer,Dama dama,4011,unknown,uncommon,,uncommon,
+42184,Western Roe Deer,Capreolus capreolus,16303,unknown,common,essentials,common,The filtered regional observer count supports a broadly attainable mammal.
+42187,Reeves's Muntjac,Muntiacus reevesi,1947,unknown,rare,near threshold,unknown,Established or captive-origin introduction in parts of the region. Withhold the rarity bonus.
+42193,Water Deer,Hydropotes inermis,263,unknown,very_rare,,unknown,Established or captive-origin introduction in parts of the region. Withhold the rarity bonus.
+42210,Sika Deer,Cervus nippon,994,unknown,rare,,unknown,Established or captive-origin introduction in parts of the region. Withhold the rarity bonus.
+42347,Northern Chamois,Rupicapra rupicapra,3453,unknown,uncommon,,uncommon,
+42357,Alpine Ibex,Capra ibex,2567,unknown,uncommon,icons,uncommon,The observer tier reflects Alpine distribution and regular sightings where it occurs.
+43042,Common Hedgehog,Erinaceus europaeus,13445,unknown,common,,common,
+43048,Northern White-breasted Hedgehog,Erinaceus roumanicus,2168,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+43128,Brown Hare,Lepus europaeus,9740,unknown,common,,common,
+43151,European Rabbit,Oryctolagus cuniculus,9069,unknown,common,,common,
+43793,Eurasian Beaver,Castor fiber,5026,unknown,uncommon,,uncommon,
+43997,Coypu,Myocastor coypus,8277,unknown,common,,common,
+44280,Common Vole,Microtus arvalis,1115,unknown,rare,,rare,
+44282,Field Vole,Microtus agrestis,1627,unknown,rare,,rare,
+44575,Black Rat,Rattus rattus,370,unknown,very_rare,,very_rare,
+44576,Brown Rat,Rattus norvegicus,6590,unknown,common,near threshold,common,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+44705,House Mouse,Mus musculus,2467,unknown,uncommon,,uncommon,
+45316,Eurasian Harvest Mouse,Micromys minutus,665,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+45550,Yellow-necked Field Mouse,Apodemus flavicollis,1205,unknown,rare,,rare,
+45562,European Wood Mouse,Apodemus sylvaticus,5373,unknown,uncommon,,uncommon,
+45568,Striped Field Mouse,Apodemus agrarius,925,unknown,rare,,rare,
+45763,Muskrat,Ondatra zibethicus,1423,unknown,rare,,unknown,Established or captive-origin introduction in parts of the region. Withhold the rarity bonus.
+45836,Eurasian Hamster,Cricetus cricetus,562,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+45856,Hazel Dormouse,Muscardinus avellanarius,639,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+45863,European Garden Dormouse,Eliomys quercinus,787,unknown,rare,,rare,
+46001,Eurasian Red Squirrel,Sciurus vulgaris,16527,unknown,common,,common,
+46017,Eastern Gray Squirrel,Sciurus carolinensis,12032,unknown,common,,common,
+46037,European Ground Squirrel,Spermophilus citellus,791,unknown,rare,,rare,
+46082,Alpine Marmot,Marmota marmota,3668,unknown,uncommon,,uncommon,
+46414,Common Shrew,Sorex araneus,3497,unknown,uncommon,,uncommon,
+46471,Eurasian Pygmy Shrew,Sorex minutus,1094,unknown,rare,,rare,
+46640,Greater White-toothed Shrew,Crocidura russula,1309,unknown,rare,,rare,
+46859,Eurasian Water Shrew,Neomys fodiens,634,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+46970,European Mole,Talpa europaea,6584,unknown,common,near threshold,common,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+47518,Brown Trout,Salmo trutta,2450,unknown,uncommon,,uncommon,
+47523,European Plaice,Pleuronectes platessa,329,unknown,very_rare,,very_rare,
+47635,European Bullhead,Cottus gobio,464,unknown,very_rare,,very_rare,
+48156,Zander,Sander lucioperca,377,unknown,very_rare,,very_rare,
+48403,Threespine Stickleback,Gasterosteus aculeatus,2069,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+48648,Atlantic Salmon,Salmo salar,206,unknown,very_rare,,very_rare,
+49601,Common Mola,Mola mola,112,unknown,very_rare,,very_rare,
+52554,East Atlantic Peacock Wrasse,Symphodus tinca,359,unknown,very_rare,,very_rare,
+53911,European Carp,Cyprinus carpio,3913,unknown,uncommon,,uncommon,
+55387,Northern Pike,Esox lucius,2332,unknown,uncommon,,uncommon,
+55396,Common Sole,Solea solea,99,unknown,very_rare,,unknown,Regional reports may include landed fish. Review living encounters before assigning rarity.
+55908,Mountain Hare,Lepus timidus,526,unknown,very_rare,,very_rare,
+55990,Common Wall Lizard,Podarcis muralis,16854,unknown,common,,common,
+59202,Yellow-legged Gull,Larus michahellis,4178,unknown,uncommon,,uncommon,
+63740,Atlantic Cod,Gadus morhua,167,unknown,very_rare,,unknown,Regional reports may include landed fish. Review living encounters before assigning rarity.
+64346,Tessellated Water Snake,Natrix tessellata,1279,unknown,rare,,rare,
+64373,Pyrenean Brook Salamander,Calotriton asper,184,unknown,very_rare,,very_rare,
+64377,Palmate Newt,Lissotriton helveticus,4420,unknown,uncommon,,uncommon,
+64381,Carpathian Newt,Lissotriton montandoni,65,unknown,very_rare,,very_rare,
+64705,Western House Martin,Delichon urbicum,5582,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+65425,Corsican Painted Frog,Discoglossus montalentii,118,unknown,very_rare,,very_rare,
+65450,Natterjack Toad,Epidalea calamita,2387,unknown,uncommon,,uncommon,
+66322,Edible Frog,Pelophylax esculentus,3175,unknown,uncommon,,uncommon,
+66331,Iberian Green Frog,Pelophylax perezi,152,unknown,very_rare,,very_rare,
+67819,European Water Vole,Arvicola amphibius,1125,unknown,rare,,rare,
+69989,Common Roach,Rutilus rutilus,1658,unknown,rare,,rare,
+70647,Eastern Tree Frog,Hyla orientalis,88,unknown,very_rare,,very_rare,
+71212,Hermann's Tortoise,Testudo hermanni,590,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+72486,Egyptian Goose,Alopochen aegyptiaca,17835,unknown,common,,common,
+73222,Greater Flamingo,Phoenicopterus roseus,2293,unknown,uncommon,,uncommon,
+73644,Bedriaga's Rock Lizard,Archaeolacerta bedriagae,346,unknown,very_rare,,very_rare,
+73823,Green Whip Snake,Hierophis viridiflavus,2258,unknown,uncommon,,uncommon,
+73828,Pyrenean Rock Lizard,Iberolacerta bonnali,86,unknown,very_rare,,very_rare,
+73920,Balkan Wall Lizard,Podarcis tauricus,98,unknown,very_rare,,very_rare,
+73972,Ocellated Lizard,Timon lepidus,724,unknown,rare,,rare,
+74009,Aesculapian Snake,Zamenis longissimus,3465,unknown,uncommon,,uncommon,
+74383,European Fat Dormouse,Glis glis,1273,unknown,rare,,rare,
+74908,Soprano Pipistrelle,Pipistrellus pygmaeus,482,unknown,very_rare,,very_rare,
+84969,Short-snouted Seahorse,Hippocampus hippocampus,141,unknown,very_rare,,very_rare,
+92984,Common Bream,Abramis brama,1119,unknown,rare,,rare,
+93611,Bleak,Alburnus alburnus,768,unknown,rare,,rare,
+94105,European Eel,Anguilla anguilla,1451,unknown,rare,,rare,
+95099,Stone Loach,Barbatula barbatula,643,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+95147,Common Barbel,Barbus barbus,544,unknown,very_rare,,very_rare,
+96744,Crucian Carp,Carassius carassius,161,unknown,very_rare,,very_rare,
+97345,Thicklip Grey Mullet,Chelon labrosus,382,unknown,very_rare,,very_rare,
+97990,Atlantic Herring,Clupea harengus,328,unknown,very_rare,,unknown,Regional reports may include landed fish. Review living encounters before assigning rarity.
+99269,European Seabass,Dicentrarchus labrax,565,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+100119,Dusky Grouper,Epinephelus marginatus,272,unknown,very_rare,,very_rare,
+101585,Common Gudgeon,Gobio gobio,705,unknown,rare,,rare,
+102821,Long-snouted Seahorse,Hippocampus guttulatus,145,unknown,very_rare,,very_rare,
+103911,Ballan Wrasse,Labrus bergylta,370,unknown,very_rare,,very_rare,
+103912,Brown Wrasse,Labrus merula,197,unknown,very_rare,,very_rare,
+109062,European Perch,Perca fluviatilis,2478,unknown,uncommon,,uncommon,
+109315,European Minnow,Phoxinus phoxinus,755,unknown,rare,,rare,
+109631,European Flounder,Platichthys flesus,662,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+110042,Common Goby,Pomatoschistus microps,651,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+112118,Common Rudd,Scardinius erythrophthalmus,2219,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+112581,Wels Catfish,Silurus glanis,508,unknown,very_rare,,very_rare,
+113003,European Chub,Squalius cephalus,3023,unknown,uncommon,,uncommon,
+113533,Corkwing Wrasse,Symphodus melops,494,unknown,very_rare,,very_rare,
+114127,European Grayling,Thymallus thymallus,218,unknown,very_rare,,very_rare,
+114177,Tench,Tinca tinca,768,unknown,rare,,rare,
+116802,Marsh Warbler,Acrocephalus palustris,1097,unknown,rare,,rare,
+116804,Sedge Warbler,Acrocephalus schoenobaenus,2811,unknown,uncommon,,uncommon,
+116858,Cetti's Warbler,Cettia cetti,1130,unknown,rare,,rare,
+116999,Osprey,Pandion haliaetus,2356,unknown,uncommon,,uncommon,
+117000,Bearded Reedling,Panurus biarmicus,1188,unknown,rare,,rare,
+117016,Common Chiffchaff,Phylloscopus collybita,9221,unknown,common,,common,
+117048,Wood Warbler,Phylloscopus sibilatrix,1116,unknown,rare,,rare,
+117055,Willow Warbler,Phylloscopus trochilus,3618,unknown,uncommon,,uncommon,
+117097,Common Firecrest,Regulus ignicapilla,2807,unknown,uncommon,,uncommon,
+118589,European Conger,Conger conger,555,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+118619,Striped Red Mullet,Mullus surmuletus,372,unknown,very_rare,,very_rare,
+118624,Greater Pipefish,Syngnathus acus,261,unknown,very_rare,,very_rare,
+118667,Common Two-banded Seabream,Diplodus vulgaris,428,unknown,very_rare,,very_rare,
+118669,White Sea Bream,Diplodus sargus,420,unknown,very_rare,,very_rare,
+118678,Atlantic Mackerel,Scomber scombrus,185,unknown,very_rare,,unknown,Regional reports may include landed fish. Review living encounters before assigning rarity.
+118685,Tompot Blenny,Parablennius gattorugine,444,unknown,very_rare,,very_rare,
+118692,Montagu's Blenny,Coryphoblennius galerita,540,unknown,very_rare,,very_rare,
+118704,Black Goby,Gobius niger,299,unknown,very_rare,,very_rare,
+118706,Rock Goby,Gobius paganellus,515,unknown,very_rare,,very_rare,
+118717,Common Dragonet,Callionymus lyra,169,unknown,very_rare,,very_rare,
+130386,Longspined Bullhead,Taurulus bubalis,620,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+134693,Spiny Toad,Bufo spinosus,4001,unknown,uncommon,,uncommon,
+144243,Eurasian Green Woodpecker,Picus viridis,9257,unknown,common,,common,
+144423,Tundra Bean Goose,Anser serrirostris,696,unknown,rare,,rare,
+144455,Great Egret,Ardea alba,7049,unknown,common,,common,
+144510,Black-headed Gull,Chroicocephalus ridibundus,20665,unknown,common,,common,
+144512,Little Gull,Hydrocoloeus minutus,727,unknown,rare,,rare,
+144517,Mediterranean Gull,Ichthyaetus melanocephalus,1637,unknown,rare,,rare,
+144529,Little Tern,Sternula albifrons,914,unknown,rare,,rare,
+144541,Sandwich Tern,Thalasseus sandvicensis,1852,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+144757,Hooded Crow,Corvus cornix,11832,unknown,common,,common,
+144788,Eurasian Crag-Martin,Ptyonoprogne rupestris,1029,unknown,rare,,rare,
+144809,Marsh Tit,Poecile palustris,4401,unknown,uncommon,,uncommon,
+144812,Willow Tit,Poecile montanus,1147,unknown,rare,,rare,
+144823,Coal Tit,Periparus ater,5773,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+144830,Crested Tit,Lophophanes cristatus,3058,unknown,uncommon,,uncommon,
+144849,Eurasian Blue Tit,Cyanistes caeruleus,17161,unknown,common,,common,
+145291,Corn Bunting,Emberiza calandra,2196,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+145303,Eurasian Siskin,Spinus spinus,4587,unknown,uncommon,,uncommon,
+145360,European Greenfinch,Chloris chloris,8219,unknown,common,,common,
+145895,Eastern Slowworm,Anguis colchica,612,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+152974,Rock Gunnel,Pholis gunnellus,466,unknown,very_rare,,very_rare,
+201192,European Stonechat,Saxicola rubicola,7567,unknown,common,,common,
+201233,Italian Sparrow,Passer italiae,386,unknown,very_rare,,very_rare,
+201282,Common Moorhen,Gallinula chloropus,21946,unknown,common,,common,
+203153,Great Tit,Parus major,19667,unknown,common,essentials,common,Familiar park and woodland bird with a substantial regional observer count.
+204113,Red Deer,Cervus elaphus,5590,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+204455,Common Reed Warbler,Acrocephalus scirpaceus,2967,unknown,uncommon,,uncommon,
+204456,Great Reed Warbler,Acrocephalus arundinaceus,1734,unknown,rare,,rare,
+204472,Common Buzzard,Buteo buteo,16849,unknown,common,,common,
+204496,Carrion Crow,Corvus corone,18806,unknown,common,,common,
+204512,European Pied Flycatcher,Ficedula hypoleuca,2987,unknown,uncommon,,uncommon,
+204533,European Herring Gull,Larus argentatus,17412,unknown,common,,common,
+204545,Western Yellow Wagtail,Motacilla flava,3076,unknown,uncommon,,uncommon,
+204552,Northern Nutcracker,Nucifraga caryocatactes,1760,unknown,rare,,rare,
+204556,Eurasian Golden Oriole,Oriolus oriolus,2082,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+210294,Shanny,Lipophrys pholis,2020,unknown,rare,near threshold,uncommon,Twelve observers below the boundary. The Wildlife Trusts describe it as common in rockpools and shallow water. https://www.wildlifetrusts.org/wildlife-explorer/marine/fish-including-sharks-skates-and-rays/shanny
+210400,Natterer's Bat,Myotis nattereri,257,unknown,very_rare,,very_rare,
+318836,Common Snipe,Gallinago gallinago,2863,unknown,uncommon,,uncommon,
+320326,Five-bearded Rockling,Ciliata mustela,503,unknown,very_rare,,very_rare,
+326296,European Toad,Bufo bufo,29102,unknown,common,,common,
+332553,Atlantic Pollock,Pollachius pollachius,318,unknown,very_rare,,very_rare,
+336399,Eurasian Jackdaw,Coloeus monedula,19177,unknown,common,,common,
+337045,Italian Wall Lizard,Podarcis siculus,532,unknown,very_rare,,very_rare,
+339593,Ruff,Calidris pugnax,2146,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+342287,Painted Goby,Pomatoschistus pictus,168,unknown,very_rare,,very_rare,
+343020,Italian Slowworm,Anguis veronensis,277,unknown,very_rare,,very_rare,
+343021,Common Slowworm,Anguis fragilis,19819,unknown,common,,common,
+411086,Western Cattle-Egret,Ardea ibis,2507,unknown,uncommon,,uncommon,
+424147,European Tree Frog,Hyla arborea,3116,unknown,uncommon,,uncommon,
+424254,Daubenton's bat,Myotis daubentonii,504,unknown,very_rare,,very_rare,
+446242,Worm Pipefish,Nerophis lumbriciformis,676,unknown,rare,,rare,
+472766,Eurasian Kestrel,Falco tinnunculus,14753,unknown,common,,common,
+493904,East Iberian Psammodromus,Psammodromus edwarsianus,382,unknown,very_rare,,very_rare,
+513926,Water Rail,Rallus aquaticus,1873,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+520585,Siberian Chipmunk,Eutamias sibiricus,273,unknown,very_rare,,unknown,Established or captive-origin introduction in parts of the region. Withhold the rarity bonus.
+522193,Moose,Alces alces,657,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+540328,Ladder Snake,Zamenis scalaris,612,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+548418,Common Parsley Frog,Pelodytes punctatus,699,unknown,rare,,rare,
+556621,Yellow-bellied Toad,Bombina variegata,2504,unknown,uncommon,,uncommon,
+556656,Smooth Newt,Lissotriton vulgaris,10372,unknown,common,,common,
+558429,Garganey,Spatula querquedula,1312,unknown,rare,,rare,
+558438,Northern Shoveler,Spatula clypeata,3884,unknown,uncommon,,uncommon,
+558439,Gadwall,Mareca strepera,4375,unknown,uncommon,,uncommon,
+558441,Eurasian Wigeon,Mareca penelope,3846,unknown,uncommon,,uncommon,
+558634,Eurasian Linnet,Linaria cannabina,6209,unknown,common,near threshold,common,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+559064,Hen Harrier,Circus cyaneus,1584,unknown,rare,,rare,
+559070,Great Gray Shrike,Lanius excubitor,1233,unknown,rare,,rare,
+569428,Least Weasel,Mustela nivalis,1740,unknown,rare,,rare,
+792977,Lesser Spotted Woodpecker,Dryobates minor,1694,unknown,rare,,rare,
+792985,Middle Spotted Woodpecker,Dendrocoptes medius,2430,unknown,uncommon,,uncommon,
+793469,Goldcrest,Regulus regulus,6012,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+851211,Barred Grass Snake,Natrix helvetica,5947,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+855297,European Badger,Meles meles,5210,unknown,uncommon,,uncommon,
+855311,Mainland Raccoon Dog,Nyctereutes procyonoides,427,unknown,very_rare,,unknown,Established or captive-origin introduction in parts of the region. Withhold the rarity bonus.
+891696,Eurasian Magpie,Pica pica,24522,unknown,common,,common,
+922459,European Wildcat,Felis silvestris,325,unknown,very_rare,,very_rare,
+925661,Northern Small-spotted Genet,Genetta genetta,223,unknown,very_rare,,very_rare,
+966698,Adder,Vipera berus,5725,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+966787,grass snake,Natrix natrix,7969,unknown,common,,common,
+979813,Pygmy Cormorant,Microcarbo pygmaeus,562,unknown,very_rare,near threshold,very_rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+1264432,American Mink,Neogale vison,819,unknown,rare,,unknown,Established or captive-origin introduction in parts of the region. Withhold the rarity bonus.
+1289470,Greater Whitethroat,Curruca communis,4284,unknown,uncommon,,uncommon,
+1289472,Sardinian Warbler,Curruca melanocephala,900,unknown,rare,,rare,
+1289484,Lesser Whitethroat,Curruca curruca,2104,unknown,uncommon,near threshold,uncommon,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+1289604,European Shag,Gulosus aristotelis,3169,unknown,uncommon,,uncommon,
+1289697,Black Grouse,Lyrurus tetrix,611,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+1316614,Two-spotted Goby,Pomatoschistus flavescens,281,unknown,very_rare,,very_rare,
+1319807,Marsh Frog,Pelophylax ridibundus,4322,unknown,uncommon,,uncommon,
+1431273,Bank Vole,Clethrionomys glareolus,4029,unknown,uncommon,,uncommon,
+1453013,Green Toad,Bufotes viridis,2852,unknown,uncommon,,uncommon,
+1558164,Pool Frog,Pelophylax lessonae,1561,unknown,rare,,rare,
+1578961,Little Bittern,Botaurus minutus,657,unknown,rare,near threshold,rare,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.
+1579015,Eurasian Goshawk,Astur gentilis,1533,unknown,rare,,rare,
+1580336,Little Ringed Plover,Thinornis dubius,2326,unknown,uncommon,,uncommon,
+1596127,Eurasian Serotine,Cnephaeus serotinus,505,unknown,very_rare,,very_rare,
+1696537,Wisent,Bos bonasus,423,unknown,very_rare,icons,very_rare,Regional evidence supports the tier for an Icon with concentrated populations.
+1720028,Eurasian Wren,Nannus troglodytes,10084,unknown,common,,common,
+1720562,Reed Bunting,Schoeniclus schoeniclus,4757,unknown,uncommon,,uncommon,
+1725771,Alpine Newt,Mesotriton alpestris,6437,unknown,common,near threshold,common,Keep the observer tier for the draft. The review has no comparable map-square measure for an adjustment.

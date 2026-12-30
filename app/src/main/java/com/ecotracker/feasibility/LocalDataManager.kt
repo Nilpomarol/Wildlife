@@ -76,15 +76,27 @@ class LocalDataManager(context: Context) {
             NearbyDiscoveryStore(appContext).clear(),
             RegionContextStore(appContext).clear(),
             GoalStore(appContext).clear(),
+            RecentSearchStore(appContext).clear(),
         )
         ObservationDensityStore(appContext).clear()
-        appContext.imageLoader.memoryCache?.clear()
-        appContext.imageLoader.diskCache?.clear()
+        val maps = forgetMaps()
+        freeImages()
         // The old in-app camera kept its photos here, perhaps the only copies.
         val oldPhotos = File(appContext.filesDir, "handoffs").deleteRecursively()
-        check(cleared.all { it } && oldPhotos && deleteOlderVersionsStorage()) {
+        check(cleared.all { it } && maps && oldPhotos && deleteOlderVersionsStorage()) {
             "Some data could not be deleted."
         }
+    }
+
+    /** The detailed maps say where the user has been. The world map is part of the app. */
+    fun forgetMaps(): Boolean {
+        MapSaver.cancel(appContext)
+        return MapTiles.get(appContext).clear()
+    }
+
+    fun freeImages() {
+        appContext.imageLoader.memoryCache?.clear()
+        appContext.imageLoader.diskCache?.clear()
     }
 
     /**

@@ -1,17 +1,24 @@
 package com.wildlife.feasibility.ui.screens.records
 
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.LazyListScope
 import androidx.compose.foundation.lazy.items
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.semantics
+import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.R
+import com.wildlife.feasibility.ui.album.AlbumIcons
 import com.wildlife.feasibility.ui.album.SectionHeader
 import com.wildlife.feasibility.ui.album.TextLink
 import com.wildlife.feasibility.ui.album.WildlifeMessage
@@ -27,7 +34,7 @@ fun NotInAlbumScreen(state: RecordsUiState, actions: RecordsActions) =
     RecordsPage(stringResource(R.string.outing_not_in_album), state, actions) { records ->
         if (records.unidentified.isEmpty() && records.captive.isEmpty()) {
             return@RecordsPage WildlifeMessage(
-                stringResource(R.string.not_in_album_none_title), stringResource(R.string.not_in_album_none),
+                stringResource(R.string.not_in_album_none_title), stringResource(R.string.not_in_album_none), icon = AlbumIcons.Album,
             )
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = pageEnd()) {
@@ -41,19 +48,34 @@ fun NotInAlbumScreen(state: RecordsUiState, actions: RecordsActions) =
 fun NotOnMapScreen(state: RecordsUiState, actions: RecordsActions) =
     RecordsPage(stringResource(R.string.not_on_map_title), state, actions) { records ->
         if (records.hidden.isEmpty() && records.private.isEmpty() && records.approximate.isEmpty()) {
-            return@RecordsPage WildlifeMessage(stringResource(R.string.not_on_map_none_title), stringResource(R.string.not_on_map_none))
+            return@RecordsPage WildlifeMessage(
+                stringResource(R.string.not_on_map_none_title), stringResource(R.string.not_on_map_none), icon = AlbumIcons.Place,
+            )
         }
         LazyColumn(Modifier.fillMaxSize(), contentPadding = pageEnd()) {
             item("text") { Explanation(R.string.not_on_map_text) }
-            reason(R.string.not_on_map_hidden, R.string.sighting_hidden, records.hidden, actions) { sighting ->
+            reason(R.string.not_on_map_hidden, R.string.sighting_hidden, records.hidden, actions, AlbumIcons.NoMap) { sighting ->
                 val name = stringResource(R.string.not_on_map_show_name, sighting.title())
                 TextLink(
                     stringResource(R.string.not_on_map_show), { actions.onHiddenFromMap(sighting.uuid, false) },
                     Modifier.semantics { contentDescription = name },
                 )
             }
-            reason(R.string.sighting_private_title, R.string.not_on_map_private, records.private, actions)
-            reason(R.string.not_on_map_approximate, R.string.not_on_map_approximate_text, records.approximate, actions)
+            reason(R.string.sighting_private_title, R.string.not_on_map_private, records.private, actions, AlbumIcons.Question)
+            reason(R.string.not_on_map_approximate, R.string.not_on_map_approximate_text, records.approximate, actions, AlbumIcons.Compass)
+        }
+    }
+
+/** The sightings that the community has still to confirm. */
+@Composable
+fun WaitingScreen(state: RecordsUiState, actions: RecordsActions) =
+    RecordsPage(stringResource(R.string.waiting_title), state, actions) { records ->
+        if (records.waiting.isEmpty()) {
+            return@RecordsPage WildlifeMessage(stringResource(R.string.waiting_none_title), stringResource(R.string.waiting_none), icon = AlbumIcons.Seal)
+        }
+        LazyColumn(Modifier.fillMaxSize(), contentPadding = pageEnd()) {
+            item("text") { Explanation(R.string.waiting_text) }
+            sightings(records.waiting, actions)
         }
     }
 
@@ -62,13 +84,20 @@ private fun LazyListScope.reason(
     text: Int,
     sightings: List<Sighting>,
     actions: RecordsActions,
+    icon: ImageVector? = null,
     action: (@Composable (Sighting) -> Unit)? = null,
 ) {
     if (sightings.isEmpty()) return
     item(title) {
         SectionHeader(stringResource(title))
-        Explanation(text)
+        Explanation(text, icon)
     }
+    sightings(sightings, actions, action)
+}
+
+private fun LazyListScope.sightings(
+    sightings: List<Sighting>, actions: RecordsActions, action: (@Composable (Sighting) -> Unit)? = null,
+) {
     items(sightings, key = Sighting::uuid) { sighting ->
         SightingRow(
             sighting,
@@ -81,8 +110,10 @@ private fun LazyListScope.reason(
 }
 
 @Composable
-private fun Explanation(text: Int) = Text(
-    stringResource(text),
+private fun Explanation(text: Int, icon: ImageVector? = null) = Row(
     Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(bottom = WildlifeSpacing.Small),
-    style = AlbumTheme.type.body,
-)
+    Arrangement.spacedBy(WildlifeSpacing.Small),
+) {
+    if (icon != null) Icon(icon, null, Modifier.size(24.dp), tint = AlbumTheme.colors.number)
+    Text(stringResource(text), style = AlbumTheme.type.body)
+}

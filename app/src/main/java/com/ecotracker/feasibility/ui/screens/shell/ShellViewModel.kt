@@ -72,5 +72,13 @@ class ShellViewModel(application: Application) : AndroidViewModel(application) {
         }
     }
 
+    /** They download again when a page needs them. */
+    fun freeImages() {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) { LocalDataManager(getApplication()).freeImages() }
+            readLocalData()
+        }
+    }
+
     fun dismissSharedReminder() = share.clear()
 }

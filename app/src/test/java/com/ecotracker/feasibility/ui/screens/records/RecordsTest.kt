@@ -56,7 +56,10 @@ class RecordsTest {
         val records = records(newer, older, lynx, undated)
 
         assertEquals(setOf(older.uuid, lynx.uuid), records.sightings.filter(Sighting::first).map(Sighting::uuid).toSet())
-        assertEquals("an old photo can be the last to enter", listOf(LYNX, ROBIN), records.justAdded.map { it.taxonId })
+        assertEquals("an old photo can be the last to enter", listOf(LYNX, ROBIN), records.justAdded.map { it.card.taxonId })
+        assertEquals("by the day of the first time", listOf(ROBIN, LYNX), records.species.map { it.card.taxonId })
+        assertEquals(LocalDate.of(2020, 5, 1), records.species.first().firstDay)
+        assertEquals("the ones without a date go last", listOf(LYNX, ROBIN), records(lynx, undated).species.map { it.card.taxonId })
         assertEquals(3, records.sameSpecies(records.sighting(newer.uuid)!!).size)
         assertNull("without a date it is in no outing", records.outing(undated.uuid))
         assertEquals("Pit-roig", records.sighting(newer.uuid)?.name)
@@ -98,31 +101,56 @@ class RecordsTest {
     }
 
     @Test
-    fun `memories follow their order, one for each outing`() {
-        val trip = (1..6).map { seen("2024-07-0$it", if (it == 2) LYNX else HOOPOE, south = true) }
-        val anniversary = seen("2023-12-26", HOOPOE)
-        val latest = seen("2026-12-20")
-        val records = records(*atHome(), *trip.toTypedArray(), anniversary, latest)
-        val memories = memories(records, LocalDate.of(2026, 12, 26))
+    fun `animals are grouped by year or outing, and a species only by its first time`() {
+        val first = seen("2024-05-01")
+        val again = seen("2025-06-01")
+        val lynx = seen("2025-06-01", LYNX)
+        val undated = seen("2025-06-01", IBEX).copy(observedOn = null)
+        val snail = seen("2023-01-01").copy(speciesId = null, iconicTaxon = "Mollusca")
+        val records = records(again, lynx, first, snail, undated)
+        fun parts(view: AnimalsView, by: AnimalGrouping) = records.animalParts(records.animalCards(view), by)
+            .map { (part, cards) -> part to cards.map { it.sighting.uuid }.toSet() }
 
-        assertEquals(listOf(MemoryKind.ANNIVERSARY, MemoryKind.TRIP, MemoryKind.LATEST), memories.map(Memory::kind))
-        assertEquals(3, memories[0].years)
-        assertEquals("the icon has the large photo", LYNX, memories[1].main.card?.taxonId)
-        assertEquals(listOf(HOOPOE), memories[1].others.map { it.card?.taxonId })
-        assertEquals(listOf("Doñana"), memories[1].outing.places)
+        assertEquals(
+            listOf(2025 to setOf(lynx.uuid), 2024 to setOf(first.uuid), null to setOf(undated.uuid)),
+            parts(AnimalsView.SPECIES, AnimalGrouping.YEAR).map { (part, own) -> (part as AnimalPart.Year).year to own },
+        )
+        assertEquals(listOf("birds", "mammals", OTHER_GROUP), listOf(first, lynx, snail).map { records.sighting(it.uuid)!!.filterGroup })
+        assertEquals(
+            listOf(setOf(again.uuid, lynx.uuid), setOf(first.uuid), setOf(snail.uuid), setOf(undated.uuid)),
+            parts(AnimalsView.SIGHTINGS, AnimalGrouping.OUTING).map { it.second },
+        )
+        assertNull((parts(AnimalsView.SIGHTINGS, AnimalGrouping.OUTING).last().first as AnimalPart.Outing).outing)
     }
 
     @Test
-    fun `without an anniversary or a trip there is an icon and a place from long ago`() {
-        val records = records(
-            *atHome(), seen("2026-05-03", LYNX),
-            seen("2022-06-01", HOOPOE, south = true), seen("2022-06-01", south = true), seen("2022-06-01", IBEX, south = true),
-            seen("2026-12-20"),
-        )
-        val memories = memories(records, LocalDate.of(2026, 12, 25))
-        assertEquals(listOf(MemoryKind.ICON, MemoryKind.LONG_AGO, MemoryKind.LATEST), memories.map(Memory::kind))
-        assertEquals(4, memories[1].years)
-        assertEquals(emptyList<Memory>(), memories(records(), LocalDate.of(2026, 12, 25)))
+    fun `an animal is found by any of its names, whatever the accents`() {
+        val lynx = seen("2025-06-01", LYNX)
+        val snail = seen("2023-01-01").copy(speciesId = null, commonName = "Cargol bover", scientificName = "Cornu aspersum")
+        val records = records(lynx, snail)
+        fun found(query: String) = records.named(records.animalCards(AnimalsView.SIGHTINGS), query).map { it.sighting.uuid }
+
+        for (name in listOf("iberic", "Linx ib", "iberian lynx", "lynx pardinus")) assertEquals(name, listOf(lynx.uuid), found(name))
+        for (name in listOf("bover", "CORNU")) assertEquals(name, listOf(snail.uuid), found(name))
+        assertEquals(emptyList<String>(), found("falcó"))
+    }
+
+    @Test
+    fun `the home starts with a day like today, and otherwise with the newest species`() {
+        val anniversary = seen("2023-12-26", HOOPOE)
+        val captive = seen("2022-12-26", LYNX).copy(captive = true)
+        val withoutPhoto = seen("2022-12-26", IBEX, photo = false)
+        val records = records(anniversary, captive, withoutPhoto, seen("2026-12-20"), seen("2024-06-01", LYNX))
+        fun on(day: Int) = highlight(records, LocalDate.of(2026, 12, day))!!
+
+        assertEquals(HOOPOE to 3, on(26).run { sighting.card?.taxonId to years })
+        assertTrue(on(26).sameDay)
+        assertEquals("the same week", HOOPOE to 3, on(23).run { sighting.card?.taxonId to years })
+        assertFalse(on(29).sameDay)
+        assertEquals("a week that begins in the year before", 2, highlight(records(seen("2024-12-30")), LocalDate.of(2027, 1, 1))!!.years)
+        assertEquals("the last to enter, although it was seen before", LYNX to null, on(22).run { sighting.card?.taxonId to years })
+        assertNull("not on the day itself", highlight(records(anniversary), LocalDate.of(2023, 12, 26))!!.years)
+        assertNull(highlight(records(captive), LocalDate.of(2026, 12, 26)))
     }
 
     @Test
@@ -147,12 +175,6 @@ class RecordsTest {
         assertEquals(album.key, goal(begun).seriesKey)
         assertEquals("a trip does not change it", album.key, goal(seen("2025-06-01").copy(placeIds = listOf(KENYA)), begun).seriesKey)
         assertNull("complete", goal(*album.value.map { seen("2025-05-01", it.taxonId) }.toTypedArray()).seriesKey)
-    }
-
-    @Test
-    fun `photos fill rows of about the same height`() {
-        assertEquals(listOf(0..1, 2..4, 5..5), photoRows(listOf(1.5f, 1.5f, 0.7f, 0.7f, 1.5f, 1f), 2.5f))
-        assertEquals(emptyList<IntRange>(), photoRows(emptyList(), 2.5f))
     }
 
     @Test

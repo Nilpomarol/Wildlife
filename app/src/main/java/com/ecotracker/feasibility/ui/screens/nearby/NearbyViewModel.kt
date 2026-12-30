@@ -12,6 +12,7 @@ import com.wildlife.feasibility.GoalStore
 import com.wildlife.feasibility.INaturalistClient
 import com.wildlife.feasibility.NearbyCachePolicy
 import com.wildlife.feasibility.NearbyDiscoveryStore
+import com.wildlife.feasibility.PlaceLabeler
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.WildlifeRepository
 import com.wildlife.feasibility.ui.screens.collection.albums
@@ -97,7 +98,7 @@ class NearbyViewModel(application: Application) : AndroidViewModel(application) 
         locating()
         searching = viewModelScope.launch {
             try {
-                last.value = withContext(Dispatchers.IO) {
+                val found = withContext(Dispatchers.IO) {
                     val month = LocalDate.now().monthValue
                     CachedNearbyDiscovery(
                         latitude, longitude, radiusKm, month,
@@ -106,6 +107,8 @@ class NearbyViewModel(application: Application) : AndroidViewModel(application) 
                         regionKey = regionKey,
                     ).also(store::save)
                 }
+                last.value = found
+                namePlace(found)
             } catch (error: CancellationException) {
                 throw error
             } catch (_: Exception) {
@@ -114,8 +117,15 @@ class NearbyViewModel(application: Application) : AndroidViewModel(application) 
         }
     }
 
+    /** On its own, so that the results do not wait for it. */
+    private fun namePlace(found: CachedNearbyDiscovery) = viewModelScope.launch {
+        val place = withContext(Dispatchers.IO) { PlaceLabeler(getApplication()).nameOf(found.latitude, found.longitude) }
+        val named = found.copy(place = place ?: return@launch)
+        if (last.compareAndSet(found, named)) store.save(named)
+    }
+
     /**
-     * Searches again when the last results are no longer good here and now. It does nothing for a
+     * Searches again, as far as the last time, when those results are no longer good here and now. It does nothing for a
      * user who never searched.
      */
     fun refresh(latitude: Double, longitude: Double, regionKey: String?) {
@@ -123,7 +133,7 @@ class NearbyViewModel(application: Application) : AndroidViewModel(application) 
         val fresh = NearbyCachePolicy.isFresh(
             last, System.currentTimeMillis(), LocalDate.now().monthValue, latitude, longitude, last.radiusKm,
         )
-        if (!fresh) search(latitude, longitude, regionKey)
+        if (!fresh) search(latitude, longitude, regionKey, last.radiusKm)
     }
 
     /** Called when the user deletes all local data. */
@@ -135,5 +145,7 @@ class NearbyViewModel(application: Application) : AndroidViewModel(application) 
 
 const val NEARBY_KM = 25
 
-/** As far as the page offers to look when there is nothing new closer. */
+/** As far as the page looks, and what it offers when there is nothing new closer. */
 const val NEARBY_FAR_KM = 50
+
+internal val NEARBY_DISTANCES = listOf(10, NEARBY_KM, NEARBY_FAR_KM)

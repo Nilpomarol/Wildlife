@@ -16,7 +16,7 @@ data class GameContent(
     val guides: List<RegionGuide>,
     /** iNaturalist country place ID to region key, for all 24 regions. */
     val placeRegions: Map<Long, String>,
-    /** Current taxon ID to the older ID a guide still uses. */
+    /** Any other iNaturalist ID of a guide species, older or newer, to the ID its guide uses. */
     val renamedTaxa: Map<Long, Long>,
 ) {
     /**

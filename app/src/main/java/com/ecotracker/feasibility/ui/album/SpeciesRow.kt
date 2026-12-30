@@ -11,6 +11,8 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
 import androidx.compose.ui.semantics.contentDescription
@@ -23,6 +25,7 @@ import androidx.compose.ui.text.font.FontStyle
 import androidx.compose.ui.text.style.TextDecoration
 import androidx.compose.ui.text.withStyle
 import androidx.compose.ui.unit.dp
+import com.wildlife.feasibility.R
 import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 
@@ -38,15 +41,16 @@ fun SpeciesRow(
     line: AnnotatedString,
     onClick: () -> Unit,
     modifier: Modifier = Modifier,
-    match: IntRange? = null,
+    match: List<IntRange> = emptyList(),
 ) {
     val colors = AlbumTheme.colors
+    val under = LocalDensity.current.fontScale >= LARGE_TEXT
     val description = "${speciesDescription(species)}, $line"
     Row(
         modifier
             .fillMaxWidth()
             .clickable(role = Role.Button, onClick = onClick)
-            .padding(horizontal = WildlifeSpacing.Screen, vertical = 6.dp)
+            .padding(horizontal = WildlifeSpacing.Screen, vertical = WildlifeSpacing.Micro)
             .clearAndSetSemantics {
                 contentDescription = description
                 role = Role.Button
@@ -55,7 +59,7 @@ fun SpeciesRow(
         horizontalArrangement = Arrangement.spacedBy(14.dp),
         verticalAlignment = Alignment.CenterVertically,
     ) {
-        SpeciesThumbnail(species, Modifier.size(64.dp))
+        SpeciesThumbnail(species, Modifier.size(56.dp), SpeciesCardSize.Thumbnail)
         Column(Modifier.weight(1f)) {
             Text(
                 buildAnnotatedString {
@@ -71,14 +75,22 @@ fun SpeciesRow(
                 color = colors.ink,
             )
             Text(line, Modifier.padding(top = 2.dp), style = AlbumTheme.type.small, color = colors.inkSoft)
+            if (under) Standing(species)
         }
+        if (!under) Standing(species)
     }
 }
 
+/** What the colour of the frame means, in words. */
+@Composable
+private fun Standing(species: SpeciesCardModel) {
+    val colors = AlbumTheme.colors
+    if (species.icon) OutlinedLabel(stringResource(R.string.species_icon), colors.ink, edge = colors.iconFrame)
+    else if (species.essential) OutlinedLabel(stringResource(R.string.species_essential), colors.ink, edge = colors.essentialFrame)
+}
+
 /** This text with some of its letters underlined. */
-fun String.underlined(letters: IntRange?): AnnotatedString = buildAnnotatedString {
+fun String.underlined(letters: List<IntRange>): AnnotatedString = buildAnnotatedString {
     append(this@underlined)
-    if (letters != null) {
-        addStyle(SpanStyle(textDecoration = TextDecoration.Underline), letters.first, letters.last + 1)
-    }
+    letters.forEach { addStyle(SpanStyle(textDecoration = TextDecoration.Underline), it.first, it.last + 1) }
 }

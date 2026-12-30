@@ -3,15 +3,15 @@ package com.wildlife.feasibility
 import android.content.Context
 import androidx.test.core.app.ApplicationProvider
 import java.io.ByteArrayInputStream
+import java.io.File
 import java.io.IOException
 import java.net.HttpURLConnection
 import java.net.URL
-import java.util.concurrent.atomic.AtomicInteger
-import org.json.JSONArray
-import org.json.JSONObject
-import org.junit.After
+import java.time.Instant
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertFalse
+import org.junit.Assert.assertNull
 import org.junit.Assert.assertTrue
 import org.junit.Before
 import org.junit.Test
@@ -20,122 +20,91 @@ import org.robolectric.RobolectricTestRunner
 
 @RunWith(RobolectricTestRunner::class)
 class ObservationDensityStoreTest {
-    private lateinit var context: Context
+    private val context: Context = ApplicationProvider.getApplicationContext()
+    private val requests = mutableListOf<URL>()
+    private var now = System.currentTimeMillis()
 
-    @Before fun setUp() {
-        context = ApplicationProvider.getApplicationContext()
-        ObservationDensityStore(context).clear()
+    @Before fun setUp() = store().clear().let { }
+
+    private fun store(vararg squares: String) = ObservationDensityStore(
+        context,
+        ReadOnlyHttpClient({ url ->
+            requests += url
+            Connection(url, """{"grid": [], "data": {${squares.withIndex().joinToString("") { (i, it) -> """"$i": {"id": 77$i, $it}, """ }}"": {}}}""")
+        }, sleeper = {}),
+        { now },
+    )
+
+    private fun offline() = ObservationDensityStore(context, ReadOnlyHttpClient({ Connection(it, null) }, sleeper = {}), { now })
+
+    private fun ObservationDensityStore.ask(taxon: Long, bounds: GeoBounds = CATALONIA, pastYear: Boolean = false) =
+        runBlocking { load(taxon, bounds, pastYear) }
+
+    @Test fun `every square is kept with its number, and nothing else`() {
+        val store = store(BARCELONA, MADRID)
+        val cells = listOf(ObservationDensityCell(41.2, 2.4, 2609), ObservationDensityCell(40.3, -3.8, 1))
+        assertEquals(cells, store.ask(42))
+        assertEquals(cells, store.ask(42))
+        assertEquals("the second time it is on the phone", 1, requests.size)
+
+        val url = requests.single().toString()
+        assertTrue(url, url.startsWith("https://api.inaturalist.org/v1/grid/4/8/5.grid.json?") && "quality_grade=research" in url)
+        assertFalse(url, "d1=" in url)
+        val stored = File(context.filesDir, "observation_density_v2").listFiles()!!.single().readText()
+        assertFalse(stored, "77" in stored)
     }
 
-    @After fun tearDown() { ObservationDensityStore(context).clear() }
-
-    @Test fun `raw observations are immediately reduced to coarse anonymous cells and cached`() {
-        val requests = AtomicInteger()
-        var requestedUrl: URL? = null
-        val response = page(
-            total = 3,
-            observations = listOf(
-                observation(1, 41.3874, 2.1686),
-                observation(2, 41.901, 2.91),
-                observation(3, -1.2, -78.6),
-            ),
-        )
-        var now = 1_000L
-        val store = ObservationDensityStore(
-            context,
-            ReadOnlyHttpClient({ url ->
-                requests.incrementAndGet()
-                requestedUrl = url
-                JsonConnection(url, response)
-            }),
-            { now },
-        )
-        val first = store.load(42)
-        assertFalse(first.fromCache)
-        assertEquals(3, first.snapshot!!.sampledObservations)
-        assertEquals(
-            listOf(
-                ObservationDensityCell(41.5, 2.5, 2),
-                ObservationDensityCell(-1.5, -78.5, 1),
-            ),
-            first.snapshot.cells,
-        )
-
-        now += 1_000
-        val cached = store.load(42)
-        assertTrue(cached.fromCache)
-        assertEquals(1, requests.get())
-        assertTrue(requestedUrl.toString().contains("per_page=50"))
-        val persisted = java.io.File(context.filesDir, "observation_density_v1/taxon-42.json").readText()
-        assertFalse(persisted.contains("observer"))
-        assertFalse(persisted.contains("41.3874"))
+    @Test fun `the past year is another question, and so is another part of the world`() {
+        now = Instant.parse("2026-12-29T10:00:00Z").toEpochMilli()
+        val store = store(BARCELONA)
+        store.ask(42)
+        store.ask(42, pastYear = true)
+        assertTrue("d1=2025-12-29" in requests.last().toString())
+        assertEquals(2, requests.size)
+        // One more tile, and the one that both have is already here.
+        store.ask(42, CATALONIA.copy(west = -3))
+        assertEquals(3, requests.size)
     }
 
-    @Test fun `the density request names only the two fields it reads`() {
-        var requestedUrl: URL? = null
-        val store = ObservationDensityStore(
-            context,
-            ReadOnlyHttpClient({ url ->
-                requestedUrl = url
-                JsonConnection(url, page(1, listOf(observation(1, 10.1, 20.1))))
-            }),
-            { 1_000L },
-        )
-
-        store.load(42)
-
-        val url = requestedUrl.toString()
-        // v2, because v1 has no field selection and returned the whole observation graph:
-        // 2.0-3.7 MiB per page against this store's 4 MiB ceiling, for two values.
-        assertTrue(url, url.startsWith("https://api.inaturalist.org/v2/observations"))
-        val fields = java.net.URLDecoder.decode(
-            URL(url).query.split("&").first { it.startsWith("fields=") }.removePrefix("fields="),
-            "UTF-8",
-        )
-        assertEquals("id,geojson.coordinates", fields)
+    @Test fun `a region is covered without too many questions`() {
+        fun tiles(west: Int, south: Int, east: Int, north: Int) = ObservationDensityStore.tiles(GeoBounds(west, south, east, north))
+        assertEquals(8, tiles(-32, 27, 35, 48).size)
+        assertEquals(setOf(4), tiles(-32, 27, 35, 48).map { it.zoom }.toSet())
+        assertEquals(listOf(ObservationDensityStore.Tile(4, 8, 7)), tiles(0, 0, 22, 21))
+        for (big in listOf(tiles(-180, -90, 180, 90), tiles(-180, 41, 180, 82))) assertTrue(big.size in 1..12)
     }
 
-    @Test fun `network failure preserves a stale snapshot`() {
-        var now = 1_000L
-        val successful = ObservationDensityStore(
-            context,
-            ReadOnlyHttpClient({ url -> JsonConnection(url, page(1, listOf(observation(1, 10.1, 20.1)))) }),
-            { now },
-        )
-        successful.load(42)
-        now += 31L * 24L * 60L * 60L * 1_000L
-        val offline = ObservationDensityStore(
-            context,
-            ReadOnlyHttpClient({ url -> FailingConnection(url) }, sleeper = {}),
-            { now },
-        ).load(42)
-        assertTrue(offline.fromCache)
-        assertTrue(offline.stale)
-        assertEquals("network_failure", offline.failureCode)
-        assertEquals(1, offline.snapshot!!.sampledObservations)
+    @Test fun `without a connection an old answer is still good, and none is not nobody`() {
+        assertNull(offline().ask(42))
+        assertEquals(emptyList<ObservationDensityCell>(), store().ask(42))
+        assertEquals("nobody is also remembered", emptyList<ObservationDensityCell>(), offline().ask(42))
+        store(BARCELONA).ask(7)
+        now += 31L * 24 * 60 * 60 * 1000
+        assertEquals(1, offline().ask(7)?.size)
+        assertEquals(1, offline().stored(7, CATALONIA, pastYear = false)?.size)
+        assertNull(offline().stored(7, CATALONIA, pastYear = true))
     }
 
-    private fun observation(id: Long, latitude: Double, longitude: Double) = JSONObject()
-        .put("id", id)
-        .put("observer", "must never persist")
-        .put("geojson", JSONObject().put("coordinates", JSONArray().put(longitude).put(latitude)))
+    @Test fun `what arrives after deleting everything is not kept`() {
+        val store = ObservationDensityStore(context, ReadOnlyHttpClient({ url ->
+            store().clear()
+            Connection(url, """{"data": {"1": {$BARCELONA}}}""")
+        }), { now })
+        assertEquals(1, store.ask(42)?.size)
+        assertNull(store.stored(42, CATALONIA, pastYear = false))
+    }
 
-    private fun page(total: Int, observations: List<JSONObject>) = JSONObject()
-        .put("total_results", total)
-        .put("results", JSONArray().apply { observations.forEach(::put) })
-
-    private class JsonConnection(url: URL, private val response: JSONObject) : HttpURLConnection(url) {
+    private class Connection(url: URL, private val answer: String?) : HttpURLConnection(url) {
         override fun connect() = Unit
         override fun disconnect() = Unit
         override fun usingProxy() = false
-        override fun getResponseCode() = 200
-        override fun getInputStream() = ByteArrayInputStream(response.toString().toByteArray())
+        override fun getResponseCode() = if (answer == null) throw IOException("offline") else 200
+        override fun getInputStream() = ByteArrayInputStream(answer!!.toByteArray())
     }
 
-    private class FailingConnection(url: URL) : HttpURLConnection(url) {
-        override fun connect() = Unit
-        override fun disconnect() = Unit
-        override fun usingProxy() = false
-        override fun getResponseCode(): Int = throw IOException("offline")
+    private companion object {
+        val CATALONIA = GeoBounds(0, 41, 4, 43)
+        const val BARCELONA = """"latitude": 41.2, "longitude": 2.4, "cellCount": 2609"""
+        const val MADRID = """"latitude": 40.3, "longitude": -3.8, "cellCount": 1"""
     }
 }

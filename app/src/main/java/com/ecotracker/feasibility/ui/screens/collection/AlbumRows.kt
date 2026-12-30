@@ -15,22 +15,35 @@ sealed interface AlbumRow {
         override val key get() = "series-${progress.series.key}"
     }
 
-    data class OutsideHeading(val count: Int) : AlbumRow {
+    data object OutsideHeading : AlbumRow {
         override val key get() = "outside"
     }
 
-    /** @param rest how many more the last space of the row stands for, or 0 when there is none. */
-    data class Cards(val section: String, val entries: List<AlbumEntry>, val rest: Int = 0) : AlbumRow {
+    /** All that goes under [heading], as squares instead of cards. */
+    data class Squares(val heading: AlbumRow, val entries: List<AlbumEntry>) : AlbumRow {
+        override val key get() = "squares-${heading.key}"
+    }
+
+    /**
+     * @param rest how many more the last space of the row stands for, or 0 when there is none.
+     * @param closes true when the last space hides again what the user opened.
+     */
+    data class Cards(
+        val section: String, val entries: List<AlbumEntry>, val rest: Int = 0, val closes: Boolean = false,
+    ) : AlbumRow {
         override val key get() = "$section-${entries.firstOrNull()?.taxonId ?: "rest"}"
     }
 }
 
 /**
  * In series, each one shows all that was found, then only the spaces that complete the row, and one
- * that stands for the rest until the user opens it. Series with something found come first.
+ * that stands for the rest until the user opens it. Series with something found come first. What was
+ * found outside the catalogue is in its series, after the others, or at the end when it has none.
  *
  * @param group null for all the animals.
  * @param opened the keys of the series that show everything.
+ * @param collapsed the keys of the series that show only their heading.
+ * @param squares one row for each series with all its species. It ignores the order and what is opened or collapsed.
  */
 internal fun albumRows(
     album: Album,
@@ -39,6 +52,8 @@ internal fun albumRows(
     order: AlbumOrder,
     opened: Set<String>,
     columns: Int,
+    collapsed: Set<String> = emptySet(),
+    squares: Boolean = false,
 ): List<AlbumRow> {
     fun List<AlbumEntry>.shown() = filter {
         (group == null || it.card.group == group) &&
@@ -51,8 +66,8 @@ internal fun albumRows(
 
     val byFinding = order == AlbumOrder.NEWEST || order == AlbumOrder.MOST_SEEN
     // What is still to find has no date and no sightings to sort by.
-    if (order != AlbumOrder.SERIES && !(byFinding && filter == FoundFilter.TO_FIND)) {
-        val entries = album.entries.shown()
+    if (!squares && order != AlbumOrder.SERIES && !(byFinding && filter == FoundFilter.TO_FIND)) {
+        val entries = (album.entries + album.outside).shown()
         return when (order) {
             AlbumOrder.NEWEST -> entries.filter(AlbumEntry::found)
                 .sortedWith(compareByDescending(nullsFirst()) { it.foundOn })
@@ -61,21 +76,27 @@ internal fun albumRows(
         }.inRows("all", columns)
     }
 
-    val series = album.series
+    val (placed, loose) = album.outside.shown().partition { it.seriesKey != null }
+    val outside = placed.groupBy { it.seriesKey }
+    val series = (album.series + album.seriesOutside)
         .filter { group == null || it.series.group == group }
-        .let { all -> if (filter == FoundFilter.TO_FIND) all else all.sortedBy { it.found == 0 } }
+        .let { all -> if (filter == FoundFilter.TO_FIND) all else all.sortedBy { it.found == 0 && it.series.key !in outside } }
         .flatMap { progress ->
-            val (found, missing) = progress.entries.shown().partition(AlbumEntry::found)
+            val (own, missing) = progress.entries.shown().partition(AlbumEntry::found)
+            val found = own + outside[progress.series.key].orEmpty()
             if (found.isEmpty() && missing.isEmpty()) return@flatMap emptyList()
-            val shown = if (progress.series.key in opened) missing.size else {
-                spacesShown(found.size, missing.size, columns, rows = if (filter == FoundFilter.TO_FIND) 2 else 1)
-            }
-            listOf(AlbumRow.SeriesHeading(progress)) +
-                (found + missing.take(shown)).inRows(progress.series.key, columns, missing.size - shown)
+            val heading = AlbumRow.SeriesHeading(progress)
+            if (squares) return@flatMap listOf(AlbumRow.Squares(heading, found + missing))
+            if (progress.series.key in collapsed) return@flatMap listOf(heading)
+            val spaces = spacesShown(found.size, missing.size, columns, rows = if (filter == FoundFilter.TO_FIND) 2 else 1)
+            val open = progress.series.key in opened
+            val shown = if (open) missing.size else spaces
+            listOf(heading) +
+                (found + missing.take(shown)).inRows(progress.series.key, columns, missing.size - shown, closes = open && spaces < missing.size)
         }
-    val outside = album.outside.shown()
-    if (outside.isEmpty()) return series
-    return series + AlbumRow.OutsideHeading(outside.size) + outside.inRows("outside", columns)
+    if (loose.isEmpty()) return series
+    if (squares) return series + AlbumRow.Squares(AlbumRow.OutsideHeading, loose)
+    return series + AlbumRow.OutsideHeading + loose.inRows("outside", columns)
 }
 
 /** Enough spaces to complete the row, or [rows] new ones. The last of them stands for the rest. */
@@ -85,7 +106,7 @@ private fun spacesShown(found: Int, missing: Int, columns: Int, rows: Int): Int 
     return if (missing <= room) missing else room - 1
 }
 
-private fun List<AlbumEntry>.inRows(section: String, columns: Int, rest: Int = 0): List<AlbumRow> {
-    val cells: List<AlbumEntry?> = if (rest > 0) this + null else this
-    return cells.chunked(columns) { AlbumRow.Cards(section, it.filterNotNull(), if (null in it) rest else 0) }
+private fun List<AlbumEntry>.inRows(section: String, columns: Int, rest: Int = 0, closes: Boolean = false): List<AlbumRow> {
+    val cells: List<AlbumEntry?> = if (rest > 0 || closes) this + null else this
+    return cells.chunked(columns) { AlbumRow.Cards(section, it.filterNotNull(), if (null in it) rest else 0, closes && null in it) }
 }

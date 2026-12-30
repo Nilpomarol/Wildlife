@@ -75,7 +75,7 @@ position of threatened species but still publishes their country. Under the prev
 could never be recorded. Existing screens keep the previous behaviour until rebuild step 4.
 
 `tools/generate_inaturalist_ids.py` joins iNaturalist's country IDs to the approved territory index
-above and writes `inaturalist-ids.json`. It also lists guide species that iNaturalist has renamed.
+above and writes `inaturalist-ids.json`. It also lists the other identifiers of guide species that iNaturalist has renamed.
 Run it again when the territory index or the guide species change.
 
 ### Approved marine and uncovered-location policy — 21 August 2026
@@ -251,3 +251,41 @@ Mediterranean Europe, East Africa and the Caribbean currently have editable broa
 catalogues plus ten Essentials and five Icons each. Those lists are owner-directed working
 versions, not final biological or balance claims. They remain draft until an approved revision is
 promoted individually; the audit currently reports that no region is frozen.
+
+### Temperate Europe draft — 29 December 2026
+
+The bundled draft contains 461 species, 10 Essentials and 5 Icons. Its
+[iNaturalist evidence snapshot](../catalogues/review/catalogue_pipeline/temperate_europe-candidates.json)
+covers the 20 country-level places assigned to Temperate Europe in the app. Candidate counts
+support membership review. The review added 42 species to cover familiar omissions and habitats
+such as reedbeds, uplands, rivers and Atlantic waters. The guide still uses a fish allowlist
+and excludes domestic animals and selected captive-origin records.
+
+The Essentials list uses Mallard, European Common Frog and Viviparous Lizard in place of
+Brown Trout, European Toad and Common Wall Lizard. All three former Essentials stay in the guide.
+The Icons remain Eurasian Lynx, Wisent, Alpine Ibex, Atlantic Puffin and White-tailed Eagle.
+
+The [rarity review](../catalogues/review/catalogue_pipeline/temperate_europe-rarity-review.csv)
+records the observer-based tier and editorial decision for each species. Its
+[evidence snapshot](../catalogues/review/catalogue_pipeline/temperate_europe-rarity-evidence.json)
+uses a pool of 478,973 regional observers. The provisional thresholds are 6,097 for common,
+2,032 for uncommon and 610 for rare. Counts below 10 remain unknown. Evidence that may mix living
+encounters with landed fish, strandings or feral animals can also leave a tier unknown.
+
+### Southern Africa draft
+
+The bundled draft contains 536 species, 10 Essentials and 5 Icons. The
+[regional candidate snapshot](../catalogues/review/catalogue_pipeline/southern_africa-candidates.json)
+covers 11 iNaturalist places assigned to Southern Africa. A
+[focused snapshot](../catalogues/review/catalogue_pipeline/southern_africa-focused-candidates.json)
+helped include birds from Saint Helena and fish from Malawi. The guide includes ten cartilaginous
+fish, including sharks and rays.
+
+The Essentials span mammals, birds, a reptile and an amphibian. The five Icons are African
+Penguin, Blue Crane, Meerkat, Black Rhinoceros and Southern Right Whale. The
+[rarity review](../catalogues/review/catalogue_pipeline/southern_africa-rarity-review.csv)
+records regional observer totals, suggested tiers and editorial decisions.
+Its [evidence snapshot](../catalogues/review/catalogue_pipeline/southern_africa-rarity-evidence.json)
+uses a pool of 49,047 regional observers. The provisional thresholds are 624 for common, 208 for
+uncommon and 62 for rare. Five fish that are often reported as catches, and three introduced
+mammals, stay unknown so that they earn no rarity bonus.

@@ -20,14 +20,18 @@ import com.wildlife.feasibility.ui.album.GeoPoint
 import com.wildlife.feasibility.ui.album.SpeciesCardModel
 import com.wildlife.feasibility.ui.screens.collection.Album
 import com.wildlife.feasibility.ui.screens.collection.AlbumEntry
+import com.wildlife.feasibility.ui.screens.collection.GROUPS
+import com.wildlife.feasibility.ui.screens.collection.SearchText
 import com.wildlife.feasibility.ui.screens.collection.albums
 import com.wildlife.feasibility.ui.screens.collection.namedTaxa
+import com.wildlife.feasibility.ui.screens.collection.seriesOf
 import com.wildlife.feasibility.ui.screens.collection.withoutNumber
 import com.wildlife.feasibility.ui.screens.map.mapArea
 import com.wildlife.feasibility.ui.screens.profile.AwardProgress
 import com.wildlife.feasibility.ui.screens.profile.awards
 import java.time.LocalDate
 import java.time.temporal.ChronoUnit
+import kotlin.math.abs
 
 /** One sighting with the name its album gives it. */
 @Immutable
@@ -39,7 +43,6 @@ data class Sighting(
     val group: String,
     /** Its card in the album. Null for a captive animal and for one without a species. */
     val card: SpeciesCardModel?,
-    val essential: Boolean,
     /** The album of the region where it was made, if that region has one. */
     val regionKey: String?,
     val regionText: CatalogueText?,
@@ -48,16 +51,26 @@ data class Sighting(
     val placeName: String?,
     /** Its area of about 10 km. Null when it is not on the map. */
     val area: GeoPoint?,
+    /** The series of its species. Null when nothing says which one. */
+    val seriesKey: String? = null,
+    /** In danger of extinction in the world, by the catalogue. */
+    val threatened: Boolean = false,
 ) {
     val uuid: String get() = observation.uuid
     val day: LocalDate? = observation.day
     val photoUrl: String? get() = observation.photoUrl
+    /** What Animals looks for: the name on its card, the one iNaturalist gives and the scientific one. */
+    private val searchNames by lazy { listOfNotNull(name, observation.commonName, observation.scientificName).distinct().map(::SearchText) }
+
+    /** @param query already folded. */
+    internal fun isNamed(query: String): Boolean = searchNames.any { it.find(query) != null }
+
     val confirmed: Boolean get() = observation.qualityGrade == "research"
 
     /** The best one to stand for many: with a photo, then the ones that mean the most. */
     internal val weight: Int =
         (if (photoUrl != null) 32 else 0) + (if (card != null) 16 else 0) + (if (card?.icon == true) 8 else 0) +
-            (if (essential) 4 else 0) + (if (first) 2 else 0) + (if (confirmed) 1 else 0)
+            (if (card?.essential == true) 4 else 0) + (if (first) 2 else 0) + (if (confirmed) 1 else 0)
 }
 
 internal fun List<Sighting>.bestFirst(): List<Sighting> = sortedByDescending(Sighting::weight)
@@ -115,23 +128,40 @@ class RecordPlace(
 private fun List<Sighting>.monthCounts() =
     List(12) { month -> count { it.day?.monthValue == month + 1 } }
 
-/** The photos of one year, the best first, and how many species were new in it. */
+/** A species of the user, wherever they saw it. */
 @Immutable
-class RecordYear(val year: Int, val photos: List<Sighting>, val new: Int)
+class SeenSpecies(
+    /** The oldest first. */
+    val sightings: List<Sighting>,
+) {
+    val card: SpeciesCardModel = sightings.bestFirst().first().card!!
+    val firstDay: LocalDate? = sightings.firstNotNullOfOrNull(Sighting::day)
 
-enum class MemoryKind { ANNIVERSARY, TRIP, ICON, LONG_AGO, LATEST }
+    /** iNaturalist numbers its observations as they arrive, so the first one says when the species entered. */
+    internal val firstId: Long = sightings.minOf { it.observation.id }
+}
 
-/** Something to remember today. Its sentences are built only from these facts. */
+/** What Animals can be grouped by. */
+enum class AnimalGrouping { YEAR, OUTING }
+
+/** One part of Animals. Null is for what has no date or is in no outing. */
+sealed interface AnimalPart {
+    data class Year(val year: Int?) : AnimalPart
+    data class Outing(val outing: RecordOuting?) : AnimalPart
+}
+
+/** A species of the user, by its first [sighting], or only a sighting. */
 @Immutable
-data class Memory(
-    val kind: MemoryKind,
-    val outing: RecordOuting,
-    /** The large photo. */
-    val main: Sighting,
-    /** Two other species, for the small photos. */
-    val others: List<Sighting>,
-    /** Years since then, for [MemoryKind.ANNIVERSARY] and [MemoryKind.LONG_AGO]. */
-    val years: Int = 0,
+class AnimalCard(val sighting: Sighting, val species: SeenSpecies? = null)
+
+/** The animal on top of the home. */
+@Immutable
+data class Highlight(
+    val sighting: Sighting,
+    /** Years since then, when it was seen around a day like today. Null for the newest species. */
+    val years: Int? = null,
+    /** On that same day, and not only that week. */
+    val sameDay: Boolean = false,
 )
 
 /** What to complete next: the Essentials of a region, or else one [series]. */
@@ -147,8 +177,8 @@ class Records(
     val sightings: List<Sighting>,
     /** The newest first. */
     val outings: List<RecordOuting>,
-    /** The species that entered the album last, whenever they were seen. */
-    val justAdded: List<SpeciesCardModel>,
+    /** The last one seen for the first time goes first, and the ones without a date at the end. */
+    val species: List<SeenSpecies>,
     val goal: Goal?,
     /** Everything that can be the goal, first in the region of the latest sighting. */
     val goals: List<Goal>,
@@ -160,13 +190,14 @@ class Records(
     val awards: List<AwardProgress>,
     /** How many countries they were seen in. */
     val countries: Int,
+    /** What the user chose, also once it is complete. */
+    val chosenGoal: ChosenGoal? = null,
 ) {
     /** Species found in each album, for its landscape. */
     val foundIn: Map<String, Int> = albums.associate { it.regionKey to it.found }
-    val speciesCount: Int = sightings.mapNotNull { it.card?.taxonId }.distinct().size
-    val photoCount: Int = sightings.sumOf { it.observation.photoUrls.size }
-    val trips: List<RecordOuting> = outings.filter(RecordOuting::isTrip)
-    val closeToHome: List<RecordOuting> = outings.filter { !it.away && it.sightings.size >= CLOSE_TO_HOME_SIGHTINGS }
+    val speciesCount: Int = species.size
+    /** The ones that entered the album last, whenever they were seen. */
+    val justAdded: List<SeenSpecies> = species.sortedByDescending(SeenSpecies::firstId).take(JUST_ADDED)
 
     /** The ones that share an area of about 10 km. The largest first, and in each the best first. */
     val onMap: List<List<Sighting>> =
@@ -177,16 +208,21 @@ class Records(
     val private: List<Sighting> = sightings.filter { it.area == null && it.uuid !in hiddenFromMap }
     val approximate: List<Sighting> = sightings.filter { it.area != null && it.observation.obscured }
 
+    /** A species is known, and the community has still to confirm it. */
+    val waiting: List<Sighting> = sightings.filter { it.observation.qualityGrade == "needs_id" }
+
     /** The two reasons not to be in the album, §10.16. */
     val unidentified: List<Sighting> = sightings.filter { it.observation.speciesId == null && !it.observation.captive }
     val captive: List<Sighting> = sightings.filter { it.observation.captive }
 
-    /** The newest first. */
-    val years: List<RecordYear> = sightings.filter { it.day != null }.groupBy { it.day!!.year }.toSortedMap(reverseOrder())
-        .map { (year, own) -> RecordYear(year, own.bestFirst().filter { it.photoUrl != null }, own.count(Sighting::first)) }
-
-    /** Gives their colours to the pages that are about no region. */
+    /** Gives its colours to the app when the phone does not say where it is. */
     val latestRegion: String? = sightings.firstNotNullOfOrNull(Sighting::regionKey)
+
+    /** How many species were seen for the first time that year. */
+    fun newIn(year: Int): Int = species.count { it.firstDay?.year == year }
+
+    /** The places with a photo in one of the [areas] that a map shows. */
+    fun placesIn(areas: Set<GeoPoint>): List<RecordPlace> = places.filter { place -> place.sightings.any { it.area in areas } }
 
     fun place(uuid: String): RecordPlace? = places.firstOrNull { uuid in it }
 
@@ -200,8 +236,41 @@ class Records(
         return sightings.filter { it.card?.taxonId == taxonId }.sortedWith(compareBy(OLDEST_FIRST) { it.observation })
     }
 
-    /** The areas of about 10 km to mark on a map. Without what the user hides. */
-    fun areas(of: List<Sighting>): List<GeoPoint> = of.mapNotNull(Sighting::area).distinct()
+    /** The areas of about 10 km to mark on a map, with the name of the place. Without what the user hides. */
+    fun areas(of: List<Sighting>): Map<GeoPoint, String?> =
+        of.filter { it.area != null }.groupBy { it.area!! }.mapValues { (_, own) -> own.firstNotNullOfOrNull(Sighting::placeName) }
+}
+
+/** What Animals shows as cards, the newest first. The map has none. */
+internal fun Records.animalCards(view: AnimalsView): List<AnimalCard> = when (view) {
+    AnimalsView.SPECIES -> species.map { seen -> AnimalCard(seen.sightings.firstOrNull { it.day != null } ?: seen.sightings.first(), seen) }
+    AnimalsView.SIGHTINGS -> sightings.map { AnimalCard(it) }
+    AnimalsView.MAP -> emptyList()
+}
+
+/** The ones with [query] in one of their names, in any language the album has. */
+internal fun Records.named(cards: List<AnimalCard>, query: String): List<AnimalCard> {
+    val text = SearchText(query.trim()).folded
+    val inAlbums = albums.flatMap { it.entries + it.outside }
+        .filter { entry -> entry.found && entry.searchOtherNames.any { it.find(text) != null } }.mapTo(HashSet()) { it.taxonId }
+    return cards.filter { it.sighting.isNamed(text) || it.sighting.card?.taxonId in inAlbums }
+}
+
+/** The group a filter shows it in. Insects and others without an album are together. */
+internal val Sighting.filterGroup: String get() = group.takeIf { own -> GROUPS.any { it.first == own } } ?: OTHER_GROUP
+
+internal const val OTHER_GROUP = "other"
+
+/** A species is only in the year and the outing of its first time. The newest go first, and what has no part last. */
+internal fun Records.animalParts(cards: List<AnimalCard>, by: AnimalGrouping): List<Pair<AnimalPart, List<AnimalCard>>> = when (by) {
+    AnimalGrouping.YEAR -> cards.groupBy { it.sighting.day?.year }.toList()
+        .sortedByDescending { (year) -> year ?: Int.MIN_VALUE }
+        .map { (year, own) -> AnimalPart.Year(year) to own }
+    AnimalGrouping.OUTING -> {
+        val outingOf = outings.flatMapIndexed { i, outing -> outing.sightings.map { it.uuid to i } }.toMap()
+        cards.groupBy { outingOf[it.sighting.uuid] ?: outings.size }.toSortedMap()
+            .map { (i, own) -> AnimalPart.Outing(outings.getOrNull(i)) to own }
+    }
 }
 
 internal fun records(
@@ -212,9 +281,8 @@ internal fun records(
     chosenGoal: ChosenGoal? = null,
 ): Records {
     val content = snapshot.content
-    val albums = albums(snapshot, catalogue, hiddenFromMap)
+    val albums = albums(snapshot, catalogue)
     val numbered = albums.associate { album -> album.regionKey to album.entries.associateBy(AlbumEntry::taxonId) }
-    val essentials = content.guides.associate { it.regionKey to it.essentials }
     val named = catalogue.namedTaxa()
     val counted = snapshot.observations.filter { !it.captive && it.speciesId != null }
     // Also names captive animals.
@@ -234,12 +302,13 @@ internal fun records(
             nameIsScientific = entry?.card?.nameIsScientific ?: (observation.commonName == null),
             group = entry?.card?.group ?: taxonGroupForClass(observation.iconicTaxon).orEmpty(),
             card = entry?.card?.takeIf { !observation.captive },
-            essential = guideTaxon != null && guideTaxon in essentials.getValue(guide.regionKey),
             regionKey = guide?.regionKey,
             regionText = content.regionOf(observation)?.let(catalogue.regionTexts::get),
             first = observation.id in firsts,
             placeName = placeNames[observation.placeKey(hiddenFromMap)]?.label,
             area = observation.mapArea(hiddenFromMap),
+            seriesKey = entry?.let { snapshot.seriesOf(it.taxonId, named, catalogue) },
+            threatened = entry?.taxonId in catalogue.threatened,
         )
     }
     val byId = sightings.associateBy { it.observation.id }
@@ -257,10 +326,9 @@ internal fun records(
     return Records(
         sightings = sightings,
         outings = outings,
-        justAdded = sightings.filter { it.card != null }.groupBy { it.card!!.taxonId }.values
-            .map { own -> own.minBy { it.observation.id } }
-            .sortedByDescending { it.observation.id }
-            .take(JUST_ADDED).map { it.card!! },
+        species = sightings.filter { it.card != null }.groupBy { it.card!!.taxonId }.values
+            .map { own -> SeenSpecies(own.sortedWith(compareBy(OLDEST_FIRST) { it.observation })) }
+            .sortedWith(compareByDescending<SeenSpecies, LocalDate?>(nullsFirst()) { it.firstDay }.thenByDescending { it.firstId }),
         goal = goal(albums, snapshot.latestRegion(), chosenGoal),
         goals = goals(albums, snapshot.latestRegion()),
         places = places,
@@ -269,6 +337,7 @@ internal fun records(
         awards = awards(albums, sightings, places),
         countries = snapshot.observations
             .mapNotNull { it.placeIds.firstOrNull(content.placeRegions::containsKey) }.distinct().size,
+        chosenGoal = chosenGoal,
     )
 }
 
@@ -317,82 +386,25 @@ private fun Album.goal(seriesKey: String?): Goal? =
     else series.firstOrNull { it.series.key == seriesKey }?.let { Goal(regionKey, it.series.name, seriesKey, it.entries) }
 
 /**
- * Up to three memories for [today], in the order of `docs/ui_architecture.md` §6.6. Where several
- * would do, the day decides, so that the page is the same until tomorrow.
+ * The best photo of a day like [today] in another year, or else of the days around it, or else the
+ * species that entered last. It is the same until tomorrow or until something new arrives.
  */
-internal fun memories(records: Records, today: LocalDate): List<Memory> {
-    val past = records.outings.filter { it.firstDay <= today }
-    val pictured = past.filter { it.best.photoUrl != null }.ifEmpty { past }
-
-    val anniversary = pictured.mapNotNull { outing ->
-        outing.sightings.filter { it.day!!.isYearsBefore(today) }.ifEmpty { null }?.let { outing to it }
-    }.ofTheDay(today)?.let { (outing, thatDay) ->
-        memory(MemoryKind.ANNIVERSARY, outing, thatDay, years = today.year - thatDay.first().day!!.year)
-    }
-    val trip = pictured.filter { it.days >= LARGE_TRIP_DAYS && it.isTrip }.ofTheDay(today)
-        ?.let { memory(MemoryKind.TRIP, it) }
-    val icon = pictured.flatMap { outing -> outing.new.filter { it.card?.icon == true }.map { outing to it } }
-        .ofTheDay(today)
-        ?.let { (outing, found) ->
-            memory(MemoryKind.ICON, outing).run {
-                copy(main = found, others = (listOf(main) + others).filter { it.card?.taxonId != found.card?.taxonId }.take(2))
-            }
-        }
-    val longAgo = pictured.filter { it.places.isNotEmpty() }.groupBy { it.places.toSet() }.values
-        .map { visits -> visits.maxBy(RecordOuting::lastDay) }
-        .filter { it.sightings.size >= CLOSE_TO_HOME_SIGHTINGS && yearsBetween(it.lastDay, today) >= LONG_AGO_YEARS }
-        .ofTheDay(today)
-        ?.let { memory(MemoryKind.LONG_AGO, it, years = yearsBetween(it.lastDay, today)) }
-    val latest = pictured.firstOrNull()?.let { memory(MemoryKind.LATEST, it) }
-
-    return listOfNotNull(anniversary, trip, icon, longAgo, latest).distinctBy { it.outing.id }.take(MEMORIES)
+internal fun highlight(records: Records, today: LocalDate): Highlight? {
+    val around = records.sightings.filter { it.card != null && it.photoUrl != null && it.day?.yearsBefore(today) != null }
+    val sameDay = around.filter { it.day!!.month == today.month && it.day.dayOfMonth == today.dayOfMonth }
+    sameDay.ifEmpty { around }.bestFirst().firstOrNull()
+        ?.let { return Highlight(it, it.day!!.yearsBefore(today), sameDay.isNotEmpty()) }
+    val newest = records.justAdded.firstOrNull()?.sightings ?: return null
+    return Highlight(newest.firstOrNull { it.photoUrl != null } ?: newest.first())
 }
 
-private fun memory(
-    kind: MemoryKind,
-    outing: RecordOuting,
-    sightings: List<Sighting> = outing.sightings,
-    years: Int = 0,
-): Memory {
-    val best = sightings.bestFirst()
-    val others = best.filter { it.photoUrl != null && it.card != null && it.card.taxonId != best.first().card?.taxonId }
-        .distinctBy { it.card!!.taxonId }
-    return Memory(kind, outing, best.first(), others.take(2), years)
-}
-
-private fun <T> List<T>.ofTheDay(today: LocalDate): T? =
-    if (isEmpty()) null else this[today.toEpochDay().mod(size)]
-
-private fun LocalDate.isYearsBefore(today: LocalDate) =
-    year < today.year && month == today.month && dayOfMonth == today.dayOfMonth
+/** How many years ago it was the week around [today]. That week can begin or end in another year. */
+private fun LocalDate.yearsBefore(today: LocalDate): Int? = (today.year - year).let { listOf(it, it - 1, it + 1) }
+    .firstOrNull { it > 0 && abs(daysBetween(today.minusYears(it.toLong()), this)) <= DAYS_AROUND }
 
 private fun daysBetween(from: LocalDate, to: LocalDate) = ChronoUnit.DAYS.between(from, to).toInt()
 
-private fun yearsBetween(from: LocalDate, to: LocalDate) = ChronoUnit.YEARS.between(from, to).toInt()
-
-/**
- * Splits photos into rows that fill the width at about the same height. The last row may be shorter.
- *
- * @param ratios width by height of each photo.
- * @param width how many times wider than high a full row is.
- */
-internal fun photoRows(ratios: List<Float>, width: Float): List<IntRange> = buildList {
-    var start = 0
-    var sum = 0f
-    ratios.forEachIndexed { i, ratio ->
-        sum += ratio
-        if (sum >= width) {
-            add(start..i)
-            start = i + 1
-            sum = 0f
-        }
-    }
-    if (start < ratios.size) add(start..ratios.lastIndex)
-}
-
-private const val CLOSE_TO_HOME_SIGHTINGS = 3
-private const val JUST_ADDED = 3
+/** The one on top of the home and the ones under it. */
+private const val JUST_ADDED = 9
+private const val DAYS_AROUND = 3
 private const val GOAL_SERIES_SPECIES = 8
-private const val LARGE_TRIP_DAYS = 5
-private const val LONG_AGO_YEARS = 2
-private const val MEMORIES = 3

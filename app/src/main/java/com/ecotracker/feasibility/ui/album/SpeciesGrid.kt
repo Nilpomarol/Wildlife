@@ -24,12 +24,10 @@ import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 data class SpeciesColumns(val count: Int, val size: SpeciesCardSize)
 
 /**
- * Three or two columns as the user chose, or five for Essentials and Icons. Fewer with large text
- * and more in landscape.
+ * Three or two columns as the user chose. Fewer with large text and more in landscape.
  */
 fun speciesColumns(chosen: Int, fontScale: Float, landscape: Boolean): SpeciesColumns {
-    if (chosen == 5) return SpeciesColumns(if (fontScale >= LARGE_TEXT) 3 else 5, SpeciesCardSize.Five)
-    val size = if (chosen == 2) SpeciesCardSize.Two else SpeciesCardSize.Three
+    val size = SpeciesCardSize.Compact
     return when {
         fontScale >= VERY_LARGE_TEXT -> SpeciesColumns(1, SpeciesCardSize.Row)
         fontScale >= LARGE_TEXT -> SpeciesColumns(2, size)
@@ -65,35 +63,49 @@ fun LazyListScope.speciesGrid(
 /**
  * One row of the grid. A row that is not full keeps the size of its cards.
  *
- * @param rest when it is not 0, one more space that stands for that many species still to find.
+ * @param each what else one card has, by its place in the row.
+ * @param last one more space after them, such as a [RestCard].
  */
 @Composable
 fun SpeciesCardRow(
     species: List<SpeciesCardModel>,
     columns: SpeciesColumns,
-    onSpecies: (SpeciesCardModel) -> Unit,
+    onSpecies: ((SpeciesCardModel) -> Unit)?,
     modifier: Modifier = Modifier,
-    rest: Int = 0,
-    onRest: () -> Unit = {},
+    each: (Int) -> Modifier = { Modifier },
+    last: (@Composable (Modifier) -> Unit)? = null,
 ) {
-    val (columnGap, rowGap) = when (columns.size) {
-        SpeciesCardSize.Two -> AlbumDimens.GridTwoColumnGap to AlbumDimens.GridTwoRowGap
-        SpeciesCardSize.Five -> AlbumDimens.GridFiveColumnGap to AlbumDimens.GridFiveRowGap
-        else -> AlbumDimens.GridColumnGap to AlbumDimens.GridRowGap
-    }
     Row(
         modifier
-            .padding(bottom = rowGap)
+            .padding(bottom = AlbumDimens.GridRowGap)
             .fillMaxWidth()
             .height(IntrinsicSize.Min),
-        horizontalArrangement = Arrangement.spacedBy(columnGap),
+        horizontalArrangement = Arrangement.spacedBy(AlbumDimens.GridColumnGap),
     ) {
-        species.forEach {
-            SpeciesCard(it, { onSpecies(it) }, Modifier.weight(1f).fillMaxHeight(), columns.size)
+        species.forEachIndexed { i, one ->
+            SpeciesCard(one, onSpecies?.let { { it(one) } }, Modifier.weight(1f).fillMaxHeight().then(each(i)), columns.size)
         }
-        if (rest > 0) RestCard(rest, onRest, Modifier.weight(1f).fillMaxHeight(), columns.size)
-        repeat(columns.count - species.size - (if (rest > 0) 1 else 0)) { Spacer(Modifier.weight(1f)) }
+        last?.invoke(Modifier.weight(1f).fillMaxHeight())
+        repeat(columns.count - species.size - (if (last != null) 1 else 0)) { Spacer(Modifier.weight(1f)) }
     }
+}
+
+/**
+ * One row of cards with wide photos. A row that is not full keeps the size of its cards.
+ *
+ * @param compact with the smaller gaps of [SpeciesCardSize.Compact].
+ */
+@Composable
+fun <T> WideCardRow(cards: List<T>, columns: Int, compact: Boolean = false, card: @Composable (T, Modifier) -> Unit) = Row(
+    Modifier
+        .padding(horizontal = WildlifeSpacing.Screen)
+        .padding(bottom = if (compact) AlbumDimens.GridRowGap else AlbumDimens.GridTwoRowGap)
+        .fillMaxWidth()
+        .height(IntrinsicSize.Min),
+    horizontalArrangement = Arrangement.spacedBy(if (compact) AlbumDimens.GridColumnGap else AlbumDimens.GridTwoColumnGap),
+) {
+    cards.forEach { card(it, Modifier.weight(1f).fillMaxHeight()) }
+    repeat(columns - cards.size) { Spacer(Modifier.weight(1f)) }
 }
 
 /** From here three columns become two, and controls go one under another. */

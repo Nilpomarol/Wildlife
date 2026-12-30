@@ -1,14 +1,14 @@
 package com.wildlife.feasibility
 
 import android.content.Context
-import org.json.JSONArray
-import org.json.JSONObject
 import kotlin.math.abs
 import kotlin.math.atan2
 import kotlin.math.cos
 import kotlin.math.roundToLong
 import kotlin.math.sin
 import kotlin.math.sqrt
+import org.json.JSONArray
+import org.json.JSONObject
 
 /**
  * The last Near me result, kept so the screen opens with an answer instead of a button.
@@ -54,6 +54,8 @@ class NearbyDiscoveryStore(context: Context) {
             put(FIELD_LNG, coarsen(longitude))
             put(FIELD_RADIUS, radiusKm)
             put(FIELD_REGION, regionKey)
+            put(FIELD_PLACE, place)
+            put(FIELD_ONLY_ANIMALS, true)
             put(FIELD_MONTH, month)
             put(FIELD_FETCHED_AT, fetchedAtMs)
             put(FIELD_SPECIES, JSONArray().apply { species.forEach { put(it.toJson()) } })
@@ -76,6 +78,8 @@ class NearbyDiscoveryStore(context: Context) {
             radiusKm = payload.optInt(FIELD_RADIUS, 25),
             // Without one, from an earlier version, it counts as never searched.
             regionKey = payload.getString(FIELD_REGION),
+            place = payload.optString(FIELD_PLACE).takeIf(String::isNotBlank),
+            onlyAnimals = payload.optBoolean(FIELD_ONLY_ANIMALS),
             month = payload.optInt(FIELD_MONTH, 0),
             fetchedAtMs = payload.optLong(FIELD_FETCHED_AT, 0L),
             species = species,
@@ -112,6 +116,8 @@ class NearbyDiscoveryStore(context: Context) {
         private const val FIELD_LNG = "lng"
         private const val FIELD_RADIUS = "radius_km"
         private const val FIELD_REGION = "region"
+        private const val FIELD_PLACE = "place"
+        private const val FIELD_ONLY_ANIMALS = "only_animals"
         private const val FIELD_MONTH = "month"
         private const val FIELD_FETCHED_AT = "fetched_at_ms"
         private const val FIELD_SPECIES = "species"
@@ -142,6 +148,10 @@ data class CachedNearbyDiscovery(
     val species: List<NearbySpecies>,
     /** The album that [species] is set against. */
     val regionKey: String,
+    /** The town, when the phone knows it. */
+    val place: String? = null,
+    /** False for a search of an earlier version, where plants and insects left little room for the animals. */
+    val onlyAnimals: Boolean = true,
 )
 
 /**
@@ -197,6 +207,7 @@ object NearbyCachePolicy {
         radiusKm: Int,
     ): Boolean {
         if (cached.species.isEmpty() && cached.fetchedAtMs == 0L) return false
+        if (!cached.onlyAnimals) return false
         if (cached.month != currentMonth) return false
         if (cached.radiusKm != radiusKm) return false
         if (nowMs - cached.fetchedAtMs !in 0..MAX_AGE_MS) return false

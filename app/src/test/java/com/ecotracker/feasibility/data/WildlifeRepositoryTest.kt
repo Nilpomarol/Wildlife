@@ -44,10 +44,13 @@ class WildlifeRepositoryTest {
 
     @Test
     fun `links by username only when the name really matches`() = runBlocking {
-        assertEquals("robin", repository.linkAccount(" @Robin ")?.login)
-        assertNull(repository.linkAccount("nobody"))
-        assertNull("a number must not link the user with that ID", repository.linkAccount("2"))
-        assertNull(repository.linkAccount("  "))
+        assertEquals("robin", repository.findAccount(" @Robin ")?.login)
+        assertNull("finding it is not linking it", database.dao().account())
+        assertNull(repository.findAccount("nobody"))
+        assertNull("a number must not link the user with that ID", repository.findAccount("2"))
+        assertNull(repository.findAccount("  "))
+        link("robin")
+        assertNull(repository.findAccount("nobody"))
         assertEquals("a failed lookup keeps the link", 1L, repository.account.first()?.userId)
     }
 
@@ -55,6 +58,50 @@ class WildlifeRepositoryTest {
     fun `does nothing without an account`() = runBlocking {
         assertNull(repository.sync())
         assertTrue(server.requests.isEmpty())
+    }
+
+    @Test
+    fun `asks once for the families of animals that no guide has`() = runBlocking {
+        fun taxon(id: Long, iconic: String) = JSONObject().put("id", id).put("name", "Name $id").put("rank_level", 10).put("iconic_taxon_name", iconic)
+        listOf(10L to "Aves", 20L to "Mammalia", 21L to "Aves", 30L to "Insecta").forEachIndexed { i, (id, iconic) ->
+            server.put(i + 1L, updatedAtMs = DAY) { put("taxon", taxon(id, iconic)).put("place_ids", JSONArray(listOf(6774))) }
+        }
+        // Its region has no guide, so no album can show it.
+        server.put(9, updatedAtMs = DAY) { put("taxon", taxon(22, "Aves")).put("place_ids", JSONArray(listOf(1))) }
+        val ancestors = listOf("class" to "Mammalia", "order" to "Carnivora", "family" to "Phocidae")
+            .map { (rank, name) -> JSONObject().put("rank", rank).put("name", name) }
+        server.species[20] = JSONObject().put("id", 20).put("ancestors", JSONArray(ancestors))
+        linkAndSync()
+        assertEquals(
+            mapOf(20L to Lineage(20, "Mammalia", "Carnivora", "Phocidae"), 21L to Lineage(21, null, null, null)),
+            repository.snapshot.first().lineages,
+        )
+        val asked = server.requests.size
+        repository.sync()
+        assertTrue(server.requests.drop(asked).none { "ancestors" in it["fields"].orEmpty() })
+    }
+
+    @Test
+    fun `the place of the user's photo is used only when iNaturalist hides it`() = runBlocking {
+        val shared = PhotoPlace("2026-05-12T09:30", 41.41, 2.21)
+        repository.savePhotoPlaces(listOf(shared))
+        val seen = testObservation(1).copy(observedTime = "09:30")
+        fun placed(observation: Observation) =
+            observation.withOwnPlace(mapOf(shared.takenAt to shared)).run { Triple(latitude, longitude, obscured) }
+        val own = Triple(41.41, 2.21, false)
+        assertEquals("private", own, placed(seen))
+        assertEquals("moved to protect the animal", own, placed(seen.copy(latitude = 41.5, longitude = 2.3, obscured = true)))
+        assertEquals("another animal", 10.0, placed(seen.copy(latitude = 10.0, longitude = 2.3, obscured = true)).first)
+        assertEquals("corrected by the user", 41.6, placed(seen.copy(latitude = 41.6, longitude = 2.3)).first)
+        assertNull("another minute", placed(seen.copy(observedTime = "09:31")).first)
+
+        database.dao().saveAccount(Account(1, "robin"))
+        database.dao().saveObservations(listOf(seen))
+        assertEquals(41.41, repository.observations.first().single().latitude)
+        repository.unlinkAccount()
+        repository.savePhotoPlaces(listOf(shared))
+        link("robin")
+        assertEquals("linking after sharing keeps it", listOf(shared), database.dao().observePhotoPlaces().first())
     }
 
     @Test
@@ -172,7 +219,7 @@ class WildlifeRepositoryTest {
     fun `first sync downloads every page`() = runBlocking {
         (1L..450L).forEach { server.put(it, updatedAtMs = DAY) }
         server.put(900, updatedAtMs = DAY, userId = 2)
-        repository.linkAccount("robin")
+        link("robin")
 
         assertEquals(SyncResult(added = 450, removed = 0), repository.sync())
         assertEquals((1L..450L).toSet(), ids())
@@ -182,7 +229,7 @@ class WildlifeRepositoryTest {
     @Test
     fun `the first download says how far it is and later ones do not`() = runBlocking {
         (1L..450L).forEach { server.put(it, updatedAtMs = DAY) }
-        repository.linkAccount("robin")
+        link("robin")
         val seen = mutableListOf<Download?>()
         server.beforeResponse = { seen += repository.downloading.value }
 
@@ -321,10 +368,10 @@ class WildlifeRepositoryTest {
         server.put(2, updatedAtMs = DAY, userId = 2)
         linkAndSync()
 
-        repository.linkAccount("robin")
+        link("robin")
         assertEquals(setOf(1L), ids())
 
-        repository.linkAccount("wren")
+        link("wren")
         assertTrue(ids().isEmpty())
         repository.sync()
         assertEquals(setOf(2L), ids())
@@ -337,7 +384,7 @@ class WildlifeRepositoryTest {
     @Test
     fun `discards a download if the account changes meanwhile`() = runBlocking {
         server.put(1, updatedAtMs = DAY, userId = 1)
-        repository.linkAccount("robin")
+        link("robin")
         val start = server.requests.size
         server.beforeResponse = {
             if (it == start + 1) runBlocking { database.dao().switchAccount(2, "wren") }
@@ -515,8 +562,10 @@ class WildlifeRepositoryTest {
         assertNull(repository.celebration.first())
     }
 
+    private suspend fun link(username: String) = repository.linkAccount(repository.findAccount(username)!!)
+
     private suspend fun linkAndSync() {
-        repository.linkAccount("robin")
+        link("robin")
         repository.sync()
     }
 

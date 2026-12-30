@@ -24,7 +24,13 @@ class CatalogueTest {
     @Test
     fun `every guide has complete checklists made of its own species`() {
         assertEquals(
-            mapOf("mediterranean_europe" to 798, "east_africa" to 925, "caribbean" to 800),
+            mapOf(
+                "mediterranean_europe" to 798,
+                "temperate_europe" to 461,
+                "east_africa" to 925,
+                "southern_africa" to 536,
+                "caribbean" to 800,
+            ),
             content.guides.associate { it.regionKey to it.rarity.size },
         )
         content.guides.forEach { guide ->
@@ -38,9 +44,36 @@ class CatalogueTest {
     fun `countries cover all regions and renames lead to guide species`() {
         assertEquals(24, content.placeRegions.values.toSet().size)
         assertEquals("mediterranean_europe", content.placeRegions[6774L])
+        assertEquals("temperate_europe", content.placeRegions[6753L])
+        assertEquals("southern_africa", content.placeRegions[6986L])
+        assertEquals("southern_africa", content.placeRegions[6685L])
+        assertEquals(1696537L, content.renamedTaxa[42407L])
         val guideSpecies = content.guides.flatMap { it.rarity.keys }.toSet()
         assertTrue(guideSpecies.containsAll(content.renamedTaxa.values))
         assertTrue(content.renamedTaxa.keys.none(guideSpecies::contains))
+    }
+
+    @Test
+    fun `a species renamed by iNaturalist keeps its album number`() {
+        val renamed = mapOf(
+            "mediterranean_europe" to mapOf(9201L to 332, 9203L to 331, 145363L to 270, 1177489L to 394, 1633756L to 601),
+            "east_africa" to mapOf(9202L to 322),
+            "caribbean" to mapOf(128191L to 708),
+        )
+        renamed.forEach { (region, expected) ->
+            val numbers = catalogue.taxa(region).associate { it.taxonId to it.albumNumber }
+            assertEquals(expected, expected.mapValues { (previous, _) -> numbers[content.renamedTaxa[previous]] })
+        }
+    }
+
+    @Test
+    fun `images rejected by eye do not come back`() {
+        mapOf(41975L to "MNCN", 40522L to "Museo", 41200L to "Print").forEach { (species, rejected) ->
+            assertFalse("a stuffed animal or a drawing", rejected in catalogue.images.getValue(species).photo!!.sourceUrl!!)
+        }
+        listOf(1510571L, 1510573L, 1510574L).forEach { giraffe ->
+            assertEquals("a piece of coat pattern", "genus", catalogue.images.getValue(giraffe).silhouettes.first().shownRank)
+        }
     }
 
     @Test
@@ -64,9 +97,10 @@ class CatalogueTest {
     fun `names are Catalan, or else English`() {
         val names = catalogue.guides.flatMap { catalogue.taxa(it.regionKey) }.associate { it.taxonId to it.commonName }
         assertEquals("Pit-roig", names[13094L])
-        assertEquals("Secretarybird", names[117214L])
+        assertEquals("Secretari", names[117214L])
+        assertEquals("Common Coqui", names[22454L])
         assertEquals("Pit-roig", catalogue.species(13094)?.commonName)
-        assertEquals("Secretarybird", catalogue.species(117214)?.commonName)
+        assertEquals("Common Coqui", catalogue.species(22454)?.commonName)
         assertNull(catalogue.species(25361)?.commonName)
     }
 

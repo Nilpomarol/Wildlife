@@ -5,7 +5,8 @@ import android.content.res.Configuration
 import androidx.test.core.app.ApplicationProvider
 import com.wildlife.feasibility.ui.album.Rank
 import com.wildlife.feasibility.ui.screens.records.RecordsUiState
-import com.wildlife.feasibility.ui.screens.records.wornTitle
+import kotlinx.coroutines.flow.first
+import kotlinx.coroutines.runBlocking
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertNull
 import org.junit.Test
@@ -48,10 +49,27 @@ class AppSettingsTest {
     }
 
     @Test
-    fun `a title has to be reached`() {
-        assertEquals(Rank.Explorer, wornTitle("explorer", Rank.Tracker))
-        assertEquals(Rank.Explorer, wornTitle("tracker", Rank.Explorer))
-        assertEquals(Rank.Explorer, wornTitle(null, Rank.Explorer))
+    fun `the name is of one account, and an empty one goes back`() {
+        val profile = ProgressionStore(ApplicationProvider.getApplicationContext())
+        profile.chooseName(1, "  Nora ")
+        assertEquals("Nora" to null, profile.name(1) to profile.name(2))
+        profile.chooseName(1, " ")
+        assertEquals(null, profile.name(1))
+    }
+
+    @Test
+    fun `the search remembers the last six species, each once`() = runBlocking {
+        val recent = RecentSearchStore(context)
+        assertEquals(emptyList<Long>(), recent.taxa.first())
+        (1L..7L).forEach(recent::opened)
+        recent.opened(3)
+        assertEquals(listOf<Long>(3, 7, 6, 5, 4, 2), recent.taxa.first())
+        recent.clear()
+        assertEquals(emptyList<Long>(), recent.taxa.first())
+    }
+
+    @Test
+    fun `every rank of the rules has an emblem`() {
         assertEquals(GeneratedProgressionConfig.levels.map { it.key }, Rank.entries.map { it.key })
     }
 

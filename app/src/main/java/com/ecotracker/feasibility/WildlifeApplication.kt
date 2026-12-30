@@ -30,6 +30,6 @@ class WildlifeApplication : Application(), ImageLoaderFactory {
 
     private companion object {
         const val IMAGE_CACHE = "images"
-        const val IMAGE_CACHE_BYTES = 250L * 1024 * 1024
+        const val IMAGE_CACHE_BYTES = 1024L * 1024 * 1024
     }
 }

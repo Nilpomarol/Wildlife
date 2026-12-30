@@ -36,7 +36,9 @@ class WildlifeDatabaseTest {
         dao.hideFromMap("seven")
         assertEquals(listOf("seven"), dao.observeHiddenFromMap().first())
         dao.savePlaceNames(listOf(PlaceName("41.38,2.16", "ca", "Barcelona", null, null, null)))
+        dao.savePhotoPlaces(listOf(PhotoPlace("2026-05-12T09:30", 41.4, 2.2)))
         dao.clear()
+        assertEquals(emptyList<PhotoPlace>(), dao.observePhotoPlaces().first())
         assertEquals("they say where the user has been", emptyList<PlaceName>(), dao.observePlaceNames().first())
         database.close()
     }

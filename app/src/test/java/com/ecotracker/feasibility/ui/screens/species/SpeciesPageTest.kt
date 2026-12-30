@@ -1,5 +1,7 @@
 package com.wildlife.feasibility.ui.screens.species
 
+import com.wildlife.feasibility.ObservationDensityCell
+import com.wildlife.feasibility.ui.album.GeoPoint
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.wildlife.feasibility.data.Catalogue
@@ -52,7 +54,6 @@ class SpeciesPageTest {
         assertEquals(listOf(1, 0, 0, 0, 1), page.months.take(5))
         assertEquals("Erithacus rubecula", page.scientificName)
         assertEquals(1, page.series?.found)
-        assertNull("one place is not known", page.placeCount)
         assertNull(page.noNumber)
     }
 
@@ -62,7 +63,7 @@ class SpeciesPageTest {
         val missing = page(HOOPOE, inKenya, requested = MEDITERRANEAN)
         assertFalse(missing.found)
         assertTrue(missing.sightings.isEmpty())
-        assertEquals(1, missing.elsewhere)
+        assertEquals(listOf(inKenya.uuid), missing.elsewhere.map { it.uuid })
         // Not opened from an album, it is about where it was seen.
         assertTrue(page(HOOPOE, inKenya, current = MEDITERRANEAN).found)
     }
@@ -75,22 +76,21 @@ class SpeciesPageTest {
         val genus = testObservation(1, null, SPAIN).copy(taxonId = 13093, taxonRank = "genus")
         assertEquals(NoNumber.NOT_IDENTIFIED, page(13093, genus).noNumber)
 
-        val inGermany = page(ROBIN, testObservation(1, ROBIN, GERMANY), current = MEDITERRANEAN)
-        assertEquals(NoNumber.REGION_WITHOUT_ALBUM, inGermany.noNumber)
-        assertTrue(inGermany.found)
-        assertNull(inGermany.regionKey)
-        assertEquals("Pit-roig", inGermany.card.name)
+        val inAustralia = page(ROBIN, testObservation(1, ROBIN, AUSTRALIA), current = MEDITERRANEAN)
+        assertEquals(NoNumber.REGION_WITHOUT_ALBUM, inAustralia.noNumber)
+        assertTrue(inAustralia.found)
+        assertNull(inAustralia.regionKey)
+        assertEquals("Pit-roig", inAustralia.card.name)
     }
 
     @Test
     fun `places that iNaturalist or the user hides have no name`() {
         val seen = testObservation(1, ROBIN, SPAIN).copy(latitude = 41.38, longitude = 2.16)
         val open = page(ROBIN, seen, names = BARCELONA)
-        assertEquals("Barcelona" to 1, open.first?.placeName to open.placeCount)
+        assertEquals("Barcelona", open.first?.placeName)
 
         val obscured = page(ROBIN, seen.copy(obscured = true), names = BARCELONA)
         assertNull(obscured.first?.placeKey)
-        assertNull(obscured.placeCount)
         assertTrue(obscured.someApproximate)
         assertEquals(1, obscured.areas.size)
 
@@ -127,6 +127,36 @@ class SpeciesPageTest {
         assertNull(page.silhouette)
     }
 
+    @Test
+    fun `the map shows nearly all the places where others see it, and all the user's`() {
+        val corners = listOf(GeoPoint(-30f, 27f), GeoPoint(35f, 47f))
+        val own = listOf(GeoPoint(2f, 41f))
+        assertEquals(own, CommonAreas(corners).inView(own))
+        assertEquals(corners, CommonAreas(corners, emptyList()).inView(emptyList()))
+
+        val iberia = List(48) { ObservationDensityCell(37.0 + it % 6, -6.0 + it % 8, 1 + it % 4) }
+        val areas = commonAreas(iberia + ObservationDensityCell(28.0, -30.0, 1) + ObservationDensityCell(46.0, 34.0, 1))
+        val inView = CommonAreas(corners, areas).inView(own)
+        assertEquals(-6f to 2f, inView.minOf { it.longitude } to inView.maxOf { it.longitude })
+        assertEquals(37f to 42f, inView.minOf { it.latitude } to inView.maxOf { it.latitude })
+
+        // What is drawn outside of the region does not count, and one alone still shows next to thousands.
+        val outside = commonAreas(iberia + List(99) { ObservationDensityCell(60.0, 30.0, 2000) })
+        assertEquals(inView, CommonAreas(corners, outside).inView(own))
+        assertEquals(own, CommonAreas(corners, outside.takeLast(9)).inView(own))
+    }
+
+    @Test
+    fun `where there are more is a later step, however many there are`() {
+        fun steps(vararg counts: Int) = commonAreas(counts.map { ObservationDensityCell(41.0, 2.0, it) }).map { it.step }
+        assertEquals(List(9) { 0 }, steps(1, 1, 1, 1, 1, 1, 1, 1, 1))
+        assertEquals(listOf(0, 1), steps(1, 2))
+        val many = steps(*IntArray(100) { (it + 1) * (it + 1) })
+        assertEquals((0..4).toList(), many.distinct())
+        assertEquals(7, many.count { it == 4 })
+        assertEquals(emptyList<Int>(), steps())
+    }
+
     private companion object {
         val BARCELONA = mapOf("41.38,2.16" to PlaceName("41.38,2.16", "ca", "Barcelona", null, null, null))
         const val ROBIN = 13094L
@@ -136,7 +166,7 @@ class SpeciesPageTest {
         const val UNLISTED = 999_999_999L
         const val SPAIN = 6774L
         const val KENYA = 7042L
-        const val GERMANY = 7207L
+        const val AUSTRALIA = 6744L
         const val MEDITERRANEAN = "mediterranean_europe"
     }
 }

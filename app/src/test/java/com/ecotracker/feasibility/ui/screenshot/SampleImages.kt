@@ -42,12 +42,12 @@ class SampleImages : ExternalResource() {
 
     private inner class SampleImage(private val url: String) : Fetcher {
         override suspend fun fetch(): DrawableResult {
-            val bitmap = Bitmap.createBitmap(SIDE, SIDE, Bitmap.Config.ARGB_8888)
+            val bitmap = Bitmap.createBitmap(if ("phylopic" in url) SIDE else SIDE * 3 / 2, SIDE, Bitmap.Config.ARGB_8888)
             val canvas = Canvas(bitmap)
             val paint = Paint(Paint.ANTI_ALIAS_FLAG)
             if ("phylopic" in url) {
-                val name = listOf("ibex", "flamingo", "pelican", "turtle")[url.hashCode().mod(4)]
-                val shape = SvgAssetPaths.path(context, "poster_animals/$name.svg")!!
+                val name = listOf("birds", "mammals", "fish", "reptiles")[url.hashCode().mod(4)]
+                val shape = SvgAssetPaths.path(context, "taxon-glyphs/$name.svg")!!
                 val bounds = shape.getBounds()
                 val scale = 0.97f * SIDE / maxOf(bounds.width, bounds.height)
                 canvas.translate(SIDE / 2 - bounds.center.x * scale, SIDE / 2 + bounds.center.y * scale)

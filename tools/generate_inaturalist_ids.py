@@ -6,7 +6,8 @@ Run when the region list or guide species change (needs a connection, read-only)
 
 Writes app/src/main/assets/catalogues/inaturalist-ids.json with:
   place_regions  iNaturalist country place ID -> region key
-  renamed_taxa   current taxon ID -> the retired ID still used by a guide
+  renamed_taxa   any other ID of a guide species -> the ID its guide uses. Either the guide moved
+                 to the current ID (taxon_changes.yaml), or it still uses the retired one.
 """
 
 import json
@@ -19,6 +20,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 ASSETS = ROOT / "app/src/main/assets/catalogues"
 ASSIGNMENTS = ROOT / "catalogues/country_territory_assignments.yaml"
+CHANGES = ROOT / "catalogues/taxon_changes.yaml"
 
 # Countries that iNaturalist does not list as countries.
 EXTRA_PLACES = {6848: "PR", 7316: "GU", 8355: "MP", 8548: "AS", 10319: "VI"}
@@ -88,7 +90,9 @@ def renamed_taxa() -> dict[int, int]:
     with sqlite3.connect(uri, uri=True) as database:
         guide_ids = [r[0] for r in database.execute(
             "SELECT DISTINCT taxon_id FROM regional_taxon ORDER BY taxon_id")]
-    renamed = {}
+    # Sightings saved on a phone before the change can still have the previous ID.
+    changes = json.loads(CHANGES.read_text(encoding="utf-8"))["changes"]
+    renamed = {row["previous_taxon_id"]: row["accepted_taxon_id"] for row in changes}
     for start in range(0, len(guide_ids), 200):
         retired = fetch(
             "https://api.inaturalist.org/v2/taxa",

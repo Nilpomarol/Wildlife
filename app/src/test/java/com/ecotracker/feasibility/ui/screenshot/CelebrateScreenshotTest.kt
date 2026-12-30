@@ -15,13 +15,22 @@ import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.onRoot
 import androidx.compose.ui.test.performClick
 import androidx.compose.ui.test.performTouchInput
+import com.wildlife.feasibility.ui.album.Award
+import com.wildlife.feasibility.ui.album.Rank
 import com.wildlife.feasibility.ui.screens.celebration.Celebrate
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationActions
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationPage
 import com.wildlife.feasibility.ui.screens.celebration.CelebrationUi
+import com.wildlife.feasibility.ui.screens.celebration.Reached
 import com.wildlife.feasibility.ui.screens.celebration.SampleNews
 import com.wildlife.feasibility.ui.screens.celebration.SampleNews.Companion.LYNX
+import com.wildlife.feasibility.ui.screens.celebration.SampleNews.Companion.MEDITERRANEAN
 import com.wildlife.feasibility.ui.screens.celebration.SampleNews.Companion.ROBIN
+import com.wildlife.feasibility.ui.screens.celebration.score
+import com.wildlife.feasibility.ui.screens.profile.AwardProgress
+import com.wildlife.feasibility.ui.screens.profile.AwardStep
+import com.wildlife.feasibility.ui.screens.profile.steps
+import com.wildlife.feasibility.ui.screens.records.Goal
 import org.junit.Assert.assertEquals
 import org.junit.Rule
 import org.junit.Test
@@ -47,7 +56,7 @@ class CelebrateScreenshotTest {
     private val newSpecies = sample.celebrate(nine, listOf(sample.seen(ROBIN)))!!
     private val several = sample.celebrate(
         ten,
-        listOf(LYNX, ROBIN, sample.ordinary[20], sample.ordinary[21], sample.ordinary[0]).map { sample.seen(it) } + sample.seen(null),
+        listOf(20, 21, 22, 23, 0).map { sample.seen(sample.ordinary[it]) } + sample.seen(null),
         nine.take(2),
     )!!
     private val past = sample.celebrate(
@@ -58,27 +67,35 @@ class CelebrateScreenshotTest {
     private val list = sample.celebrate(nine, listOf(sample.seen(sample.ordinary[0]), sample.seen(null)), nine.drop(1).take(3))!!
     private val repeat = sample.celebrate(nine, listOf(sample.seen(sample.ordinary[0])))!!
 
-    private val pages = mapOf("new" to newSpecies, "several" to several, "past" to past)
+    private val essentials = sample.steps(sample.essentials.dropLast(1).map { sample.seen(it) }, listOf(sample.seen(sample.essentials.last())))!!
+    private val rank = CelebrationUi.NewRank(Rank.Explorer, Rank.Naturalist, (past as CelebrationUi.Past).progress)
+    private val icon = sample.celebrate(ten, listOf(sample.seen(LYNX)))!!
+
+    private val pages = mapOf("new" to newSpecies, "new-icon" to icon, "several" to several, "past" to past, "list-complete" to essentials[1], "rank" to rank)
     private val sheets = mapOf("repeat" to repeat, "list" to list)
+
+    private val awards = mapOf(
+        "award" to CelebrationUi.NewAward(AwardProgress(Award.Snakes, Award.Snakes.steps(1)), 0),
+        "award-complete" to CelebrationUi.NewAward(AwardProgress(Award.BirdsOfPrey, Award.BirdsOfPrey.steps(20)), 2),
+        "award-region" to CelebrationUi.NewAward(AwardProgress(Award.Region, List(3) { AwardStep(1, 1) }, MEDITERRANEAN), 2),
+    )
 
     @Test
     @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi")
     fun pages() = capture(
         "",
         pages + mapOf(
-            "new-icon" to sample.celebrate(ten, listOf(sample.seen(LYNX)))!!,
-            "new-page" to sample.celebrate(
-                sample.essentials.dropLast(1).map { sample.seen(it) }, listOf(sample.seen(sample.essentials.last())),
-            )!!,
+            "new-essential" to essentials[0],
+            "new-reached" to (newSpecies as CelebrationUi.NewSpecies).copy(
+                reached = listOf(
+                    Reached.GoalReached(Goal(MEDITERRANEAN, null, null, emptyList())), Reached.AwardEarned(AwardProgress(Award.AllYear, Award.AllYear.steps(8))),
+                ),
+            ),
             "new-no-photo" to sample.celebrate(nine, listOf(sample.seen(ROBIN, photo = false)))!!,
-            "new-no-album" to sample.celebrate(nine, listOf(sample.withoutAlbum(4_242).copy(commonName = null)))!!,
+            "new-no-region" to sample.celebrate(nine, listOf(sample.withoutAlbum(4_242).copy(commonName = null)))!!,
             "new-long" to sample.celebrate(ten, listOf(sample.seen(sample.longestName)))!!,
             "new-less-seen" to sample.celebrate(nine, listOf(sample.seen(sample.lessSeen)))!!,
-            "new-first" to sample.celebrate(emptyList(), listOf(sample.seen(ROBIN)))!!,
-            "new-animals" to sample.celebrate(
-                sample.ordinary.take(249).map { sample.seen(it, "2026-01-05") }, listOf(sample.seen(ROBIN)),
-            )!!,
-            "new-trees-africa" to sample.celebrate(
+            "new-africa" to sample.celebrate(
                 sample.african.take(99).map { sample.inAfrica(it) }, listOf(sample.inAfrica(sample.african[99])),
             )!!,
             "past-few" to sample.celebrate(nine.take(2), historySeen = false)!!,
@@ -99,42 +116,52 @@ class CelebrateScreenshotTest {
 
     @Test
     @Config(sdk = [34], qualifiers = "en-w360dp-h640dp-xhdpi")
-    fun smallPhoneInEnglish() = capture("-small-en", pages + sheets)
+    fun smallPhoneInEnglish() = capture("-small-en", pages + sheets + awards)
 
     @Test
     @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi", fontScale = 1.8f)
-    fun veryLargeText() = capture("-very-large", pages + sheets)
+    fun veryLargeText() = capture("-very-large", pages + sheets + awards)
 
     @Test
     @Config(sdk = [34], qualifiers = "ca-w892dp-h412dp-land-xhdpi")
-    fun landscape() = capture("-landscape", pages + sheets)
+    fun landscape() = capture("-landscape", pages + sheets + awards)
 
     @Test
     @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi")
     fun motion() {
         var at by mutableStateOf(0f)
-        composeRule.setContent { CelebrationPage(newSpecies as CelebrationUi.Page, { at }, {}, CelebrationActions()) }
-        for (moment in listOf(300, 1_300, 1_900, 3_000)) {
-            at = moment.toFloat()
-            composeRule.waitForIdle()
-            composeRule.onRoot().capturePage("build/screenshots/celebrate-motion-$moment.png")
+        var page by mutableStateOf(icon as CelebrationUi.Page)
+        composeRule.setContent { key(page) { CelebrationPage(page, { at }, {}, {}, CelebrationActions()) } }
+        for ((name, moving) in mapOf("icon" to icon, "rank" to rank, "list" to essentials[1]) + awards) {
+            page = moving as CelebrationUi.Page
+            val end = page.score().endMs
+            for (tenth in 1..9) {
+                at = end * tenth / 10f
+                composeRule.waitForIdle()
+                composeRule.onRoot().capturePage("build/screenshots/celebrate-motion-$name-$tenth.png")
+            }
         }
     }
 
     @Test
     @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi")
     fun aTapSkipsTheMotionAndTheButtonLeavesOnlyOnceItCanBeSeen() {
-        val opened = mutableListOf<String>()
+        var done = 0
         composeRule.mainClock.autoAdvance = false
-        composeRule.setContent { Celebrate(newSpecies, CelebrationActions(onAlbum = { region, series -> opened += "$region $series" })) }
+        composeRule.setContent { Celebrate(listOf(newSpecies, rank), CelebrationActions(onDone = { done++ })) }
         composeRule.mainClock.advanceTimeBy(500)
         composeRule.onRoot().performTouchInput { click(Offset(centerX, height * 0.92f)) }
         composeRule.mainClock.advanceTimeBy(100)
-        assertEquals("it only skipped", emptyList<String>(), opened)
-        composeRule.onNodeWithText("Afegeix-la a l’àlbum").performClick()
+        composeRule.onNodeWithText("Espècie nova!").assertExists("it only skipped")
+        composeRule.onNodeWithText("Continua").performClick()
         composeRule.mainClock.advanceTimeBy(100)
-        val series = (newSpecies as CelebrationUi.NewSpecies).seriesKey
-        assertEquals(listOf("mediterranean_europe $series"), opened)
+        composeRule.onNodeWithText("Nou rang!").assertExists()
+        assertEquals("the rank is still to see", 0, done)
+        composeRule.onNodeWithText("Continua").performClick()
+        composeRule.mainClock.advanceTimeBy(100)
+        composeRule.onNodeWithText("Continua").performClick()
+        composeRule.mainClock.advanceTimeBy(100)
+        assertEquals(1, done)
     }
 
     private fun capture(suffix: String, news: Map<String, CelebrationUi>, themes: List<Boolean> = listOf(false)) {
@@ -150,5 +177,5 @@ class CelebrateScreenshotTest {
     }
 
     @Composable
-    private fun Shown(news: CelebrationUi, dark: Boolean) = Column { SystemTheme(dark) { Celebrate(news, CelebrationActions()) } }
+    private fun Shown(news: CelebrationUi, dark: Boolean) = Column { SystemTheme(dark) { Celebrate(listOf(news), CelebrationActions()) } }
 }

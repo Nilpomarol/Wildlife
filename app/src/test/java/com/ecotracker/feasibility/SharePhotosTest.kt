@@ -1,16 +1,20 @@
 package com.wildlife.feasibility
 
+import android.Manifest
 import android.app.Activity
+import android.app.Application
+import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.IntentFilter
-import android.content.ComponentName
+import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
 import android.os.Looper
 import androidx.exifinterface.media.ExifInterface
 import androidx.test.core.app.ApplicationProvider
 import androidx.test.ext.junit.runners.AndroidJUnit4
+import com.wildlife.feasibility.ui.screens.capture.CaptureUiState
 import java.io.File
 import java.time.LocalDateTime
 import org.junit.Assert.assertEquals
@@ -34,17 +38,35 @@ class SharePhotosTest {
             setLatLong(41.5, 2.25)
         }
 
-        val details = PhotoDetails.read(context.contentResolver, Uri.fromFile(file))
+        val details = PhotoDetails.read(context, Uri.fromFile(file))
 
-        assertEquals(PhotoDetails(LocalDateTime.of(2026, 5, 12, 9, 30, 15), hasLocation = true), details)
+        assertEquals(PhotoDetails(LocalDateTime.of(2026, 5, 12, 9, 30, 15), 41.5, 2.25), details!!.rounded())
     }
 
     @Test
     fun `says when a photo has no date or location, or cannot be opened`() {
-        val resolver = context.contentResolver
+        val zeros = photo("zeros.jpg") { setLatLong(0.0, 0.0) }
 
-        assertEquals(PhotoDetails(null, false), PhotoDetails.read(resolver, Uri.fromFile(photo("bare.jpg"))))
-        assertNull(PhotoDetails.read(resolver, Uri.fromFile(File(context.cacheDir, "missing.jpg"))))
+        assertEquals(PhotoDetails(null), PhotoDetails.read(context, Uri.fromFile(photo("bare.jpg"))))
+        assertEquals("what Android removes", PhotoDetails(null), PhotoDetails.read(context, Uri.fromFile(zeros)))
+        assertNull(PhotoDetails.read(context, Uri.fromFile(File(context.cacheDir, "missing.jpg"))))
+    }
+
+    private fun PhotoDetails.rounded() = copy(latitude = latitude?.let { Math.round(it * 1e5) / 1e5 }, longitude = longitude?.let { Math.round(it * 1e5) / 1e5 })
+
+    @Test
+    fun `asks to see the location before choosing, and chooses whatever the answer`() {
+        for (answer in listOf(PackageManager.PERMISSION_GRANTED, PackageManager.PERMISSION_DENIED)) {
+            shadowOf(context as Application).denyPermissions(Manifest.permission.ACCESS_MEDIA_LOCATION)
+            val activity = Robolectric.buildActivity(CaptureActivity::class.java).setup().get()
+            activity.press("choosePhotos")
+            val asked = shadowOf(activity).lastRequestedPermission
+            assertEquals(listOf(Manifest.permission.ACCESS_MEDIA_LOCATION), asked.requestedPermissions.toList())
+            assertNull(shadowOf(activity).nextStartedActivityForResult?.takeIf { it.intent.action == Intent.ACTION_OPEN_DOCUMENT })
+            activity.onRequestPermissionsResult(asked.requestCode, asked.requestedPermissions, intArrayOf(answer))
+            assertEquals(Intent.ACTION_OPEN_DOCUMENT, shadowOf(activity).nextStartedActivityForResult.intent.action)
+            assertEquals(answer == PackageManager.PERMISSION_GRANTED, activity.state().locationAllowed)
+        }
     }
 
     @Test
@@ -96,6 +118,7 @@ class SharePhotosTest {
     @Test
     fun `picks, shares and closes when the user comes back`() {
         install("org.inaturalist.android")
+        shadowOf(context as Application).grantPermissions(Manifest.permission.ACCESS_MEDIA_LOCATION)
         val uri = Uri.fromFile(photo("robin.jpg"))
         val controller = Robolectric.buildActivity(CaptureActivity::class.java).setup()
         val activity = controller.get()
@@ -123,10 +146,10 @@ class SharePhotosTest {
     }
 
     /** The state and actions are private to the activity; the screen itself is tested as an image. */
-    private fun CaptureActivity.photoCount(): Int {
-        val state = CaptureActivity::class.java.getDeclaredMethod("getState").apply { isAccessible = true }
-        return (state.invoke(this) as com.wildlife.feasibility.ui.screens.capture.CaptureUiState).photos.size
-    }
+    private fun CaptureActivity.photoCount(): Int = state().photos.size
+
+    private fun CaptureActivity.state() = CaptureActivity::class.java.getDeclaredMethod("getState").apply { isAccessible = true }
+        .invoke(this) as CaptureUiState
 
     private fun CaptureActivity.press(action: String) {
         CaptureActivity::class.java.getDeclaredMethod(action).apply { isAccessible = true }.invoke(this)

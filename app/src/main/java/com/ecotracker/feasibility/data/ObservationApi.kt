@@ -24,7 +24,10 @@ internal fun JSONObject.catalanOrEnglishName(): String? =
         .firstNotNullOfOrNull { key -> if (isNull(key)) null else getString(key).trim().ifEmpty { null } }
         ?.replaceFirstChar(Char::uppercaseChar)
 
-internal data class RemoteUser(val id: Long, val login: String)
+/** A public account, with what lets its owner recognise it. */
+data class RemoteUser(
+    val id: Long, val login: String, val name: String? = null, val photoUrl: String? = null, val observations: Int = 0,
+)
 
 /** Everything a paged query returned. [complete] is false if iNaturalist reported more. */
 internal data class RemoteList<T>(val items: List<T>, val complete: Boolean)
@@ -50,7 +53,7 @@ internal class ObservationApi(
     fun findUser(username: String): RemoteUser? {
         val path = URLEncoder.encode(username, Charsets.UTF_8.name())
         val root = try {
-            get("users/$path", mapOf("fields" to "(id:!t,login:!t)"))
+            get("users/$path", mapOf("fields" to "(id:!t,login:!t,name:!t,icon_url:!t,observations_count:!t)"))
         } catch (error: RemoteDataException.HttpFailure) {
             if (error.statusCode == 404) return null
             throw error
@@ -58,7 +61,10 @@ internal class ObservationApi(
         return parsing {
             val user = root.getJSONArray("results").optJSONObject(0)
             // The API also accepts numeric IDs here, so check that the name really matches.
-            user?.let { RemoteUser(it.getLong("id"), it.getString("login")) }
+            user?.let {
+                fun text(key: String) = if (it.isNull(key)) null else it.getString(key).trim().ifEmpty { null }
+                RemoteUser(it.getLong("id"), it.getString("login"), text("name"), text("icon_url"), it.optInt("observations_count"))
+            }
                 ?.takeIf { it.login.equals(username, ignoreCase = true) }
         }
     }
@@ -99,6 +105,25 @@ internal class ObservationApi(
             val name = names.getJSONArray("results").optJSONObject(0)?.catalanOrEnglishName()
             root.getJSONArray("results").optJSONObject(0)?.let { parseSpecies(it, name, nowMs) }
         }
+    }
+
+    /** Asks for up to [LINEAGES_AT_ONCE] species. Those that iNaturalist no longer has are left empty. */
+    fun lineages(taxonIds: List<Long>): List<Lineage> {
+        val root = try {
+            get(
+                "taxa/${taxonIds.joinToString(",")}",
+                mapOf("per_page" to "$LINEAGES_AT_ONCE", "fields" to "(id:!t,ancestors:(rank:!t,name:!t))"),
+            )
+        } catch (error: RemoteDataException.HttpFailure) {
+            if (error.statusCode == 404) null else throw error
+        }
+        val found = parsing {
+            root?.objects("results").orEmpty().associate { raw ->
+                val names = raw.objects("ancestors").associate { it.text("rank") to it.text("name") }
+                raw.getLong("id") to Lineage(raw.getLong("id"), names["class"], names["order"], names["family"])
+            }
+        }
+        return taxonIds.map { found[it] ?: Lineage(it, null, null, null) }
     }
 
     private fun parseSpecies(raw: JSONObject, commonName: String?, nowMs: Long): DownloadedSpecies {
@@ -225,17 +250,18 @@ internal class ObservationApi(
     private fun JSONObject.timestamp(key: String): Long? = text(key)
         ?.let { runCatching { OffsetDateTime.parse(it).toInstant().toEpochMilli() }.getOrNull() }
 
-    private companion object {
-        const val PAGE_SIZE = 200
-        const val SPECIES_RANK_LEVEL = 10.0
-        const val NAME_FIELDS = "preferred_common_name:!t,english_common_name:!t"
-        const val OBSERVATION_FIELDS =
+    companion object {
+        const val LINEAGES_AT_ONCE = 30
+        private const val PAGE_SIZE = 200
+        private const val SPECIES_RANK_LEVEL = 10.0
+        private const val NAME_FIELDS = "preferred_common_name:!t,english_common_name:!t"
+        private const val OBSERVATION_FIELDS =
             "(id:!t,uuid:!t,observed_on:!t,time_observed_at:!t,created_at:!t,updated_at:!t," +
                 "quality_grade:!t,captive:!t,description:!t,location:!t,obscured:!t,place_ids:!t," +
                 "taxon:(id:!t,name:!t,rank:!t,rank_level:!t,min_species_taxon_id:!t," +
                 "$NAME_FIELDS,iconic_taxon_name:!t)," +
                 "photos:(url:!t,license_code:!t,attribution:!t,original_dimensions:(width:!t,height:!t)))"
-        const val SPECIES_FIELDS =
+        private const val SPECIES_FIELDS =
             "(id:!t,name:!t,iconic_taxon_name:!t,wikipedia_summary:!t," +
                 "wikipedia_url:!t,ancestors:(rank:!t,name:!t)," +
                 "conservation_statuses:(status:!t,authority:!t,place:(id:!t))," +

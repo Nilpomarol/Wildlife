@@ -1,0 +1,90 @@
+{
+  "candidates": [
+    {
+      "common_name": "Atlantic White-Tern",
+      "group": "birds",
+      "local_rank": 1,
+      "observation_count": 96,
+      "place": "Saint Helena",
+      "place_id": 6685,
+      "rank": 1001,
+      "scientific_name": "Gygis alba",
+      "target": 240,
+      "taxon_id": 4566
+    },
+    {
+      "common_name": "Northern Rockhopper Penguin",
+      "group": "birds",
+      "local_rank": 2,
+      "observation_count": 83,
+      "place": "Saint Helena",
+      "place_id": 6685,
+      "rank": 1002,
+      "scientific_name": "Eudyptes moseleyi",
+      "target": 240,
+      "taxon_id": 100696
+    },
+    {
+      "common_name": "Saint Helena Plover",
+      "group": "birds",
+      "local_rank": 5,
+      "observation_count": 51,
+      "place": "Saint Helena",
+      "place_id": 6685,
+      "rank": 1005,
+      "scientific_name": "Anarhynchus sanctaehelenae",
+      "target": 240,
+      "taxon_id": 1505664
+    },
+    {
+      "common_name": "Rostratus",
+      "group": "fish",
+      "local_rank": 1,
+      "observation_count": 45,
+      "place": "Malawi",
+      "place_id": 7113,
+      "rank": 1001,
+      "scientific_name": "Fossorochromis rostratus",
+      "target": 55,
+      "taxon_id": 101004
+    },
+    {
+      "common_name": "Kiwinge",
+      "group": "fish",
+      "local_rank": 2,
+      "observation_count": 43,
+      "place": "Malawi",
+      "place_id": 7113,
+      "rank": 1002,
+      "scientific_name": "Dimidiochromis kiwinge",
+      "target": 55,
+      "taxon_id": 99298
+    },
+    {
+      "common_name": "Blue Mbuna",
+      "group": "fish",
+      "local_rank": 3,
+      "observation_count": 37,
+      "place": "Malawi",
+      "place_id": 7113,
+      "rank": 1003,
+      "scientific_name": "Labeotropheus fuelleborni",
+      "target": 55,
+      "taxon_id": 103868
+    },
+    {
+      "common_name": "Cobalt Zebra Cichlid",
+      "group": "fish",
+      "local_rank": 6,
+      "observation_count": 27,
+      "place": "Malawi",
+      "place_id": 7113,
+      "rank": 1006,
+      "scientific_name": "Maylandia callainos",
+      "target": 55,
+      "taxon_id": 105351
+    }
+  ],
+  "region": "southern_africa",
+  "schema_version": 1
+}

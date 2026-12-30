@@ -1,53 +1,46 @@
 package com.wildlife.feasibility.ui.screens.records
 
-import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.LazyRow
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
-import androidx.compose.ui.draw.shadow
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.semantics.Role
-import androidx.compose.ui.semantics.heading
-import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.LinkAnnotation
-import androidx.compose.ui.text.SpanStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontStyle
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withLink
-import androidx.compose.ui.text.withStyle
-import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.R
-import com.wildlife.feasibility.data.hasExactPlace
-import com.wildlife.feasibility.ui.album.AreaMap
+import com.wildlife.feasibility.ui.album.AlbumIcons
+import com.wildlife.feasibility.ui.album.Carousel
+import com.wildlife.feasibility.ui.album.HIGH_RATIO
+import com.wildlife.feasibility.ui.album.PhotoCard
+import com.wildlife.feasibility.ui.album.PhotoLabels
+import com.wildlife.feasibility.ui.album.PhotoTile
 import com.wildlife.feasibility.ui.album.SectionHeader
 import com.wildlife.feasibility.ui.album.SpeciesCard
+import com.wildlife.feasibility.ui.album.StripNumber
+import com.wildlife.feasibility.ui.album.TextLink
 import com.wildlife.feasibility.ui.album.UserPhoto
+import com.wildlife.feasibility.ui.album.WideCardRow
+import com.wildlife.feasibility.ui.album.frameMark
+import com.wildlife.feasibility.ui.album.rememberSpeciesColumns
 import com.wildlife.feasibility.ui.screens.collection.AlbumBackground
 import com.wildlife.feasibility.ui.screens.collection.BackOverPicture
 import com.wildlife.feasibility.ui.screens.collection.appLocale
 import com.wildlife.feasibility.ui.screens.collection.pageEnd
 import com.wildlife.feasibility.ui.screens.collection.partText
 import com.wildlife.feasibility.ui.theme.AlbumDimens
-import com.wildlife.feasibility.ui.theme.AlbumShapes
 import com.wildlife.feasibility.ui.theme.AlbumTheme
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 import java.time.LocalDate
@@ -73,61 +66,43 @@ fun OutingScreen(id: String, state: RecordsUiState, actions: RecordsActions) {
 
 @Composable
 private fun Page(outing: RecordOuting, records: Records, actions: RecordsActions) {
-    val rowWidth = photoRowWidth()
-    val days = remember(outing) { outing.sightings.filter { it.card != null }.groupBy { it.day!! } }
-    val areas = remember(outing, records) { records.areas(outing.sightings) }
-    val notInAlbum = outing.sightings.filter { it.card == null }
+    val days = remember(outing) { outing.sightings.groupBy { it.day!! } }
+    val places = remember(outing, records) { outing.sightings.mapNotNull { records.place(it.uuid) }.distinct() }
+    val columns = rememberSpeciesColumns(3).count
     LazyColumn(Modifier.fillMaxSize(), contentPadding = pageEnd()) {
-        item("photo") {
-            if (outing.best.photoUrl == null) Spacer(underBack())
-            else UserPhoto(outing.best.photoUrl, outing.best.group, Modifier.fillMaxWidth().height(largePhotoHeight()), large = true)
-        }
-        item("title") {
-            Column(
-                Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(top = WildlifeSpacing.Screen),
-                verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small),
-            ) {
-                Text(outing.title(), Modifier.semantics { heading() }, style = AlbumTheme.type.pageTitleLarge)
-                Text(outing.dates(), style = AlbumTheme.type.lead)
-                Text(outing.counts(), style = AlbumTheme.type.body)
-            }
+        item("cover") {
+            CoverCard(
+                outing.best, outing.title(), outing.dates(),
+                listOf(
+                    sightingsNumber(outing.sightings.size), speciesNumber(outing.speciesCount),
+                    StripNumber(AlbumIcons.Album, outing.new.size, pluralStringResource(R.plurals.figure_first, outing.new.size)),
+                ),
+                actions, places.singleOrNull(),
+            )
         }
         if (outing.new.isNotEmpty()) item("new") { NewSpecies(outing.new, actions) }
-        if (areas.size > 1) {
-            item("map") {
-                SectionHeader(stringResource(R.string.outing_map))
-                AreaMap(
-                    areas, pluralStringResource(R.plurals.outing_map_description, areas.size, areas.size),
-                    stringResource(
-                        if (outing.sightings.all { it.observation.hasExactPlace }) R.string.region_map_note
-                        else R.string.species_map_approximate,
-                    ),
-                )
-            }
-        }
+        if (places.size > 1) item("places") { Places(outing, places, records, actions) }
         for ((day, sightings) in days) {
             item("day-$day") { DayHeading(outing, day, sightings) }
-            val (told, others) = sightings.filter { it.photoUrl != null }.partition { it.observation.note != null }
+            val (told, others) = sightings.partition { it.observation.note != null }
             items(told, key = Sighting::uuid) { NoteCard(it, actions.onSighting) }
-            items(photoRows(others.map(Sighting::ratio), rowWidth), key = { "$day-${it.first}" }) { row ->
-                PhotoRow(others.slice(row), rowWidth, actions.onSighting)
-            }
-            item("names-$day") { Names(sightings, actions.onSighting) }
-        }
-        if (notInAlbum.isNotEmpty()) {
-            item("not-in-album") {
-                SectionHeader(
-                    stringResource(R.string.outing_not_in_album), action = stringResource(R.string.all),
-                    onAction = actions.onNotInAlbum,
-                )
-            }
-            items(notInAlbum, key = Sighting::uuid) {
-                SightingRow(
-                    it, stringResource(if (it.observation.captive) R.string.sighting_captive_text else R.string.sighting_not_identified),
-                    actions.onSighting,
-                )
+            // One or two fill the width.
+            val perRow = minOf(columns, others.size)
+            items(others.chunked(maxOf(perRow, 1)), key = { "$day-${it.first().uuid}" }) { row ->
+                WideCardRow(row, perRow, compact = true) { sighting, modifier -> Tile(sighting, perRow, modifier, actions.onSighting) }
             }
         }
+    }
+}
+
+/** A map and, in one line under it, the names that lead to each place. */
+@Composable
+private fun Places(outing: RecordOuting, places: List<RecordPlace>, records: Records, actions: RecordsActions) {
+    SectionHeader(stringResource(R.string.outing_map))
+    SightingsMap(outing.sightings, records)
+    // The text of the first one, and not its target, begins where the page does.
+    Row(Modifier.fillMaxWidth().horizontalScroll(rememberScrollState()).padding(horizontal = WildlifeSpacing.Small)) {
+        places.forEach { TextLink(it.title(), { actions.onPlace(it.id) }, icon = AlbumIcons.Place) }
     }
 }
 
@@ -135,19 +110,13 @@ private fun Page(outing: RecordOuting, records: Records, actions: RecordsActions
 private fun NewSpecies(new: List<Sighting>, actions: RecordsActions) {
     // Where there is no album yet, they cannot be new in it.
     SectionHeader(stringResource(if (new.any { it.regionKey != null }) R.string.outing_new else R.string.outing_first_time))
-    LazyRow(
-        contentPadding = PaddingValues(horizontal = WildlifeSpacing.Screen),
-        horizontalArrangement = Arrangement.spacedBy(AlbumDimens.GridColumnGap),
-    ) {
-        items(new, key = Sighting::uuid) { sighting ->
-            val card = sighting.card!!
-            SpeciesCard(
-                // The photo of that day, not the best one.
-                card.copy(photoUrl = sighting.photoUrl ?: card.photoUrl),
-                { actions.onSpecies(card.taxonId, card.name, sighting.regionKey) },
-                Modifier.padding(bottom = WildlifeSpacing.Micro).width(118.dp),
-            )
-        }
+    Carousel(new, Sighting::uuid, AlbumDimens.CarouselCard) { sighting, modifier ->
+        val card = sighting.card!!
+        SpeciesCard(
+            // The photo of that day, not the best one.
+            card.copy(photoUrl = sighting.photoUrl ?: card.photoUrl),
+            { actions.onSpecies(card.taxonId, card.name, sighting.regionKey) }, modifier, oneLine = true,
+        )
     }
 }
 
@@ -156,69 +125,52 @@ private fun DayHeading(outing: RecordOuting, day: LocalDate, sightings: List<Sig
     if (outing.days == 1) return SectionHeader(stringResource(R.string.outing_sightings))
     val number = ChronoUnit.DAYS.between(outing.firstDay, day).toInt() + 1
     val place = sightings.mapNotNull(Sighting::placeName).groupingBy { it }.eachCount().maxByOrNull { it.value }?.key
-    Column {
-        SectionHeader(stringResource(R.string.outing_day, number))
-        Text(
-            listOfNotNull(place, day.partText("dMMMM", appLocale())).joinToString(),
-            Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(bottom = WildlifeSpacing.Card),
-            style = AlbumTheme.type.body,
-            color = AlbumTheme.colors.inkSoft,
-        )
-    }
+    SectionHeader(
+        "${stringResource(R.string.outing_day, number)} · ${day.partText("dMMMM", appLocale())}", detail = place.orEmpty(),
+    )
 }
 
 /** A photo with what the user wrote about it. */
 @Composable
-private fun NoteCard(sighting: Sighting, onSighting: (String) -> Unit) {
-    val colors = AlbumTheme.colors
-    Column(
-        Modifier
-            .padding(horizontal = WildlifeSpacing.Screen)
-            .padding(bottom = AlbumDimens.GridRowGap)
-            .fillMaxWidth()
-            .shadow(AlbumDimens.CardElevation, AlbumShapes.CardTwo)
-            .background(colors.card, AlbumShapes.CardTwo)
-            .clip(AlbumShapes.CardTwo)
-            .clickable(onClickLabel = stringResource(R.string.species_open_sighting), role = Role.Button) {
-                onSighting(sighting.uuid)
-            }
-            .padding(7.dp),
-    ) {
-        UserPhoto(
-            sighting.photoUrl, sighting.group,
-            Modifier.fillMaxWidth().aspectRatio(sighting.ratio.coerceAtLeast(1f)).clip(AlbumShapes.CardTwoPhoto), large = true,
-        )
-        Column(Modifier.padding(WildlifeSpacing.Small)) {
-            Text(sighting.title(), style = AlbumTheme.type.cardNameTwo.styled(sighting), color = colors.onCard)
-            Text(
-                sighting.observation.note.orEmpty(), Modifier.padding(top = WildlifeSpacing.Micro),
-                style = AlbumTheme.type.body, color = colors.onCard,
-            )
-        }
+private fun NoteCard(sighting: Sighting, onSighting: (String) -> Unit) = PhotoCard(
+    sighting.ratio.coerceAtLeast(if (sighting.photoUrl == null) 2f else HIGH_RATIO),
+    photo = {
+        UserPhoto(sighting.photoUrl, sighting.group, Modifier.fillMaxSize(), large = true, silhouette = sighting.card?.silhouette)
+        PhotoLabels(sighting.labels())
+    },
+    Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(bottom = AlbumDimens.GridRowGap).fillMaxWidth(), sighting.card?.frameMark(),
+    stringResource(R.string.species_open_sighting), { onSighting(sighting.uuid) },
+) {
+    Column(Modifier.padding(horizontal = WildlifeSpacing.Screen, vertical = WildlifeSpacing.Card), Arrangement.spacedBy(WildlifeSpacing.Micro)) {
+        Text(sighting.title(), style = AlbumTheme.type.cardNameTwo.styled(sighting))
+        Text(sighting.observation.note.orEmpty(), style = AlbumTheme.type.body)
     }
 }
 
-/** Everything seen that day, once each. The new ones in bold. */
+/** One of the photos of a day: a square, or lower when there are only one or two. */
 @Composable
-private fun Names(sightings: List<Sighting>, onSighting: (String) -> Unit) {
-    val species = remember(sightings) {
-        sightings.groupBy { it.card!!.taxonId }.values.map { own -> own.firstOrNull(Sighting::first) ?: own.first() }
-    }
-    Text(
-        buildAnnotatedString {
-            species.forEachIndexed { i, sighting ->
-                if (i > 0) append(", ")
-                withLink(LinkAnnotation.Clickable(sighting.uuid) { onSighting(sighting.uuid) }) {
-                    withStyle(
-                        SpanStyle(
-                            fontWeight = if (sighting.first) FontWeight.Bold else null,
-                            fontStyle = if (sighting.nameIsScientific) FontStyle.Italic else null,
-                        ),
-                    ) { append(sighting.name.orEmpty()) }
-                }
-            }
+private fun Tile(sighting: Sighting, perRow: Int, modifier: Modifier, onSighting: (String) -> Unit) = PhotoTile(
+    sighting.photoUrl, sighting.group, sighting.title(), sighting.labels(),
+    stringResource(R.string.species_open_sighting), { onSighting(sighting.uuid) },
+    modifier.aspectRatio(
+        when (perRow) {
+            1 -> AlbumDimens.PHOTO_RATIO_COMPACT
+            2 -> AlbumDimens.PHOTO_RATIO
+            else -> 1f
         },
-        Modifier.padding(horizontal = WildlifeSpacing.Screen, vertical = WildlifeSpacing.Small),
-        style = AlbumTheme.type.body.copy(lineHeight = AlbumTheme.type.lead.lineHeight),
-    )
-}
+    ),
+    AlbumTheme.type.cardName.styled(sighting), sighting.card,
+)
+
+/** What its photo cannot say. */
+@Composable
+private fun Sighting.labels(): List<String> = listOfNotNull(
+    when {
+        observation.captive -> R.string.sighting_captive
+        card == null -> R.string.sighting_not_identified
+        // With two labels, the drawing in place of the photo has no room.
+        first && photoUrl != null -> R.string.sighting_new
+        else -> null
+    },
+    R.string.species_no_photo.takeIf { photoUrl == null },
+).map { stringResource(it) }

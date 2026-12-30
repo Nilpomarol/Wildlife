@@ -11,9 +11,11 @@ import kotlin.math.floor
 internal fun Observation.mapArea(hiddenFromMap: Set<String> = emptySet()): GeoPoint? {
     val north = latitude ?: return null
     val east = longitude ?: return null
-    if (uuid in hiddenFromMap || north !in -90.0..90.0 || east !in -180.0..180.0) return null
-    return GeoPoint(middle(east), middle(north))
+    return if (uuid in hiddenFromMap) null else mapArea(north, east)
 }
+
+internal fun mapArea(latitude: Double, longitude: Double): GeoPoint? =
+    if (latitude !in -90.0..90.0 || longitude !in -180.0..180.0) null else GeoPoint(middle(longitude), middle(latitude))
 
 private fun middle(degrees: Double) = ((floor(degrees / AREA_DEGREES) + 0.5) * AREA_DEGREES).toFloat()
 

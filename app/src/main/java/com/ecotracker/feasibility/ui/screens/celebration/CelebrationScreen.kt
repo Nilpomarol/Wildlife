@@ -2,347 +2,584 @@ package com.wildlife.feasibility.ui.screens.celebration
 
 import android.content.res.Configuration
 import androidx.activity.compose.BackHandler
+import androidx.annotation.StringRes
 import androidx.compose.animation.core.Animatable
-import androidx.compose.animation.core.FastOutSlowInEasing
 import androidx.compose.animation.core.LinearEasing
-import androidx.compose.animation.core.LinearOutSlowInEasing
 import androidx.compose.animation.core.tween
+import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.ExperimentalLayoutApi
+import androidx.compose.foundation.layout.FlowRow
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
+import androidx.compose.foundation.layout.RowScope
 import androidx.compose.foundation.layout.aspectRatio
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.safeDrawingPadding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
-import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.verticalScroll
-import androidx.compose.material3.HorizontalDivider
+import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
+import androidx.compose.runtime.mutableIntStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.runtime.setValue
+import androidx.compose.runtime.snapshotFlow
 import androidx.compose.ui.Alignment
-import androidx.compose.ui.BiasAlignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.draw.drawWithContent
 import androidx.compose.ui.draw.shadow
+import androidx.compose.ui.geometry.Offset
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.clipRect
 import androidx.compose.ui.graphics.graphicsLayer
+import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalDensity
+import androidx.compose.ui.platform.LocalView
 import androidx.compose.ui.res.pluralStringResource
-import androidx.compose.ui.res.stringArrayResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.clearAndSetSemantics
+import androidx.compose.ui.semantics.contentDescription
 import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.semantics.paneTitle
 import androidx.compose.ui.semantics.semantics
-import androidx.compose.ui.text.SpanStyle
 import androidx.compose.ui.text.TextStyle
-import androidx.compose.ui.text.buildAnnotatedString
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.ui.text.withStyle
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.R
-import com.wildlife.feasibility.game.posterLayers
+import com.wildlife.feasibility.ui.album.AlbumIcons
+import com.wildlife.feasibility.ui.album.AWARD_STARS
+import com.wildlife.feasibility.ui.album.AwardEmblem
+import com.wildlife.feasibility.ui.album.Carousel
+import com.wildlife.feasibility.ui.album.ChangingAward
+import com.wildlife.feasibility.ui.album.Diamonds
 import com.wildlife.feasibility.ui.album.LARGE_TEXT
 import com.wildlife.feasibility.ui.album.LargeCard
+import com.wildlife.feasibility.ui.album.Pill
+import com.wildlife.feasibility.ui.album.ProgressBar
+import com.wildlife.feasibility.ui.album.Rank
 import com.wildlife.feasibility.ui.album.RankEmblem
-import com.wildlife.feasibility.ui.album.RegionPoster
+import com.wildlife.feasibility.ui.album.RegionCard
+import com.wildlife.feasibility.ui.album.SectionHeader
+import com.wildlife.feasibility.ui.album.SpeciesCard
 import com.wildlife.feasibility.ui.album.SpeciesCardModel
 import com.wildlife.feasibility.ui.album.SpeciesCardRow
 import com.wildlife.feasibility.ui.album.SpeciesCardSize
 import com.wildlife.feasibility.ui.album.SpeciesSilhouette
-import com.wildlife.feasibility.ui.album.SpeciesThumbnail
-import com.wildlife.feasibility.ui.album.TextLink
 import com.wildlife.feasibility.ui.album.UserPhoto
-import com.wildlife.feasibility.ui.album.VERY_LARGE_TEXT
 import com.wildlife.feasibility.ui.album.WildlifeButton
 import com.wildlife.feasibility.ui.album.WildlifeSheet
+import com.wildlife.feasibility.ui.album.diamonds
 import com.wildlife.feasibility.ui.album.regionName
 import com.wildlife.feasibility.ui.album.speciesColumns
+import com.wildlife.feasibility.ui.album.title
+import com.wildlife.feasibility.ui.screens.collection.Album
 import com.wildlife.feasibility.ui.screens.collection.appLocale
 import com.wildlife.feasibility.ui.screens.collection.longText
 import com.wildlife.feasibility.ui.screens.collection.text
+import com.wildlife.feasibility.ui.screens.profile.Experience
+import com.wildlife.feasibility.ui.screens.profile.detail
 import com.wildlife.feasibility.ui.screens.profile.number
 import com.wildlife.feasibility.ui.screens.profile.onCard
-import com.wildlife.feasibility.ui.screens.records.Sighting
-import com.wildlife.feasibility.ui.screens.records.Thumbnail
+import com.wildlife.feasibility.ui.screens.profile.title
 import com.wildlife.feasibility.ui.screens.records.dates
-import com.wildlife.feasibility.ui.screens.records.styled
 import com.wildlife.feasibility.ui.screens.records.title
+import com.wildlife.feasibility.ui.theme.AlbumColors
 import com.wildlife.feasibility.ui.theme.AlbumDimens
+import com.wildlife.feasibility.ui.theme.AlbumFixedColors
 import com.wildlife.feasibility.ui.theme.AlbumMotion
 import com.wildlife.feasibility.ui.theme.AlbumShapes
 import com.wildlife.feasibility.ui.theme.AlbumTheme
+import com.wildlife.feasibility.ui.theme.AwardColors
 import com.wildlife.feasibility.ui.theme.CelebrationTheme
-import com.wildlife.feasibility.ui.theme.RegionTheme
+import com.wildlife.feasibility.ui.theme.ListCompleteColors
+import com.wildlife.feasibility.ui.theme.LocalAppRegion
+import com.wildlife.feasibility.ui.theme.MotionStep
+import com.wildlife.feasibility.ui.theme.NewRankColors
 import com.wildlife.feasibility.ui.theme.WildlifeSpacing
+import com.wildlife.feasibility.ui.theme.awardColors
+import com.wildlife.feasibility.ui.theme.celebrationColors
+import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.launch
 
 /** Every one of them also closes the celebration. */
 data class CelebrationActions(
     val onDone: () -> Unit = {},
-    val onRecords: () -> Unit = {},
-    val onCollection: () -> Unit = {},
-    val onAlbum: (regionKey: String, seriesKey: String?) -> Unit = { _, _ -> },
-    val onSpecies: (taxonId: Long, name: String, regionKey: String?) -> Unit = { _, _, _ -> },
+    val onRegion: (regionKey: String) -> Unit = {},
+    val onSpecies: (SpeciesCardModel) -> Unit = {},
     val onSighting: (uuid: String) -> Unit = {},
 )
 
-/** What is new, over the current screen: `docs/style.md` §10.10. */
+/** What is new, one [steps] after another, over the current screen: `docs/style.md` §10.10. */
 @Composable
-fun Celebrate(celebration: CelebrationUi, actions: CelebrationActions) = AlbumTheme {
-    when (celebration) {
-        is CelebrationUi.Page -> key(celebration::class) { MovingPage(celebration, actions) }
-        is CelebrationUi.Sheet -> WildlifeSheet(celebration.title(), actions.onDone, opensFully = true) {
-            SheetContent(celebration, actions)
+fun Celebrate(steps: List<CelebrationUi>, actions: CelebrationActions) = AlbumTheme {
+    var at by rememberSaveable { mutableIntStateOf(0) }
+    // What the user wants to see, once nothing is left to celebrate.
+    var wanted by rememberSaveable { mutableStateOf<String?>(null) }
+    val next: () -> Unit = {
+        val sighting = wanted
+        if (at < steps.lastIndex) at++ else if (sighting != null) actions.onSighting(sighting) else actions.onDone()
+    }
+    when (val step = steps[at.coerceAtMost(steps.lastIndex)]) {
+        is CelebrationUi.Page -> key(at) { MovingPage(step, fades = steps.getOrNull(at - 1) !is CelebrationUi.Page, next, actions) }
+        is CelebrationUi.Sheet -> WildlifeSheet(step.title(), next, opensFully = true) {
+            SheetContent(step, next) {
+                wanted = it
+                next()
+            }
         }
     }
 }
 
 /** With reduced motion Android runs the whole motion in no time. */
 @Composable
-private fun MovingPage(page: CelebrationUi.Page, actions: CelebrationActions) {
-    val end = if (page is CelebrationUi.NewSpecies) AlbumMotion.LAYER_RISES.endMs else AlbumMotion.PAGE_APPEARS.endMs
+private fun MovingPage(page: CelebrationUi.Page, fades: Boolean, onNext: () -> Unit, actions: CelebrationActions) {
+    val score = remember(page) { page.score() }
+    val end = score.endMs
     // Turning the phone does not begin it again.
     var begun by rememberSaveable { mutableStateOf(false) }
     val elapsed = remember { Animatable(if (begun) end.toFloat() else 0f) }
     val scope = rememberCoroutineScope()
+    val view = LocalView.current
     LaunchedEffect(Unit) {
-        if (!begun) {
-            begun = true
-            elapsed.animateTo(end.toFloat(), tween(end, easing = LinearEasing))
+        if (begun) return@LaunchedEffect
+        begun = true
+        launch {
+            for ((moment, feel) in score.beats) {
+                val now = snapshotFlow { elapsed.value }.first { it >= moment }
+                if (now < moment + LATE_MS) view.performHapticFeedback(feel)
+            }
         }
+        elapsed.animateTo(end.toFloat(), tween(end, easing = LinearEasing))
     }
-    BackHandler(onBack = actions.onDone)
-    CelebrationPage(page, { elapsed.value }, { scope.launch { elapsed.snapTo(end.toFloat()) } }, actions)
+    BackHandler(onBack = onNext)
+    CelebrationPage(page, { elapsed.value }, { scope.launch { elapsed.snapTo(end.toFloat()) } }, onNext, actions, fades)
 }
 
 /**
  * @param elapsedMs since it began to appear.
  * @param onSkip shows it as it is at the end.
+ * @param fades false after another page.
  */
 @Composable
 internal fun CelebrationPage(
-    page: CelebrationUi.Page, elapsedMs: () -> Float, onSkip: () -> Unit, actions: CelebrationActions,
+    page: CelebrationUi.Page, elapsedMs: () -> Float, onSkip: () -> Unit, onNext: () -> Unit, actions: CelebrationActions,
+    fades: Boolean = true,
 ) = AlbumTheme {
-    CelebrationTheme {
+    val score = remember(page) { page.score() }
+    CelebrationTheme(page.colors()) {
+        val motion = Motion(score, elapsedMs, onSkip, onNext, fades)
         when (page) {
-            is CelebrationUi.Past -> Past(page, elapsedMs, actions)
-            is CelebrationUi.NewSpecies -> NewSpecies(page, elapsedMs, onSkip, actions)
-            is CelebrationUi.Several -> Several(page, elapsedMs, actions)
+            is CelebrationUi.Past -> Past(page, motion, actions)
+            is CelebrationUi.NewSpecies -> NewSpecies(page, motion)
+            is CelebrationUi.Several -> Several(page, motion)
+            is CelebrationUi.ListComplete -> ListComplete(page, motion)
+            is CelebrationUi.NewAward -> NewAward(page, motion)
+            is CelebrationUi.NewRank -> NewRank(page, motion)
         }
     }
 }
 
+private class Motion(
+    val score: CelebrationScore, val elapsedMs: () -> Float, val onSkip: () -> Unit, val onNext: () -> Unit, val fades: Boolean,
+)
+
+internal fun CelebrationUi.Page.score(): CelebrationScore = when (this) {
+    is CelebrationUi.NewSpecies -> CelebrationScore(
+        cards = 1, photoMs = AlbumMotion.PHOTO_MS, stamp = sighting.card?.isMarked == true, reasons = xp.size, panels = 1 + reached.size,
+    )
+    is CelebrationUi.Several -> CelebrationScore(
+        cards = minOf(cards.size, CARDS_AT_ONCE), stamp = cards.any { it.icon || it.essential }, reasons = xp.size, panels = 1 + reached.size,
+    )
+    is CelebrationUi.ListComplete -> CelebrationScore(cards = cards.size, panels = reached.size)
+    is CelebrationUi.NewAward -> CelebrationScore(
+        cards = 1, photoMs = if (award.regionKey != null) AlbumMotion.REGION_MS else AlbumMotion.RING_MS, stamp = true,
+        panels = if (award.next == null) 0 else 1,
+    )
+    is CelebrationUi.NewRank -> CelebrationScore(cards = 1, photoMs = AlbumMotion.RING_MS, stamp = true, panels = 1)
+    is CelebrationUi.Past -> CelebrationScore(panels = 3)
+}
+
+@Composable
+private fun CelebrationUi.Page.colors(): AlbumColors = when (this) {
+    is CelebrationUi.NewSpecies -> celebrationColors(region?.regionKey ?: sighting.regionKey ?: LocalAppRegion.current)
+    is CelebrationUi.Several -> celebrationColors(region?.regionKey ?: LocalAppRegion.current)
+    is CelebrationUi.Past -> celebrationColors(LocalAppRegion.current)
+    is CelebrationUi.ListComplete -> ListCompleteColors
+    is CelebrationUi.NewAward -> if (award.regionKey != null) celebrationColors(award.regionKey) else awardColors(award.award.color)
+    is CelebrationUi.NewRank -> NewRankColors
+}
+
 /**
- * The orange page, with its button always in view. In landscape the picture is on the left.
+ * Everything in the middle, with the button always in view. In landscape the picture is on the left. A phone
+ * with little room follows what appears.
  *
- * @param pictureFirst false when the picture goes under the heading.
+ * @param rays when light opens behind the picture. Only for what is rare.
+ * @param pieces of paper in the first burst.
  */
 @Composable
 private fun Frame(
     title: String,
-    elapsedMs: () -> Float,
-    button: String,
-    onButton: () -> Unit,
-    pictureFirst: Boolean,
+    motion: Motion,
     picture: @Composable () -> Unit,
-    heading: @Composable ColumnScope.() -> Unit,
-    onSkip: () -> Unit = {},
-    end: Modifier = Modifier,
+    lead: String? = null,
+    rays: MotionStep? = null,
+    pieces: Int = MANY_PIECES,
+    colors: List<Color> = AlbumTheme.colors.chart + AlbumTheme.colors.number + AlbumTheme.colors.ink,
     below: @Composable ColumnScope.() -> Unit,
 ) {
-    val landscape = LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE
-    val text: @Composable (Modifier, Boolean) -> Unit = { modifier, withPicture ->
-        Column(modifier) {
-            Column(
-                Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(top = WildlifeSpacing.Section),
-                // A single species is short: what it changed rests on the button.
-                if (pictureFirst) Arrangement.SpaceBetween else Arrangement.Top,
-            ) {
-                Column {
-                    if (withPicture && pictureFirst) {
-                        picture()
-                        Spacer(Modifier.height(WildlifeSpacing.Section))
-                    }
-                    heading()
-                    if (withPicture && !pictureFirst) picture()
-                }
-                Column(end.padding(vertical = WildlifeSpacing.Screen).fillMaxWidth(), content = below)
-            }
-            WildlifeButton(button, onButton, end.padding(top = WildlifeSpacing.Small, bottom = WildlifeSpacing.Screen))
+    val score = motion.score
+    val elapsedMs = motion.elapsedMs
+    val theme = AlbumTheme.colors
+    val scroll = rememberScrollState()
+    var middle by remember { mutableStateOf(Offset.Unspecified) }
+    LaunchedEffect(score) {
+        val now = snapshotFlow { elapsedMs() }.first { it >= score.total.startMs }
+        if (now < score.endMs) scroll.animateScrollTo(scroll.maxValue, tween(AlbumMotion.PANEL_MS))
+    }
+    val heading: @Composable () -> Unit = {
+        Column(
+            Modifier.fillMaxWidth().padding(horizontal = WildlifeSpacing.Screen).pops(score.title, elapsedMs),
+            horizontalAlignment = Alignment.CenterHorizontally,
+        ) {
+            if (lead != null) Text(lead, style = AlbumTheme.type.lead, textAlign = TextAlign.Center)
+            Text(title, Modifier.semantics { heading() }, style = largest(), textAlign = TextAlign.Center)
         }
     }
+    val shown: @Composable () -> Unit = {
+        Box(Modifier.onGloballyPositioned { middle = it.positionInRoot() + Offset(it.size.width / 2f, it.size.height / 2f) }) { picture() }
+    }
+    val button: @Composable () -> Unit = {
+        WildlifeButton(
+            stringResource(R.string.celebration_continue),
+            // It cannot be seen yet, so the tap was to skip the motion.
+            { if (score.button.at(elapsedMs()) < 1f) motion.onSkip() else motion.onNext() },
+            Modifier.padding(horizontal = WildlifeSpacing.Screen, vertical = WildlifeSpacing.Card).pops(score.button, elapsedMs),
+        )
+    }
+    val room = Arrangement.spacedBy(WildlifeSpacing.Screen, Alignment.CenterVertically)
     Box(
         Modifier
             .fillMaxSize()
-            .graphicsLayer { alpha = AlbumMotion.PAGE_APPEARS.at(elapsedMs()) }
-            .background(AlbumTheme.colors.page)
-            .pointerInput(Unit) { detectTapGestures { onSkip() } }
-            .semantics { paneTitle = title }
-            .safeDrawingPadding()
-            .padding(horizontal = WildlifeSpacing.Section),
-    ) {
-        if (!landscape) text(Modifier.fillMaxSize(), true) else {
-            Row(Modifier.fillMaxSize(), Arrangement.spacedBy(WildlifeSpacing.Section), Alignment.CenterVertically) {
-                Box(
-                    (if (pictureFirst) Modifier else Modifier.weight(1f))
-                        .verticalScroll(rememberScrollState()).padding(vertical = WildlifeSpacing.Small),
-                ) { picture() }
-                text(Modifier.weight(1f), false)
+            .graphicsLayer { alpha = if (motion.fades) (elapsedMs() / AlbumMotion.PAGE_MS).coerceIn(0f, 1f) else 1f }
+            .background(theme.page)
+            .drawBehind {
+                val from = if (middle == Offset.Unspecified) center else middle
+                drawCircle(Brush.radialGradient(listOf(theme.slot, theme.page), from, size.minDimension * 0.8f), size.minDimension * 0.8f, from)
+                if (rays != null) rays(from, rays.at(elapsedMs()), theme.number)
             }
+            .pointerInput(Unit) { detectTapGestures { motion.onSkip() } }
+            .semantics { paneTitle = title },
+    ) {
+        if (LocalConfiguration.current.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+            Row(Modifier.fillMaxSize().safeDrawingPadding(), verticalAlignment = Alignment.CenterVertically) {
+                Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(vertical = WildlifeSpacing.Screen), room, Alignment.CenterHorizontally) { shown() }
+                Column(Modifier.weight(1f)) {
+                    Column(Modifier.weight(1f).verticalScroll(scroll).padding(vertical = WildlifeSpacing.Screen), room, Alignment.CenterHorizontally) {
+                        heading()
+                        below()
+                    }
+                    button()
+                }
+            }
+        } else {
+            Column(Modifier.fillMaxSize().safeDrawingPadding()) {
+                Column(
+                    Modifier.weight(1f).verticalScroll(scroll).padding(vertical = WildlifeSpacing.Screen), room, Alignment.CenterHorizontally,
+                ) {
+                    heading()
+                    shown()
+                    below()
+                }
+                button()
+            }
+        }
+        Canvas(Modifier.matchParentSize()) {
+            val from = if (middle == Offset.Unspecified) center else middle
+            confetti(from, score.burst.at(elapsedMs()), pieces, colors)
+            score.stampBurst?.let { confetti(from, it.at(elapsedMs()), MANY_PIECES, colors) }
         }
     }
 }
 
+private val Side = Modifier.padding(horizontal = WildlifeSpacing.Screen)
+
 @Composable
-private fun NewSpecies(
-    page: CelebrationUi.NewSpecies, elapsedMs: () -> Float, onSkip: () -> Unit, actions: CelebrationActions,
-) {
-    val sighting = page.sighting
-    val regionKey = sighting.regionKey
+private fun NewSpecies(page: CelebrationUi.NewSpecies, motion: Motion) {
+    val card = page.sighting.card
     Frame(
-        title = stringResource(R.string.xp_one_new_species),
-        elapsedMs = elapsedMs,
-        button = stringResource(if (regionKey != null) R.string.celebration_add else R.string.celebration_open_collection),
-        onButton = {
-            when {
-                // It cannot be seen yet, so the tap was to skip the motion.
-                AlbumMotion.CHANGE_APPEARS.at(elapsedMs()) < 1f -> onSkip()
-                regionKey != null -> actions.onAlbum(regionKey, page.seriesKey)
-                else -> actions.onCollection()
-            }
-        },
-        pictureFirst = true,
-        picture = { sighting.card?.let { NewCard(it, sighting.photoUrl, elapsedMs) } },
-        heading = {
-            Column(Modifier.graphicsLayer { alpha = AlbumMotion.NAME_APPEARS.at(elapsedMs()) }) {
-                val place = sighting.placeName ?: sighting.regionText?.text()
-                Text(listOfNotNull(stringResource(R.string.sighting_first), place).joinToString(), style = AlbumTheme.type.lead)
-                Title(sighting.title(), titleStyle(sighting.title()).styled(sighting))
-                XpRows(page.xp)
-            }
-        },
-        onSkip = onSkip,
-        end = Modifier.graphicsLayer { alpha = AlbumMotion.CHANGE_APPEARS.at(elapsedMs()) },
-    ) { Change(page.change, page.speciesFound) { FastOutSlowInEasing.transform(AlbumMotion.LAYER_RISES.at(elapsedMs())) } }
+        stringResource(R.string.celebration_new_title), motion, { NewCard(page, motion) },
+        lead = page.sighting.day?.longText(appLocale()),
+        rays = motion.score.stampBurst.takeIf { card?.icon == true || card?.essential == true },
+        pieces = FEW_PIECES,
+    ) {
+        Experience(page.xp, motion)
+        Panels(page.region, page.speciesFound, page.reached, motion)
+    }
 }
 
-/** The card lands, and then the photo fills the silhouette from the bottom up. */
+/** Whether the stamp is on its place, so that the card takes its frame. */
 @Composable
-private fun NewCard(card: SpeciesCardModel, photoUrl: String?, elapsedMs: () -> Float) {
+private fun Motion.marked() = remember(score, elapsedMs) { derivedStateOf { score.stamp == null || score.stamp.at(elapsedMs()) == 1f } }
+
+/** It gets a stamp for being one of the few. */
+private val SpeciesCardModel.isMarked: Boolean get() = icon || essential || diamonds > 0
+
+/** The card lands, the photo fills the silhouette from the bottom up, and then comes the stamp. */
+@Composable
+private fun NewCard(page: CelebrationUi.NewSpecies, motion: Motion) {
+    val sighting = page.sighting
+    val card = sighting.card ?: return
+    val score = motion.score
+    val elapsedMs = motion.elapsedMs
+    val marked by motion.marked()
     val phone = LocalConfiguration.current
-    val height = phone.screenHeightDp
-    // So that the name and what it brings fit under it, or next to it.
-    val landscape = phone.orientation == Configuration.ORIENTATION_LANDSCAPE
-    val width = if (landscape) (height - 150).coerceIn(150, 270)
-    else (height * 28 / 100).coerceIn(170, 324)
-    Box(if (landscape) Modifier else Modifier.fillMaxWidth(), Alignment.Center) {
+    // So that what it brings fits under it, or next to it.
+    val width = if (phone.orientation == Configuration.ORIENTATION_LANDSCAPE) (phone.screenHeightDp - 150).coerceIn(190, 330)
+    else (phone.screenHeightDp * 37 / 100).coerceIn(220, minOf(400, phone.screenWidthDp - 64))
+    Box(
+        Modifier.width(width.dp).lands(score.cards.first(), elapsedMs)
+            .then(score.shake?.let { Modifier.shakes(it, elapsedMs) } ?: Modifier),
+    ) {
         LargeCard(
-            card, scientificName = null,
-            Modifier
-                .width(width.dp)
-                .graphicsLayer {
-                    val landed = LinearOutSlowInEasing.transform(AlbumMotion.CARD_LANDS.at(elapsedMs()))
-                    alpha = landed
-                    translationY = (landed - 1) * FALL.toPx()
-                    scaleX = 1 + (1 - landed) * 0.04f
-                    scaleY = scaleX
-                }
-                .shadow(AlbumDimens.CardElevation, AlbumShapes.Page)
-                // The heading of the page says the same.
-                .clearAndSetSemantics {},
+            if (marked) card else card.copy(icon = false, essential = false), scientificName = null,
+            Modifier.shadow(AlbumDimens.CardElevation, AlbumShapes.Large),
+            line = sighting.placeName ?: sighting.regionText?.text(),
         ) {
             Box(
-                Modifier.fillMaxWidth().aspectRatio(1f).clip(AlbumShapes.PagePhoto).background(AlbumTheme.colors.cardRule),
+                Modifier.fillMaxWidth().aspectRatio(AlbumDimens.PHOTO_RATIO).clip(AlbumShapes.Photo).background(AlbumTheme.colors.cardRule),
                 contentAlignment = Alignment.Center,
             ) {
-                SpeciesSilhouette(card.silhouette, card.group, Modifier.fillMaxSize(0.82f))
+                SpeciesSilhouette(card.silhouette, card.group, Modifier.fillMaxSize(0.82f), AlbumTheme.colors.silhouette)
                 UserPhoto(
-                    photoUrl, card.group,
+                    sighting.photoUrl, card.group,
                     Modifier.fillMaxSize().drawWithContent {
-                        val filled = FastOutSlowInEasing.transform(AlbumMotion.PHOTO_FILLS.at(elapsedMs()))
+                        val filled = eased(score.photo!!.at(elapsedMs()))
                         clipRect(top = size.height * (1 - filled)) { this@drawWithContent.drawContent() }
                     },
                     large = true, silhouette = card.silhouette,
                 )
             }
         }
+        if (score.stamp != null) Stamp(card, Modifier.align(Alignment.TopEnd).offset(12.dp, (-14).dp).stamps(score.stamp, elapsedMs))
+    }
+}
+
+/**
+ * What the species is, in the colour of its frame. The card says it to screen readers.
+ *
+ * @param small for one card of many.
+ */
+@Composable
+private fun Stamp(card: SpeciesCardModel, modifier: Modifier, small: Boolean = false) {
+    val colors = AlbumTheme.colors
+    val (text, fill, ink) = when {
+        card.icon -> Triple(R.string.species_icon, colors.iconFrame, colors.onCard)
+        card.essential -> Triple(R.string.species_essential, colors.essentialFrame, AlbumFixedColors.OnStrong)
+        else -> Triple(card.rarity?.title ?: return, colors.card, colors.onCard)
+    }
+    Row(
+        modifier.clearAndSetSemantics {}.shadow(AlbumDimens.CardElevation, AlbumShapes.Card).background(fill, AlbumShapes.Card)
+            .border(AlbumDimens.Outline, ink, AlbumShapes.Card).padding(
+                horizontal = if (small) WildlifeSpacing.Small else WildlifeSpacing.Card,
+                vertical = if (small) WildlifeSpacing.Micro else WildlifeSpacing.Small,
+            ),
+        Arrangement.spacedBy(if (small) WildlifeSpacing.Micro else WildlifeSpacing.Small), Alignment.CenterVertically,
+    ) {
+        if (card.icon || card.essential) Icon(AlbumIcons.Star, null, Modifier.size(AlbumDimens.SmallIcon), tint = ink)
+        Text(stringResource(text) + "!", style = if (small) AlbumTheme.type.label else AlbumTheme.type.section, color = ink, maxLines = 1)
+        if (card.diamonds > 0) Diamonds(card.diamonds, size = 18.dp)
     }
 }
 
 @Composable
-private fun Several(page: CelebrationUi.Several, elapsedMs: () -> Float, actions: CelebrationActions) = Frame(
-    title = stringResource(R.string.celebration_news),
-    elapsedMs = elapsedMs,
-    button = stringResource(R.string.celebration_open_collection),
-    onButton = page.change?.let { { actions.onAlbum(it.regionKey, null) } } ?: actions.onCollection,
-    pictureFirst = false,
+private fun Several(page: CelebrationUi.Several, motion: Motion) = Frame(
+    pluralStringResource(R.plurals.celebration_new_species, page.cards.size, page.cards.size), motion,
     picture = {
-        Column {
-            val columns = speciesColumns(3, LocalDensity.current.fontScale, landscape = false)
-            val regions = page.cards.associate { it.card!!.taxonId to it.regionKey }
-            page.cards.mapNotNull(Sighting::card).chunked(columns.count).forEach { row ->
-                SpeciesCardRow(row, columns, { actions.onSpecies(it.taxonId, it.name, regions[it.taxonId]) })
+        Carousel(page.cards, SpeciesCardModel::taxonId, AlbumDimens.CarouselWide) { card, modifier ->
+            val place = page.cards.indexOf(card)
+            val stamp = motion.score.stamp?.takeIf { card.icon || card.essential }
+            val marked by motion.marked()
+            Box(modifier.lands(motion.score.cards.getOrElse(place) { motion.score.cards.last() }, motion.elapsedMs, place)) {
+                SpeciesCard(
+                    if (marked) card else card.copy(icon = false, essential = false), null, Modifier.fillMaxWidth(), SpeciesCardSize.Two, oneLine = true,
+                )
+                if (stamp != null) Stamp(card, Modifier.align(Alignment.TopEnd).offset(4.dp, (-10).dp).stamps(stamp, motion.elapsedMs), small = true)
             }
-            page.others.forEach { (text, count) -> Text(pluralStringResource(text, count, count), style = AlbumTheme.type.body) }
         }
     },
-    heading = {
-        val outing = page.outing?.let { "${it.title()}, ${it.dates()}" }
-        Text(outing ?: stringResource(R.string.celebration_news), style = AlbumTheme.type.lead)
-        Title(
-            pluralStringResource(R.plurals.celebration_new_species, page.newSpecies, page.newSpecies),
-            modifier = Modifier.padding(bottom = WildlifeSpacing.Screen),
-        )
-    },
+    lead = page.outing?.let { "${it.title()}, ${it.dates()}" },
 ) {
-    XpRows(page.xp, page.totalXp)
-    Spacer(Modifier.height(WildlifeSpacing.Section))
-    Change(page.change, page.speciesFound)
+    Experience(page.xp, motion)
+    if (page.others.isNotEmpty()) {
+        Pills(Side.rises { motion.score.panels.first().at(motion.elapsedMs()) }) {
+            page.others.forEach { (text, count) -> Pill(otherIcon(text), pluralStringResource(text, count, count)) }
+        }
+    }
+    Panels(page.region, page.speciesFound, page.reached, motion)
 }
 
+/** All of them on a gold page, dealt one after another. */
 @Composable
-private fun Past(page: CelebrationUi.Past, elapsedMs: () -> Float, actions: CelebrationActions) = Frame(
-    title = stringResource(R.string.celebration_past),
-    elapsedMs = elapsedMs,
-    button = stringResource(R.string.celebration_past_open),
-    onButton = actions.onRecords,
-    pictureFirst = false,
+private fun ListComplete(page: CelebrationUi.ListComplete, motion: Motion) = Frame(
+    stringResource(R.string.celebration_list), motion,
     picture = {
-        Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
-            page.photos.chunked(PHOTOS_ACROSS).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
-                    row.forEach { SpeciesThumbnail(it, Modifier.weight(1f)) }
-                    repeat(PHOTOS_ACROSS - row.size) { Spacer(Modifier.weight(1f)) }
+        val columns = speciesColumns(3, LocalDensity.current.fontScale, landscape = false)
+        Column(Side) {
+            page.cards.chunked(columns.count).forEachIndexed { row, cards ->
+                SpeciesCardRow(cards, columns, null, each = { i ->
+                    val place = row * columns.count + i
+                    Modifier.lands(motion.score.cards[place], motion.elapsedMs, place)
+                })
+            }
+        }
+    },
+    lead = stringResource(if (page.icons) R.string.icons else R.string.essentials) + " · " + regionName(page.regionKey),
+    rays = motion.score.burst,
+) {
+    Experience(listOf(R.string.xp_icons to page.xp), motion)
+    page.reached.forEachIndexed { i, it -> ReachedPanel(it, Side, motion.panel(i)) }
+}
+
+/** The badge lands as it was, changes, and then its star falls on it. The last star brings the gold. */
+@Composable
+private fun NewAward(page: CelebrationUi.NewAward, motion: Motion) {
+    val (award, from) = page
+    val score = motion.score
+    val elapsedMs = motion.elapsedMs
+    val complete = award.next == null
+    val gold = listOf(AwardColors.Gold, AwardColors.Edge)
+    Frame(
+        stringResource(
+            if (complete) R.string.celebration_award_complete else if (from == 0) R.string.celebration_award_new else R.string.celebration_star_new,
+        ),
+        motion,
+        picture = {
+            ChangingAward(
+                award.award, from, award.stars, award.regionKey,
+                change = { eased(score.photo!!.at(elapsedMs())) },
+                newStars = { falling(score.stamp!!.at(elapsedMs())) },
+                Modifier.padding(vertical = WildlifeSpacing.Card).size(if (LocalConfiguration.current.screenHeightDp < 700) 170.dp else 230.dp)
+                    .lands(score.cards.first(), elapsedMs).shakes(score.shake!!, elapsedMs).clearAndSetSemantics {},
+            )
+        },
+        rays = score.stampBurst.takeIf { complete }, pieces = 0,
+        colors = if (complete) gold else gold + AwardColors.Shape + award.award.color,
+    ) {
+        Column(Side.pops(score.total, elapsedMs), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(award.title(), style = largest(), color = AlbumTheme.colors.number, textAlign = TextAlign.Center)
+            Text(
+                award.award.levels.getOrNull(award.stars - 1)?.let { pluralStringResource(award.award.unit, it, it) }
+                    ?: stringResource(R.string.award_stars, award.stars, AWARD_STARS),
+                style = AlbumTheme.type.lead, textAlign = TextAlign.Center,
+            )
+            award.detail()?.let { Text(it, style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft, textAlign = TextAlign.Center) }
+        }
+        award.next?.let { next ->
+            Panel(Side, motion.panel(0)) {
+                Column(Modifier.weight(1f), Arrangement.spacedBy(WildlifeSpacing.Small)) {
+                    Row(horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
+                        Text(
+                            stringResource(R.string.award_next) + (next.name?.let { " · " + stringResource(it) } ?: ""),
+                            Modifier.weight(1f), style = AlbumTheme.type.label,
+                        )
+                        Text(stringResource(R.string.count_of, next.done, next.total), style = AlbumTheme.type.label, color = AlbumTheme.colors.number)
+                    }
+                    ProgressBar(next.part * eased(motion.panel(0)()))
                 }
             }
         }
-    },
-    heading = {
-        val sightings = pluralStringResource(R.plurals.sightings, page.sightings, page.sightings)
-        Text(stringResource(R.string.celebration_past), style = AlbumTheme.type.lead)
-        Title(if (page.species == 0) sightings else pluralStringResource(R.plurals.species_count, page.species, page.species))
+    }
+}
+
+/** The ring of the old emblem fills up, and the new one comes out of it. */
+@Composable
+private fun NewRank(page: CelebrationUi.NewRank, motion: Motion) {
+    val score = motion.score
+    val elapsedMs = motion.elapsedMs
+    Frame(
+        stringResource(R.string.celebration_rank), motion,
+        picture = {
+            val changed by remember(score, elapsedMs) { derivedStateOf { score.stamp!!.at(elapsedMs()) == 1f } }
+            Box(Modifier.pops(score.cards.first(), elapsedMs).transforms(score, elapsedMs)) {
+                RankEmblem(
+                    if (changed) page.to else page.from,
+                    Modifier.size(if (LocalConfiguration.current.screenHeightDp < 700) 170.dp else 230.dp).onCard().clearAndSetSemantics {},
+                    progress = if (changed) null else 0.5f + 0.5f * score.photo!!.at(elapsedMs()),
+                )
+            }
+        },
+        rays = score.stampBurst, pieces = 0,
+    ) {
+        Column(Side.pops(score.total, elapsedMs), horizontalAlignment = Alignment.CenterHorizontally) {
+            Text(stringResource(page.to.title), style = largest(), color = AlbumTheme.colors.number, textAlign = TextAlign.Center)
+            Text(stringResource(R.string.celebration_rank_before, stringResource(page.from.title)), style = AlbumTheme.type.lead)
+        }
+        Panel(Side, motion.panel(0)) {
+            Box(Modifier.weight(1f)) { Experience(page.progress, page.progress.levelFraction * eased(motion.panel(0)())) }
+        }
+    }
+}
+
+@Composable
+private fun Past(page: CelebrationUi.Past, motion: Motion, actions: CelebrationActions) {
+    val sightings = pluralStringResource(R.plurals.sightings, page.sightings, page.sightings)
+    val species = if (page.species == 0) sightings else pluralStringResource(R.plurals.species_count, page.species, page.species)
+    Frame(
+        species, motion,
+        picture = {
+            if (page.photos.isNotEmpty()) Column(Modifier.rises(motion.panel(0))) {
+                SectionHeader(stringResource(R.string.celebration_past_species), first = true)
+                Carousel(page.photos, SpeciesCardModel::taxonId, AlbumDimens.CarouselCard) { card, modifier ->
+                    SpeciesCard(card, { actions.onSpecies(card) }, modifier, oneLine = true)
+                }
+            }
+        },
+        lead = stringResource(R.string.celebration_past),
+    ) {
+        if (page.regions.isNotEmpty()) Column(Modifier.rises(motion.panel(1))) {
+            SectionHeader(stringResource(R.string.home_regions), first = true)
+            Carousel(page.regions, Album::regionKey, AlbumDimens.CarouselWide) { album, modifier ->
+                RegionCard(
+                    album.regionKey, album.found, stringResource(R.string.count_of, album.found, album.total),
+                    { actions.onRegion(album.regionKey) }, modifier, small = true,
+                )
+            }
+        }
+        val rank = Rank.of(page.progress.level.key)
+        Panel(Side, motion.panel(2)) {
+            RankEmblem(rank, Modifier.size(72.dp).onCard().clearAndSetSemantics {})
+            Column(Modifier.weight(1f), Arrangement.spacedBy(WildlifeSpacing.Micro)) {
+                Text(stringResource(R.string.rank_now), style = AlbumTheme.type.small)
+                Text(stringResource(rank.title), style = AlbumTheme.type.cardNameLarge)
+                Experience(page.progress, page.progress.levelFraction * eased(motion.panel(2)()))
+            }
+        }
         Text(
             when {
                 page.since == null -> sightings
@@ -350,236 +587,134 @@ private fun Past(page: CelebrationUi.Past, elapsedMs: () -> Float, actions: Cele
                     stringResource(R.string.celebration_past_countries, sightings, page.countries, page.since.toString())
                 else -> stringResource(R.string.celebration_past_since, sightings, page.since.toString())
             },
-            Modifier.padding(bottom = WildlifeSpacing.Screen), style = AlbumTheme.type.lead,
+            Side.rises(motion.panel(2)), style = AlbumTheme.type.body, textAlign = TextAlign.Center,
         )
-    },
+    }
+}
+
+/** How much of one panel is done. */
+private fun Motion.panel(place: Int): () -> Float = { score.panels[place].at(elapsedMs()) }
+
+/** The largest text of the app. Large text is already large enough some steps below. */
+@Composable
+private fun largest(): TextStyle =
+    if (LocalDensity.current.fontScale >= LARGE_TEXT) AlbumTheme.type.pageTitle else AlbumTheme.type.celebration
+
+/** The total grows with each reason that appears under it. */
+@Composable
+private fun Experience(xp: List<Pair<Int, Int>>, motion: Motion) = Column(
+    Side, Arrangement.spacedBy(WildlifeSpacing.Small), Alignment.CenterHorizontally,
 ) {
-    Regions(page.regions)
-    Row(
-        Modifier.padding(top = WildlifeSpacing.Section).semantics(mergeDescendants = true) {},
-        Arrangement.spacedBy(WildlifeSpacing.Card), Alignment.CenterVertically,
-    ) {
-        RankEmblem(page.rank, Modifier.size(72.dp).onCard().clearAndSetSemantics {})
-        Column {
-            Text(stringResource(page.rank.title), style = AlbumTheme.type.cardNameLarge)
-            Text(stringResource(R.string.xp, number(page.xp)), style = AlbumTheme.type.lead)
+    val steps = motion.score.reasons
+    val all = xp.sumOf { it.second }
+    val now by remember(xp, motion.score, motion.elapsedMs) {
+        derivedStateOf {
+            if (steps.isEmpty()) (all * motion.score.total.at(motion.elapsedMs())).toInt()
+            else xp.indices.sumOf { (xp[it].second * steps[it].at(motion.elapsedMs())).toInt() }
+        }
+    }
+    val spoken = stringResource(R.string.xp_gain, number(all))
+    Text(
+        stringResource(R.string.xp_gain, number(now)),
+        Modifier.pops(motion.score.total, motion.elapsedMs).clearAndSetSemantics { contentDescription = spoken },
+        style = largest(), color = AlbumTheme.colors.number,
+    )
+    if (steps.isNotEmpty()) Pills {
+        xp.forEachIndexed { i, (reason, own) ->
+            Pill(xpIcon(reason), stringResource(reason), Modifier.pops(steps[i], motion.elapsedMs), end = "+${number(own)}")
         }
     }
 }
 
-/** The landscape of each region, side by side, or one under another with large text. */
+@OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Regions(regions: List<Pair<String, Int>>) {
-    val region: @Composable (String, Int, Modifier) -> Unit = { key, found, modifier ->
-        Column(modifier.semantics(mergeDescendants = true) {}, Arrangement.spacedBy(WildlifeSpacing.Micro)) {
-            Landscape(key, found)
-            Text(number(found), style = AlbumTheme.type.cardNameTwo)
-            Text(regionName(key), style = AlbumTheme.type.small)
+private fun Pills(modifier: Modifier = Modifier, pills: @Composable () -> Unit) = FlowRow(
+    modifier, Arrangement.spacedBy(WildlifeSpacing.Small, Alignment.CenterHorizontally), Arrangement.spacedBy(WildlifeSpacing.Small),
+) { pills() }
+
+/** What changed: how far the region is, and what was reached with it. */
+@Composable
+private fun Panels(region: RegionChange?, speciesFound: Int, reached: List<Reached>, motion: Motion) {
+    if (region != null) RegionPanel(region, motion.panel(0)) else {
+        Panel(Side, motion.panel(0)) {
+            Icon(AlbumIcons.Paw, null, tint = AlbumTheme.colors.number)
+            Text(pluralStringResource(R.plurals.celebration_species_found, speciesFound, speciesFound), style = AlbumTheme.type.body)
         }
     }
-    if (LocalDensity.current.fontScale >= LARGE_TEXT) {
-        Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Card)) {
-            regions.forEach { (key, found) -> region(key, found, Modifier.fillMaxWidth()) }
-        }
-    } else {
-        Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Card)) {
-            regions.chunked(REGIONS_ACROSS).forEach { row ->
-                Row(horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Card)) {
-                    row.forEach { (key, found) -> region(key, found, Modifier.weight(1f)) }
-                }
-            }
-        }
-    }
+    reached.forEachIndexed { i, it -> ReachedPanel(it, Side, motion.panel(i + 1)) }
 }
 
+/** The bar fills up, and then the new ones are added to the count. */
 @Composable
-private fun Landscape(regionKey: String, found: Int) = RegionTheme(regionKey) {
-    Box(Modifier.fillMaxWidth().height(76.dp).clip(AlbumShapes.Panel).background(AlbumTheme.colors.page)) {
-        RegionPoster(regionKey, posterLayers(found), decorative = true)
-    }
-}
-
-/** A strip of the landscape at the height of its newest layer. */
-@Composable
-private fun NewestLayer(regionKey: String, found: Int, newest: () -> Float) = RegionTheme(regionKey) {
-    val layers = posterLayers(found)
-    Box(Modifier.fillMaxWidth().height(88.dp).clip(AlbumShapes.Panel).background(AlbumTheme.colors.page)) {
-        RegionPoster(
-            regionKey, layers,
-            Modifier
-                .wrapContentHeight(BiasAlignment.Vertical(LAYER_HEIGHTS[layers - 1]), unbounded = true)
-                .aspectRatio(412f / 300f),
-            decorative = true, newest = newest,
-        )
-    }
-}
-
-/** What changed in the collection: a finished page, a new part of the landscape, or only the count. */
-@Composable
-private fun Change(change: AlbumChange?, speciesFound: Int, newest: () -> Float = { 1f }) {
-    if (change == null) {
-        Text(pluralStringResource(R.plurals.celebration_species_found, speciesFound, speciesFound), style = AlbumTheme.type.body)
-        return
-    }
-    val region = regionName(change.regionKey)
-    val species = pluralStringResource(R.plurals.celebration_region, change.found, region, change.found)
-    val page = change.completed
-    val (fact, meaning) = when {
-        page != null -> stringResource(
-            if (page.icons) R.string.celebration_icons else R.string.celebration_essentials, region, page.cards.size,
-        ) to stringResource(R.string.celebration_page_complete)
-        change.newLayer -> species to stringResource(
-            R.string.celebration_layer, stringArrayResource(R.array.poster_layers)[posterLayers(change.found) - 1],
-        )
-        else -> species to ""
-    }
-    Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small)) {
-        if (page != null) {
-            Row(horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Micro)) {
-                page.cards.forEach { SpeciesThumbnail(it, Modifier.weight(1f), SpeciesCardSize.Five) }
-            }
-        } else if (change.newLayer) NewestLayer(change.regionKey, change.found, newest)
-        Text(
-            buildAnnotatedString {
-                withStyle(SpanStyle(fontWeight = FontWeight.SemiBold)) { append(fact) }
-                if (meaning.isNotEmpty()) append(" $meaning")
-            },
-            style = AlbumTheme.type.body,
-        )
-    }
-}
-
-/** The largest text of the app. With large text or a long name it is already large enough some steps below. */
-@Composable
-private fun titleStyle(text: String): TextStyle = when {
-    LocalDensity.current.fontScale >= LARGE_TEXT -> AlbumTheme.type.pageTitle
-    text.length > LONG_NAME -> AlbumTheme.type.pageTitleLarge
-    else -> AlbumTheme.type.celebration
-}
-
-@Composable
-private fun Title(text: String, style: TextStyle = titleStyle(text), modifier: Modifier = Modifier) =
-    Text(text, modifier.padding(top = WildlifeSpacing.Micro).semantics { heading() }, style = style)
-
-/** Why there is XP, one reason in each line. */
-@Composable
-private fun XpRows(reasons: List<Pair<Int, Int>>, total: Int? = null) = Column(Modifier.padding(top = WildlifeSpacing.Card)) {
-    reasons.forEach { (reason, xp) -> XpRow(stringResource(reason), xp) }
-    if (total != null) XpRow(stringResource(R.string.xp_total), total, AlbumTheme.type.label)
-}
-
-@Composable
-private fun XpRow(text: String, xp: Int, style: TextStyle = AlbumTheme.type.body) {
-    HorizontalDivider(color = AlbumTheme.colors.line)
-    Row(
-        Modifier.semantics(mergeDescendants = true) {}.padding(vertical = 6.dp),
-        Arrangement.spacedBy(WildlifeSpacing.Card),
-    ) {
-        Text(text, Modifier.weight(1f).alignByBaseline(), style = style)
-        Text(stringResource(R.string.xp_gain, number(xp)), Modifier.alignByBaseline(), style = AlbumTheme.type.cardNameTwo)
-    }
-}
-
-@Composable
-internal fun CelebrationUi.Sheet.title(): String = when (this) {
-    is CelebrationUi.Update -> news.title()
-    is CelebrationUi.Updates -> pluralStringResource(R.plurals.celebration_news_count, news.size, news.size)
-}
-
-@Composable
-private fun SightingNews.title() =
-    stringResource(if (isNew) R.string.celebration_sighting else R.string.celebration_confirmed)
-
-@Composable
-internal fun ColumnScope.SheetContent(sheet: CelebrationUi.Sheet, actions: CelebrationActions) {
-    when (sheet) {
-        is CelebrationUi.Update -> Update(sheet)
-        is CelebrationUi.Updates -> Updates(sheet)
-    }
-    WildlifeButton(stringResource(R.string.done), actions.onDone, Modifier.padding(top = WildlifeSpacing.Screen))
-    if (sheet is CelebrationUi.Update) {
-        TextLink(
-            stringResource(R.string.celebration_open_sighting), { actions.onSighting(sheet.news.sighting.uuid) },
-            Modifier.fillMaxWidth(),
-        )
-    }
-}
-
-@Composable
-private fun Update(update: CelebrationUi.Update) {
-    val sighting = update.news.sighting
-    val observation = sighting.observation
-    val facts: @Composable () -> Unit = {
-        Column {
-            Text(sighting.title(), style = AlbumTheme.type.cardNameLarge.styled(sighting))
+private fun RegionPanel(region: RegionChange, done: () -> Float) = Panel(Side, done) {
+    val counted by remember(done) { derivedStateOf { done() == 1f } }
+    val spoken = stringResource(R.string.count_of, region.found, region.total)
+    Column(Modifier.weight(1f), Arrangement.spacedBy(WildlifeSpacing.Small)) {
+        Row(horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Small), verticalAlignment = Alignment.CenterVertically) {
+            Text(regionName(region.regionKey), Modifier.weight(1f), style = AlbumTheme.type.cardNameTwo)
             Text(
-                listOfNotNull(sighting.placeName ?: sighting.regionText?.text(), sighting.day?.longText(appLocale())).joinToString(),
-                Modifier.padding(top = WildlifeSpacing.Micro), style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft,
+                "+${region.found - region.before}", Modifier.graphicsLayer { alpha = if (counted) 1f else 0f }.clearAndSetSemantics {},
+                style = AlbumTheme.type.cardNameTwo, color = AlbumTheme.colors.number,
+            )
+            Text(
+                stringResource(R.string.count_of, if (counted) region.found else region.before, region.total),
+                Modifier.clearAndSetSemantics { contentDescription = spoken }, style = AlbumTheme.type.label,
             )
         }
+        ProgressBar(region.found.toFloat() / region.total * eased(done()))
     }
-    if (LocalDensity.current.fontScale >= VERY_LARGE_TEXT) {
-        Column(verticalArrangement = Arrangement.spacedBy(WildlifeSpacing.Card)) {
-            Thumbnail(sighting, 120.dp)
-            facts()
-        }
-    } else {
-        Row(horizontalArrangement = Arrangement.spacedBy(WildlifeSpacing.Screen), verticalAlignment = Alignment.CenterVertically) {
-            Thumbnail(sighting, 120.dp)
-            facts()
-        }
+}
+
+/** An award, whose new star lights up, or the goal. In a sheet it does not move. */
+@Composable
+internal fun ReachedPanel(reached: Reached, modifier: Modifier = Modifier, done: () -> Float = { 1f }) = Panel(modifier, done) {
+    val (kind, name, detail) = when (reached) {
+        is Reached.AwardEarned -> Triple(
+            if (reached.award.stars > 1) R.string.celebration_star else R.string.celebration_award, reached.award.title(), reached.award.detail(),
+        )
+        is Reached.GoalReached -> Triple(
+            R.string.celebration_goal, reached.goal.series?.text() ?: stringResource(R.string.essentials), regionName(reached.goal.regionKey),
+        )
     }
-    Text(
-        when {
-            !update.news.isNew -> stringResource(R.string.celebration_confirmed_text)
-            observation.captive -> stringResource(R.string.sighting_captive_text)
-            observation.speciesId == null -> stringResource(R.string.celebration_unidentified_text)
-            update.xp.isEmpty() -> stringResource(R.string.celebration_no_xp_text)
-            else -> pluralStringResource(R.plurals.celebration_times, update.times, update.times)
-        },
-        Modifier.padding(top = WildlifeSpacing.Screen), style = AlbumTheme.type.body,
-    )
-    if (update.xp.isNotEmpty()) XpRows(update.xp)
+    if (reached is Reached.AwardEarned) {
+        AwardEmblem(
+            reached.award.award, reached.award.stars, Modifier.size(80.dp), reached.award.regionKey,
+            from = reached.from, newStars = { eased(((done() - 0.4f) / 0.6f).coerceIn(0f, 1f)) },
+        )
+    }
+    else Icon(AlbumIcons.Star, null, Modifier.size(52.dp).padding(WildlifeSpacing.Small), tint = AlbumTheme.colors.number)
+    Column(Modifier.weight(1f)) {
+        Text(stringResource(kind), style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft)
+        Text(name, style = AlbumTheme.type.cardNameTwo)
+        if (detail != null) Text(detail, style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft)
+    }
 }
 
 @Composable
-private fun Updates(updates: CelebrationUi.Updates) {
-    updates.news.take(UPDATES_SHOWN).forEach { news ->
-        val xp: @Composable (Modifier) -> Unit = {
-            if (news.xp > 0) Text(stringResource(R.string.xp_gain, number(news.xp)), it, style = AlbumTheme.type.cardNameTwo)
-        }
-        val under = LocalDensity.current.fontScale >= LARGE_TEXT
-        Row(
-            Modifier.fillMaxWidth().semantics(mergeDescendants = true) {}.padding(vertical = 6.dp),
-            Arrangement.spacedBy(WildlifeSpacing.Card), Alignment.CenterVertically,
-        ) {
-            Thumbnail(news.sighting, 56.dp)
-            Column(Modifier.weight(1f)) {
-                Text(news.sighting.title(), style = AlbumTheme.type.cardName.styled(news.sighting))
-                Text(
-                    if (news.sighting.observation.captive) stringResource(R.string.sighting_captive) else news.title(),
-                    style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft,
-                )
-                if (under) xp(Modifier)
-            }
-            if (!under) xp(Modifier)
-        }
-    }
-    val more = updates.news.size - UPDATES_SHOWN
-    if (more > 0) {
-        Text(
-            pluralStringResource(R.plurals.celebration_more_news, more, more),
-            Modifier.padding(vertical = WildlifeSpacing.Small), style = AlbumTheme.type.body,
-        )
-    }
-    XpRows(emptyList(), updates.totalXp)
+private fun Panel(modifier: Modifier, done: () -> Float, content: @Composable RowScope.() -> Unit) = Row(
+    modifier.widthIn(max = 560.dp).fillMaxWidth().rises(done).background(AlbumTheme.colors.surface, AlbumShapes.Card)
+        .semantics(mergeDescendants = true) {}.padding(WildlifeSpacing.Card),
+    Arrangement.spacedBy(WildlifeSpacing.Card), Alignment.CenterVertically, content,
+)
+
+internal fun xpIcon(@StringRes reason: Int): ImageVector = when (reason) {
+    R.string.xp_one_new_species, R.string.xp_new_species -> AlbumIcons.Paw
+    R.string.xp_one_regional, R.string.xp_regional -> AlbumIcons.Globe
+    R.string.xp_one_less_seen, R.string.xp_less_seen -> AlbumIcons.Eye
+    R.string.xp_one_confirmed, R.string.xp_confirmed -> AlbumIcons.Seal
+    R.string.xp_one_icon, R.string.xp_icons -> AlbumIcons.Star
+    else -> AlbumIcons.Camera
 }
 
-private val FALL = 24.dp
+private fun otherIcon(text: Int): ImageVector = when (text) {
+    R.plurals.celebration_more_confirmed -> AlbumIcons.Seal
+    R.plurals.celebration_more_unidentified -> AlbumIcons.Question
+    else -> AlbumIcons.Camera
+}
 
-/** Where each layer is in the landscape, from -1 at the top to 1 at the bottom. */
-private val LAYER_HEIGHTS = listOf(-0.55f, -0.05f, 0.6f, 1f, 0.3f, 0.85f)
-private const val LONG_NAME = 22
-private const val PHOTOS_ACROSS = 4
-private const val REGIONS_ACROSS = 3
-private const val UPDATES_SHOWN = 8
+/** A beat this late was skipped. */
+private const val LATE_MS = 150
+/** The first cards of a carousel arrive one after another, and the rest with the last of them. */
+private const val CARDS_AT_ONCE = 4
+private const val FEW_PIECES = 20
+private const val MANY_PIECES = 48

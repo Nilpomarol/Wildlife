@@ -1,5 +1,15 @@
 package com.wildlife.feasibility.ui.screenshot
 
+import com.wildlife.feasibility.ObservationDensityCell
+import com.wildlife.feasibility.ui.album.GeoPoint
+import com.wildlife.feasibility.ui.album.WholePhotos
+import com.wildlife.feasibility.ui.screens.species.CommonAreas
+import com.wildlife.feasibility.ui.screens.species.commonAreas
+import com.wildlife.feasibility.ui.theme.AlbumTheme
+import androidx.compose.material3.Text
+import androidx.compose.ui.test.getUnclippedBoundsInRoot
+import org.junit.Assert.assertEquals
+import org.junit.Assert.assertTrue
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.key
@@ -17,7 +27,6 @@ import com.wildlife.feasibility.data.PlaceName
 import com.wildlife.feasibility.data.Snapshot
 import com.wildlife.feasibility.data.testObservation
 import com.wildlife.feasibility.game.calculateProgress
-import com.wildlife.feasibility.ui.album.readLandShapes
 import com.wildlife.feasibility.ui.screens.species.ReportedNearby
 import com.wildlife.feasibility.ui.screens.species.SpeciesActions
 import com.wildlife.feasibility.ui.screens.species.SpeciesScreen
@@ -67,7 +76,18 @@ class SpeciesScreenshotTest {
                 .mapValues { (key, name) -> PlaceName(key, "ca", name, null, null, null) },
             nearby = nearby,
         )
-        return SpeciesUiState(page.regionKey, page)
+        val common = CommonAreas(listOf(GeoPoint(-10f, 36f), GeoPoint(18f, 46f)), when (taxonId) {
+            ROBIN -> commonAreas(common("robin"))
+            IBEX -> commonAreas(common("ibex"))
+            else -> emptyList()
+        })
+        return SpeciesUiState(page.regionKey, page, common = common.takeIf { region != null })
+    }
+
+    /** What iNaturalist answered on 27 December 2026 for the Mediterranean. */
+    private fun common(name: String) = javaClass.getResource("/common-$name.txt")!!.readText().trim().lines().map { line ->
+        val (latitude, longitude, count) = line.split(' ')
+        ObservationDensityCell(latitude.toDouble(), longitude.toDouble(), count.toInt())
     }
 
     private val robin by lazy {
@@ -90,7 +110,7 @@ class SpeciesScreenshotTest {
 
     private val main = listOf(
         Shot("found") { Species(robin) },
-        Shot("found-turned", tap = "Pit-roig") { Species(robin) },
+        Shot("found-reference", tap = "Foto de referència") { Species(robin) },
         Shot("missing") { Species(missing) },
     )
 
@@ -98,15 +118,20 @@ class SpeciesScreenshotTest {
     @Config(sdk = [34], qualifiers = "ca-w412dp-h1900dp-xhdpi")
     fun phone() = capture(
         "", main + listOf(
-            Shot("found-reference") { Species(robin, reference = true) },
+            Shot("from-nearby") { Species(missing, reference = true) },
+            Shot("map-loading") { Species(missing.copy(common = missing.common!!.copy(areas = null))) },
+            Shot("map-year") { Species(missing.copy(common = missing.common!!.copy(pastYear = true))) },
+            Shot("map-failed") { Species(robin.copy(common = robin.common!!.copy(areas = null, failed = true))) },
+            Shot("photo") {
+                AlbumTheme(MEDITERRANEAN) { WholePhotos(listOf("https://photos.test/5/medium.jpg"), "Pit-roig", {}) { Text("Foto: Ann / CC BY") } }
+            },
             Shot("found-icon") { Species(lynx) },
-            Shot("missing-reference", tap = "Mostra la foto de referència") { Species(missing) },
             Shot("missing-here") {
                 Species(state(HOOPOE, listOf(testObservation(1, HOOPOE, KENYA)), region = MEDITERRANEAN))
             },
             Shot("east-africa") { Species(state(LION, emptyList(), region = "east_africa")) },
             Shot("outside") { Species(state(SNAIL, listOf(seen(SNAIL, 1, "2025-06-01")))) },
-            Shot("no-album") { Species(state(ROBIN, listOf(testObservation(1, ROBIN, GERMANY)), region = null)) },
+            Shot("no-album") { Species(state(ROBIN, listOf(testObservation(1, ROBIN, AUSTRALIA)), region = null)) },
             Shot("nothing-known") { Species(state(SNAIL, emptyList(), region = null, described = false).copy(updateFailed = true)) },
             Shot("loading") { Species(SpeciesUiState(MEDITERRANEAN)) },
             Shot("error") { Species(SpeciesUiState(MEDITERRANEAN, failed = true)) },
@@ -125,21 +150,39 @@ class SpeciesScreenshotTest {
     @Config(sdk = [34], qualifiers = "ca-w892dp-h412dp-land-xhdpi")
     fun landscape() = capture("-landscape", listOf(main[0], main[2]), themes = listOf(false))
 
-    /** The button is under the text, so it goes back to the card, where the photo is. */
+    @Test
+    @Config(sdk = [34], qualifiers = "ca-w412dp-h2600dp-xhdpi")
+    fun theTextOpensAndTheSpeciesIsOnINaturalist() {
+        val opened = mutableListOf<String>()
+        composeRule.setContent { SpeciesScreen(robin, SpeciesActions(onUrl = { opened += it })) }
+        val button = composeRule.onNodeWithText("Obre-la a iNaturalist")
+        val before = button.getUnclippedBoundsInRoot().top
+        composeRule.onNodeWithText("Llegeix-ne més").performClick()
+        composeRule.onNodeWithText("Llegeix-ne més").assertDoesNotExist()
+        assertTrue(button.getUnclippedBoundsInRoot().top > before)
+        button.performClick()
+        assertEquals(listOf("https://www.inaturalist.org/taxa/$ROBIN"), opened)
+    }
+
+    /** What is under the card stays where it is. */
     @Test
     @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi")
-    fun referencePhotoComesWithItsCredit() {
+    fun referencePhotoComesWithItsCreditAndMovesNothing() {
         composeRule.setContent { Species(missing) }
-        composeRule.onNodeWithText("Foto de referència:", substring = true).assertDoesNotExist()
-        composeRule.onNodeWithText("Mostra la foto de referència").performClick()
-        composeRule.onNodeWithText("Foto de referència:", substring = true).assertIsDisplayed()
-        composeRule.onNodeWithText("Torna a la silueta").performClick()
-        composeRule.onNodeWithText("Foto de referència:", substring = true).assertDoesNotExist()
+        val before = composeRule.onNodeWithText("14 observacions", substring = true).getUnclippedBoundsInRoot()
+        composeRule.onNodeWithText("Foto: ", substring = true).assertDoesNotExist()
+        composeRule.mainClock.autoAdvance = false
+        composeRule.onNodeWithText("Foto de referència").performClick()
+        composeRule.mainClock.advanceTimeBy(200)
+        composeRule.onRoot().capturePage("build/screenshots/species-turning.png")
+        composeRule.mainClock.autoAdvance = true
+        composeRule.onNodeWithText("Foto: ", substring = true).assertIsDisplayed()
+        assertEquals(before, composeRule.onNodeWithText("14 observacions", substring = true).getUnclippedBoundsInRoot())
+        composeRule.onNodeWithText("Silueta").performClick()
+        composeRule.onNodeWithText("Foto: ", substring = true).assertDoesNotExist()
     }
 
     private fun capture(suffix: String, shots: List<Shot>, fontScale: Float = 1f, themes: List<Boolean> = listOf(false, true)) {
-        // Read before drawing, because the test does not wait for other threads.
-        readLandShapes(ApplicationProvider.getApplicationContext())
         var shown by mutableStateOf(shots.first() to false)
         composeRule.setContent {
             key(shown) { ScaledFont(fontScale) { SystemTheme(dark = shown.second) { shown.first.content() } } }
@@ -165,6 +208,6 @@ class SpeciesScreenshotTest {
         const val SNAIL = 999_999_999L
         const val SPAIN = 6774L
         const val KENYA = 7042L
-        const val GERMANY = 7207L
+        const val AUSTRALIA = 6744L
     }
 }

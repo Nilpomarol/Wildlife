@@ -1,11 +1,13 @@
 from __future__ import annotations
 
+import gzip
 import sys
 import tempfile
 import unittest
 import urllib.parse
 from io import BytesIO
 from pathlib import Path
+from unittest.mock import patch
 
 from PIL import Image
 
@@ -72,6 +74,21 @@ class ImageValidationTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "stable approved"):
                 client.validate_image("https://images.example/example.jpg", "2026-08-24")
 
+    def test_provider_errors_are_retried_and_never_served_from_the_cache(self) -> None:
+        busy = ResponseBytes(b'{"error": {"code": "cirrussearch-too-busy-error"}}', "", "application/json")
+        found = ResponseBytes(b'{"query": {"pages": []}}', "", "application/json")
+        with tempfile.TemporaryDirectory() as directory, patch("content_refresh.time.sleep"):
+            client = CachedHttpClient(Path(directory), offline=False, refresh=False)
+            cache = Path(directory) / "raw" / "search" / "key.json.gz"
+            with patch.object(client, "_request", return_value=busy):
+                with self.assertRaisesRegex(ValueError, "too-busy"):
+                    client.json("search", "key", "https://example.test")
+            self.assertFalse(cache.exists())
+            cache.parent.mkdir(parents=True)
+            cache.write_bytes(gzip.compress(busy.payload))
+            with patch.object(client, "_request", side_effect=[busy, found]):
+                self.assertEqual({"query": {"pages": []}}, client.json("search", "key", "https://example.test"))
+
 
 class CandidateExtractionTest(unittest.TestCase):
     def test_inaturalist_cache_keeps_only_publishable_review_evidence(self) -> None:
@@ -121,6 +138,15 @@ class CandidateExtractionTest(unittest.TestCase):
                 "https://upload.wikimedia.org/example.jpg?utm_source=commons.wikimedia.org&utm_campaign=imageinfo"
             ),
         )
+        self.assertEqual(
+            "https://upload.wikimedia.org/wikipedia/commons/thumb/a/a1/Example.jpg/500px-Example.jpg",
+            stable_commons_direct_url(
+                "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a1/Example.jpg/500px-Example.jpg?utm_source=commons.wikimedia.org"
+            ),
+        )
+        for unapproved in ("http://thumb.wikimedia.org/a.jpg", "https://thumb.wikimedia.org.example/a.jpg"):
+            with self.assertRaisesRegex(ValueError, "unapproved"):
+                stable_commons_direct_url(unapproved)
         self.assertIsNone(normalise_licence("All Rights Reserved"))
         with self.assertRaisesRegex(ValueError, "Unsupported"):
             commons_title("https://example.org/wiki/File:Example.jpg")

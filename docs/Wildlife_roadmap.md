@@ -38,7 +38,7 @@ they mention media queues, content packs, exports, audits or the XP ledger.
 - Sharing gallery photos of one sighting with iNaturalist, keeping their date and location.
 - Celebration of observations that become public or reach Research Grade.
 - Immutable schema-v3 regional content generation with global taxon/media deduplication and monotonic sequence-based publication.
-- Images downloaded when shown and kept in one 250 MB cache; text always works offline.
+- Images downloaded when shown and kept in one 1 GB cache; text always works offline.
 - Foreground observation lifecycle sync including Research Grade transition rewards.
 - Coarse personal observation map with local visibility overrides.
 - Retained-data inventory, privacy-safe test report and deletion of Wildlife-owned local data.
@@ -55,12 +55,12 @@ they mention media queues, content packs, exports, audits or the XP ledger.
 - Level thresholds and global first-species XP are placeholder v0.1 rules.
 - Field Atlas completion effects and broad device/accessibility validation remain provisional.
 - XP values and level thresholds are experimental internal-test tuning, not a release balance commitment.
-- The release build is small and installable, but signed with a debug key until the owner creates a
-  publishing key. Multi-device, offline and accessibility checks remain release gates.
+- The release build is `com.wildlife.app`, signed with the key in `keystore.properties` (never in git). The
+  debug build is `com.wildlife.feasibility`, "Wildlife dev", and both can be on one phone. Multi-device, offline and accessibility checks remain release gates.
 
 ### Open product/engineering work
 
-- The remaining 21 regional catalogues, their reviewed evidence snapshots and final media curation are not yet available.
+- Temperate Europe and Southern Africa have bundled draft catalogues. The remaining 19 regions still need catalogues, and drafts need editorial review before release.
 - The supplied region groupings do not yet assign every country/territory or marine area unambiguously.
 - Rarity and Essentials/Icons are draft pilot curation; their values need continuing editorial review before release.
 - Structured export, localisation and broad accessibility/device validation remain before beta.
@@ -275,7 +275,7 @@ Before beta:
 **Curation effort: approximately 15–50 focused days, depending on catalogue size/media coverage**
 
 - Complete the remaining country/territory/marine assignments.
-- Curate the remaining 21 regional catalogues and checklists.
+- Curate catalogues and checklists for the remaining 19 regions and review the Temperate Europe and Southern Africa drafts.
 - Validate rarity and licence manifests.
 - Generate/install/update packs through the same deterministic pipeline.
 - Run catalogue diffs and regression checks before every release.

@@ -51,6 +51,25 @@ class Catalogue internal constructor(private val context: Context) {
         }
     }
 
+    /** The key of the series for each family, order and class. */
+    private val seriesRules: Map<String, String> by lazy {
+        val rules = context.assets.open("series-rules.json").bufferedReader().use { it.readText() }
+        val series = JSONObject(rules).getJSONArray("series")
+        buildMap {
+            repeat(series.length()) { i ->
+                val row = series.getJSONObject(i)
+                for (rank in listOf("families", "orders", "classes")) {
+                    val names = row.optJSONArray(rank) ?: continue
+                    repeat(names.length()) { put(names.getString(it), row.getString("key")) }
+                }
+            }
+        }
+    }
+
+    /** The series of a species that no catalogue has, by the same rules as `series_of` in `tools/album.py`. */
+    fun seriesOf(lineage: Lineage): String? =
+        listOfNotNull(lineage.family, lineage.taxonOrder, lineage.taxonClass).firstNotNullOfOrNull(seriesRules::get)
+
     private val taxaByRegion: Map<String, List<InstalledRegionalTaxon>> by lazy {
         rows(
             "SELECT region_key, t.taxon_id, ca.common_name, en.common_name, scientific_name, " +
@@ -124,6 +143,11 @@ class Catalogue internal constructor(private val context: Context) {
 
     fun achievements(regionKey: String): List<InstalledRegionalAchievement> =
         checklists[regionKey].orEmpty()
+
+    /** The species that the Red List of the IUCN says are vulnerable, endangered or critically endangered. */
+    val threatened: Set<Long> by lazy {
+        rows("SELECT taxon_id FROM taxon_conservation WHERE authority LIKE 'IUCN%' AND status IN ('VU', 'EN', 'CR')") { it.getLong(0) }.toSet()
+    }
 
     /** Everything the catalogue knows about one species, or null if it does not describe it. */
     fun species(taxonId: Long): SpeciesInfo? = rows(

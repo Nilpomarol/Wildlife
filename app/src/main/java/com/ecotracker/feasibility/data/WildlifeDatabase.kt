@@ -18,6 +18,7 @@ import androidx.room.TypeConverters
 import androidx.room.Upsert
 import androidx.room.migration.Migration
 import androidx.sqlite.db.SupportSQLiteDatabase
+import com.wildlife.feasibility.NearbyCachePolicy
 import java.time.LocalDate
 import java.time.ZoneId
 import java.util.Locale
@@ -91,6 +92,25 @@ val Observation.hasExactPlace: Boolean get() = latitude != null && longitude != 
 fun Observation.placeKey(hiddenFromMap: Set<String> = emptySet()): String? =
     if (!hasExactPlace || uuid in hiddenFromMap) null else "%.2f,%.2f".format(Locale.ROOT, latitude, longitude)
 
+/** Where and when a photo that the user shared was taken, from the photo itself. [takenAt] is `yyyy-MM-ddTHH:mm`. */
+@Entity(tableName = "photo_place")
+data class PhotoPlace(@PrimaryKey val takenAt: String, val latitude: Double, val longitude: Double)
+
+/**
+ * With the exact place of the user's own photo, when iNaturalist hides the place or moves it to
+ * protect the animal. A place that iNaturalist does publish wins: the user may have corrected it there.
+ */
+internal fun Observation.withOwnPlace(places: Map<String, PhotoPlace>): Observation {
+    if (hasExactPlace) return this
+    val own = places["${observedOn}T$observedTime"] ?: return this
+    val moved = latitude != null && longitude != null &&
+        NearbyCachePolicy.distanceKm(latitude, longitude, own.latitude, own.longitude) > MOVED_AT_MOST_KM
+    return if (moved) this else copy(latitude = own.latitude, longitude = own.longitude, obscured = false)
+}
+
+/** iNaturalist moves a place inside a square of 0.2 degrees. Farther than this, it is another observation. */
+private const val MOVED_AT_MOST_KM = 35.0
+
 /** The names the phone gives to a place, from small to large. All null when it knows none. */
 @Entity(tableName = "place_name")
 data class PlaceName(
@@ -103,6 +123,10 @@ data class PlaceName(
 ) {
     val label: String? get() = locality ?: district ?: region ?: country
 }
+
+/** Where a species of no catalogue belongs, for its place in an album. All null when iNaturalist does not say. */
+@Entity(tableName = "lineage")
+data class Lineage(@PrimaryKey val taxonId: Long, val taxonClass: String?, val taxonOrder: String?, val family: String?)
 
 enum class NewsType { PUBLIC, RESEARCH_GRADE }
 
@@ -190,6 +214,24 @@ interface WildlifeDao {
     @Query("DELETE FROM place_name")
     suspend fun deletePlaceNames()
 
+    @Query("SELECT * FROM photo_place")
+    fun observePhotoPlaces(): Flow<List<PhotoPlace>>
+
+    @Upsert
+    suspend fun savePhotoPlaces(places: List<PhotoPlace>)
+
+    @Query("DELETE FROM photo_place")
+    suspend fun deletePhotoPlaces()
+
+    @Query("SELECT * FROM lineage")
+    fun observeLineages(): Flow<List<Lineage>>
+
+    @Upsert
+    suspend fun saveLineages(lineages: List<Lineage>)
+
+    @Query("DELETE FROM lineage")
+    suspend fun deleteLineages()
+
     @Query("SELECT id, qualityGrade FROM observation")
     suspend fun grades(): List<ObservationGrade>
 
@@ -227,7 +269,8 @@ interface WildlifeDao {
     @Transaction
     suspend fun switchAccount(userId: Long, login: String): Account {
         val current = account()
-        if (current?.userId != userId) clear()
+        // Without an account there is nothing but the places of photos shared before linking it.
+        if (current != null && current.userId != userId) clear()
         val account = current?.takeIf { it.userId == userId }?.copy(login = login)
             ?: Account(userId, login)
         saveAccount(account)
@@ -239,6 +282,9 @@ interface WildlifeDao {
         deleteAllObservations()
         // They say where the user has been.
         deletePlaceNames()
+        deletePhotoPlaces()
+        // They say what the user has seen.
+        deleteLineages()
         deleteAccount()
     }
 
@@ -296,8 +342,10 @@ private fun newsIn(observations: List<Observation>, gradesBefore: Map<Long, Stri
         HiddenFromMap::class,
         DownloadedSpecies::class,
         PlaceName::class,
+        Lineage::class,
+        PhotoPlace::class,
     ],
-    version = 4,
+    version = 6,
 )
 @TypeConverters(ListConverters::class)
 abstract class WildlifeDatabase : RoomDatabase() {
@@ -308,8 +356,20 @@ abstract class WildlifeDatabase : RoomDatabase() {
 
         fun open(context: Context): WildlifeDatabase =
             Room.databaseBuilder(context.applicationContext, WildlifeDatabase::class.java, NAME)
-                .addMigrations(ADD_MAP_AND_SPECIES, ASK_NAMES_AGAIN, ADD_NOTES_AND_PLACES)
+                .addMigrations(ADD_MAP_AND_SPECIES, ASK_NAMES_AGAIN, ADD_NOTES_AND_PLACES, ADD_LINEAGES, ADD_PHOTO_PLACES)
                 .build()
+
+        private val ADD_PHOTO_PLACES = object : Migration(5, 6) {
+            override fun migrate(db: SupportSQLiteDatabase) = db.execSQL(
+                "CREATE TABLE photo_place (takenAt TEXT NOT NULL PRIMARY KEY, latitude REAL NOT NULL, longitude REAL NOT NULL)",
+            )
+        }
+
+        private val ADD_LINEAGES = object : Migration(4, 5) {
+            override fun migrate(db: SupportSQLiteDatabase) = db.execSQL(
+                "CREATE TABLE lineage (taxonId INTEGER NOT NULL PRIMARY KEY, taxonClass TEXT, taxonOrder TEXT, family TEXT)",
+            )
+        }
 
         /** The next sync downloads everything again, now with the notes, times and all the photos. */
         private val ADD_NOTES_AND_PLACES = object : Migration(3, 4) {

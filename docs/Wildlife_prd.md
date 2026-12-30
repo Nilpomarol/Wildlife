@@ -29,7 +29,7 @@
 
 Turn nature observation into a collection game, using iNaturalist as the biological backbone.
 
-**Priorities, in order:** relive personal sightings and discoveries; browse and complete the collection; find wildlife nearby. They decide the navigation, the opening screen and what leads each page.
+**Priorities, in order:** see the animals the user has found, in any region; see what they have and lack in each region; find wildlife nearby. Outings and trips are a record, not the centre. They decide the navigation, the opening screen and what leads each page.
 
 **Audience for now:** the owner and some friends, on Android phones. Keep infrastructure small.
 
@@ -56,7 +56,7 @@ Turn nature observation into a collection game, using iNaturalist as the biologi
 No password is ever requested, and no OAuth screen is shown.
 
 1. The user enters their iNaturalist username.
-2. Wildlife finds that public account and stores its permanent user ID. The username is display text and may change.
+2. Wildlife finds that public account, shows its photo, name and number of observations, and asks whether it is theirs. Then it stores its permanent user ID. The username is display text and may change.
 3. The first sync downloads every public observation. All of them count.
 
 Anyone can enter any username, because Wildlife only shows what is already public and keeps the result on the phone. Leaderboards would need a proof of identity first; that belongs to a later social feature.
@@ -72,8 +72,8 @@ Unlinking deletes the account and its observations from the phone. A new phone r
 Wildlife does not take, keep or upload photos. It connects the phone's gallery to iNaturalist, and celebrates the result.
 
 **Flow:**
-1. The user photographs with the phone's own camera, then taps the camera mark in Wildlife and chooses photos of one sighting. The system file picker is used because Android's newer photo picker removes the location from photos.
-2. Wildlife shows whether each photo carries a date and a location, and says so when both or either must be added in iNaturalist. It never invents or repairs them.
+1. The user photographs with the phone's own camera, then taps + in Wildlife and chooses photos of one sighting. The system file picker is used because Android's newer photo picker removes the location from photos.
+2. Wildlife shows the date and the place the photos carry, and says so when both or either must be added in iNaturalist. It never invents or repairs them. It keeps the place on the phone, for the case where iNaturalist hides it or moves it to protect the animal.
 3. The original files go to the official iNaturalist app (`org.inaturalist.android`, or iNaturalist Next) through Android's share intent, with temporary read permission. iNaturalist reads the date and location itself and gives **its AI suggestion**, which Wildlife cannot offer.
 4. When the user returns, Wildlife checks for the new public observation, then every 20 seconds for up to 10 minutes while the app is open. Home explains what is being waited for and offers to reopen iNaturalist.
 5. The observation counts and is celebrated once it is public. Nothing has to be confirmed or matched in Wildlife.
@@ -82,7 +82,8 @@ Wildlife does not take, keep or upload photos. It connects the phone's gallery t
 - Two moments: *your observation is now public* and *the community confirmed it* (Research Grade).
 - They apply to every new public observation, however it was created.
 - What was observed before linking is one summary, never a series of celebrations.
-- News found by a background sync waits until the app is next opened. Several pieces of news share one page or one sheet.
+- A finished list of Essentials or Icons, one award that is new, complete or of a region, and a new rank have their own page after it. Any other award and the goal are shown on the page or sheet that was already going to appear.
+- News found by a background sync waits until the app is next opened. Several pieces of news share one page or one sheet, except each new Icon or Essential, which has a page of its own before them.
 
 **Fallbacks:** without the iNaturalist app, offer the Play Store or the website, where photos must be chosen again.
 
@@ -103,7 +104,7 @@ Capture only shares photos. The user's public observations are organised in thre
 
 An outing contains sightings, and each sighting leads to its species.
 
-- The home screen leads to photos, places and outings, and every sighting has its own page with a link to the public iNaturalist record.
+- Animals shows the species, the sightings and the map, grouped by year or outing, filtered by animal group and searched by name, and every sighting has its own page with a link to the public iNaturalist record.
 - One place shows when the data was last updated and allows a retry.
 - Wildlife never edits or deletes an iNaturalist observation.
 
@@ -149,17 +150,17 @@ GET public identification activity, only if the validated API contract supports 
 
 ## 6. Collection and regions
 
-- **Collection is one album per region.** It shows the species the user has found and those still to find, and replaces both the earlier personal Collection and Explore's species guide. The user's history across all regions lives in the home screen, photos, outings, places and map.
+- **Collection is one album per region.** It shows the species the user has found and those still to find, and replaces both the earlier personal Collection and Explore's species guide. The user's history across all regions lives in Animals: species, sightings and map.
 - **Every public observation identified to species counts, whether or not the species belongs to a regional guide.** A species outside the guides enters Collection normally, uses the user's photograph when available and earns the standard XP. It is labelled an **Extra discovery** when its region has a guide. Captive or cultivated sightings stay out of Collection and earn nothing; Observations lists them with the reason.
-- A found species shows the user's own photo. A missing one shows a silhouette. The collection can be narrowed by animal group and by found or to find, searched by name, ordered, and shown in three columns or two.
-- **A region has its own identity:** a page colour, an illustrated landscape that fills in at 1, 10, 25, 50, 100 and 250 species, and its Essentials and Icons pages. Progress is shown in counts, never as a percentage of the catalogue.
-- **Extra discoveries** are shown apart from the catalogue. They never increase its total, the Essentials or the Icons.
-- The current region comes only from a one-shot device location assigned through the bundled boundaries. It is not manually editable. After every fresh launch Collection opens on that region. The user may open another region for the rest of the session, but that never changes Nearby or regional progress. Without a usable fix, show unavailable/last-known state rather than silently choosing a region.
+- A found species shows the user's own photo. A missing one shows a silhouette. The collection can be narrowed by animal group and by found or to find, searched by name, ordered, and shown in three columns or two. A search from the regions page says which regions have a species in their catalogue.
+- **A region has its own identity:** a page colour, an illustrated landscape that fills in at 1, 10, 25, 50, 100 and 250 species, and its Essentials and Icons. All of it is on one page per region, with the other regions always at the top. Progress is shown in counts, never as a percentage of the catalogue.
+- **Extra discoveries** are shown in their group, marked as outside the catalogue. They never increase its total, the Essentials or the Icons.
+- The current region comes only from a one-shot device location assigned through the bundled boundaries. It is not manually editable. After every fresh launch Collection opens on that region. The user may open another region for the rest of the session, but that never changes Nearby or regional progress. The current region also gives its colours to the pages that are about no region; without a location, the region of the latest sighting does. Without a usable fix, show unavailable/last-known state rather than silently choosing a region.
 - A species observed in another region remains in the user's history but does not fill its place in this region's album. Region assignment is persisted against the observation UUID and boundary version.
 - **Taxon-counting rule:** collection entries are keyed by the species-level ancestor taxon ID, not the observation's lowest exact taxon ID. Subspecies and varieties unlock and appear under their parent species; their exact identification remains visible in species detail. Genus-only or higher identifications remain as separate "awaiting species identification" entries. Show the overall number as **collection entries**, with identified-species and awaiting-identification subtotals, because iNaturalist's `species_counts` result can include coarser taxa.
 - Cache the observation's exact taxon ID and rank plus its collection taxon ID and rank. Recompute this projection whenever iNaturalist changes an identification so Wildlife follows the semantics of iNaturalist's `species_counts` endpoint.
 - **Verification state is part of the Collection UI:** an entry enters as *unverified* and becomes *confirmed* when iNaturalist reaches research grade. Half of all iNat observations are identified within two days, average around 18 days — a naturally paced delayed reward.
-- Species detail: scientific data, conservation status, Wikipedia summary, global distribution map versus the user's own points. Every species-level observation can open a detail page even when its taxon belongs to no installed catalogue; the basic page shows the user's own observations at once, and adds the family, description, conservation status and licensed photo from iNaturalist when they can be downloaded.
+- Species detail: scientific data, conservation status, Wikipedia summary, a map of where it is commonly seen in the region versus the user's own points. Every species-level observation can open a detail page even when its taxon belongs to no installed catalogue; the basic page shows the user's own observations at once, and adds the family, description, conservation status and licensed photo from iNaturalist when they can be downloaded.
 
 ### 6.1 Catalogue asset curation (hidden work — plan for it)
 
@@ -173,7 +174,7 @@ Build the reference image set from licences compatible with the intended distrib
 
 Species pages read identity, summary, conservation and media selection locally. What is missing is left out or shown as unavailable. A species the user has found leads with their own photo; a missing one leads with its silhouette, and the licensed reference photo is shown when asked for. Silhouettes that only show a relative or a typical animal of the group are drawn differently from exact ones, and the species page explains it. Nearby shows licensed reference photos, because its purpose is to recognise the animal, with author and licence visible and a silhouette when no reusable photo exists. Incompatible provider photos remain blocked.
 
-Global taxon/media records are deduplicated across regions. Bundle compact broad-group silhouettes, curate the most specific reusable silhouettes and reference photos available, and report coverage without inventing assets. Images are downloaded only when they appear on screen and kept in one 250 MB image cache, so text always works offline and images already seen usually do. No region is downloaded in advance.
+Global taxon/media records are deduplicated across regions. Bundle compact broad-group silhouettes, curate the most specific reusable silhouettes and reference photos available, and report coverage without inventing assets. Images are downloaded only when they appear on screen and kept in one 1 GB image cache, so text always works offline and images already seen usually do. No region is downloaded in advance.
 
 Bird songs require **Xeno-canto** (open API, CC-licensed). Birds only.
 
@@ -198,7 +199,7 @@ Bird songs require **Xeno-canto** (open API, CC-licensed). Birds only.
 
 **Encounter rarity** is regional and versioned: Common, Uncommon, Rare and Very Rare. It estimates encounter/photograph difficulty from reviewed evidence; raw observation count, conservation status and verification are not rarity.
 
-**Rarity is hidden (24 December 2026).** No screen shows, filters or orders by it. Its XP bonus stays active, with the levels and lower amounts agreed on 25 December 2026. The app explains the bonus, and only the bonus: a species that fewer people see gives more XP. It says so in Profile and when it celebrates such a species, without the name of a level (26 December 2026).
+**Rarity is shown in two ways (27 December 2026),** now that its levels are reviewed: by its name on the large card of the home and of the species page and on the stamp of its celebration, and as one or two diamonds on the card of a found species that is rare or very rare. No screen filters or orders by it. Its XP bonus stays active, with the levels and lower amounts agreed on 25 December 2026. The app explains the bonus, and only the bonus: a species that fewer people see gives more XP. It says so in Profile and when it celebrates such a species, without the name of a level (26 December 2026).
 
 **Regional standing** is orthogonal to rarity. A region's fixed five-species Icons list is the highest standing a species can hold, and it carries game value independently of how hard the animal is to find. A species may be `Common · Regional Icon`: an elephant can be locally attainable but still carry more game value than a common warthog because it defines the regional collection fantasy. Standing is not a claim that the species is scarce or threatened.
 
@@ -211,9 +212,9 @@ A separate `Legendary` prestige tier was specified alongside this and shipped in
 
 - Levels: Tourist → Legendary Ranger. Unlocks strictly cosmetic.
 - Streaks: consecutive days and consecutive weekends with at least one observation.
-- Awards: the Essentials and Icons pages. Also ten species of one series, one place in all four seasons, all five animal groups, and the same species in three different years. These four give no XP.
+- Awards: badges with three stars, which give no XP. Fourteen count species by kind of animal, one for each region counts 25 species, its Essentials and its Icons, nine are about how and when one goes out, and four about what is hard to get. The finished lists give their own XP.
 - One goal at a time, chosen by the user, with no deadline and no XP. Nearby shows its species first. Until the user chooses, it is the Essentials page of the region of the latest sighting.
-- Earlier ideas, not planned: *Night Owl* (5 nocturnal sightings), *Biome Master* (50% of a region), seasonal badges.
+- Earlier ideas, not planned: *Biome Master* (50% of a region), seasonal badges.
 
 The editable internal placeholder for level thresholds, event eligibility, cosmetic rewards, disabled mechanics and migration behavior is maintained in [`progression_rules.md`](progression_rules.md). It is not a final product decision and must be reviewed before closed beta.
 
@@ -241,7 +242,7 @@ The strongest fit with the API, and entirely unauthenticated.
 | "What can I see here?" | `species_counts?lat=&lng=&radius=&month=` |
 | "What am I missing?" | `species_counts?unobserved_by_user_id=&lat=&lng=` — works with a public user ID, no auth needed |
 | Completion and achievements per region | Frozen catalogue/checklists vs. observations assigned to that region |
-| Map | App-owned local map drawn by the app itself from a simplified, dissolved Natural Earth-derived display asset; coarse observation overlays remain on device. No external basemap or iNaturalist tiles are used |
+| Map | MapLibre with the app's own style over OpenStreetMap data from OpenFreeMap and open relief from Amazon. The whole world is in the app, and the user's places are saved by themselves, so it works offline. Coarse observation overlays remain on device. No iNaturalist tiles are used |
 
 Resolve required iNaturalist place IDs during catalogue authoring and store them. At runtime the region is that of the country iNaturalist publishes for the observation, which remains available when exact coordinates are obscured. Observations without a public country do not earn regional progress.
 
@@ -249,10 +250,10 @@ Resolve required iNaturalist place IDs during catalogue authoring and store them
 
 ## 9. Home, map and statistics
 
-- **Home, called Records:** one memory chosen for the day, then trips, recent additions, one goal and outings close to home. It is not a chronological feed. It must be worth opening even when nothing new was added.
-- **Regions map** — the regions with an album, coloured when something has been found there.
-- **Personal map** — the user's photos on local land shapes, grouped, and placed at coarse cells calculated on the device.
-- **Timeline** — outings in order of date, as a secondary view.
+- **Home:** a landing page about the animals: one of them on top, the total with the latest species, the regions, how far the goal is and a few species to find nearby. It is not a chronological feed. It must be worth opening even when nothing new was added.
+- **Regions map** — the regions of the world, coloured by how many species have been found there, with a mark when all the Icons or all the Essentials are found.
+- **Personal map** — the user's photos on a map of the world with towns, parks and relief, grouped, and placed at coarse cells calculated on the device.
+- **Outings** — one way to group the animals, each with its own page.
 - **Statistics** — species found over time, animal groups by month, species seen most, and where XP comes from.
 
 ---
@@ -272,14 +273,14 @@ Resolve required iNaturalist place IDs during catalogue authoring and store them
 
 - **Offline browsing** — catalogue, collection and species pages fully available without coverage. Photo capture works offline; handoff waits for the user to reopen.
 - **Battery** — GPS sampled at capture and at "what can I see here" only, never continuously.
-- **Visual system** — product screens follow **Àlbum**, defined in `style.md` and `ui_architecture.md`: a premium naturalist's collection album with a page colour and illustrated landscape per region, cream cards for what has been found and dashed spaces for what has not. The present app still has the previous look.
+- **Visual system** — product screens follow **Àlbum**, defined in `style.md` and `ui_architecture.md`: a premium naturalist's collection album with a page colour and illustrated landscape per region, a cream frame for each species that has been found and a dashed space for each one that has not.
 - **Themes** — light, dark and follow system, both designed fully. Outdoor reading in light mode matters. Switching at sunset and sunrise may come later.
 - **Precomputed local content** — region definitions, boundaries, catalogue membership, names, taxonomy, rarity, achievements, attribution and thumbnails are generated before release and available locally. Taxon/media records shared across regions are deduplicated. Images need a connection the first time they are seen.
 - **Localisation** — Catalan first; Spanish and English at launch. Interface language and species names are separate: a species without a Catalan name shows its English name, then its scientific name.
 - **Custom User-Agent** on every direct upstream request, identifying the app.
 - **Privacy controls** — clear consent and disclosure, data minimisation, retention limits, export, unlink and deletion.
 - **Testing diagnostics** — Settings shows the room that images take and can copy a privacy-safe operational report with aggregate counts, without identity, coordinates, species labels, URLs or local paths. Confirmed local deletion removes all Wildlife-owned durable data and cache, except the chosen theme and language, while leaving iNaturalist untouched. A structured user-data export remains distinct from this test report.
-- **Map privacy** — observation overlays remain on device and use coarse cells. Each observation can be excluded from or restored to the map through a local preference that survives observation-cache refresh and never changes iNaturalist. Obscured, unavailable and user-hidden locations are represented separately. The bundled Field Atlas makes no external tile request; the accurate assignment geometry and simplified display geometry are separate local assets.
+- **Map privacy** — observation overlays remain on device and use coarse cells. The map services receive only the area being shown or saved, never an account, an observation or the position of the phone. An observation that the user excluded from the map before 28 December 2026 can be restored; no page offers to exclude more. That local preference survives observation-cache refresh and never changes iNaturalist. Obscured, unavailable and user-hidden locations are represented separately. The bundled Field Atlas makes no external tile request; the accurate assignment geometry and simplified display geometry are separate local assets.
 - **Accessibility** — scalable text, screen-reader labels, sufficient contrast and non-colour status indicators.
 - **Image integrity** — AI concept imagery is never shipped. Every catalogue/reference photo requires source, creator, licence code and attribution; otherwise the UI uses an accessible species silhouette.
 - **Diagnostics** — local request pacing, stale-data age, sync failures and handoff ambiguity are measurable during beta without collecting them remotely by default.

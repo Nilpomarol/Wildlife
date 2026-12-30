@@ -13,9 +13,8 @@ toolchain dependency-free.
    ISO code.
 2. Add globally deduplicated taxon identity to `taxa.yaml`.
 3. Add a taxon to a pilot's `regions/<key>/catalogue.yaml`, with encounter rarity and
-   inclusion provenance. The levels are agreed by people (`docs/ui_architecture.md`, section 6.7)
-   and are never conservation status. No tool calculates them: a new species stays `unknown`, with
-   no bonus, until someone reviews it.
+   inclusion provenance. Encounter rarity is reviewed by people (`docs/ui_architecture.md`, section
+   6.7). A new species stays `unknown`, with no bonus, until a level has been reviewed and applied.
 4. Curate 10 Essentials and 5 Icons in `achievements.yaml`. Icon membership is the whole of a
    species' standing; there is no separate prestige field to keep in step with it.
 5. To take a species out, delete it from its `catalogue.yaml` and list it with a reason in
@@ -118,6 +117,30 @@ use its canonical key, for example:
 
 The check compares contents, not line endings, so it gives the same answer on Windows, macOS and
 Linux.
+
+## Review encounter rarity
+
+Generate a regional review with the catalogue launcher:
+
+```powershell
+.\catalogue.ps1 rarity -Region temperate_europe
+```
+
+The script saves aggregate, distinct iNaturalist observer totals in
+`review/catalogue_pipeline/<region>-rarity-evidence.json` and suggestions in
+`review/catalogue_pipeline/<region>-rarity-review.csv`. It includes subspecies, excludes captive records and
+observations marked as tracks or scat, and scales the agreed Mediterranean thresholds to the
+regional observer pool. It flags the checklist species, near-threshold counts, and insufficient
+evidence. The count takes several minutes; an interrupted run resumes from the local cache.
+
+Review the CSV and fill in `approved` for the levels to apply. Record a `decision_note` for
+flagged rows and overrides, and check species whose reports may be dominated by indirect or
+feral sightings. A regenerated review carries forward decisions with matching evidence.
+
+```powershell
+.\catalogue.ps1 rarity -Region temperate_europe -InputFile catalogues/review/catalogue_pipeline/temperate_europe-rarity-review.csv
+.\catalogue.ps1 build
+```
 
 ## Owner-managed content workbook
 

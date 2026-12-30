@@ -20,11 +20,29 @@ class AppSettings(context: Context) {
         get() = preferences.getString(KEY_LANGUAGE, null)
         set(value) = preferences.edit().putString(KEY_LANGUAGE, value).apply()
 
+    /** How many cards of species there are in a row. */
+    var columns: Int
+        get() = preferences.getInt(KEY_ANIMAL_COLUMNS, 3)
+        set(value) = preferences.edit().putInt(KEY_ANIMAL_COLUMNS, value).apply()
+
+    /** Whether the map of a species shows only what other people have seen in the past year. */
+    var pastYear: Boolean
+        get() = preferences.getBoolean(KEY_PAST_YEAR, false)
+        set(value) = preferences.edit().putBoolean(KEY_PAST_YEAR, value).apply()
+
+    /** Whether the home begins with the map of the regions, and not with an animal. */
+    var homeMap: Boolean
+        get() = preferences.getBoolean(KEY_HOME_MAP, true)
+        set(value) = preferences.edit().putBoolean(KEY_HOME_MAP, value).apply()
+
     fun changes() = preferences.changes()
 
     private companion object {
         const val KEY_THEME = "theme"
         const val KEY_LANGUAGE = "language"
+        const val KEY_ANIMAL_COLUMNS = "animal_columns"
+        const val KEY_PAST_YEAR = "map_past_year"
+        const val KEY_HOME_MAP = "home_map"
     }
 }
 

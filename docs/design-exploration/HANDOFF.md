@@ -3,6 +3,13 @@
 **Date:** 26 December 2026
 **Branch:** `album/step-9-rest`. It has all the work from step 0 to step 9, on top of `main` at `d082ef9`.
 
+## Since 27 December 2026: the flow is being polished
+
+The owner reopened the flow, so "every decision is closed" below is no longer true. Order: the flow, then the general style (colours, art, photo shapes, shared components), then screen by screen. It is a polish, not a redesign.
+
+- **Built, waiting for the owner's review:** the bar with four tabs and the add button in the centre, the landing home, Animals with one switch between species, sightings and map, and one page per region, and a map with the list of all of them to change from one to another (`style.md` §9, §10.1, §10.1b, §10.5 and §10.6).
+- **Open:** a real online map, or a more detailed offline one.
+
 ## Prompt for the next session
 
 Copy this into a new session opened in the repository:
@@ -39,7 +46,7 @@ Step 10: final check
 Rules
 - Wildlife only reads from iNaturalist: no login, no tokens, no write calls. At
   most one request a second, and never send my name, email or the project's name.
-- No rarity on any screen. Catalan first, texts never written in the code.
+- Rarity only by name on the large card of the home and as diamonds on found species. Catalan first, texts never written in the code.
 - Do not refresh the whole catalogue from the internet without asking me: it can
   change species, photos and descriptions that are already reviewed.
 - Simple solutions and small changes that are easy to review. Explain things
@@ -82,7 +89,7 @@ Rules
 - There is no pull request yet. The owner decides when.
 - The owner's tasks are in Node, project WLD. Step 4 is WLD-9.
 
-**Colours:** the owner wants them a little less vivid, but only once there is a more complete app. Do not change them now; propose it later (WLD-14).
+**Style, decided with the owner and built on 27 December 2026 (WLD-14, WLD-32):** softer page colours, the colours of the region where the phone is, a frame only for species, 4:3 photos, and one set of headings, corners and frames. The map (WLD-33) and the landscapes, emblem and awards (WLD-34) come later. After them, screen by screen, led by the owner.
 
 ## Not checked yet
 
@@ -100,15 +107,12 @@ Step 10 was checked on an emulator, with invented sightings and no connection: M
 - **Pictures in `README.md`:** `docs/screenshots` still shows the old look. New ones have to come from the finished app.
 - **Pictures in `docs/assets` and `docs/reference`:** they show the old look too, and nothing uses them.
 - **MapLibre:** the design said that the map would use it. It was replaced by the map that the app already draws for the other pages, which was simpler. The owner has to confirm it.
-- **Global distribution map:** the old species page had one and the PRD mentions it, but `style.md` §10.4 does not. It is not on the new page. If the owner does not want it back, delete `ObservationDensityStore` and correct the PRD.
+- **Global distribution map:** decided on 27 December 2026. The map of the species page shows where it is commonly seen in the region.
 - **Tasks section of `AGENTS.md`:** on the first computer there is an uncommitted section about Node. The owner has not said whether it is theirs, so it is in no commit.
 - **Your home and the credits:** Settings should lead to both, but neither has a drawing, so they are not there. They need one first.
-- **Iberian lynx:** its reference photo in the catalogue is of a stuffed animal. It is large on the species page when the reference photo is shown.
 - **Catalan names:** 591 of 798, 179 of 925 and 148 of 800 species have one. The others are in `catalogues/generated/missing-catalan-names.csv`, Essentials and Icons first. Never invent one.
-- **Seven species** are no longer returned by iNaturalist under the identifier in the catalogue.
 - **`wildlife-content-manager.xlsx`** is older than the catalogue: it does not have the numbers, series, new levels and Catalan names.
 - **XP:** the simulation in `progression_rules.md` has not been repeated with the new bonus.
-- **Silhouettes:** two giraffes have a piece of coat pattern instead of an animal in PhyloPic. The prototype replaces them; nobody has checked the app.
 
 ## What the owner decided
 
@@ -116,13 +120,13 @@ Step 10 was checked on an emulator, with invented sightings and no connection: M
 2. Priorities: reliving sightings, then the collection, then nearby.
 3. The favourite of the first three directions was Àlbum, made more mature.
 4. The stamp version (`wildlife-album.html`) was rejected, both the stamps and its colours.
-5. `wildlife-album-matur.html` was liked, "but maybe a bit less aggressive on the playful look (a bit)". The Softer setting is the answer to that, and it was accepted. It is deliberately still yellow: an earlier try that drifted to beige was undone.
+5. `wildlife-album-matur.html` was liked, "but maybe a bit less aggressive on the playful look (a bit)". The Softer setting is the answer to that, and it was accepted. It was deliberately still yellow. On 27 December 2026 the owner found the yellow too strong, tried olive on the phone and went back to yellow, a softer one, with every page colour softer.
 6. The home is the Front page, not the Gallery or Places, and not a timeline.
 7. Collection: three columns by default, two as an option.
 8. Silhouettes stay, with generic shapes when there is no exact one. The approximation is explained on the species page, not on every card.
 9. Outing, sighting and species are three separate things.
 10. Catalan first. Light, dark and follow system.
-11. No rarity on screen until its data is reliable.
+11. No rarity on screen until its data is reliable. The levels were reviewed on 25 December 2026, and on 27 December the owner asked for it on the large card of the home and as diamonds on the species cards.
 12. Capture and sync stay as they are: photos are shared with the official iNaturalist app, and Wildlife only reads.
 
 ## The prototype
@@ -182,13 +186,13 @@ python -m tools.catalogue verify
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug "-Proborazzi.test.record=true"
 ```
 
-On 26 December 2026: 61 tool tests, and 241 Android tests with 2 skipped.
+On 27 December 2026: 247 Android tests with 2 skipped. On 26 December: 61 tool tests.
 
 - The last command also draws the screens in `app/build/screenshots/`. `collection-*.png` has every state of Collection, regions and search; `species-*.png`, of the species page; `records-*.png`, of Records and all its pages; `nearby-*.png`, of Nearby and the bar; `card-*.png`, of Profile, the awards, the goals, the statistics, Settings, the account and the data page; `account-*.png`, of linking an account; `share-*.png`, of sharing photos; `celebrate-*.png`, of the celebrations; `album-*.png` has every piece. Add `--tests "*CollectionScreenshotTest*"` for only some.
 - Source folders are under `com/ecotracker/feasibility`, but the package is `com.wildlife.feasibility`.
 - **Another computer signs the app with another key.** The phone then refuses to update the installed app. Do not uninstall it without asking: that deletes its data. The owner can copy `%USERPROFILE%\.android\debug.keystore` from the first computer by hand; it never goes in the repository.
 - Tests that read JSON need Robolectric. In a test, create `Catalogue(context)`; `Catalogue.get(context)` keeps a database that another test may have closed.
-- Call `readLandShapes(context)` before drawing a map in a test, and use the `SampleImages` rule for photos and silhouettes. An animation without end makes a picture test wait forever.
+- A map in a test is one colour with the app's own marks on it, because MapLibre cannot run there: look at real maps on an emulator. Use the `SampleImages` rule for photos and silhouettes. An animation without end makes a picture test wait forever.
 - `app/build.gradle` stops Java from optimising `Catalogue.rows`, because it crashed the tests. If tests stop with a crash of Java itself, look there first and do not commit `app/hs_err_*.log`.
 - Some old files have Windows line endings. Keep them, or the whole file shows as changed.
 

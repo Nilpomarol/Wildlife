@@ -7,10 +7,11 @@
     "minimum_landscape_ratio": 1.05,
     "maximum_landscape_ratio": 2.4,
     "reject_terms": [
-      "bone", "bones", "carcass", "dead", "death", "dropping", "droppings",
-      "egg", "eggs", "excrement", "feces", "faeces", "fossil", "museum",
+      "bone", "bones", "carcass", "dead", "death", "distribution", "drawing", "dropping", "droppings",
+      "egg", "eggs", "engraving", "excrement", "feces", "faeces", "footprint", "footprints",
+      "fossil", "iconographia", "illustration", "illustrations", "lithograph", "map", "maps", "museum",
       "nest", "poop", "preserved", "scat", "skeleton", "skull", "skin",
-      "specimen", "taxidermy"
+      "specimen", "spawn", "spoor", "taxidermy", "tracks"
     ]
   },
   "silhouette": {

@@ -388,7 +388,7 @@ class CataloguePipeline:
                     # People agree the levels; see docs/ui_architecture.md, section 6.7.
                     "encounter_rarity": previous.get("encounter_rarity", "unknown"),
                     "seasonality": previous.get("seasonality", {}),
-                    "inclusion_provenance": (
+                    "inclusion_provenance": previous.get("inclusion_provenance") or (
                         f"Selected by {self.config['policy_version']} from read-only iNaturalist "
                         "regional verifiable observation counts. Rarity is encounter frequency, "
                         "not conservation status."

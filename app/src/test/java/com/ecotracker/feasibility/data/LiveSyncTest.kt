@@ -28,7 +28,7 @@ class LiveSyncTest {
         val api = ObservationApi(userAgent = "Android-sync-test/1.0")
         val catalogue = Catalogue(ApplicationProvider.getApplicationContext())
         val repository = WildlifeRepository(database.dao(), api, catalogue::gameContent)
-        val userId = repository.linkAccount(username!!)!!.userId
+        val userId = repository.linkAccount(repository.findAccount(username!!)!!).userId
 
         val first = timed("first sync") { repository.sync() }
         val downloaded = repository.observations.first()
