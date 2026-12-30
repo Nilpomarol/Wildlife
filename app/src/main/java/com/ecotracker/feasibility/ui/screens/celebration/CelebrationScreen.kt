@@ -8,7 +8,6 @@ import androidx.compose.animation.core.LinearEasing
 import androidx.compose.animation.core.tween
 import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
-import androidx.compose.foundation.border
 import androidx.compose.foundation.gestures.detectTapGestures
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
@@ -76,7 +75,6 @@ import com.wildlife.feasibility.ui.album.AlbumIcons
 import com.wildlife.feasibility.ui.album.AWARD_STARS
 import com.wildlife.feasibility.ui.album.Carousel
 import com.wildlife.feasibility.ui.album.ChangingAward
-import com.wildlife.feasibility.ui.album.Diamonds
 import com.wildlife.feasibility.ui.album.LARGE_TEXT
 import com.wildlife.feasibility.ui.album.LargeCard
 import com.wildlife.feasibility.ui.album.Pill
@@ -92,12 +90,15 @@ import com.wildlife.feasibility.ui.album.SpeciesCardModel
 import com.wildlife.feasibility.ui.album.SpeciesCardRow
 import com.wildlife.feasibility.ui.album.SpeciesCardSize
 import com.wildlife.feasibility.ui.album.SpeciesSilhouette
+import com.wildlife.feasibility.ui.album.SpeciesStamp
 import com.wildlife.feasibility.ui.album.UserPhoto
 import com.wildlife.feasibility.ui.album.WildlifeButton
 import com.wildlife.feasibility.ui.album.WildlifeSheet
-import com.wildlife.feasibility.ui.album.diamonds
+import com.wildlife.feasibility.ui.album.leaves
 import com.wildlife.feasibility.ui.album.regionName
+import com.wildlife.feasibility.ui.album.shownRarity
 import com.wildlife.feasibility.ui.album.speciesColumns
+import com.wildlife.feasibility.ui.album.stampLook
 import com.wildlife.feasibility.ui.album.title
 import com.wildlife.feasibility.ui.screens.collection.Album
 import com.wildlife.feasibility.ui.screens.collection.appLocale
@@ -112,7 +113,6 @@ import com.wildlife.feasibility.ui.screens.records.dates
 import com.wildlife.feasibility.ui.screens.records.title
 import com.wildlife.feasibility.ui.theme.AlbumColors
 import com.wildlife.feasibility.ui.theme.AlbumDimens
-import com.wildlife.feasibility.ui.theme.AlbumFixedColors
 import com.wildlife.feasibility.ui.theme.AlbumMotion
 import com.wildlife.feasibility.ui.theme.AlbumShapes
 import com.wildlife.feasibility.ui.theme.AlbumTheme
@@ -212,7 +212,8 @@ private class Motion(
 
 internal fun CelebrationUi.Page.score(): CelebrationScore = when (this) {
     is CelebrationUi.NewSpecies -> CelebrationScore(
-        cards = 1, photoMs = AlbumMotion.PHOTO_MS, stamp = sighting.card?.isMarked == true, reasons = xp.size, panels = 1 + listOfNotNull(goal, level).size,
+        cards = 1, photoMs = AlbumMotion.PHOTO_MS, stamp = sighting.card?.run { icon || essential } == true,
+        leaves = sighting.card?.fallingLeaves ?: 0, reasons = xp.size, panels = 1 + listOfNotNull(goal, level).size,
     )
     is CelebrationUi.Several -> CelebrationScore(
         cards = minOf(cards.size, CARDS_AT_ONCE), stamp = cards.any { it.icon || it.essential }, reasons = xp.size, panels = 1 + listOfNotNull(goal, level).size,
@@ -329,7 +330,7 @@ private fun Frame(
         Canvas(Modifier.matchParentSize()) {
             val from = if (middle == Offset.Unspecified) center else middle
             confetti(from, score.burst.at(elapsedMs()), pieces, colors)
-            score.stampBurst?.let { confetti(from, it.at(elapsedMs()), MANY_PIECES, colors) }
+            (score.stampBurst ?: score.leavesBurst)?.let { confetti(from, it.at(elapsedMs()), MANY_PIECES, colors) }
         }
     }
 }
@@ -354,10 +355,10 @@ private fun NewSpecies(page: CelebrationUi.NewSpecies, motion: Motion) {
 @Composable
 private fun Motion.marked() = remember(score, elapsedMs) { derivedStateOf { score.stamp == null || score.stamp.at(elapsedMs()) == 1f } }
 
-/** It gets a stamp for being one of the few. */
-private val SpeciesCardModel.isMarked: Boolean get() = icon || essential || diamonds > 0
+/** The leaves that fall one by one. The one of a species that is only uncommon is there from the start. */
+private val SpeciesCardModel.fallingLeaves: Int get() = shownRarity?.leaves?.takeIf { it > 1 } ?: 0
 
-/** The card lands, the photo fills the silhouette from the bottom up, and then comes the stamp. */
+/** The card lands, the photo fills the silhouette from the bottom up, and then come the stamp and the leaves. */
 @Composable
 private fun NewCard(page: CelebrationUi.NewSpecies, motion: Motion) {
     val sighting = page.sighting
@@ -377,6 +378,8 @@ private fun NewCard(page: CelebrationUi.NewSpecies, motion: Motion) {
             if (marked) card else card.copy(icon = false, essential = false), scientificName = null,
             Modifier.shadow(AlbumDimens.CardElevation, AlbumShapes.Large),
             line = sighting.placeName ?: sighting.regionText?.text(),
+            rarity = card.shownRarity,
+            leavesShown = { if (score.leaves.isEmpty()) 1f else score.leavesAt(elapsedMs()) },
         ) {
             Box(
                 Modifier.fillMaxWidth().aspectRatio(AlbumDimens.PHOTO_RATIO).clip(AlbumShapes.Photo).background(AlbumTheme.colors.cardRule),
@@ -397,31 +400,11 @@ private fun NewCard(page: CelebrationUi.NewSpecies, motion: Motion) {
     }
 }
 
-/**
- * What the species is, in the colour of its frame. The card says it to screen readers.
- *
- * @param small for one card of many.
- */
+/** What the species is, as news. */
 @Composable
 private fun Stamp(card: SpeciesCardModel, modifier: Modifier, small: Boolean = false) {
-    val colors = AlbumTheme.colors
-    val (text, fill, ink) = when {
-        card.icon -> Triple(R.string.species_icon, colors.iconFrame, colors.onCard)
-        card.essential -> Triple(R.string.species_essential, colors.essentialFrame, AlbumFixedColors.OnStrong)
-        else -> Triple(card.rarity?.title ?: return, colors.card, colors.onCard)
-    }
-    Row(
-        modifier.clearAndSetSemantics {}.shadow(AlbumDimens.CardElevation, AlbumShapes.Card).background(fill, AlbumShapes.Card)
-            .border(AlbumDimens.Outline, ink, AlbumShapes.Card).padding(
-                horizontal = if (small) WildlifeSpacing.Small else WildlifeSpacing.Card,
-                vertical = if (small) WildlifeSpacing.Micro else WildlifeSpacing.Small,
-            ),
-        Arrangement.spacedBy(if (small) WildlifeSpacing.Micro else WildlifeSpacing.Small), Alignment.CenterVertically,
-    ) {
-        if (card.icon || card.essential) Icon(AlbumIcons.Star, null, Modifier.size(AlbumDimens.SmallIcon), tint = ink)
-        Text(stringResource(text) + "!", style = if (small) AlbumTheme.type.label else AlbumTheme.type.section, color = ink, maxLines = 1)
-        if (card.diamonds > 0) Diamonds(card.diamonds, size = 18.dp)
-    }
+    val look = card.stampLook() ?: return
+    SpeciesStamp(look, modifier, small, stringResource(look.text) + "!")
 }
 
 @Composable
@@ -434,7 +417,7 @@ private fun Several(page: CelebrationUi.Several, motion: Motion) = Frame(
             val marked by motion.marked()
             Box(modifier.lands(motion.score.cards.getOrElse(place) { motion.score.cards.last() }, motion.elapsedMs, place)) {
                 SpeciesCard(
-                    if (marked) card else card.copy(icon = false, essential = false), null, Modifier.fillMaxWidth(), SpeciesCardSize.Two, oneLine = true,
+                    if (marked) card else card.copy(icon = false, essential = false), null, Modifier.fillMaxWidth(), SpeciesCardSize.Two, oneLine = true, stamp = false,
                 )
                 if (stamp != null) Stamp(card, Modifier.align(Alignment.TopEnd).offset(4.dp, (-10).dp).stamps(stamp, motion.elapsedMs), small = true)
             }
@@ -712,7 +695,8 @@ internal fun xpIcon(@StringRes reason: Int): ImageVector = when (reason) {
     R.string.xp_one_regional, R.string.xp_regional -> AlbumIcons.Globe
     R.string.xp_one_less_seen, R.string.xp_less_seen -> AlbumIcons.Eye
     R.string.xp_one_confirmed, R.string.xp_confirmed -> AlbumIcons.Seal
-    R.string.xp_one_icon, R.string.xp_icons -> AlbumIcons.Star
+    R.string.xp_one_icon -> AlbumIcons.Crown
+    R.string.xp_icons -> AlbumIcons.Album
     else -> AlbumIcons.Camera
 }
 

@@ -32,6 +32,7 @@ import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import com.wildlife.feasibility.EncounterRarity
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.ui.album.AlbumIcons
 import com.wildlife.feasibility.ui.album.Carousel
@@ -40,6 +41,8 @@ import com.wildlife.feasibility.ui.album.ChoiceTitle
 import com.wildlife.feasibility.ui.album.ColumnChoices
 import com.wildlife.feasibility.ui.album.FilterOption
 import com.wildlife.feasibility.ui.album.FilterRow
+import com.wildlife.feasibility.ui.album.RarityChoices
+import com.wildlife.feasibility.ui.album.RarityStrip
 import com.wildlife.feasibility.ui.album.IconCircle
 import com.wildlife.feasibility.ui.album.LARGE_TEXT
 import com.wildlife.feasibility.ui.album.MainPageTitle
@@ -56,6 +59,7 @@ import com.wildlife.feasibility.ui.album.rememberSpeciesColumns
 import com.wildlife.feasibility.ui.screens.collection.AlbumBackground
 import com.wildlife.feasibility.ui.screens.collection.AlbumEntry
 import com.wildlife.feasibility.ui.screens.collection.GROUPS
+import com.wildlife.feasibility.ui.screens.collection.isOf
 import com.wildlife.feasibility.ui.theme.AlbumDimens
 import com.wildlife.feasibility.ui.theme.AlbumRegions
 import com.wildlife.feasibility.ui.theme.AlbumTheme
@@ -83,6 +87,7 @@ fun AnimalsScreen(
 ) = AlbumTheme {
     var chosenGroup by rememberSaveable { mutableStateOf<String?>(null) }
     var grouping by rememberSaveable { mutableStateOf(AnimalGrouping.YEAR) }
+    var rarities by rememberSaveable { mutableStateOf(arrayListOf<EncounterRarity>()) }
     // Null while the filter is in its place.
     var query by rememberSaveable { mutableStateOf<String?>(null) }
     BackHandler(query != null && view != AnimalsView.MAP) { query = null }
@@ -93,16 +98,19 @@ fun AnimalsScreen(
 
     val records = state.records
     val cards = remember(records, view) { records?.animalCards(view).orEmpty() }
-    val groups = remember(cards) {
+    // The filters cannot be seen while searching, so they do not count. Only a species has a rarity.
+    val levels = if (view == AnimalsView.SPECIES && query == null) rarities.toSet() else emptySet()
+    val ofLevel = remember(cards, levels) { cards.filter { it.species == null || it.species.card.isOf(levels) } }
+    val groups = remember(cards, ofLevel) {
         (GROUPS + (OTHER_GROUP to R.string.animals_other)).mapNotNull { (key, name) ->
-            cards.count { it.sighting.filterGroup == key }.takeIf { it > 0 }?.let { Triple(key, name, it) }
+            if (cards.none { it.sighting.filterGroup == key }) null
+            else Triple(key, name, ofLevel.count { it.sighting.filterGroup == key })
         }
     }
     val group = chosenGroup.takeIf { chosen -> groups.any { it.first == chosen } }
-    val parts = remember(cards, group, grouping, query) {
+    val parts = remember(cards, ofLevel, group, grouping, query) {
         val shown = query.let { text ->
-            // The filter cannot be seen while searching, so it does not count.
-            if (text == null) cards.filter { group == null || it.sighting.filterGroup == group }
+            if (text == null) ofLevel.filter { group == null || it.sighting.filterGroup == group }
             else if (text.isBlank()) cards else records?.named(cards, text).orEmpty()
         }
         records?.animalParts(shown, grouping).orEmpty()
@@ -143,15 +151,22 @@ fun AnimalsScreen(
                             Modifier.weight(1f).padding(start = WildlifeSpacing.Card), onClose = { query = null },
                         ) else IconCircle(AlbumIcons.Search, stringResource(R.string.animals_search), { query = "" })
                         if (text == null) FilterRow(
-                            listOf(FilterOption(stringResource(R.string.all), count = cards.size)) +
+                            listOf(FilterOption(stringResource(R.string.all), count = ofLevel.size)) +
                                 groups.map { (key, name, count) -> FilterOption(stringResource(name), key, count) },
                             selected = groups.indexOfFirst { it.first == group } + 1,
                             onSelect = { chosenGroup = groups.getOrNull(it - 1)?.first },
                             modifier = Modifier.weight(1f),
                             start = WildlifeSpacing.Small,
                         )
-                        AnimalsMenu(grouping, { grouping = it }, chosenColumns, onColumns)
+                        AnimalsMenu(
+                            rarities.toSet().takeIf { view == AnimalsView.SPECIES }, { rarities = ArrayList(it) },
+                            grouping, { grouping = it }, chosenColumns, onColumns,
+                        )
                     }
+                    RarityStrip(
+                        levels, ofLevel.count { group == null || it.sighting.filterGroup == group }, { rarities = arrayListOf() },
+                        Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(bottom = WildlifeSpacing.Micro),
+                    )
                 }
             }
             if (controlsStay) stickyHeader("controls") { controls() } else item("controls") { controls() }
@@ -160,7 +175,12 @@ fun AnimalsScreen(
                 return@LazyColumn
             }
             if (cards.isEmpty()) item("none") { NoAnimals(state, actions, columns.count) }
-            else if (parts.isEmpty()) item("not-found") {
+            else if (parts.isEmpty() && query == null) item("none-of-level") {
+                WildlifeMessage(
+                    stringResource(R.string.rarity_none_title), stringResource(R.string.rarity_none_text),
+                    action = stringResource(R.string.rarity_clear), onAction = { rarities = arrayListOf() },
+                )
+            } else if (parts.isEmpty()) item("not-found") {
                 Text(
                     stringResource(R.string.animals_not_found, query.orEmpty().trim()),
                     Modifier.padding(WildlifeSpacing.Screen), style = AlbumTheme.type.lead,
@@ -180,9 +200,14 @@ fun AnimalsScreen(
     }
 }
 
+/** @param rarities null where there is nothing to filter by them. */
 @Composable
-private fun AnimalsMenu(grouping: AnimalGrouping, onGrouping: (AnimalGrouping) -> Unit, columns: Int, onColumns: (Int) -> Unit) =
-    WildlifeMenu(AlbumIcons.Settings, stringResource(R.string.animals_options)) { close ->
+private fun AnimalsMenu(
+    rarities: Set<EncounterRarity>?, onRarities: (Set<EncounterRarity>) -> Unit,
+    grouping: AnimalGrouping, onGrouping: (AnimalGrouping) -> Unit, columns: Int, onColumns: (Int) -> Unit,
+) =
+    WildlifeMenu(AlbumIcons.Settings, stringResource(if (rarities == null) R.string.animals_options else R.string.animals_options_rarity)) { close ->
+        if (rarities != null) RarityChoices(rarities, onRarities)
         ChoiceTitle(stringResource(R.string.animals_group), Modifier.padding(top = WildlifeSpacing.Small))
         listOf(
             Triple(AnimalGrouping.YEAR, R.string.animals_by_year, AlbumIcons.Calendar),

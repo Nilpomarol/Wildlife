@@ -311,12 +311,11 @@ class CollectionScreenshotTest {
         val list = composeRule.onNode(page)
         list.performScrollToNode(hasContentDescription("Quadrets"))
         composeRule.onNodeWithContentDescription("Quadrets").performClick()
-        composeRule.onNodeWithContentDescription("Ordre i columnes").assertDoesNotExist()
         list.performScrollToNode(hasContentDescription("Carnívors", substring = true))
         composeRule.onNodeWithContentDescription("Carnívors", substring = true).performClick()
         composeRule.onNodeWithText("Carnívors").assertIsDisplayed()
         composeRule.onNodeWithText("+8").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("Ordre i columnes").assertIsDisplayed()
+        composeRule.onNodeWithContentDescription("Raresa, ordre i columnes").assertIsDisplayed()
     }
 
     @Test
@@ -326,11 +325,30 @@ class CollectionScreenshotTest {
         composeRule.setContent {
             CollectionScreen(full, actions, jump = AlbumJump(MEDITERRANEAN, "carn"), chosenColumns = columns, onColumns = { columns = it })
         }
-        composeRule.onNodeWithContentDescription("Ordre i columnes").performClick()
+        composeRule.onNodeWithContentDescription("Raresa, ordre i columnes").performClick()
         composeRule.waitForIdle()
         captureScreenRoboImage("build/screenshots/collection-menu.png")
         composeRule.onNodeWithText("Dues").performClick()
         assertEquals(2, columns)
+    }
+
+    @Test
+    @Config(sdk = [34], qualifiers = "ca-w412dp-h892dp-xhdpi")
+    fun theSpeciesAreFilteredByRarity() {
+        composeRule.setContent { Album(jump = "carn") }
+        val menu = composeRule.onNodeWithContentDescription("Raresa, ordre i columnes")
+        menu.performClick()
+        composeRule.onNodeWithText("Rara").performClick()
+        // It stays open, to choose more than one.
+        composeRule.onNodeWithText("Molt rara").performClick()
+        composeRule.waitForIdle()
+        captureScreenRoboImage("build/screenshots/collection-rarity-menu.png")
+        composeRule.onNodeWithText("Per sèries").performClick()
+        composeRule.onNodeWithText("Rara, Molt rara · ", substring = true).assertIsDisplayed()
+        composeRule.waitForIdle()
+        composeRule.onRoot().capturePage("build/screenshots/collection-rarity.png")
+        composeRule.onNodeWithContentDescription("Treu el filtre de raresa").performClick()
+        composeRule.onNodeWithText("Rara, Molt rara · ", substring = true).assertDoesNotExist()
     }
 
     private fun capture(suffix: String, shots: List<Shot>, fontScale: Float = 1f, themes: List<Boolean> = listOf(false, true)) {

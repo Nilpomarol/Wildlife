@@ -131,7 +131,7 @@ class CelebrateScreenshotTest {
         var at by mutableStateOf(0f)
         var page by mutableStateOf(icon as CelebrationUi.Page)
         composeRule.setContent { key(page) { CelebrationPage(page, { at }, {}, {}, CelebrationActions()) } }
-        for ((name, moving) in mapOf("icon" to icon, "rank" to rank, "list" to essentials[1]) + awards) {
+        for ((name, moving) in mapOf("icon" to icon, "rank" to rank, "list" to essentials[1], "rare" to sample.celebrate(nine, listOf(sample.seen(sample.lessSeen)))!!) + awards) {
             page = moving as CelebrationUi.Page
             val end = page.score().endMs
             for (tenth in 1..9) {

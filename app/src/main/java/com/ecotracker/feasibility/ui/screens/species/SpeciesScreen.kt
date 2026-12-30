@@ -55,6 +55,7 @@ import com.wildlife.feasibility.ui.album.AlbumIcons
 import com.wildlife.feasibility.ui.album.AreaMap
 import com.wildlife.feasibility.ui.album.MapMarks
 import com.wildlife.feasibility.ui.album.Carousel
+import com.wildlife.feasibility.ui.album.EarnedStamp
 import com.wildlife.feasibility.ui.album.FactRow
 import com.wildlife.feasibility.ui.album.FlipCard
 import com.wildlife.feasibility.ui.album.LargeCard
@@ -72,7 +73,7 @@ import com.wildlife.feasibility.ui.album.TextLink
 import com.wildlife.feasibility.ui.album.WildlifeButton
 import com.wildlife.feasibility.ui.album.WildlifeMessage
 import com.wildlife.feasibility.ui.album.WildlifeStrip
-import com.wildlife.feasibility.ui.album.frameMark
+import com.wildlife.feasibility.ui.album.stampLook
 import com.wildlife.feasibility.ui.screens.collection.AlbumBackground
 import com.wildlife.feasibility.ui.screens.collection.BackOverPicture
 import com.wildlife.feasibility.ui.screens.collection.appLocale
@@ -215,6 +216,7 @@ private fun Card(page: SpeciesPage, turned: Boolean, onUrl: (String) -> Unit) {
             turned, card.found,
             Modifier.cardPlace(),
             stringResource(R.string.species_open_photo), if (shown == null) null else ({ whole = true }),
+            over = { EarnedStamp(card) },
             front = {
                 Side(page, if (page.found) firstFound(page) else shapeText(page)) {
                     if (own != null) Photo(own, null) { ownFailed = true }
@@ -256,7 +258,7 @@ private fun Card(page: SpeciesPage, turned: Boolean, onUrl: (String) -> Unit) {
 
 @Composable
 private fun Side(page: SpeciesPage, line: String?, picture: @Composable () -> Unit) =
-    LargeCard(page.card, page.scientificName, family = page.family, line = line, rarity = page.card.rarity) {
+    LargeCard(page.card, page.scientificName, family = page.family, line = line.orEmpty(), rarity = page.card.rarity, marks = { Marks(page) }) {
         Box(
             Modifier
                 .fillMaxWidth()
@@ -266,23 +268,21 @@ private fun Side(page: SpeciesPage, line: String?, picture: @Composable () -> Un
             contentAlignment = Alignment.Center,
         ) {
             picture()
-            Marks(page, Modifier.align(Alignment.BottomStart))
         }
     }
 
-/** An Icon or an Essential, with the edge of its frame, and a threatened species. */
+/** An Icon or an Essential still to find, with the edge of its frame, and a threatened species. A found one has its stamp. */
 @OptIn(ExperimentalLayoutApi::class)
 @Composable
-private fun Marks(page: SpeciesPage, modifier: Modifier) = FlowRow(
-    modifier.padding(WildlifeSpacing.Micro),
+private fun Marks(page: SpeciesPage) = FlowRow(
+    Modifier,
     Arrangement.spacedBy(WildlifeSpacing.Micro), Arrangement.spacedBy(WildlifeSpacing.Micro),
 ) {
     val colors = AlbumTheme.colors
     val card = page.card
-    val standing = if (card.icon) R.string.species_icon else if (card.essential) R.string.species_essential else null
     // Screen readers hear it with the name of the card.
-    standing?.let {
-        OutlinedLabel(stringResource(it), colors.ink, Modifier.clearAndSetSemantics {}, colors.surface, card.frameMark() ?: colors.ink)
+    card.stampLook().takeIf { !card.found }?.let {
+        OutlinedLabel(stringResource(it.text), colors.ink, Modifier.clearAndSetSemantics {}, colors.surface, it.fill)
     }
     page.conservation?.let { OutlinedLabel(conservationText(it), colors.ink, fill = colors.surface) }
 }

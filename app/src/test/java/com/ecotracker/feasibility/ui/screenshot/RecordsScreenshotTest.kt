@@ -266,7 +266,14 @@ class RecordsScreenshotTest {
         // What was chosen stays in the other view.
         composeRule.onNodeWithText("Espècies").performClick()
         composeRule.onNodeWithText("Doñana i Andújar").assertIsDisplayed()
-        composeRule.onNodeWithContentDescription("Agrupa i columnes").performClick()
+        // Only a species has a rarity.
+        composeRule.onNodeWithContentDescription("Raresa, agrupa i columnes").performClick()
+        composeRule.onNodeWithText("Rara").performClick()
+        composeRule.onNodeWithText("Per any").performClick()
+        composeRule.waitForIdle()
+        picture("rarity")
+        composeRule.onNodeWithContentDescription("Treu el filtre de raresa").performClick()
+        composeRule.onNodeWithContentDescription("Raresa, agrupa i columnes").performClick()
         composeRule.onNodeWithText("Dues").performClick()
         composeRule.waitForIdle()
         assertEquals(2, columns)

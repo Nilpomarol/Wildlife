@@ -1,6 +1,5 @@
 package com.wildlife.feasibility.ui.album
 
-import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
@@ -34,7 +33,6 @@ import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.geometry.Size
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.PathEffect
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.layout.ContentScale
@@ -101,10 +99,12 @@ enum class SpeciesCardSize(internal val photoRatio: Float) {
 /**
  * A species: a cream card with the user's photo when it is found, and an empty space of the same
  * size, with a dashed edge and a silhouette, when it is not. An Icon and an Essential have a frame, or an
- * edge, of their own colour, and a rare species that is found has diamonds on its photo.
+ * edge, of their own colour, with a stamp once they are found, and a found species that is not
+ * common has the leaves of its rarity on its photo.
  *
  * @param onClick null where it is only to look at.
  * @param oneLine a long name ends in an ellipsis. Screen readers always get all of it.
+ * @param stamp false where the stamp of a found Icon or Essential comes from somewhere else.
  */
 @Composable
 fun SpeciesCard(
@@ -113,9 +113,11 @@ fun SpeciesCard(
     modifier: Modifier = Modifier,
     size: SpeciesCardSize = SpeciesCardSize.Three,
     oneLine: Boolean = false,
+    stamp: Boolean = true,
 ) {
     val description = speciesDescription(species) + listOfNotNull(species.line, species.lineEnd, species.manyTimes?.let { pluralStringResource(R.plurals.times_seen, it, it) }).takeIf { species.found }.orEmpty().joinToString("") { ", $it" }
     val outer = modifier
+        .then(if (stamp) Modifier.earnedStamp(species) else Modifier)
         .cardFrame(species, size)
         .clip(AlbumShapes.Card)
         .then(if (onClick == null) Modifier else Modifier.clickable(role = Role.Button, onClick = onClick))
@@ -141,27 +143,22 @@ fun SpeciesCard(
 /**
  * What a screen reader says of a species.
  *
- * @param diamonds false where its card does not have them.
+ * @param rarity false where something else says it.
  */
 @Composable
-internal fun speciesDescription(species: SpeciesCardModel, diamonds: Boolean = true): String = stringResource(
+internal fun speciesDescription(species: SpeciesCardModel, rarity: Boolean = true): String = stringResource(
     if (species.found) R.string.species_card_found else R.string.species_card_missing,
     listOfNotNull(
         species.name,
         species.standing(),
-        species.rarity?.title?.takeIf { diamonds && species.diamonds > 0 }?.let { stringResource(it).lowercase() },
+        species.shownRarity?.title?.takeIf { rarity }?.let { stringResource(it).lowercase() },
     ).joinToString(),
 )
 
 private val SpeciesCardModel.manyTimes: Int? get() = times?.takeIf { found && it > 1 }
 
-/** Most species have none, so that the ones that do stand out. */
-internal val SpeciesCardModel.diamonds: Int
-    get() = when (rarity.takeIf { found }) {
-        EncounterRarity.VERY_RARE -> 2
-        EncounterRarity.RARE -> 1
-        else -> 0
-    }
+/** The level it shows, once found. Null for a common species and for one that nobody has reviewed. */
+internal val SpeciesCardModel.shownRarity: EncounterRarity? get() = rarity?.takeIf { found && it.leaves > 0 }
 
 /** What its frame means, for screen readers. */
 @Composable
@@ -266,33 +263,14 @@ private fun Picture(species: SpeciesCardModel, size: SpeciesCardSize, modifier: 
         species.manyTimes?.let {
             OutlinedLabel("×$it", colors.onCard, Modifier.align(Alignment.TopStart).padding(WildlifeSpacing.Micro), colors.card)
         }
-        if (species.diamonds > 0) Diamonds(species.diamonds, Modifier.align(Alignment.BottomEnd).padding(WildlifeSpacing.Micro))
-    }
-}
-
-@Composable
-internal fun Diamonds(count: Int, modifier: Modifier = Modifier, size: Dp = DIAMOND) {
-    val colors = AlbumTheme.colors
-    Canvas(modifier.size(size * count, size)) {
-        val half = this.size.height / 2
-        repeat(count) { i ->
-            val middle = half * (2 * i + 1)
-            // The line is half outside the shape.
-            val reach = half - 0.5.dp.toPx()
-            val shape = Path().apply {
-                moveTo(middle, half - reach)
-                lineTo(middle + reach, half)
-                lineTo(middle, half + reach)
-                lineTo(middle - reach, half)
-                close()
-            }
-            drawPath(shape, colors.card)
-            drawPath(shape, colors.onCard, style = Stroke(1.dp.toPx()))
+        species.shownRarity?.let {
+            RarityLeaves(
+                it, Modifier.align(Alignment.BottomEnd).padding(WildlifeSpacing.Micro),
+                if (size == SpeciesCardSize.Thumbnail) AlbumDimens.LeafSmall else AlbumDimens.Leaf,
+            )
         }
     }
 }
-
-private val DIAMOND = 12.dp
 
 @Composable
 private fun Caption(species: SpeciesCardModel, size: SpeciesCardSize, oneLine: Boolean) {

@@ -153,8 +153,9 @@ internal fun CardPieces() = Page {
         .forEach { Cards(it, rememberSpeciesColumns(2)) }
     SectionHeader("La gran")
     species.first { it.found }.let {
-        LargeCard(it, "Erithacus rubecula", Modifier.padding(horizontal = WildlifeSpacing.Screen).width(240.dp)) {
-            UserPhoto(it.photoUrl, it.group, Modifier.fillMaxWidth().height(200.dp))
+        Box(Modifier.padding(horizontal = WildlifeSpacing.Screen).width(240.dp)) {
+            LargeCard(it, "Erithacus rubecula") { UserPhoto(it.photoUrl, it.group, Modifier.fillMaxWidth().height(200.dp)) }
+            EarnedStamp(it)
         }
     }
     SectionHeader("Un carrusel", action = "Totes", onAction = {})
@@ -295,6 +296,7 @@ internal fun ControlPieces() = Page {
         ChoiceTitle("Columnes", Modifier.padding(top = WildlifeSpacing.Small))
         ChoiceRow("Dues", true, {}) { Icon(AlbumIcons.TwoColumns, null) }
         ChoiceRow("Tres", false, {}) { Icon(AlbumIcons.ThreeColumns, null) }
+        RarityChoices(setOf(EncounterRarity.RARE, EncounterRarity.VERY_RARE)) {}
     }
     IconPanel(
         AlbumIcons.NoMap, "Sense ubicació pública", "No surt al mapa.", side.padding(top = 12.dp),

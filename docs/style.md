@@ -31,7 +31,7 @@ Five ideas carry the look. Everything else stays quiet.
 
 Avoid:
 
-- stamps, perforated edges, postmarks and passport motifs. A stamp version was made and rejected;
+- postage stamps, perforated edges, postmarks and passport motifs. A version like that was made and rejected. The stamp of an Icon or an Essential (§7.1) is a plain label;
 - beige or brown pages, and loud ones. The soft yellow, clay and green pages are the identity. They are backgrounds, so they stay softer than the photos;
 - tilted cards, sticker outlines, confetti, glow, bounce, and gradients used as decoration;
 - wood, leather, paper texture, tape and handwriting;
@@ -104,6 +104,7 @@ A new region needs its page colours here and its six pictures before its album o
 | New rank | `#3A1838`, light `#5A2B53`, panels `#220A21` | `#FFF5DC` | `#F8C64E` |
 | Finished list, its celebration | `#E2B049`, light `#F0C767` | aubergine | clay |
 | Camera button | `#C14C25` | `#FFF5DC` | — |
+| Rarity: uncommon, rare, very rare | `#24756A`, `#2F6FC4`, `#8A3FB5` | `#FFF5DC`; the colour of the card for the edge of a leaf | — |
 
 The frame of an **Icon** is gold: `#D99A1C` in light mode, `#F8C64E` in dark mode, on a completed page and in a celebration. The frame of an **Essential** is clay, `#B5482A`.
 
@@ -186,13 +187,14 @@ Three sizes of corner:
 - 4:3 photo in a solid cream frame, then the album number and the name on the same line.
 - The photo is the user's own. The best one is used, not necessarily the first.
 - An **Icon** has a gold line in its frame and an **Essential** a clay one: 3dp, 2dp on the small photos of a list and 4dp on the large card. The card stays cream. Decided by the owner on 27 December 2026, instead of the dark card of an Icon.
-- A **rare** species has one diamond in the corner of its photo and a **very rare** one has two. The others have nothing, so that most cards stay clean. Screen readers hear the level.
-- The two-column card adds the date it was found, and in Animals also how many times. On the page of a place, how many times is a small label on the photo. No other badge, count, status or button goes on a card.
+- A found Icon or Essential also keeps the **stamp** of its celebration, a little crooked, over the top right corner of its card: a **crown** on gold for an Icon and a **star** on clay for an Essential. The large card of the home and of the species page has the icon and the word, without the exclamation mark of the celebration. The other cards have only the icon, 24dp. The photos of a list and the sightings have none. Decided by the owner on 30 December 2026.
+- **Rarity** is always at the **bottom right**, and never in the stamp, so that the two cannot be mixed up. An **uncommon** species has one leaf, a **rare** one two and a **very rare** one three, each level in its own colour (§3.4), so that the colour is not the only sign. A common species, and one without a reviewed level, has none. The leaves are on the photo of a card, 16dp, or 11dp on the small photo of a list. A large card has a pill in the same corner of its photo, filled with the colour of the level, with the leaves and the name. For a common species it is cream and has only the name. A leaf is a simple shape with one line in the middle. Screen readers hear the level. Decided by the owner on 30 December 2026, instead of white diamonds.
+- The two-column card adds the date it was found, and in Animals also how many times. On the page of a place, how many times is a small label on the photo. Apart from the stamp, no other badge, count, status or button goes on a card.
 
 ### 7.2 A species still to find
 
 - Same size and position, so the page does not move when it is found.
-- Dashed edge, no fill, silhouette, number and name. Never a photo, except in Nearby (§10.8). The edge of an Icon and an Essential has the colour of its frame. It has no diamonds.
+- Dashed edge, no fill, silhouette, number and name. Never a photo, except in Nearby (§10.8). The edge of an Icon and an Essential has the colour of its frame. It has no leaves and no stamp, which is earned by finding it.
 
 ### 7.3 Silhouettes
 
@@ -296,7 +298,7 @@ Names are Catalan first, with English in brackets.
 A landing page about the animals, agreed on 27 December 2026. Each block shows a few things and leads to the page that has the rest. Outings and trips are not on it.
 
 1. **The map of the regions**, as a picture of the world with round corners, 320dp high, with the colours and edges of §10.6 and a small key over its lower right corner (under the map with large text), and the cards of the regions under it, the ones with more species found first, always with "0 of 925". It opens Regions. Settings can put one animal there instead of the map (§10.18).
-   **One animal** in the large frame of the species page, with its photo, name, day, place and, at the end of the same line, how rare the species is in that region. Without an exact place it says the region; without a reviewed level it says no rarity. The title of the page says why it is there: "2 years ago today", "This week, 2 years ago" (up to three days before or after), or else "Your latest species". It opens the species.
+   **One animal** in the large frame of the species page, with its photo, name, day, place and, on the photo, how rare the species is in that region. Without an exact place it says the region; without a reviewed level it says no rarity. The title of the page says why it is there: "2 years ago today", "This week, 2 years ago" (up to three days before or after), or else "Your latest species". It opens the species.
 2. **How many species**, how many are new in 2026 (the year, not "this year"), and the last eight that entered. It leads to Animals.
 3. **The regions**, as the same cards, when the page begins with the animal.
 4. **The goal**, only as a count and a bar. It opens the page of the goal.
@@ -321,7 +323,7 @@ Everything the user has seen, in any region, with one switch: **Species, Sightin
 - **Cards** are compact: a 3:2 photo, one line for the name and one for the rest. The day has no year when the heading says it. Three in a row, or two; the choice is kept.
 - **Finding:** a magnifier opens a slim field in the place of the filter. It finds any name of the user's own animals and ignores the filter, which cannot be seen then. Back or the cross closes it.
 - **Filter** by animal group. Insects and others without an album are "Others".
-- **One menu** groups by year or outing and has the columns. The name of an outing opens its page.
+- **One menu** filters the species by rarity, as in a region (§10.5), groups by year or outing and has the columns. The name of an outing opens its page.
 - The switch and the filter stay on top while the list scrolls, except with large text.
 - The emblem has the same mark as the home when the data is old or there is no connection.
 
@@ -355,7 +357,7 @@ One sighting, in the colours of its region. **Decided with the owner on 28 Decem
 Agreed on 27 December 2026.
 
 - **One large card** with the number, the names, the family after the scientific name, and one more line, which ends with how rare the species is in that region. Nothing goes behind the card. A tap opens the photo on the whole screen.
-- **Small labels on the photo** say Icon or Essential, with the edge of its frame, and the conservation status when it is Near Threatened or worse. A missing fact is left out.
+- **The stamp** of a found Icon or Essential is on the corner of the card, on both of its sides (§7.1). **Small labels on the photo** say Icon or Essential while it is still to find, with the edge of its frame, and the conservation status when it is Near Threatened or worse. A missing fact is left out.
 - **The switch under it** turns the card over to the reference photo and back, in 550ms: "Your photo" or "Silhouette", and "Reference photo". Both sides have the same size, so nothing under the card moves. The reference photo is downloaded when the page opens, so it is there when the card turns.
 - **The line of the card:** the first day and place on the user's photo, the author and licence on the reference photo, and "Shape of a close relative" or similar on an approximate silhouette.
 - **Not found:** a dashed card with the silhouette, and no sentence about it. After a recent search, "14 observations · 25 km · December" goes under the switch.
@@ -372,8 +374,9 @@ One page has everything about a region, agreed on 27 December 2026. It replaced 
 - All, Found and To find. Then search, the animal groups, each with the count of what the list shows, and the menu. Both rows stay visible while scrolling.
 - Species in **series**, such as Waders or Marine mammals. Each series shows everything found, then only enough spaces to complete the row, and a "+23 to find" tile that opens the rest. A last tile, "Show less", closes it again. This avoids a wall of blanks.
 - Series with something found come first. The arrow at the right of each heading, or a tap on the heading, closes the series and opens it again.
-- **Cards or squares:** a switch beside "All the species" changes the same list. Squares show one small square per species, so the whole catalogue fits on a few screens. The filters and the search stay; the menu goes, because squares have one order and one width. Each series has its name, its count and its squares: found ones first, an Icon with a hole as well as its colour, then those outside the catalogue with only an edge, then those to find. A line at the top explains them. Tapping a series shows its cards.
-- **One menu**, the same as in Animals, has the order (by series, most recently found, seen most often, name) and the columns: three by default, or two. The columns are one setting for both pages.
+- **Cards or squares:** a switch beside "All the species" changes the same list. Squares show one small square per species, so the whole catalogue fits on a few screens. The filters and the search stay; the menu has only the rarity, because squares have one order and one width. Each series has its name, its count and its squares: found ones first, an Icon with a hole as well as its colour, then those outside the catalogue with only an edge, then those to find. A line at the top explains them. Tapping a series shows its cards.
+- **One menu**, the same as in Animals, has the rarity, the order (by series, most recently found, seen most often, name) and the columns: three by default, or two. The columns are one setting for both pages.
+- **Filter by rarity:** the four levels, each with its leaves, which is also where they are explained. More than one can be on, and none means all. It goes together with the group and with Found and To find, and the counts follow it. While it is on, a line under the groups has the levels and how many species there are, with a cross to clear it. Species without a reviewed level are not shown then.
 - Names have one line, as in Animals.
 
 ### 10.6 Regions
@@ -443,7 +446,8 @@ It is a game, so this is the most playful place of the app. One thing happens at
 | Another sighting of a species, a community confirmation, or an animal not identified yet | A bottom sheet: a wide photo, name with the XP, day and place, its state and how many times it was seen as pills, **Done**, and **Open the observation** as a second button |
 
 - **The background** is a deep version of the colour of the region, with a soft light behind the picture. Rays open only behind an Icon, an Essential, a finished list and a new rank.
-- **The stamp.** An Icon, an Essential or a rare species first arrives as any other. After a silence a stamp falls on its corner, the card shakes and takes its coloured frame. The stamp has the name and, if it is rare, its diamonds. In the carousel, small stamps fall on its Icons and Essentials at the same time. The phone vibrates briefly.
+- **The stamp.** An Icon or an Essential first arrives as any other. After a silence a stamp falls on its corner, the card shakes and takes its coloured frame. The stamp has the crown or the star (§7.1) and the name. In the carousel, small stamps fall on its Icons and Essentials at the same time. The phone vibrates briefly.
+- **The leaves.** The level of an uncommon, rare or very rare species is at the bottom right of its photo. The leaves of a rare or very rare one fall one by one, after the stamp or, when there is none, after the silence and with more confetti.
 - **The XP** is one large total. Its reasons are small pills with an icon, and the total grows with each one.
 - **What changed** is one panel: the region, "11 of 798" and a bar that fills up. With several pages, each one adds only its own, so the bar goes on where the page before left it. Outside every region with a catalogue it says how many species the user has. The goal, when reached, is a panel under it, and so is a new level of the rank, also in the sheets.
 - **Every earned award or star** has its own page after the sightings and any finished list, in its colour or the one of the region, completed badges and regions first. The badge lands as it was and changes before its star falls on it with the stamp's shake:
@@ -557,6 +561,7 @@ Motion answers the user or marks a discovery. Nothing moves on its own and nothi
 | A card | Thrown from below, turning, and it lands straight, 600ms. Several land 130ms apart, turning to opposite sides |
 | The photo | Fills the silhouette from the bottom up, 700ms, and a little confetti jumps |
 | The stamp | 350ms of silence, falls from close to the eye in 220ms, the card shakes 350ms, more confetti, and the rays open |
+| The leaves of a rare species | One every 260ms, from close to the eye |
 | A new rank | The ring fills up while the emblem trembles, 1s; it shrinks to nothing and the new one comes out |
 | Panels | Rise 32dp while their bar or disc fills up, 700ms |
 
@@ -586,7 +591,7 @@ Screenshot tests hang if any animation loops forever, so a component that animat
 
 ## 13. What is never shown
 
-- **Encounter rarity** other than its name on the large card of the home (§10.1) and of the species page (§10.4), the stamp of a celebration (§10.10), and the diamonds of a found species (§7.1), which the owner asked for on 27 December 2026, once its levels had been reviewed. No filter or order uses it. The XP also depends on it: a species that fewer people see gives more, and the app says so where it gives it.
+- **Encounter rarity** other than its leaves and its name (§7.1), and the filter of a region (§10.5) and of Animals (§10.1b), which the owner asked for on 30 December 2026. No order uses it. The XP also depends on it: a species that fewer people see gives more, and the app says so where it gives it.
 - A percentage of a catalogue. Use counts, series and poster layers.
 - "Similar silhouette" labels in the collection.
 - A fact, name, photo credit or achievement that is not in the data.

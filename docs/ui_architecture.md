@@ -86,7 +86,7 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 
 | Component | Contract |
 |---|---|
-| `SpeciesCard` | One component for found and missing, in the grid, carousel, row and thumbnail sizes. Takes a ready model: photo or silhouette, number, name, optional line, whether it is an Icon or an Essential (the colour of its frame) and its rarity (diamonds). No repository or rule inside |
+| `SpeciesCard` | One component for found and missing, in the grid, carousel, row and thumbnail sizes. Takes a ready model: photo or silhouette, number, name, optional line, whether it is an Icon or an Essential (the colour of its frame, and its stamp once found) and its rarity (leaves). No repository or rule inside |
 | `SpeciesSilhouette` | Draws an exact shape solid and any other pale with an outline. Falls back to the animal group. Never empty |
 | `SpeciesGrid` | Rows for a `LazyColumn`, with stable keys. Three or two columns; fewer with large text. Its last space can be a `RestCard`, which opens or closes the rest of a series, six or four in landscape |
 | `SectionHeader` | The only heading inside a page: a name with, on its right, a detail, a link, or dots and a count. `small` for a part inside another, such as a series. The cards under a series are `SpeciesCardRow`, which can end with the "+N to find" tile |
@@ -109,7 +109,7 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `PhotoMap` | `WildlifeMap` with the user's photos on it. Photos closer than 52dp are one group with a count. `top` says what is over it. It has buttons for everything a gesture does, and whatever it opens is also in the list with it |
 | `MapWithSheet` | A map on the whole page with a list in a sheet over its lower half, and next to it in landscape: Regions and the map of Animals |
 | `MonthStrip` | Twelve small bars, with a text equivalent |
-| `FlipCard` | A card with two sides of the same size, turned by a control next to it. A tap can do something else |
+| `FlipCard` | A card with two sides of the same size, turned by a control next to it. A tap can do something else, and `over` is something on its corner that turns with it |
 | `PhotoViewer` | One or more photos on the whole screen: a finger goes to the next, two enlarge it. With its credit |
 | `SightingCard` | One sighting, the cover of an outing or a species that others saw: 4:3 photo, title and lines, without a frame. `toFind` puts the dashed edge of its space in the album around the photo, for Nearby, and `wide` makes the photo 16:9. `compact` is the tighter one of Animals, with one line for each text and a `label` over the photo. Without a photo it has the group drawing |
 | `WideCardRow` | A row of species, sightings or regions with 4:3 photos (`AlbumDimens.PHOTO_RATIO`), for the regions to pick. In Animals and Nearby they are `SpeciesCardSize.Compact`, with 3:2 photos (`PHOTO_RATIO_COMPACT`) |
@@ -126,6 +126,8 @@ Look in `ui/album` before creating anything. A pattern used on two screens is on
 | `IconPanel` | An icon in a circle, a title and a text, for something that deserves more than a line. It can open something or have an action |
 | `WildlifeMessage` | One block for a page without content: heading, sentence and an optional button. With `icon` it is a whole page, in the middle |
 | `WildlifeLoading` | Still pale cards and one sentence |
+| `SpeciesStamp` | The stamp of an Icon or an Essential, from `stampLook()`: its icon, word and colours. `EarnedStamp` puts it over a found `LargeCard`, from outside, because the card would cut it. `SpeciesCard` draws the small one by itself with `earnedStamp()`, unless `stamp` is false, as in a celebration, which drops its own |
+| `RarityLeaves`, `RarityPill`, `RarityChoices`, `RarityStrip` | The rarity of a species: its leaves, the pill of a `LargeCard` with the leaves and the name of the level, the part of a `WildlifeMenu` that filters by it, and the line that says what is filtered. All in `RarityMark.kt` |
 | `LargeCardLoading` | The still shape of a `LargeCard`, as high as the real one. Used by the species page |
 | `SpeciesRow` | Search result: small card, number, name with the match underlined, second line, and "Icon" or "Essential" in words |
 
@@ -259,7 +261,7 @@ The trial of mammals also counted the marine ones. A third star of 25 birds of p
 
 ### 6.7 Rarity
 
-Since 27 December 2026 the large card of the home and of the species page names `encounterRarity`, as the stamp of a celebration does when a species is rare, and a found species has one diamond if it is rare and two if it is very rare (`SpeciesCardModel.rarity`, in the region of its album). An unknown level shows nothing. The XP rules give up to 150 XP for it.
+The large card of the home, of the species page and of a celebration names `encounterRarity` (`SpeciesCardModel.rarity`, in the region of its album), and since 30 December 2026 a found species has one leaf if it is uncommon, two if it is rare and three if it is very rare. A region and the species of Animals can be filtered by it (`isOf()`). An unknown level shows nothing. The XP rules give up to 150 XP for it.
 
 **Decided on 25 December 2026:** the bonus stays, and the data is made reliable first. The new levels and amounts below were agreed the same day and are in the catalogue and the app. A refresh keeps them, and a new species has no level until someone reviews it.
 

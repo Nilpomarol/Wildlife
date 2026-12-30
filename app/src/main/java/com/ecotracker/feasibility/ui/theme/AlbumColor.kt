@@ -33,7 +33,9 @@ data class AlbumColors(
     val cardRule: Color,
     /** Part of the frame of an Icon, and its dashed edge while it is to find. */
     val iconFrame: Color,
-    /** The same of an Essential. */
+    /** Text and lines on that colour. */
+    val onIconFrame: Color,
+    /** Part of the frame of an Essential, as the one of an Icon. */
     val essentialFrame: Color,
 
     val button: Color,
@@ -114,6 +116,10 @@ object AlbumFixedColors {
     val MarkStar = Color(0xFFF8C64E)
     /** Where the phone is, in the blue that every map has for it. */
     val Phone = Color(0xFF1F6FD0)
+    /** The leaves of each level of rarity, and its name in [OnStrong] on it. Far from the gold of an Icon and the clay of an Essential. */
+    val Uncommon = Color(0xFF24756A)
+    val Rare = Color(0xFF2F6FC4)
+    val VeryRare = Color(0xFF8A3FB5)
     /** Behind a bottom sheet. */
     val Scrim = Color(0xB3200D21)
 }
@@ -158,6 +164,7 @@ private val MediterraneanLight = AlbumColors(
     cardNumber = Color(0xFF8A3518),
     cardRule = Color(0xFFEFDCB4),
     iconFrame = Color(0xFFD99A1C),
+    onIconFrame = Aubergine,
     essentialFrame = Color(0xFFB5482A),
     button = Color(0xFF451C43),
     onButton = Color(0xFFFFF5DC),
@@ -365,6 +372,7 @@ internal val ListCompleteColors = MediterraneanLight.copy(
     number = Color(0xFF5E230D),
     accent = Color(0xFF8A3518),
     iconFrame = Color(0xFF8A5A00),
+    onIconFrame = AlbumFixedColors.OnStrong,
 )
 
 /** What changes in the emblem from one rank to the next: its field, its edge and the dark of its drawing. */
