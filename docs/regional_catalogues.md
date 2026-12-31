@@ -363,6 +363,39 @@ The [regional sources](../catalogues/regions/boreal_europe/) hold the catalogue 
 album numbers. The app bundles the draft with the owner-supplied [poster layers](../app/src/main/assets/landscapes/boreal_europe/)
 and [regional palette](style.md#32-page-colours-one-set-per-region).
 
+### Eastern Europe / Steppe draft
+
+The guide contains 560 species across 105 mammals, 285 birds, 44 reptiles, 30 amphibians,
+92 ray-finned fish and 4 sharks and rays. The
+[regional candidate snapshot](../catalogues/review/catalogue_pipeline/eastern_europe_steppe-candidates.json)
+covers the seven iNaturalist places assigned to Eastern Europe / Steppe: Belarus, Bulgaria,
+Kosovo, Moldova, Romania, Serbia and Ukraine. A
+[focused country snapshot](../catalogues/review/catalogue_pipeline/eastern_europe_steppe-focused-candidates.json)
+across Belarus, Bulgaria, Kosovo, Moldova, Romania and Serbia balances Carpathian, Balkan
+upland, Danubian and Polesie fauna against Ukraine's observer volume. Fish use a curated
+allowlist spanning the Danube, Dniester and Dnieper basins and the Black Sea coast, and 73
+domestic, synanthropic, introduced or accidental out-of-range candidates are documented in
+the regional exclusions.
+
+The 10 Essentials span mammals, birds, a reptile and an amphibian: Northern White-breasted
+Hedgehog, Brown Hare, Eurasian Beaver, White Stork, Great Egret, Western Marsh Harrier,
+Red-backed Shrike, Corn Bunting, European Pond Turtle and European Fire-bellied Toad. The
+five Icons are Wisent, Brown Bear, Bobak Marmot, Dalmatian Pelican and Great Bustard. All
+15 checklist species carry verified Catalan names and licence-verified reference photographs.
+
+The [rarity evidence](../catalogues/review/catalogue_pipeline/eastern_europe_steppe-rarity-evidence.json)
+uses a pool of 26,296 regional observers, with provisional thresholds of 335 for Common,
+112 for Uncommon and 33 for Rare. The
+[review](../catalogues/review/catalogue_pipeline/eastern_europe_steppe-rarity-review.csv)
+assigns provisional levels to 451 species. The other 109 stay unknown where fewer than 10
+verifiable non-captive, non-sign observers were recorded or where observer totals may mix
+feral pigeons, Black Sea cetacean strandings or landed commercial and angling fish catches.
+
+The [regional sources](../catalogues/regions/eastern_europe_steppe/) hold the catalogue and
+its album numbers. The app bundles the draft with the owner-supplied
+[poster layers](../app/src/main/assets/landscapes/eastern_europe_steppe/) and
+[regional palette](style.md#32-page-colours-one-set-per-region).
+
 ### Siberia and Boreal Asia draft
 
 The guide contains 549 species across 119 mammals, 269 birds, 51 reptiles, 29 amphibians
@@ -394,4 +427,120 @@ reindeer herds with wild tundra and taiga populations.
 The [regional sources](../catalogues/regions/siberia_boreal_asia/) hold the catalogue and
 its album numbers. The app bundles the draft with the owner-supplied
 [poster layers](../app/src/main/assets/landscapes/siberia_boreal_asia/) and
+[regional palette](style.md#32-page-colours-one-set-per-region).
+
+### Maghreb and Sahara draft
+
+The 488-species draft includes 72 mammals, 230 birds, 101 reptiles, 21 amphibians,
+51 ray-finned fish and 13 sharks and rays. The
+[regional snapshot](../catalogues/review/catalogue_pipeline/maghreb_sahara-candidates.json)
+covers Algeria, Cape Verde, Egypt, Libya, Mauritania, Morocco, Tunisia and Western Sahara.
+Thirty [focused queries](../catalogues/review/catalogue_pipeline/maghreb_sahara-focused-candidates.json)
+support additions such as Cape Verde Shearwater, Egyptian Tortoise and Blackchin Guitarfish.
+The fish allowlist covers Red Sea reefs, the eastern Atlantic and Cape Verde, the
+Mediterranean, and freshwater species. Domestic animals and selected introduced taxa
+are excluded. Addax and Scimitar-horned Oryx were left out while regional records
+cannot be distinguished reliably from fenced reintroductions.
+[IUCN Addax reintroduction account](https://www.iucn-ctsg.org/publication/reintroduction-of-addax-to-djebil-national-park-tunisia/)
+
+The 10 Essentials are Barbary Ground Squirrel, North African Hedgehog,
+House Bunting, Laughing Dove, Common Bulbul, Common Hoopoe, Cape Verde Sparrow,
+Bosc's Fringe-toed Lizard, Sahara Frog and Red Sea Anemonefish. The five Icons are
+Barbary Macaque, Fennec Fox, Northern Bald Ibis, Desert Horned Viper and Dugong.
+The checklists cover island, desert, inland and reef encounters.
+All 15 checklist species have licence-verified reference photographs. The draft
+has attributed reference photographs for 294 species and provides silhouettes
+for species without a reference photograph.
+
+The [rarity evidence](../catalogues/review/catalogue_pipeline/maghreb_sahara-rarity-evidence.json)
+uses a pool of 13,386 regional observers. The provisional thresholds are 170 for Common,
+57 for Uncommon and 17 for Rare. The
+[review](../catalogues/review/catalogue_pipeline/maghreb_sahara-rarity-review.csv)
+assigns tiers to 436 species. The other 52 stay unknown because the observer pool is
+small or the records can include catches, strandings, or feral or managed animals.
+
+The app uses the owner-supplied [poster layers](../app/src/main/assets/landscapes/maghreb_sahara/)
+and [regional palette](style.md#32-page-colours-one-set-per-region).
+
+### Sahel draft
+
+The [regional sources](../catalogues/regions/sahel/) contain 415 species across
+59 mammals, 227 birds, 57 reptiles, 40 ray-finned fish, 8 sharks and rays, and 24
+amphibians. The [regional snapshot](../catalogues/review/catalogue_pipeline/sahel-candidates.json)
+contains 996 iNaturalist candidates across Burkina Faso, Chad, The Gambia, Mali, Niger,
+Senegal and Sudan. The 38 queries in the
+[country-level snapshot](../catalogues/review/catalogue_pipeline/sahel-focused-candidates.json)
+surface 212 distinct taxa outside the initial shortlist, with local fish counts for
+reviewing the aquatic selection.
+
+The draft excludes domestic species and sets aside Southern Giraffe, Plains Zebra and
+Impala pending review of introduced or managed populations. The fish allowlist covers
+inland waters, the Atlantic coast and estuaries, and Sudan's Red Sea coast. The draft
+includes Blue Nile Patas Monkey, Arabian Bustard, African Arowana and Senegal Bichir.
+[FishBase basin records for Senegal Bichir](https://www.fishbase.se/Fieldguide/FieldGuideSummary.php?c_code=566&genusname=Polypterus&speciesname=senegalus)
+
+The Essentials are Green Monkey, Striped Ground Squirrel, Village Weaver, Red-billed
+Firefinch, Abyssinian Roller, Pied Kingfisher, Rainbow Agama, Nile Monitor, Egyptian
+Toad and Atlantic Mudskipper. The Icons are Red-fronted Gazelle, Scimitar-horned Oryx,
+Black Crowned Crane, West African Crocodile and African Spurred Tortoise. Fourteen
+checklist species have licensed direct photos. Red-fronted Gazelle uses the silhouette
+fallback under a media waiver.
+
+The [rarity evidence](../catalogues/review/catalogue_pipeline/sahel-rarity-evidence.json)
+uses a pool of 2,341 regional observers and provisional thresholds of 30 for Common
+and 11 for Uncommon and Rare. The
+[review](../catalogues/review/catalogue_pipeline/sahel-rarity-review.csv) assigns tiers
+to 313 species. The other 102 stay unknown where counts are low or may include
+catches, strandings, managed populations or indirect evidence. Scimitar-horned Oryx
+uses the Chad records only. The three eligible observers are below the ten-observer
+minimum. [Convention on Migratory Species reintroduction report](https://www.cms.int/sites/default/files/document/cms_cop14_inf.29.2.1_SSMF%20AP_e_0.pdf#page=44)
+
+The app bundles the draft with the owner-supplied [poster layers](../app/src/main/assets/landscapes/sahel/)
+and [regional palette](style.md#32-page-colours-one-set-per-region).
+
+### West / Central Tropical Africa draft
+
+The [regional sources](../catalogues/regions/west_central_tropical_africa/) contain 549
+species across 135 mammals, 262 birds, 75 reptiles, 53 amphibians, 20 ray-finned fish
+and 4 sharks and rays. The
+[regional candidate snapshot](../catalogues/review/catalogue_pipeline/west_central_tropical_africa-candidates.json)
+covers the 16 iNaturalist places assigned to West / Central Tropical Africa: Benin,
+Cameroon, Central African Republic, Côte d'Ivoire, Democratic Republic of the Congo,
+Equatorial Guinea, Gabon, Ghana, Guinea, Guinea-Bissau, Liberia, Nigeria, Republic of
+Congo, São Tomé and Príncipe, Sierra Leone and Togo. A 23-query
+[sub-regional snapshot](../catalogues/review/catalogue_pipeline/west_central_tropical_africa-focused-candidates.json)
+across Upper Guinea, the Guinean Coast and Dahomey Gap, Nigeria and the Cameroon
+Highlands, Lower Guinea, the Congo Basin, and São Tomé and Príncipe balances localized
+rainforest, highland and Gulf of Guinea island endemics (such as Okapi, Bonobo, Pygmy
+Hippopotamus, Drill, Bongo, Jentink's Duiker, Congo Peafowl, Bannerman's Turaco,
+Grey-necked Rockfowl, Sabre-toothed Frog, Hairy Frog and São Tomé island endemics).
+
+Aquatic coverage uses a restrained allowlist of 20 ray-finned fish and 4 sharks and rays
+spanning mangrove mudflats, forest rivers and Gulf of Guinea reefs (including Atlantic
+Mudskipper, Elephantnose Fish, Freshwater Butterflyfish, Congo Tetra, Ornate Bichir,
+Monrovia Doctorfish, West African Seahorse and Thorny Freshwater Stingray) while leaving
+out commercial croaker, threadfin and shad landings. Domestic animals, human-associated
+rats and mice, introduced urban or port colonists, out-of-range Saharan records, and
+fenced non-native game-reserve ungulates (such as Blue Wildebeest in Togo and mixed
+Plains Zebra ranch records) are documented in `candidate_exclusions.yaml`.
+
+The 10 Essentials span mammals, birds, a reptile and an amphibian: Straw-coloured Fruit
+Bat, Putty-nosed Monkey, Red-legged Sun Squirrel, Great Blue Turaco, Palm-nut Vulture,
+Woodland Kingfisher, Piping Hornbill, African Jacana, Dwarf Crocodile and Crowned
+Bullfrog. The five Icons are Western Gorilla, Okapi, Pygmy Hippopotamus, Mandrill and
+Grey Parrot. All 15 checklist species have licence-verified reference photographs with
+no media waivers.
+
+The [rarity evidence](../catalogues/review/catalogue_pipeline/west_central_tropical_africa-rarity-evidence.json)
+uses a pool of 6,813 regional observers, with provisional thresholds of 87 for Common,
+29 for Uncommon and 11 for Rare. The
+[review](../catalogues/review/catalogue_pipeline/west_central_tropical_africa-rarity-review.csv)
+assigns provisional levels to 506 species. The other 43 stay unknown where fewer than 10
+verifiable non-captive, non-sign observers were recorded (including Okapi and Pygmy
+Hippopotamus) or where observer totals may mix fishery landings or coastal strandings.
+Western Gorilla is set to rare to account for how concentrated wild encounters are
+within Lower Guinean protected areas across the 16-country region.
+
+The app bundles the draft with the owner-supplied
+[poster layers](../app/src/main/assets/landscapes/west_central_tropical_africa/) and
 [regional palette](style.md#32-page-colours-one-set-per-region).

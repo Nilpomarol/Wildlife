@@ -111,7 +111,11 @@ class CollectionScreenshotTest {
     private val northAmerica by lazy { firstFound("temperate_boreal_north_america", taxonId = 208700, placeId = 6712) }
     private val eastAsia by lazy { firstFound("temperate_east_asia", taxonId = 39, placeId = 6737) }
     private val borealEurope by lazy { firstFound("boreal_europe", taxonId = 233598, placeId = 7278) }
+    private val easternEuropeSteppe by lazy { firstFound("eastern_europe_steppe", taxonId = 77, placeId = 8860) }
     private val siberiaBorealAsia by lazy { firstFound("siberia_boreal_asia", taxonId = 41967, placeId = 7161) }
+    private val maghrebSahara by lazy { firstFound("maghreb_sahara", taxonId = 42058, placeId = 7306) }
+    private val sahel by lazy { firstFound("sahel", taxonId = 74319, placeId = 7846) }
+    private val westCentralTropicalAfrica by lazy { firstFound("west_central_tropical_africa", taxonId = 43580, placeId = 7112) }
 
     /** A region where the user is, with one Icon found. */
     private fun firstFound(region: String, taxonId: Long, placeId: Long): CollectionUiState {
@@ -156,7 +160,11 @@ class CollectionScreenshotTest {
             Shot("search-none") { SearchScreen(full.album!!, full.albums, actions, "xyzxyz") },
             Shot("offline") { CollectionScreen(full, actions, notice = Notice(AlbumIcons.Offline, "Sense connexió")) },
             Shot("boreal-europe-offline") { CollectionScreen(borealEurope, actions, notice = Notice(AlbumIcons.Offline, "Sense connexió")) },
+            Shot("eastern-europe-steppe-offline") { CollectionScreen(easternEuropeSteppe, actions, notice = Notice(AlbumIcons.Offline, "Sense connexió")) },
             Shot("siberia-boreal-asia-offline") { CollectionScreen(siberiaBorealAsia, actions, notice = Notice(AlbumIcons.Offline, "Sense connexió")) },
+            Shot("maghreb-sahara-offline") { CollectionScreen(maghrebSahara, actions, notice = Notice(AlbumIcons.Offline, "Sense connexió")) },
+            Shot("sahel-offline") { CollectionScreen(sahel, actions, notice = Notice(AlbumIcons.Offline, "Sense connexió")) },
+            Shot("west-central-tropical-africa-offline") { CollectionScreen(westCentralTropicalAfrica, actions, notice = Notice(AlbumIcons.Offline, "Sense connexió")) },
             Shot("no-account") { Album(empty.copy(open = OpenAlbum(EAST_AFRICA, OpenAlbumReason.HERE))) },
             Shot("last-region") { Album(empty) },
             Shot("nothing-found", tap = "Trobades") { Album(empty) },
@@ -178,7 +186,11 @@ class CollectionScreenshotTest {
         Shot("region-north-america") { Album(northAmerica) },
         Shot("region-east-asia") { Album(eastAsia) },
         Shot("region-boreal-europe") { Album(borealEurope) },
+        Shot("region-eastern-europe-steppe") { Album(easternEuropeSteppe) },
         Shot("region-siberia-boreal-asia") { Album(siberiaBorealAsia) },
+        Shot("region-maghreb-sahara") { Album(maghrebSahara) },
+        Shot("region-sahel") { Album(sahel) },
+        Shot("region-west-central-tropical-africa") { Album(westCentralTropicalAfrica) },
     )
 
     @Test
@@ -284,6 +296,7 @@ class CollectionScreenshotTest {
         composeRule.onNodeWithText("Ets aquí", useUnmergedTree = true).assertIsDisplayed()
         composeRule.onNodeWithText("Per començar").performClick()
         composeRule.onNodeWithText("Àfrica oriental").assertDoesNotExist()
+        composeRule.onNode(page).performScrollToNode(hasText("Carib"))
         composeRule.onNodeWithText("Carib").performClick()
         composeRule.onNodeWithText("Cerca una regió o una espècie").performClick()
         assertEquals(listOf("caribbean", "search"), opened)

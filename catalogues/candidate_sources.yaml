@@ -202,6 +202,138 @@
         }
       ]
     },
+    "eastern_europe_steppe": {
+      "groups": [
+        {
+          "key": "mammals",
+          "target": 85,
+          "taxon_id": 40151
+        },
+        {
+          "key": "birds",
+          "target": 240,
+          "taxon_id": 3
+        },
+        {
+          "key": "reptiles",
+          "target": 40,
+          "taxon_id": 26036
+        },
+        {
+          "key": "fish",
+          "target": 60,
+          "taxon_id": 47178
+        },
+        {
+          "key": "sharks_rays",
+          "target": 4,
+          "taxon_id": 196614
+        },
+        {
+          "key": "amphibians",
+          "target": 28,
+          "taxon_id": 20978
+        }
+      ],
+      "places": [
+        {
+          "id": 7147,
+          "name": "Serbia"
+        },
+        {
+          "id": 7578,
+          "name": "Belarus"
+        },
+        {
+          "id": 8241,
+          "name": "Bulgaria"
+        },
+        {
+          "id": 8858,
+          "name": "Romania"
+        },
+        {
+          "id": 8860,
+          "name": "Ukraine"
+        },
+        {
+          "id": 10298,
+          "name": "Kosovo"
+        },
+        {
+          "id": 10302,
+          "name": "Moldova"
+        }
+      ]
+    },
+    "maghreb_sahara": {
+      "groups": [
+        {
+          "key": "mammals",
+          "target": 75,
+          "taxon_id": 40151
+        },
+        {
+          "key": "birds",
+          "target": 225,
+          "taxon_id": 3
+        },
+        {
+          "key": "reptiles",
+          "target": 85,
+          "taxon_id": 26036
+        },
+        {
+          "key": "fish",
+          "target": 60,
+          "taxon_id": 47178
+        },
+        {
+          "key": "sharks_rays",
+          "target": 10,
+          "taxon_id": 196614
+        },
+        {
+          "key": "amphibians",
+          "target": 15,
+          "taxon_id": 20978
+        }
+      ],
+      "places": [
+        {
+          "id": 7055,
+          "name": "Egypt"
+        },
+        {
+          "id": 7133,
+          "name": "Mauritania"
+        },
+        {
+          "id": 7300,
+          "name": "Algeria"
+        },
+        {
+          "id": 7305,
+          "name": "Libya"
+        },
+        {
+          "id": 7306,
+          "name": "Morocco"
+        },
+        {
+          "id": 7312,
+          "name": "Tunisia"
+        },
+        {
+          "id": 9445,
+          "name": "Cape Verde"
+        },
+        {
+          "id": 10321,
+          "name": "Western Sahara"
+        }
+      ]
+    },
     "mediterranean_europe": {
       "groups": [
         {
@@ -266,6 +398,70 @@
         {
           "id": 10289,
           "name": "Cyprus"
+        }
+      ]
+    },
+    "sahel": {
+      "groups": [
+        {
+          "key": "mammals",
+          "target": 60,
+          "taxon_id": 40151
+        },
+        {
+          "key": "birds",
+          "target": 220,
+          "taxon_id": 3
+        },
+        {
+          "key": "reptiles",
+          "target": 55,
+          "taxon_id": 26036
+        },
+        {
+          "key": "fish",
+          "target": 40,
+          "taxon_id": 47178
+        },
+        {
+          "key": "sharks_rays",
+          "target": 8,
+          "taxon_id": 196614
+        },
+        {
+          "key": "amphibians",
+          "target": 22,
+          "taxon_id": 20978
+        }
+      ],
+      "places": [
+        {
+          "id": 8510,
+          "name": "Burkina Faso"
+        },
+        {
+          "id": 7074,
+          "name": "Chad"
+        },
+        {
+          "id": 7063,
+          "name": "The Gambia"
+        },
+        {
+          "id": 7846,
+          "name": "Mali"
+        },
+        {
+          "id": 8515,
+          "name": "Niger"
+        },
+        {
+          "id": 6845,
+          "name": "Senegal"
+        },
+        {
+          "id": 7064,
+          "name": "Sudan"
         }
       ]
     },
@@ -621,6 +817,106 @@
         {
           "id": 10296,
           "name": "Jersey"
+        }
+      ]
+    },
+    "west_central_tropical_africa": {
+      "groups": [
+        {
+          "key": "mammals",
+          "target": 110,
+          "taxon_id": 40151
+        },
+        {
+          "key": "birds",
+          "target": 255,
+          "taxon_id": 3
+        },
+        {
+          "key": "reptiles",
+          "target": 65,
+          "taxon_id": 26036
+        },
+        {
+          "key": "fish",
+          "target": 20,
+          "taxon_id": 47178
+        },
+        {
+          "key": "sharks_rays",
+          "target": 5,
+          "taxon_id": 196614
+        },
+        {
+          "key": "amphibians",
+          "target": 45,
+          "taxon_id": 20978
+        }
+      ],
+      "places": [
+        {
+          "id": 7046,
+          "name": "Republic of Congo"
+        },
+        {
+          "id": 7054,
+          "name": "Democratic Republic of the Congo"
+        },
+        {
+          "id": 7112,
+          "name": "Gabon"
+        },
+        {
+          "id": 7141,
+          "name": "Nigeria"
+        },
+        {
+          "id": 7228,
+          "name": "Ghana"
+        },
+        {
+          "id": 7487,
+          "name": "Sierra Leone"
+        },
+        {
+          "id": 7546,
+          "name": "Cameroon"
+        },
+        {
+          "id": 8004,
+          "name": "Côte d'Ivoire"
+        },
+        {
+          "id": 8356,
+          "name": "Central African Republic"
+        },
+        {
+          "id": 8509,
+          "name": "Benin"
+        },
+        {
+          "id": 8512,
+          "name": "Guinea"
+        },
+        {
+          "id": 8513,
+          "name": "Guinea-Bissau"
+        },
+        {
+          "id": 8514,
+          "name": "Liberia"
+        },
+        {
+          "id": 8516,
+          "name": "Togo"
+        },
+        {
+          "id": 9173,
+          "name": "Sao Tome and Principe"
+        },
+        {
+          "id": 9240,
+          "name": "Equatorial Guinea"
         }
       ]
     }

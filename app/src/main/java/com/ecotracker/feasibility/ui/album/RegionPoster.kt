@@ -141,7 +141,11 @@ fun regionName(regionKey: String): String = when (regionKey) {
     AlbumRegions.CARIBBEAN -> stringResource(R.string.region_caribbean)
     AlbumRegions.TEMPERATE_EUROPE -> stringResource(R.string.region_temperate_europe)
     AlbumRegions.BOREAL_EUROPE -> stringResource(R.string.region_boreal_europe)
+    AlbumRegions.EASTERN_EUROPE_STEPPE -> stringResource(R.string.region_eastern_europe_steppe)
     AlbumRegions.SIBERIA_BOREAL_ASIA -> stringResource(R.string.region_siberia_boreal_asia)
+    AlbumRegions.MAGHREB_SAHARA -> stringResource(R.string.region_maghreb_sahara)
+    AlbumRegions.SAHEL -> stringResource(R.string.region_sahel)
+    AlbumRegions.WEST_CENTRAL_TROPICAL_AFRICA -> stringResource(R.string.region_west_central_tropical_africa)
     AlbumRegions.SOUTHERN_AFRICA -> stringResource(R.string.region_southern_africa)
     AlbumRegions.TEMPERATE_EAST_ASIA -> stringResource(R.string.region_temperate_east_asia)
     AlbumRegions.NORTH_AMERICA -> stringResource(R.string.region_temperate_boreal_north_america)
@@ -159,7 +163,9 @@ internal val LANDSCAPE_FOCUS = mapOf(
     AlbumRegions.MEDITERRANEAN to 0.17f, AlbumRegions.TEMPERATE_EUROPE to -0.69f,
     AlbumRegions.CARIBBEAN to 0.34f, AlbumRegions.SOUTHERN_AFRICA to 0.2f,
     AlbumRegions.NORTH_AMERICA to -0.5f, AlbumRegions.TEMPERATE_EAST_ASIA to 0.7f,
-    AlbumRegions.BOREAL_EUROPE to -0.83f, AlbumRegions.SIBERIA_BOREAL_ASIA to 0.61f,
+    AlbumRegions.BOREAL_EUROPE to -0.83f, AlbumRegions.EASTERN_EUROPE_STEPPE to 0.62f,
+    AlbumRegions.SIBERIA_BOREAL_ASIA to 0.61f, AlbumRegions.MAGHREB_SAHARA to 0.53f,
+    AlbumRegions.SAHEL to -0.61f, AlbumRegions.WEST_CENTRAL_TROPICAL_AFRICA to 0.59f,
 )
 
 /** All the layers in one picture, [sample] times smaller than they are stored. The ones still to come keep only their light. */
@@ -190,5 +196,7 @@ private val drawnLandscapes = object : LruCache<List<Any>, ImageBitmap>(16 * 102
 internal val LANDSCAPE_REGIONS = setOf(
     AlbumRegions.MEDITERRANEAN, AlbumRegions.EAST_AFRICA, AlbumRegions.CARIBBEAN,
     AlbumRegions.TEMPERATE_EUROPE, AlbumRegions.SOUTHERN_AFRICA, AlbumRegions.TEMPERATE_EAST_ASIA,
-    AlbumRegions.NORTH_AMERICA, AlbumRegions.BOREAL_EUROPE, AlbumRegions.SIBERIA_BOREAL_ASIA,
+    AlbumRegions.NORTH_AMERICA, AlbumRegions.BOREAL_EUROPE, AlbumRegions.EASTERN_EUROPE_STEPPE,
+    AlbumRegions.SIBERIA_BOREAL_ASIA, AlbumRegions.MAGHREB_SAHARA,
+    AlbumRegions.SAHEL, AlbumRegions.WEST_CENTRAL_TROPICAL_AFRICA,
 )

@@ -28,7 +28,11 @@ class CatalogueTest {
             "mediterranean_europe" to 798,
             "temperate_europe" to 461,
             "boreal_europe" to 348,
+            "eastern_europe_steppe" to 560,
             "siberia_boreal_asia" to 549,
+            "maghreb_sahara" to 488,
+            "sahel" to 415,
+            "west_central_tropical_africa" to 549,
             "east_africa" to 925,
             "southern_africa" to 536,
             "temperate_east_asia" to 550,
@@ -51,8 +55,23 @@ class CatalogueTest {
         listOf(7016L, 7020L, 7278L, 7353L, 7599L, 8265L, 10282L, 10290L).forEach { placeId ->
             assertEquals("boreal_europe", content.placeRegions[placeId])
         }
+        listOf(7147L, 7578L, 8241L, 8858L, 8860L, 10298L, 10302L).forEach { placeId ->
+            assertEquals("eastern_europe_steppe", content.placeRegions[placeId])
+        }
         listOf(7161L, 7347L).forEach { placeId ->
             assertEquals("siberia_boreal_asia", content.placeRegions[placeId])
+        }
+        listOf(7055L, 7133L, 7300L, 7305L, 7306L, 7312L, 9445L, 10321L).forEach { placeId ->
+            assertEquals("maghreb_sahara", content.placeRegions[placeId])
+        }
+        listOf(6845L, 7063L, 7064L, 7074L, 7846L, 8510L, 8515L).forEach { placeId ->
+            assertEquals("sahel", content.placeRegions[placeId])
+        }
+        listOf(
+            7046L, 7054L, 7112L, 7141L, 7228L, 7487L, 7546L, 8004L,
+            8356L, 8509L, 8512L, 8513L, 8514L, 8516L, 9173L, 9240L,
+        ).forEach { placeId ->
+            assertEquals("west_central_tropical_africa", content.placeRegions[placeId])
         }
         assertEquals("southern_africa", content.placeRegions[6986L])
         assertEquals("southern_africa", content.placeRegions[6685L])

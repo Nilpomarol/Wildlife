@@ -1,0 +1,561 @@
+taxon_id,name,scientific_name,observers,current,suggested,review_reason,approved,decision_note
+41,Common Crane,Grus grus,329,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+48,Demoiselle Crane,Grus virgo,57,unknown,rare,,rare,
+77,Great Bustard,Otis tarda,61,unknown,rare,icons,rare,Open Pontic and Pannonian steppe flagship; observer total accurately reflects scarce wild encounters.
+132,Little Bustard,Tetrax tetrax,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+178,Spotted Crake,Porzana porzana,60,unknown,rare,,rare,
+482,Eurasian Coot,Fulica atra,1559,unknown,common,,common,
+831,Gray Partridge,Perdix perdix,332,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+863,Rock Partridge,Alectoris graeca,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+981,Ring-necked Pheasant,Phasianus colchicus,804,unknown,common,,common,
+1026,Western Capercaillie,Tetrao urogallus,55,unknown,rare,,rare,
+1907,Common Cuckoo,Cuculus canorus,498,unknown,common,,common,
+2191,European Bee-eater,Merops apiaster,672,unknown,common,,common,
+2245,Blue-cheeked Bee-eater,Merops persicus,6,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+2266,European Roller,Coracias garrulus,301,unknown,uncommon,,uncommon,
+2599,Common Kingfisher,Alcedo atthis,456,unknown,common,,common,
+2938,European Turtle-Dove,Streptopelia turtur,249,unknown,uncommon,,uncommon,
+2969,Eurasian Collared-Dove,Streptopelia decaocto,1128,unknown,common,,common,
+3017,Rock Pigeon,Columba livia,2416,unknown,common,,unknown,Rock Pigeon reports can mix wild populations and feral domestic forms; withhold the rarity bonus.
+3033,Stock Dove,Columba oenas,127,unknown,uncommon,,uncommon,
+3048,Common Wood-Pigeon,Columba palumbus,1969,unknown,common,,common,
+3731,Eurasian Spoonbill,Platalea leucorodia,164,unknown,uncommon,,uncommon,
+3756,Glossy Ibis,Plegadis falcinellus,258,unknown,uncommon,,uncommon,
+3838,Little Stint,Calidris minuta,117,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+3849,Sanderling,Calidris alba,83,unknown,rare,,rare,
+3857,Dunlin,Calidris alpina,168,unknown,uncommon,,uncommon,
+3863,Curlew Sandpiper,Calidris ferruginea,108,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+3878,Common Greenshank,Tringa nebularia,181,unknown,uncommon,,uncommon,
+3879,Common Redshank,Tringa totanus,162,unknown,uncommon,,uncommon,
+3882,Spotted Redshank,Tringa erythropus,129,unknown,uncommon,,uncommon,
+3885,Green Sandpiper,Tringa ochropus,259,unknown,uncommon,,uncommon,
+3888,Wood Sandpiper,Tringa glareola,321,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+3896,Eurasian Curlew,Numenius arquata,116,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+3919,Great Snipe,Gallinago media,30,unknown,very_rare,near threshold,very_rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+3931,Eurasian Woodcock,Scolopax rusticola,152,unknown,uncommon,,uncommon,
+3938,Ruddy Turnstone,Arenaria interpres,90,unknown,rare,,rare,
+3947,Black-tailed Godwit,Limosa limosa,219,unknown,uncommon,,uncommon,
+3969,Terek Sandpiper,Xenus cinereus,33,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+3978,Common Sandpiper,Actitis hypoleucos,304,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+4109,Yelkouan Shearwater,Puffinus yelkouan,37,unknown,rare,,rare,
+4205,Eared Grebe,Podiceps nigricollis,259,unknown,uncommon,,uncommon,
+4208,Great Crested Grebe,Podiceps cristatus,797,unknown,common,,common,
+4224,Red-necked Grebe,Podiceps grisegena,129,unknown,uncommon,,uncommon,
+4237,Little Grebe,Tachybaptus ruficollis,286,unknown,uncommon,,uncommon,
+4270,Great Cormorant,Phalacrocorax carbo,1104,unknown,common,,common,
+4327,Great White Pelican,Pelecanus onocrotalus,364,unknown,common,near threshold,common,Retain the evidence-based threshold result provisionally near this tier boundary.
+4333,Dalmatian Pelican,Pelecanus crispus,216,unknown,uncommon,icons,uncommon,"Danube Delta, Srebarna and Black Sea lagoon colonies support the reviewed regional encounter tier."
+4356,Common Gull,Larus canus,241,unknown,uncommon,,uncommon,
+4381,Lesser Black-backed Gull,Larus fuscus,121,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+4389,Caspian Gull,Larus cachinnans,592,unknown,common,,common,
+4450,Common Tern,Sterna hirundo,489,unknown,common,,common,
+4512,Black Tern,Chlidonias niger,196,unknown,uncommon,,uncommon,
+4514,White-winged Tern,Chlidonias leucopterus,113,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+4604,Collared Pratincole,Glareola pratincola,103,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+4605,Black-winged Pratincole,Glareola nordmanni,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+4623,Arctic Loon,Gavia arctica,254,unknown,uncommon,,uncommon,
+4641,Red-footed Falcon,Falco vespertinus,263,unknown,uncommon,,uncommon,
+4643,Eurasian Hobby,Falco subbuteo,326,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+4647,Peregrine Falcon,Falco peregrinus,150,unknown,uncommon,,uncommon,
+4733,White Stork,Ciconia ciconia,2032,unknown,common,essentials,common,Iconic and widespread floodplain and village breeder across all seven countries; retain the common tier.
+4736,Black Stork,Ciconia nigra,432,unknown,common,,common,
+4801,Common Ringed Plover,Charadrius hiaticula,123,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+4835,Black-winged Stilt,Himantopus himantopus,383,unknown,common,,common,
+4843,Eurasian Oystercatcher,Haematopus ostralegus,179,unknown,uncommon,,uncommon,
+4857,Northern Lapwing,Vanellus vanellus,409,unknown,common,,common,
+4858,Sociable Lapwing,Vanellus gregarius,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+4883,Pied Avocet,Recurvirostra avosetta,215,unknown,uncommon,,uncommon,
+4892,Black-bellied Plover,Pluvialis squatarola,89,unknown,rare,,rare,
+4923,Eurasian Stone-curlew,Burhinus oedicnemus,62,unknown,rare,,rare,
+4943,Little Egret,Egretta garzetta,522,unknown,common,,common,
+4951,Purple Heron,Ardea purpurea,353,unknown,common,near threshold,common,Retain the evidence-based threshold result provisionally near this tier boundary.
+4954,Grey Heron,Ardea cinerea,1048,unknown,common,,common,
+4981,Black-crowned Night Heron,Nycticorax nycticorax,398,unknown,common,,common,
+4994,Squacco Heron,Ardeola ralloides,276,unknown,uncommon,,uncommon,
+5074,Golden Eagle,Aquila chrysaetos,70,unknown,rare,,rare,
+5083,Steppe Eagle,Aquila nipalensis,6,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+5106,Eurasian Sparrowhawk,Accipiter nisus,589,unknown,common,,common,
+5154,Booted Eagle,Hieraaetus pennatus,167,unknown,uncommon,,uncommon,
+5167,Montagu's Harrier,Circus pygargus,166,unknown,uncommon,,uncommon,
+5173,Western Marsh Harrier,Circus aeruginosus,643,unknown,common,essentials,common,Characteristic reedbed and steppe-wetland raptor across the region; retain the observer-based tier.
+5192,Long-legged Buzzard,Buteo rufinus,179,unknown,uncommon,,uncommon,
+5200,Rough-legged Hawk,Buteo lagopus,170,unknown,uncommon,,uncommon,
+5242,Short-toed Snake-Eagle,Circaetus gallicus,215,unknown,uncommon,,uncommon,
+5267,Red Kite,Milvus milvus,30,unknown,very_rare,near threshold,very_rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+5268,Black Kite,Milvus migrans,276,unknown,uncommon,,uncommon,
+5309,White-tailed Eagle,Haliaeetus albicilla,437,unknown,common,,common,
+5325,European Honey-buzzard,Pernis apivorus,252,unknown,uncommon,,uncommon,
+5361,Egyptian Vulture,Neophron percnopterus,39,unknown,rare,,rare,
+5366,Eurasian Griffon,Gyps fulvus,208,unknown,uncommon,,uncommon,
+6638,Common Swift,Apus apus,426,unknown,common,,common,
+6916,Whooper Swan,Cygnus cygnus,196,unknown,uncommon,,uncommon,
+6917,Tundra Swan,Cygnus columbianus,74,unknown,rare,,rare,
+6921,Mute Swan,Cygnus olor,2183,unknown,common,,common,
+6930,Mallard,Anas platyrhynchos,2758,unknown,common,,common,
+6933,Northern Pintail,Anas acuta,144,unknown,uncommon,,uncommon,
+6937,Green-winged Teal,Anas crecca,268,unknown,uncommon,,uncommon,
+6990,Common Goldeneye,Bucephala clangula,227,unknown,uncommon,,uncommon,
+7004,Common Merganser,Mergus merganser,227,unknown,uncommon,,uncommon,
+7013,Lesser White-fronted Goose,Anser erythropus,11,unknown,very_rare,,very_rare,
+7018,Greylag Goose,Anser anser,315,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+7019,Greater White-fronted Goose,Anser albifrons,239,unknown,uncommon,,uncommon,
+7045,Common Pochard,Aythya ferina,442,unknown,common,,common,
+7046,Tufted Duck,Aythya fuligula,291,unknown,uncommon,,uncommon,
+7055,Ferruginous Duck,Aythya nyroca,187,unknown,uncommon,,uncommon,
+7067,Common Shelduck,Tadorna tadorna,310,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+7068,Ruddy Shelduck,Tadorna ferruginea,229,unknown,uncommon,,uncommon,
+7081,White-headed Duck,Oxyura leucocephala,44,unknown,rare,,rare,
+7102,Red-breasted Goose,Branta ruficollis,53,unknown,rare,,rare,
+7122,Red-crested Pochard,Netta rufina,129,unknown,uncommon,,uncommon,
+7192,Smew,Mergellus albellus,132,unknown,uncommon,,uncommon,
+7278,Long-tailed Tit,Aegithalos caudatus,579,unknown,common,,common,
+7294,Horned Lark,Eremophila alpestris,61,unknown,rare,,rare,
+7347,Eurasian Skylark,Alauda arvensis,242,unknown,uncommon,,uncommon,
+7363,Woodlark,Lullula arborea,182,unknown,uncommon,,uncommon,
+7367,Calandra Lark,Melanocorypha calandra,108,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+7429,Bohemian Waxwing,Bombycilla garrulus,296,unknown,uncommon,,uncommon,
+7450,Eurasian Treecreeper,Certhia familiaris,459,unknown,common,,common,
+7647,White-throated Dipper,Cinclus cinclus,231,unknown,uncommon,,uncommon,
+8010,Common Raven,Corvus corax,767,unknown,common,,common,
+8029,Rook,Corvus frugilegus,1324,unknown,common,,common,
+8088,Eurasian Jay,Garrulus glandarius,1508,unknown,common,,common,
+8350,Yellow-billed Chough,Pyrrhocorax graculus,14,unknown,very_rare,,very_rare,
+9192,Cirl Bunting,Emberiza cirlus,74,unknown,rare,,rare,
+9195,Yellowhammer,Emberiza citrinella,547,unknown,common,,common,
+9196,Ortolan Bunting,Emberiza hortulana,151,unknown,uncommon,,uncommon,
+9236,European Serin,Serinus serinus,272,unknown,uncommon,,uncommon,
+9398,European Goldfinch,Carduelis carduelis,876,unknown,common,,common,
+9462,Eurasian Bullfinch,Pyrrhula pyrrhula,469,unknown,common,,common,
+9801,Hawfinch,Coccothraustes coccothraustes,473,unknown,common,,common,
+10069,Brambling,Fringilla montifringilla,250,unknown,uncommon,,uncommon,
+10070,Common Chaffinch,Fringilla coelebs,1513,unknown,common,,common,
+10411,Red Crossbill,Loxia curvirostra,171,unknown,uncommon,,uncommon,
+11901,Barn Swallow,Hirundo rustica,1324,unknown,common,,common,
+11941,Bank Swallow,Riparia riparia,299,unknown,uncommon,,uncommon,
+12023,Masked Shrike,Lanius nubicus,11,unknown,very_rare,,very_rare,
+12038,Red-backed Shrike,Lanius collurio,1071,unknown,common,essentials,common,Abundant open-country and forest-steppe breeder across all seven places; retain the common tier.
+12054,Lesser Grey Shrike,Lanius minor,298,unknown,uncommon,,uncommon,
+12707,Fieldfare,Turdus pilaris,1095,unknown,common,,common,
+12716,Eurasian Blackbird,Turdus merula,1858,unknown,common,,common,
+12735,Mistle Thrush,Turdus viscivorus,381,unknown,common,,common,
+12748,Song Thrush,Turdus philomelos,899,unknown,common,,common,
+12749,Redwing,Turdus iliacus,139,unknown,uncommon,,uncommon,
+12822,Northern Wheatear,Oenanthe oenanthe,469,unknown,common,,common,
+12830,Pied Wheatear,Oenanthe pleschanka,164,unknown,uncommon,,uncommon,
+12837,Isabelline Wheatear,Oenanthe isabellina,111,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+12908,Whinchat,Saxicola rubetra,417,unknown,common,,common,
+12971,Spotted Flycatcher,Muscicapa striata,529,unknown,common,,common,
+12992,Common Redstart,Phoenicurus phoenicurus,481,unknown,common,,common,
+13000,Black Redstart,Phoenicurus ochruros,1109,unknown,common,,common,
+13071,Bluethroat,Luscinia svecica,210,unknown,uncommon,,uncommon,
+13075,Thrush Nightingale,Luscinia luscinia,259,unknown,uncommon,,uncommon,
+13079,Common Nightingale,Luscinia megarhynchos,198,unknown,uncommon,,uncommon,
+13094,European Robin,Erithacus rubecula,902,unknown,common,,common,
+13113,Red-breasted Flycatcher,Ficedula parva,164,unknown,uncommon,,uncommon,
+13126,Semicollared Flycatcher,Ficedula semitorquata,17,unknown,very_rare,,very_rare,
+13133,Collared Flycatcher,Ficedula albicollis,309,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+13140,Rufous-tailed Rock-Thrush,Monticola saxatilis,26,unknown,very_rare,,very_rare,
+13141,Blue Rock-Thrush,Monticola solitarius,14,unknown,very_rare,,very_rare,
+13676,Eurasian Penduline-Tit,Remiz pendulinus,335,unknown,common,near threshold,common,Retain the evidence-based threshold result provisionally near this tier boundary.
+13687,Citrine Wagtail,Motacilla citreola,136,unknown,uncommon,,uncommon,
+13688,Grey Wagtail,Motacilla cinerea,420,unknown,common,,common,
+13695,White Wagtail,Motacilla alba,1496,unknown,common,,common,
+13711,Tree Pipit,Anthus trivialis,319,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+13712,Tawny Pipit,Anthus campestris,168,unknown,uncommon,,uncommon,
+13713,Water Pipit,Anthus spinoletta,154,unknown,uncommon,,uncommon,
+13729,Meadow Pipit,Anthus pratensis,116,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+13851,Eurasian Tree Sparrow,Passer montanus,1144,unknown,common,,common,
+13854,Spanish Sparrow,Passer hispaniolensis,136,unknown,uncommon,,uncommon,
+13858,House Sparrow,Passer domesticus,1539,unknown,common,,common,
+13988,Dunnock,Prunella modularis,173,unknown,uncommon,,uncommon,
+13996,Alpine Accentor,Prunella collaris,81,unknown,rare,,rare,
+14824,Eurasian Nuthatch,Sitta europaea,804,unknown,common,,common,
+14840,Wallcreeper,Tichodroma muraria,43,unknown,rare,,rare,
+14850,European Starling,Sturnus vulgaris,1512,unknown,common,,common,
+15282,Eurasian Blackcap,Sylvia atricapilla,490,unknown,common,,common,
+15302,Garden Warbler,Sylvia borin,118,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+17669,Eurasian Three-toed Woodpecker,Picoides tridactylus,76,unknown,rare,,rare,
+17835,Black Woodpecker,Dryocopus martius,385,unknown,common,,common,
+17867,Syrian Woodpecker,Dendrocopos syriacus,703,unknown,common,,common,
+17871,Great Spotted Woodpecker,Dendrocopos major,1206,unknown,common,,common,
+18301,Grey-headed Woodpecker,Picus canus,475,unknown,common,,common,
+18448,Eurasian Wryneck,Jynx torquilla,239,unknown,uncommon,,uncommon,
+19848,Eurasian Pygmy-Owl,Glaucidium passerinum,60,unknown,rare,,rare,
+19890,Great Gray Owl,Strix nebulosa,40,unknown,rare,,rare,
+19898,Tawny Owl,Strix aluco,390,unknown,common,,common,
+19910,Ural Owl,Strix uralensis,189,unknown,uncommon,,uncommon,
+19998,Little Owl,Athene noctua,566,unknown,common,,common,
+20059,Eurasian Eagle-Owl,Bubo bubo,37,unknown,rare,,rare,
+20244,Eurasian Scops-Owl,Otus scops,177,unknown,uncommon,,uncommon,
+20307,Long-eared Owl,Asio otus,600,unknown,common,,common,
+20359,Boreal Owl,Aegolius funereus,23,unknown,very_rare,,very_rare,
+20969,Common Hoopoe,Upupa epops,687,unknown,common,,common,
+24495,European Fire-Bellied Toad,Bombina bombina,307,unknown,uncommon,essentials; near threshold,uncommon,Characteristic lowland floodplain and steppe-pond amphibian across Eastern Europe; retain the observer tier. Retain the evidence-based threshold result provisionally near this tier boundary.
+25312,Common Spadefoot,Pelobates fuscus,334,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+25488,Moor Frog,Rana arvalis,326,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+25591,European Common Frog,Rana temporaria,1026,unknown,common,,common,
+25669,Agile Frog,Rana dalmatina,486,unknown,common,,common,
+25697,Greek frog,Rana graeca,77,unknown,rare,,rare,
+26904,Smooth Snake,Coronella austriaca,511,unknown,common,,common,
+27705,Danube Crested Newt,Triturus dobrogicus,27,unknown,very_rare,,very_rare,
+27718,Great Crested Newt,Triturus cristatus,178,unknown,uncommon,,uncommon,
+27723,Southern Crested Newt,Triturus karelinii,6,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+27726,Fire Salamander,Salamandra salamandra,946,unknown,common,,common,
+27735,Alpine Salamander,Salamandra atra,2,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+29450,Eastern Montpellier Snake,Malpolon insignitus,25,unknown,very_rare,,very_rare,
+30237,Four-lined Snake,Elaphe quatuorlineata,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+30282,Steppe Ratsnake,Elaphe dione,10,unknown,very_rare,,very_rare,
+30285,East-Four-lined Ratsnake,Elaphe sauromates,131,unknown,uncommon,,uncommon,
+30901,Meadow Viper,Vipera ursinii,59,unknown,rare,,rare,
+31975,European Glass Lizard,Pseudopus apodus,122,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+34435,Mediterranean House Gecko,Hemidactylus turcicus,5,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+35383,Meadow Lizard,Darevskia praticola,56,unknown,rare,,rare,
+35394,Crimean Rock Lizard,Darevskia lindholmi,203,unknown,uncommon,,uncommon,
+35453,Viviparous Lizard,Zootoca vivipara,582,unknown,common,,common,
+35677,Erhard's Wall Lizard,Podarcis erhardii,38,unknown,rare,,rare,
+35854,Green Lizard,Lacerta viridis,1379,unknown,common,,common,
+35871,Balkan Green Lizard,Lacerta trilineata,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+35912,Sand Lizard,Lacerta agilis,1583,unknown,common,,common,
+36023,Steppe Runner,Eremias arguta,86,unknown,rare,,rare,
+36052,Blue-throated Keeled Lizard,Algyroides nigropunctatus,3,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+39867,European Pond Turtle,Emys orbicularis,1263,unknown,common,essentials,common,"Regularly encountered basking in oxbows, deltas and slow rivers across the region; retain the observer tier."
+40023,Greek Tortoise,Testudo graeca,394,unknown,common,,common,
+40281,Geoffroy's Bat,Myotis emarginatus,17,unknown,very_rare,,very_rare,
+40284,Long-fingered Bat,Myotis capaccinii,5,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+40291,Mouse-eared Bat,Myotis myotis,19,unknown,very_rare,,very_rare,
+40314,Whiskered Bat,Myotis mystacinus,1,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+40317,Lesser mouse-eared bat,Myotis blythii,20,unknown,very_rare,,very_rare,
+40364,Common Pipistrelle,Pipistrellus pipistrellus,21,unknown,very_rare,,very_rare,
+40383,Kuhl's pipistrelle,Pipistrellus kuhlii,74,unknown,rare,,rare,
+40391,Nathusius' Pipistrelle,Pipistrellus nathusii,15,unknown,very_rare,,very_rare,
+40415,Grey Long-eared Bat,Plecotus austriacus,26,unknown,very_rare,,very_rare,
+40416,Brown Long-eared Bat,Plecotus auritus,36,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+40446,Particoloured Bat,Vespertilio murinus,82,unknown,rare,,rare,
+40572,Common Noctule,Nyctalus noctula,117,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+40573,Lesser Noctule,Nyctalus leisleri,13,unknown,very_rare,,very_rare,
+40581,Western Barbastelle,Barbastella barbastellus,38,unknown,rare,,rare,
+40645,Greater Horseshoe Bat,Rhinolophus ferrumequinum,64,unknown,rare,,rare,
+40677,Mediterranean horseshoe bat,Rhinolophus euryale,6,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+40695,Lesser Horseshoe Bat,Rhinolophus hipposideros,89,unknown,rare,,rare,
+41298,European Free-tailed Bat,Tadarida teniotis,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+41440,Harbour Porpoise,Phocoena phocoena,83,unknown,rare,,unknown,Counts may include strandings and do not isolate sightings of live animals.
+41482,Common Bottlenose Dolphin,Tursiops truncatus,86,unknown,rare,,unknown,Counts may include strandings and do not isolate sightings of live animals.
+41526,Common Dolphin,Delphinus delphis,24,unknown,very_rare,,unknown,Counts may include strandings and do not isolate sightings of live animals.
+41641,Brown Bear,Ursus arctos,537,unknown,common,icons,common,Carpathian and Balkan mountain strongholds support regular regional encounters at this reviewed tier.
+41796,Eurasian Pine Marten,Martes martes,132,unknown,uncommon,,uncommon,
+41800,Stone Marten,Martes foina,123,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+41805,European Mink,Mustela lutreola,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+41808,Eurasian Stoat,Mustela erminea,26,unknown,very_rare,,very_rare,
+41812,Western Polecat,Mustela putorius,34,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+41829,Marbled Polecat,Vormela peregusna,9,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+41850,Eurasian Otter,Lutra lutra,165,unknown,uncommon,,uncommon,
+41979,Eurasian Lynx,Lynx lynx,20,unknown,very_rare,,very_rare,
+42048,Gray Wolf,Canis lupus,112,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+42069,Red Fox,Vulpes vulpes,846,unknown,common,,common,
+42134,Wild Boar,Sus scrofa,390,unknown,common,,common,
+42184,Western Roe Deer,Capreolus capreolus,846,unknown,common,,common,
+42347,Northern Chamois,Rupicapra rupicapra,194,unknown,uncommon,,uncommon,
+43048,Northern White-breasted Hedgehog,Erinaceus roumanicus,2012,unknown,common,essentials,common,Widespread across all seven regional places; observer total supports the common encounter tier.
+43128,Brown Hare,Lepus europaeus,645,unknown,common,essentials,common,"Regular across open steppe, farmland and woodland edges throughout the region; retain the observer tier."
+43793,Eurasian Beaver,Castor fiber,428,unknown,common,essentials,common,"Well-established along Polesie, Dnieper and Danubian river networks; observer evidence supports the tier."
+43855,Great Jerboa,Allactaga major,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+43864,Southern Birch Mouse,Sicista subtilis,2,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+43872,Northern Birch Mouse,Sicista betulina,9,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+43897,Thick-tailed Three-toed Jerboa,Stylodipus telum,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+44280,Common Vole,Microtus arvalis,111,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+44282,Field Vole,Microtus agrestis,21,unknown,very_rare,,very_rare,
+44295,Social Vole,Microtus socialis,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+44531,Sandy Blind Molerat,Spalax arenarius,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+44533,Podolsk Blind Molerat,Spalax zemni,16,unknown,very_rare,,very_rare,
+44534,Balkan Blind Molerat,Spalax graecus,6,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+44535,Greater Blind Molerat,Spalax microphthalmus,33,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+44702,Mound-building Mouse,Mus spicilegus,38,unknown,rare,,rare,
+44918,Romanian Hamster,Mesocricetus newtoni,9,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+45080,Northern Molevole,Ellobius talpinus,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+45316,Eurasian Harvest Mouse,Micromys minutus,56,unknown,rare,,rare,
+45459,European Snow Vole,Chionomys nivalis,5,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+45550,Yellow-necked Field Mouse,Apodemus flavicollis,75,unknown,rare,,rare,
+45561,Herb Field Mouse,Apodemus uralensis,22,unknown,very_rare,,very_rare,
+45562,European Wood Mouse,Apodemus sylvaticus,99,unknown,rare,,rare,
+45568,Striped Field Mouse,Apodemus agrarius,274,unknown,uncommon,,uncommon,
+45836,Eurasian Hamster,Cricetus cricetus,78,unknown,rare,,rare,
+45856,Hazel Dormouse,Muscardinus avellanarius,96,unknown,rare,,rare,
+45867,Eurasian Forest Dormouse,Dryomys nitedula,53,unknown,rare,,rare,
+46001,Eurasian Red Squirrel,Sciurus vulgaris,1866,unknown,common,,common,
+46037,European Ground Squirrel,Spermophilus citellus,214,unknown,uncommon,,uncommon,
+46047,Speckled Ground Squirrel,Spermophilus suslicus,6,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+46079,Bobak Marmot,Marmota bobak,68,unknown,rare,icons,rare,Colonial sentinel of eastern Pontic feather-grass steppes; regional observer total supports the tier.
+46082,Alpine Marmot,Marmota marmota,27,unknown,very_rare,,very_rare,
+46146,Siberian Flying Squirrel,Pteromys volans,3,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+46412,Alpine Shrew,Sorex alpinus,6,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+46414,Common Shrew,Sorex araneus,269,unknown,uncommon,,uncommon,
+46471,Eurasian Pygmy Shrew,Sorex minutus,78,unknown,rare,,rare,
+46631,Lesser White-toothed Shrew,Crocidura suaveolens,121,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+46663,Bicoloured Shrew,Crocidura leucodon,64,unknown,rare,,rare,
+46859,Eurasian Water Shrew,Neomys fodiens,51,unknown,rare,,rare,
+46970,European Mole,Talpa europaea,621,unknown,common,,common,
+47276,Common Stingray,Dasyatis pastinaca,17,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+47518,Brown Trout,Salmo trutta,57,unknown,rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+47635,European Bullhead,Cottus gobio,11,unknown,very_rare,,very_rare,
+48156,Zander,Sander lucioperca,98,unknown,rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+48397,Thornback Skate,Raja clavata,12,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+48403,Threespine Stickleback,Gasterosteus aculeatus,38,unknown,rare,,rare,
+50984,Bluefish,Pomatomus saltatrix,11,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+51910,European Anchovy,Engraulis encrasicolus,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+52306,Spiny Dogfish,Squalus acanthias,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+52554,East Atlantic Peacock Wrasse,Symphodus tinca,22,unknown,very_rare,,very_rare,
+55387,Northern Pike,Esox lucius,212,unknown,uncommon,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+55908,Mountain Hare,Lepus timidus,11,unknown,very_rare,,very_rare,
+55990,Common Wall Lizard,Podarcis muralis,955,unknown,common,,common,
+57534,Schreibers' Long-fingered Bat,Miniopterus schreibersii,41,unknown,rare,,rare,
+59202,Yellow-legged Gull,Larus michahellis,832,unknown,common,,common,
+59845,Lesser Kestrel,Falco naumanni,31,unknown,very_rare,near threshold,very_rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+62148,Whiskered Tern,Chlidonias hybrida,324,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+64078,Cat Snake,Telescopus fallax,7,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+64346,Tessellated Water Snake,Natrix tessellata,747,unknown,common,,common,
+64381,Carpathian Newt,Lissotriton montandoni,188,unknown,uncommon,,uncommon,
+64705,Western House Martin,Delichon urbicum,564,unknown,common,,common,
+65450,Natterjack Toad,Epidalea calamita,6,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+66322,Edible Frog,Pelophylax esculentus,114,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+67819,European Water Vole,Arvicola amphibius,38,unknown,rare,,rare,
+69989,Common Roach,Rutilus rutilus,204,unknown,uncommon,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+70647,Eastern Tree Frog,Hyla orientalis,614,unknown,common,,common,
+70972,Macedonian Crested Newt,Triturus macedonicus,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+71212,Hermann's Tortoise,Testudo hermanni,412,unknown,common,,common,
+72516,Alpine Swift,Tachymarptis melba,145,unknown,uncommon,,uncommon,
+73222,Greater Flamingo,Phoenicopterus roseus,81,unknown,rare,,rare,
+73585,European Copper Skink,Ablepharus kitaibelii,128,unknown,uncommon,,uncommon,
+73909,Red Whip Snake,Platyceps collaris,15,unknown,very_rare,,very_rare,
+73910,Dahl's Whip Snake,Platyceps najadum,14,unknown,very_rare,,very_rare,
+73920,Balkan Wall Lizard,Podarcis tauricus,393,unknown,common,,common,
+74009,Aesculapian Snake,Zamenis longissimus,337,unknown,common,near threshold,common,Retain the evidence-based threshold result provisionally near this tier boundary.
+74011,European Ratsnake,Zamenis situla,19,unknown,very_rare,,very_rare,
+74072,Steppe Field Mouse,Apodemus witherbyi,2,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+74383,European Fat Dormouse,Glis glis,106,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+74670,Steppe Polecat,Mustela eversmanii,6,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+74697,Bechstein's bat,Myotis bechsteinii,15,unknown,very_rare,,very_rare,
+74699,Brandt's bat,Myotis brandtii,3,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+74703,David's Myotis,Myotis davidii,3,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+74908,Soprano Pipistrelle,Pipistrellus pygmaeus,12,unknown,very_rare,,very_rare,
+92984,Common Bream,Abramis brama,133,unknown,uncommon,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+93182,Danube sturgeon,Acipenser gueldenstaedtii,1,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+93189,Sterlet,Acipenser ruthenus,6,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+93192,Starry Sturgeon,Acipenser stellatus,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+93603,Schneider,Alburnoides bipunctatus,26,unknown,very_rare,,very_rare,
+93611,Bleak,Alburnus alburnus,224,unknown,uncommon,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+93705,Pontic Shad,Alosa immaculata,9,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+94105,European Eel,Anguilla anguilla,3,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+94786,Big-scale Sand Smelt,Atherina boyeri,14,unknown,very_rare,,very_rare,
+95020,Racer Goby,Babka gymnotrachelus,19,unknown,very_rare,,very_rare,
+95071,Zope,Ballerus ballerus,13,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+95072,White-eye Bream,Ballerus sapa,14,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+95099,Stone Loach,Barbatula barbatula,25,unknown,very_rare,,very_rare,
+95146,Danube Barbel,Barbus balcanicus,9,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+95147,Common Barbel,Barbus barbus,31,unknown,very_rare,near threshold,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+95174,Carpathian barbel,Barbus carpathicus,6,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+95317,Romanian barbel,Barbus petenyi,15,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+95811,Silver Bream,Blicca bjoerkna,115,unknown,uncommon,near threshold,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+96744,Crucian Carp,Carassius carassius,17,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+97708,Common Nase,Chondrostoma nasus,24,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+97995,Black Sea Sprat,Clupeonella cultriventris,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+98097,Danubian Spined Loach,Cobitis elongatoides,16,unknown,very_rare,,very_rare,
+98114,Spined Loach,Cobitis taenia,51,unknown,rare,,rare,
+99496,Caspian Whipsnake,Dolichophis caspius,347,unknown,common,near threshold,common,Retain the evidence-based threshold result provisionally near this tier boundary.
+100411,Javelin Sand Boa,Eryx jaculus,14,unknown,very_rare,,very_rare,
+101585,Common Gudgeon,Gobio gobio,46,unknown,rare,,rare,
+101884,Donets Ruffe,Gymnocephalus acerina,10,unknown,very_rare,,very_rare,
+101887,Ruffe,Gymnocephalus cernua,77,unknown,rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+101888,Schraetzer,Gymnocephalus schraetser,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+102821,Long-snouted Seahorse,Hippocampus guttulatus,50,unknown,rare,,rare,
+104519,Sunbleak,Leucaspius delineatus,51,unknown,rare,,rare,
+104525,Orfe,Leuciscus idus,15,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+104526,Common Dace,Leuciscus leuciscus,27,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+104813,Burbot,Lota lota,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+105329,Western Caspian Turtle,Mauremys rivulata,18,unknown,very_rare,,very_rare,
+105631,Knout Goby,Mesogobius batrachocephalus,24,unknown,very_rare,,very_rare,
+105910,European Weatherfish,Misgurnus fossilis,22,unknown,very_rare,,very_rare,
+106222,Sea Mullet,Mugil cephalus,7,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+106742,Monkey Goby,Neogobius fluviatilis,104,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+106743,Round Goby,Neogobius melanostomus,107,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+109013,Ziege,Pelecus cultratus,7,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+109062,European Perch,Perca fluviatilis,324,unknown,uncommon,near threshold,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+109213,Black Sea Chub,Petroleuciscus borysthenicus,10,unknown,very_rare,,very_rare,
+109631,European Flounder,Platichthys flesus,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+110054,Bighead Goby,Ponticola kessleri,13,unknown,very_rare,,very_rare,
+110671,Western Tubenose Goby,Proterorhinus semilunaris,18,unknown,very_rare,,very_rare,
+111270,Southern Nine-spined Stickleback,Pungitius platygaster,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+111757,European Bitterling,Rhodeus amarus,65,unknown,rare,,rare,
+111892,Black Sea Roach,Rutilus frisii,3,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+111893,Taran,Rutilus heckelii,23,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+111909,Balkan Golden Loach,Sabanejewia balcanica,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+111942,Black Sea Salmon,Salmo labrax,5,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+112031,Volga Pikeperch,Sander volgensis,2,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+112118,Common Rudd,Scardinius erythrophthalmus,238,unknown,uncommon,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+112581,Wels Catfish,Silurus glanis,84,unknown,rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+113003,European Chub,Squalius cephalus,164,unknown,uncommon,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+113013,Maritza Chub,Squalius orpheus,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+113534,Ocellated Wrasse,Symphodus ocellatus,28,unknown,very_rare,,very_rare,
+113535,Five-spotted Wrasse,Symphodus roissali,17,unknown,very_rare,,very_rare,
+113578,Black-striped Pipefish,Syngnathus abaster,72,unknown,rare,,rare,
+114127,European Grayling,Thymallus thymallus,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+114177,Tench,Tinca tinca,73,unknown,rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+114979,Vimba Bream,Vimba vimba,11,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+114990,Nikolsky's Viper,Vipera nikolskii,71,unknown,rare,,rare,
+114991,Steppe Viper,Vipera renardi,53,unknown,rare,,rare,
+115269,Danube streber,Zingel streber,2,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+115270,Common zingel,Zingel zingel,1,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+116791,Paddyfield Warbler,Acrocephalus agricola,60,unknown,rare,,rare,
+116797,Blyth's Reed Warbler,Acrocephalus dumetorum,24,unknown,very_rare,,very_rare,
+116799,Moustached Warbler,Acrocephalus melanopogon,27,unknown,very_rare,,very_rare,
+116802,Marsh Warbler,Acrocephalus palustris,203,unknown,uncommon,,uncommon,
+116804,Sedge Warbler,Acrocephalus schoenobaenus,269,unknown,uncommon,,uncommon,
+116858,Cetti's Warbler,Cettia cetti,30,unknown,very_rare,near threshold,very_rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+116918,Icterine Warbler,Hippolais icterina,145,unknown,uncommon,,uncommon,
+116920,Olive-tree Warbler,Hippolais olivetorum,9,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+116938,River Warbler,Locustella fluviatilis,55,unknown,rare,,rare,
+116940,Savi's Warbler,Locustella luscinioides,150,unknown,uncommon,,uncommon,
+116941,Common Grasshopper Warbler,Locustella naevia,24,unknown,very_rare,,very_rare,
+116999,Osprey,Pandion haliaetus,196,unknown,uncommon,,uncommon,
+117000,Bearded Reedling,Panurus biarmicus,221,unknown,uncommon,,uncommon,
+117016,Common Chiffchaff,Phylloscopus collybita,587,unknown,common,,common,
+117048,Wood Warbler,Phylloscopus sibilatrix,281,unknown,uncommon,,uncommon,
+117054,Greenish Warbler,Phylloscopus trochiloides,27,unknown,very_rare,,very_rare,
+117055,Willow Warbler,Phylloscopus trochilus,282,unknown,uncommon,,uncommon,
+117097,Common Firecrest,Regulus ignicapilla,168,unknown,uncommon,,uncommon,
+117181,Aquatic Warbler,Acrocephalus paludicola,25,unknown,very_rare,,very_rare,
+118597,Garfish,Belone belone,12,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+118618,Red Mullet,Mullus barbatus,32,unknown,very_rare,near threshold,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+118625,Broadnosed Pipefish,Syngnathus typhle,33,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+118631,Black Scorpionfish,Scorpaena porcus,35,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+118641,Atlantic Stargazer,Uranoscopus scaber,11,unknown,very_rare,,very_rare,
+118652,Greater Weever,Trachinus draco,8,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+118665,Annular Seabream,Diplodus annularis,19,unknown,very_rare,,very_rare,
+118674,Painted Comber,Serranus scriba,11,unknown,very_rare,,very_rare,
+118682,Mediterranean Damselfish,Chromis chromis,17,unknown,very_rare,,very_rare,
+118686,Rusty Blenny,Parablennius sanguinolentus,63,unknown,rare,,rare,
+118687,Tentacled Blenny,Parablennius tentacularis,21,unknown,very_rare,,very_rare,
+118688,Peacock Blenny,Salaria pavo,36,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+118693,Sphinx Blenny,Aidablennius sphynx,37,unknown,rare,,rare,
+118694,Mediterranean Horse Mackerel,Trachurus mediterraneus,20,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+118703,Giant Goby,Gobius cobitis,22,unknown,very_rare,,very_rare,
+118706,Rock Goby,Gobius paganellus,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+120666,Tortonese's Stingray,Dasyatis tortonesei,1,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+144243,Eurasian Green Woodpecker,Picus viridis,375,unknown,common,,common,
+144455,Great Egret,Ardea alba,953,unknown,common,essentials,common,"Frequent across Danubian, Dnieper, Dniester and Sava wetlands; retain the observer-based tier."
+144501,Slender-billed Gull,Chroicocephalus genei,98,unknown,rare,,rare,
+144510,Black-headed Gull,Chroicocephalus ridibundus,1272,unknown,common,,common,
+144512,Little Gull,Hydrocoloeus minutus,149,unknown,uncommon,,uncommon,
+144517,Mediterranean Gull,Ichthyaetus melanocephalus,153,unknown,uncommon,,uncommon,
+144536,Gull-billed Tern,Gelochelidon nilotica,68,unknown,rare,,rare,
+144541,Sandwich Tern,Thalasseus sandvicensis,152,unknown,uncommon,,uncommon,
+144757,Hooded Crow,Corvus cornix,2088,unknown,common,,common,
+144788,Eurasian Crag-Martin,Ptyonoprogne rupestris,55,unknown,rare,,rare,
+144808,Sombre Tit,Poecile lugubris,44,unknown,rare,,rare,
+144809,Marsh Tit,Poecile palustris,399,unknown,common,,common,
+144812,Willow Tit,Poecile montanus,195,unknown,uncommon,,uncommon,
+144823,Coal Tit,Periparus ater,390,unknown,common,,common,
+144830,Crested Tit,Lophophanes cristatus,192,unknown,uncommon,,uncommon,
+144849,Eurasian Blue Tit,Cyanistes caeruleus,768,unknown,common,,common,
+144851,Azure Tit,Cyanistes cyanus,25,unknown,very_rare,,very_rare,
+145108,Rosy Starling,Pastor roseus,53,unknown,rare,,rare,
+145291,Corn Bunting,Emberiza calandra,416,unknown,common,essentials,common,Familiar songbird of open steppes and dry grasslands throughout the region; retain the observer-based tier.
+145300,Redpoll,Acanthis flammea,87,unknown,rare,,rare,
+145303,Eurasian Siskin,Spinus spinus,326,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+145360,European Greenfinch,Chloris chloris,724,unknown,common,,common,
+145895,Eastern Slowworm,Anguis colchica,917,unknown,common,,common,
+146280,Kotschy's Gecko,Mediodactylus kotschyi,51,unknown,rare,,rare,
+201033,Lesser Spotted Eagle,Clanga pomarina,270,unknown,uncommon,,uncommon,
+201035,Greater Spotted Eagle,Clanga clanga,52,unknown,rare,,rare,
+201192,European Stonechat,Saxicola rubicola,318,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+201282,Common Moorhen,Gallinula chloropus,702,unknown,common,,common,
+203153,Great Tit,Parus major,1465,unknown,common,,common,
+204113,Red Deer,Cervus elaphus,269,unknown,uncommon,,uncommon,
+204455,Common Reed Warbler,Acrocephalus scirpaceus,193,unknown,uncommon,,uncommon,
+204456,Great Reed Warbler,Acrocephalus arundinaceus,482,unknown,common,,common,
+204472,Common Buzzard,Buteo buteo,1023,unknown,common,,common,
+204512,European Pied Flycatcher,Ficedula hypoleuca,262,unknown,uncommon,,uncommon,
+204533,European Herring Gull,Larus argentatus,106,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+204545,Western Yellow Wagtail,Motacilla flava,571,unknown,common,,common,
+204552,Northern Nutcracker,Nucifraga caryocatactes,278,unknown,uncommon,,uncommon,
+204556,Eurasian Golden Oriole,Oriolus oriolus,398,unknown,common,,common,
+210400,Natterer's Bat,Myotis nattereri,9,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+318836,Common Snipe,Gallinago gallinago,220,unknown,uncommon,,uncommon,
+326296,European Toad,Bufo bufo,1294,unknown,common,,common,
+336399,Eurasian Jackdaw,Coloeus monedula,1273,unknown,common,,common,
+338050,Marbled Goby,Pomatoschistus marmoratus,25,unknown,very_rare,,very_rare,
+339593,Ruff,Calidris pugnax,288,unknown,uncommon,,uncommon,
+343021,Common Slowworm,Anguis fragilis,141,unknown,uncommon,,uncommon,
+424147,European Tree Frog,Hyla arborea,118,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+424254,Daubenton's bat,Myotis daubentonii,32,unknown,very_rare,near threshold,very_rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+472766,Eurasian Kestrel,Falco tinnunculus,838,unknown,common,,common,
+476663,Balkan-Anatolian Crested Newt,Triturus ivanbureschi,29,unknown,very_rare,,very_rare,
+513926,Water Rail,Rallus aquaticus,177,unknown,uncommon,,uncommon,
+514727,Eurasian Blind Snake,Xerotyphlops vermicularis,21,unknown,very_rare,,very_rare,
+522193,Moose,Alces alces,173,unknown,uncommon,,uncommon,
+556621,Yellow-bellied Toad,Bombina variegata,755,unknown,common,,common,
+556656,Smooth Newt,Lissotriton vulgaris,232,unknown,uncommon,,uncommon,
+558429,Garganey,Spatula querquedula,255,unknown,uncommon,,uncommon,
+558438,Northern Shoveler,Spatula clypeata,238,unknown,uncommon,,uncommon,
+558439,Gadwall,Mareca strepera,235,unknown,uncommon,,uncommon,
+558441,Eurasian Wigeon,Mareca penelope,221,unknown,uncommon,,uncommon,
+558443,Hazel Grouse,Tetrastes bonasia,58,unknown,rare,,rare,
+558634,Eurasian Linnet,Linaria cannabina,576,unknown,common,,common,
+559064,Hen Harrier,Circus cyaneus,219,unknown,uncommon,,uncommon,
+559070,Great Gray Shrike,Lanius excubitor,282,unknown,uncommon,,uncommon,
+569428,Least Weasel,Mustela nivalis,163,unknown,uncommon,,uncommon,
+578607,Crested Lark,Galerida cristata,512,unknown,common,,common,
+613166,Asp,Leuciscus aspius,56,unknown,rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+620430,Black Sea Brill,Scophthalmus maeoticus,17,unknown,very_rare,,unknown,Counts may include landed catches and do not isolate encounters with free-swimming animals.
+717585,Turkish Smooth Newt,Lissotriton schmidtleri,15,unknown,very_rare,,very_rare,
+733747,Pallas' Spadefoot,Pelobates vespertinus,26,unknown,very_rare,,very_rare,
+738117,Mediterranean Thin-toed Gecko,Mediodactylus danilewskii,115,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+765528,Savi's Pipistrelle,Hypsugo savii,14,unknown,very_rare,,very_rare,
+792977,Lesser Spotted Woodpecker,Dryobates minor,329,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+792985,Middle Spotted Woodpecker,Dendrocoptes medius,422,unknown,common,,common,
+793469,Goldcrest,Regulus regulus,400,unknown,common,,common,
+851014,Golden Jackal,Canis aureus,195,unknown,uncommon,,uncommon,
+852247,Lesser Blind Molerat,Nannospalax leucodon,43,unknown,rare,,rare,
+852333,Pygmy White-toothed Shrew,Suncus etruscus,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+855297,European Badger,Meles meles,358,unknown,common,near threshold,common,Retain the evidence-based threshold result provisionally near this tier boundary.
+887383,Tundra Vole,Alexandromys oeconomus,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+891696,Eurasian Magpie,Pica pica,1390,unknown,common,,common,
+922459,European Wildcat,Felis silvestris,68,unknown,rare,,rare,
+966698,Adder,Vipera berus,402,unknown,common,,common,
+966787,grass snake,Natrix natrix,1507,unknown,common,,common,
+979813,Pygmy Cormorant,Microcarbo pygmaeus,390,unknown,common,,common,
+1176954,Balkan Spadefoot,Pelobates balcanicus,39,unknown,rare,,rare,
+1223390,East Aegean Green Lizard,Lacerta diplochondrodes,62,unknown,rare,,rare,
+1286971,Eastern Black-eared Wheatear,Oenanthe melanoleuca,31,unknown,very_rare,near threshold,very_rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+1287022,Turkestan Short-toed Lark,Alaudala heinei,4,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+1289470,Greater Whitethroat,Curruca communis,341,unknown,common,near threshold,common,Retain the evidence-based threshold result provisionally near this tier boundary.
+1289484,Lesser Whitethroat,Curruca curruca,336,unknown,common,near threshold,common,Retain the evidence-based threshold result provisionally near this tier boundary.
+1289488,Barred Warbler,Curruca nisoria,106,unknown,rare,near threshold,rare,Retain the evidence-based threshold result provisionally near this tier boundary.
+1289604,European Shag,Gulosus aristotelis,209,unknown,uncommon,,uncommon,
+1289697,Black Grouse,Lyrurus tetrix,49,unknown,rare,,rare,
+1316250,,Phoxinus marsilii,45,unknown,rare,,rare,
+1319807,Marsh Frog,Pelophylax ridibundus,1624,unknown,common,,common,
+1370695,Mediterranean Water Shrew,Neomys milleri,10,unknown,very_rare,,very_rare,
+1431262,Grey Dwarf Hamster,Nothocricetulus migratorius,14,unknown,very_rare,,very_rare,
+1431273,Bank Vole,Clethrionomys glareolus,161,unknown,uncommon,,uncommon,
+1431859,East European Gray Vole,Microtus rossiaemeridionalis,3,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+1453013,Green Toad,Bufotes viridis,1360,unknown,common,,common,
+1505620,Kentish Plover,Anarhynchus alexandrinus,87,unknown,rare,,rare,
+1558164,Pool Frog,Pelophylax lessonae,119,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+1575584,Podolian Ground Squirrel,Spermophilus odessanus,12,unknown,very_rare,,very_rare,
+1578961,Little Bittern,Botaurus minutus,293,unknown,uncommon,,uncommon,
+1579015,Eurasian Goshawk,Astur gentilis,252,unknown,uncommon,,uncommon,
+1580336,Little Ringed Plover,Thinornis dubius,325,unknown,uncommon,near threshold,uncommon,Retain the evidence-based threshold result provisionally near this tier boundary.
+1581937,Levant Sparrowhawk,Tachyspiza brevipes,58,unknown,rare,,rare,
+1596127,Eurasian Serotine,Cnephaeus serotinus,89,unknown,rare,,rare,
+1596132,Northern Serotine,Cnephaeus nilssonii,5,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+1655578,South European White-toothed Shrew,Crocidura fimbriata,23,unknown,very_rare,,very_rare,
+1696537,Wisent,Bos bonasus,99,unknown,rare,icons,rare,"Wild and rewilded herds in Białowieża, Polesie and the Carpathians support the reviewed encounter tier."
+1701177,Long-nosed Viper,Vipera ammodytes,159,unknown,uncommon,,uncommon,
+1701178,Vipera meridionalis,Vipera meridionalis,90,unknown,rare,,rare,
+1711774,Bosnian alpine newt,Mesotriton reiseri,137,unknown,uncommon,,uncommon,
+1718072,Beluga,Acipenser huso,3,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+1720028,Eurasian Wren,Nannus troglodytes,446,unknown,common,,common,
+1720219,Black-headed Bunting,Melophus melanocephalus,84,unknown,rare,,rare,
+1720562,Reed Bunting,Schoeniclus schoeniclus,283,unknown,uncommon,,uncommon,
+1722692,Vlasina alpine newt,Mesotriton similis,3,unknown,unknown,insufficient evidence,unknown,"Insufficient verifiable non-captive, non-sign observer evidence (<10 regional observers); keep unknown."
+1725771,Alpine Newt,Mesotriton alpestris,90,unknown,rare,,rare,

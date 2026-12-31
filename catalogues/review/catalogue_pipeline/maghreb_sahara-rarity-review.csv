@@ -1,0 +1,489 @@
+taxon_id,name,scientific_name,observers,current,suggested,review_reason,approved,decision_note
+482,Eurasian Coot,Fulica atra,197,unknown,common,,common,
+487,Red-knobbed Coot,Fulica cristata,105,unknown,uncommon,,uncommon,
+871,Barbary Partridge,Alectoris barbara,163,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+2191,European Bee-eater,Merops apiaster,194,unknown,common,,common,
+2245,Blue-cheeked Bee-eater,Merops persicus,145,unknown,uncommon,,uncommon,
+2266,European Roller,Coracias garrulus,92,unknown,uncommon,,uncommon,
+2599,Common Kingfisher,Alcedo atthis,93,unknown,uncommon,,uncommon,
+2662,Pied Kingfisher,Ceryle rudis,346,unknown,common,,common,
+2938,European Turtle-Dove,Streptopelia turtur,254,unknown,common,,common,
+2969,Eurasian Collared-Dove,Streptopelia decaocto,621,unknown,common,,common,
+3017,Rock Pigeon,Columba livia,719,unknown,common,,unknown,Regional counts can mix wild Rock Pigeons with domestic descendants. Leave the tier unknown.
+3048,Common Wood-Pigeon,Columba palumbus,232,unknown,common,,common,
+3652,Namaqua Dove,Oena capensis,30,unknown,rare,,rare,
+3695,Blue-naped Mousebird,Urocolius macrourus,17,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+3731,Eurasian Spoonbill,Platalea leucorodia,243,unknown,common,,common,
+3753,Northern Bald Ibis,Geronticus eremita,203,unknown,common,icons,common,Observer coverage supports the tier in its strongholds. Colony concentration alone does not increase rarity.
+3756,Glossy Ibis,Plegadis falcinellus,307,unknown,common,,common,
+3802,Northern Gannet,Morus bassanus,59,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+3838,Little Stint,Calidris minuta,89,unknown,uncommon,,uncommon,
+3849,Sanderling,Calidris alba,215,unknown,common,,common,
+3857,Dunlin,Calidris alpina,110,unknown,uncommon,,uncommon,
+3863,Curlew Sandpiper,Calidris ferruginea,63,unknown,uncommon,,uncommon,
+3878,Common Greenshank,Tringa nebularia,181,unknown,common,near threshold,common,Keep the draft threshold tier near the boundary pending comparable range coverage.
+3879,Common Redshank,Tringa totanus,139,unknown,uncommon,,uncommon,
+3882,Spotted Redshank,Tringa erythropus,51,unknown,rare,,rare,
+3885,Green Sandpiper,Tringa ochropus,74,unknown,uncommon,,uncommon,
+3888,Wood Sandpiper,Tringa glareola,73,unknown,uncommon,,uncommon,
+3901,Eurasian Whimbrel,Numenius phaeopus,228,unknown,common,,common,
+3938,Ruddy Turnstone,Arenaria interpres,232,unknown,common,,common,
+3951,Bar-tailed Godwit,Limosa lapponica,79,unknown,uncommon,,uncommon,
+3978,Common Sandpiper,Actitis hypoleucos,221,unknown,common,,common,
+4205,Eared Grebe,Podiceps nigricollis,53,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+4208,Great Crested Grebe,Podiceps cristatus,87,unknown,uncommon,,uncommon,
+4237,Little Grebe,Tachybaptus ruficollis,158,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+4270,Great Cormorant,Phalacrocorax carbo,390,unknown,common,,common,
+4327,Great White Pelican,Pelecanus onocrotalus,90,unknown,uncommon,,uncommon,
+4381,Lesser Black-backed Gull,Larus fuscus,315,unknown,common,,common,
+4512,Black Tern,Chlidonias niger,38,unknown,rare,,rare,
+4595,Cream-coloured Courser,Cursorius cursor,184,unknown,common,near threshold,common,Keep the draft threshold tier near the boundary pending comparable range coverage.
+4604,Collared Pratincole,Glareola pratincola,60,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+4647,Peregrine Falcon,Falco peregrinus,104,unknown,uncommon,,uncommon,
+4671,Eleonora's Falcon,Falco eleonorae,59,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+4684,Lanner Falcon,Falco biarmicus,126,unknown,uncommon,,uncommon,
+4733,White Stork,Ciconia ciconia,1067,unknown,common,,common,
+4801,Common Ringed Plover,Charadrius hiaticula,219,unknown,common,,common,
+4835,Black-winged Stilt,Himantopus himantopus,415,unknown,common,,common,
+4843,Eurasian Oystercatcher,Haematopus ostralegus,82,unknown,uncommon,,uncommon,
+4857,Northern Lapwing,Vanellus vanellus,37,unknown,rare,,rare,
+4866,Spur-winged Lapwing,Vanellus spinosus,394,unknown,common,,common,
+4883,Pied Avocet,Recurvirostra avosetta,76,unknown,uncommon,,uncommon,
+4892,Black-bellied Plover,Pluvialis squatarola,152,unknown,uncommon,,uncommon,
+4923,Eurasian Stone-curlew,Burhinus oedicnemus,177,unknown,common,near threshold,common,Keep the draft threshold tier near the boundary pending comparable range coverage.
+4928,Senegal Thick-knee,Burhinus senegalensis,94,unknown,uncommon,,uncommon,
+4935,Western Reef Heron,Egretta gularis,487,unknown,common,,common,
+4943,Little Egret,Egretta garzetta,817,unknown,common,,common,
+4951,Purple Heron,Ardea purpurea,236,unknown,common,,common,
+4954,Grey Heron,Ardea cinerea,523,unknown,common,,common,
+4981,Black-crowned Night Heron,Nycticorax nycticorax,218,unknown,common,,common,
+4994,Squacco Heron,Ardeola ralloides,328,unknown,common,,common,
+5074,Golden Eagle,Aquila chrysaetos,54,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+5106,Eurasian Sparrowhawk,Accipiter nisus,113,unknown,uncommon,,uncommon,
+5154,Booted Eagle,Hieraaetus pennatus,179,unknown,common,near threshold,common,Keep the draft threshold tier near the boundary pending comparable range coverage.
+5167,Montagu's Harrier,Circus pygargus,56,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+5173,Western Marsh Harrier,Circus aeruginosus,222,unknown,common,,common,
+5192,Long-legged Buzzard,Buteo rufinus,266,unknown,common,,common,
+5242,Short-toed Snake-Eagle,Circaetus gallicus,111,unknown,uncommon,,uncommon,
+5268,Black Kite,Milvus migrans,341,unknown,common,,common,
+5275,Black-winged Kite,Elanus caeruleus,143,unknown,uncommon,,uncommon,
+5361,Egyptian Vulture,Neophron percnopterus,72,unknown,uncommon,,uncommon,
+5366,Eurasian Griffon,Gyps fulvus,68,unknown,uncommon,,uncommon,
+6638,Common Swift,Apus apus,56,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+6641,Cape Verde swift,Apus alexandri,16,unknown,very_rare,near threshold,very_rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+6643,Pallid Swift,Apus pallidus,148,unknown,uncommon,,uncommon,
+6930,Mallard,Anas platyrhynchos,217,unknown,common,,common,
+6933,Northern Pintail,Anas acuta,65,unknown,uncommon,,uncommon,
+6937,Green-winged Teal,Anas crecca,73,unknown,uncommon,,uncommon,
+7045,Common Pochard,Aythya ferina,85,unknown,uncommon,,uncommon,
+7055,Ferruginous Duck,Aythya nyroca,190,unknown,common,,common,
+7067,Common Shelduck,Tadorna tadorna,74,unknown,uncommon,,uncommon,
+7068,Ruddy Shelduck,Tadorna ferruginea,209,unknown,common,,common,
+7081,White-headed Duck,Oxyura leucocephala,80,unknown,uncommon,,uncommon,
+7139,Marbled Duck,Marmaronetta angustirostris,101,unknown,uncommon,,uncommon,
+7316,Temminck's Lark,Eremophila bilopha,163,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+7353,Greater Hoopoe-Lark,Alaemon alaudipes,284,unknown,common,,common,
+7359,Thekla's Lark,Galerida theklae,437,unknown,common,,common,
+7376,Black-crowned Sparrow-Lark,Eremopterix nigriceps,58,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+7384,Desert Lark,Ammomanes deserti,278,unknown,common,,common,
+7411,Dunn's Lark,Eremalauda dunni,20,unknown,rare,,rare,
+7462,Short-toed Treecreeper,Certhia brachydactyla,74,unknown,uncommon,,uncommon,
+7697,Zitting Cisticola,Cisticola juncidis,146,unknown,uncommon,,uncommon,
+7707,Graceful Prinia,Prinia gracilis,88,unknown,uncommon,,uncommon,
+7774,Cricket Warbler,Spiloptila clamans,25,unknown,rare,,rare,
+8010,Common Raven,Corvus corax,183,unknown,common,near threshold,common,Keep the draft threshold tier near the boundary pending comparable range coverage.
+8034,Brown-necked Raven,Corvus ruficollis,365,unknown,common,,common,
+8349,Red-billed Chough,Pyrrhocorax pyrrhocorax,169,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+8350,Yellow-billed Chough,Pyrrhocorax graculus,132,unknown,uncommon,,uncommon,
+9192,Cirl Bunting,Emberiza cirlus,111,unknown,uncommon,,uncommon,
+9193,Rock Bunting,Emberiza cia,120,unknown,uncommon,,uncommon,
+9236,European Serin,Serinus serinus,240,unknown,common,,common,
+10070,Common Chaffinch,Fringilla coelebs,38,unknown,rare,,rare,
+10411,Red Crossbill,Loxia curvirostra,62,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+11901,Barn Swallow,Hirundo rustica,329,unknown,common,,common,
+11941,Bank Swallow,Riparia riparia,51,unknown,rare,,rare,
+12039,Woodchat Shrike,Lanius senator,242,unknown,common,,common,
+12716,Eurasian Blackbird,Turdus merula,518,unknown,common,,common,
+12735,Mistle Thrush,Turdus viscivorus,97,unknown,uncommon,,uncommon,
+12748,Song Thrush,Turdus philomelos,48,unknown,rare,,rare,
+12820,Red-rumped Wheatear,Oenanthe moesta,186,unknown,common,near threshold,common,Keep the draft threshold tier near the boundary pending comparable range coverage.
+12822,Northern Wheatear,Oenanthe oenanthe,183,unknown,common,near threshold,common,Keep the draft threshold tier near the boundary pending comparable range coverage.
+12825,Western Black-eared Wheatear,Oenanthe hispanica,183,unknown,common,near threshold,common,Keep the draft threshold tier near the boundary pending comparable range coverage.
+12832,White-crowned Wheatear,Oenanthe leucopyga,581,unknown,common,,common,
+12837,Isabelline Wheatear,Oenanthe isabellina,58,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+12838,Black Wheatear,Oenanthe leucura,327,unknown,common,,common,
+12842,Desert Wheatear,Oenanthe deserti,260,unknown,common,,common,
+12908,Whinchat,Saxicola rubetra,77,unknown,uncommon,,uncommon,
+12971,Spotted Flycatcher,Muscicapa striata,231,unknown,common,,common,
+12992,Common Redstart,Phoenicurus phoenicurus,101,unknown,uncommon,,uncommon,
+12999,Moussier's Redstart,Phoenicurus moussieri,411,unknown,common,,common,
+13000,Black Redstart,Phoenicurus ochruros,178,unknown,common,near threshold,common,Keep the draft threshold tier near the boundary pending comparable range coverage.
+13057,Black Scrub-Robin,Cercotrichas podobe,24,unknown,rare,,rare,
+13071,Bluethroat,Luscinia svecica,105,unknown,uncommon,,uncommon,
+13079,Common Nightingale,Luscinia megarhynchos,85,unknown,uncommon,,uncommon,
+13094,European Robin,Erithacus rubecula,131,unknown,uncommon,,uncommon,
+13141,Blue Rock-Thrush,Monticola solitarius,238,unknown,common,,common,
+13688,Grey Wagtail,Motacilla cinerea,206,unknown,common,,common,
+13695,White Wagtail,Motacilla alba,618,unknown,common,,common,
+13712,Tawny Pipit,Anthus campestris,57,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+13721,Red-throated Pipit,Anthus cervinus,84,unknown,uncommon,,uncommon,
+13729,Meadow Pipit,Anthus pratensis,79,unknown,uncommon,,uncommon,
+13849,Sudan Golden Sparrow,Passer luteus,28,unknown,rare,,rare,
+13854,Spanish Sparrow,Passer hispaniolensis,299,unknown,common,,common,
+13855,Cape Verde Sparrow,Passer iagoensis,261,unknown,common,essentials,common,Keep the threshold tier from Cape Verde records. Island range alone does not increase rarity.
+13858,House Sparrow,Passer domesticus,1033,unknown,common,,common,
+14051,Red-billed Firefinch,Lagonosticta senegala,16,unknown,very_rare,near threshold,very_rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+14076,Rock Sparrow,Petronia petronia,105,unknown,uncommon,,uncommon,
+14588,Common Bulbul,Pycnonotus barbatus,1076,unknown,common,essentials,common,Substantial regional observer coverage supports the threshold tier.
+14838,Algerian Nuthatch,Sitta ledanti,29,unknown,rare,,rare,
+14849,Spotless Starling,Sturnus unicolor,440,unknown,common,,common,
+14850,European Starling,Sturnus vulgaris,64,unknown,uncommon,,uncommon,
+15282,Eurasian Blackcap,Sylvia atricapilla,141,unknown,uncommon,,uncommon,
+17871,Great Spotted Woodpecker,Dendrocopos major,130,unknown,uncommon,,uncommon,
+18366,Levaillant's Woodpecker,Picus vaillantii,165,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+19998,Little Owl,Athene noctua,369,unknown,common,,common,
+20040,Pharaoh Eagle-Owl,Bubo ascalaphus,166,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+20307,Long-eared Owl,Asio otus,20,unknown,rare,,rare,
+20969,Common Hoopoe,Upupa epops,1065,unknown,common,essentials,common,Keep the threshold tier for this readily photographed Essential.
+24045,Mediterranean Tree Frog,Hyla meridionalis,134,unknown,uncommon,,uncommon,
+24476,Moroccan Midwife Toad,Alytes maurus,10,unknown,very_rare,,very_rare,
+24479,Mediterranean Painted Frog,Discoglossus pictus,81,unknown,uncommon,,uncommon,
+25310,Moroccan Spadefoot,Pelobates varaldii,10,unknown,very_rare,,very_rare,
+26197,Edible bullfrog,Pyxicephalus edulis,1,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+26261,Crowned bullfrog,Hoplobatrachus occipitalis,2,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+26888,Southern Smooth Snake,Coronella girondica,26,unknown,rare,,rare,
+27064,Algerian Whip Snake,Hemorrhois algirus,75,unknown,uncommon,,uncommon,
+27728,North African Fire Salamander,Salamandra algira,64,unknown,uncommon,,uncommon,
+27832,Iberian Ribbed Newt,Pleurodeles waltl,12,unknown,very_rare,,very_rare,
+27834,Edough Ribbed Newt,Pleurodeles poireti,3,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+27835,Algerian Ribbed Newt,Pleurodeles nebulosus,21,unknown,rare,,rare,
+28635,Werner's Diadem Snake,Spalerosophis dolichospilus,43,unknown,rare,,rare,
+28966,Forskal Sand Snake,Psammophis schokari,184,unknown,common,near threshold,common,Keep the draft threshold tier near the boundary pending comparable range coverage.
+29351,Viperine Snake,Natrix maura,166,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+29449,Western Montpellier Snake,Malpolon monspessulanus,94,unknown,uncommon,,uncommon,
+29450,Eastern Montpellier Snake,Malpolon insignitus,34,unknown,rare,,rare,
+29492,Awl-headed Snake,Lytorhynchus diadema,50,unknown,rare,,rare,
+30479,Egyptian Cobra,Naja haje,70,unknown,uncommon,,uncommon,
+30810,Desert Horned Viper,Cerastes cerastes,245,unknown,common,icons,common,Keep the threshold tier. Icon standing does not increase the rarity of the viper.
+30815,Sahara Sand Viper,Cerastes vipera,79,unknown,uncommon,,uncommon,
+30851,Puff Adder,Bitis arietans,65,unknown,uncommon,,uncommon,
+31039,Moorish Viper,Daboia mauritanica,79,unknown,uncommon,,uncommon,
+31148,Boulenger's Agama,Agama boulengeri,18,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+31149,Bouet's Agama,Agama boueti,9,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+31319,Sudan Mastigure,Uromastyx dispar,64,unknown,uncommon,,uncommon,
+31335,North African Spiny-tailed Lizard,Uromastyx acanthinura,14,unknown,very_rare,,very_rare,
+32864,Common Chameleon,Chamaeleo chamaeleon,288,unknown,common,,common,
+33255,Keeled Rock Gecko,Cyrtopodion scabrum,119,unknown,uncommon,,uncommon,
+33547,Tripoli Gecko,Tropiocolotes tripolitanus,19,unknown,rare,,rare,
+33549,Algerian Sand Gecko,Tropiocolotes algericus,126,unknown,uncommon,,uncommon,
+33553,Algerian Sand Gecko,Tropiocolotes steudneri,26,unknown,rare,,rare,
+33591,Santiago Greater Wall Gecko,Tarentola rudis,1,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+33602,Moorish Gecko,Tarentola mauritanica,622,unknown,common,,common,
+33606,Moorish Gecko,Tarentola fascicularis,30,unknown,rare,,rare,
+33613,Desert Wall Gecko,Tarentola deserti,59,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+33615,Ringed Wall Gecko,Tarentola annularis,92,unknown,uncommon,,uncommon,
+33618,Morocco Wall Gecko,Tarentola boehmei,75,unknown,uncommon,,uncommon,
+33629,Elegant Short-fingered Gecko,Stenodactylus sthenodactylus,29,unknown,rare,,rare,
+33633,Anderson's Short-fingered Gecko,Stenodactylus petrii,144,unknown,uncommon,,uncommon,
+33833,Morocco Lizard-fingered Gecko,Saurodactylus mauritanicus,22,unknown,rare,,rare,
+33834,Brosset's Lizard-fingered Gecko,Saurodactylus brosseti,149,unknown,uncommon,,uncommon,
+33869,Atlas Day Gecko,Quedenfeldtia trachyblepharus,169,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+33870,,Quedenfeldtia moerens,116,unknown,uncommon,,uncommon,
+33872,Algerian Fan-fingered Gecko,Ptyodactylus oudrii,126,unknown,uncommon,,uncommon,
+33879,Yellow Fan-fingered Gecko,Ptyodactylus hasselquistii,346,unknown,common,,common,
+34435,Mediterranean House Gecko,Hemidactylus turcicus,174,unknown,common,near threshold,common,Keep the draft threshold tier near the boundary pending comparable range coverage.
+34505,Northern House Gecko,Hemidactylus flaviviridis,28,unknown,rare,,rare,
+34520,Cape Verde Leaf-toed Gecko,Hemidactylus bouvieri,1,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+35404,Nidua Fringe-fingered Lizard,Acanthodactylus scutellatus,38,unknown,rare,,rare,
+35408,Duméril's Fringe-fingered Lizard,Acanthodactylus dumerilii,192,unknown,common,,common,
+35425,Long Fringe-fingered Lizard,Acanthodactylus longipes,31,unknown,rare,,rare,
+35430,Spiny-footed Lizard,Acanthodactylus erythrurus,104,unknown,uncommon,,uncommon,
+35435,Busack's Fringe-fingered Lizard,Acanthodactylus busacki,32,unknown,rare,,rare,
+35437,Bosc’s Fringe-toed lizard,Acanthodactylus boskianus,373,unknown,common,essentials,common,Keep the threshold tier for this desert lizard with substantial regional evidence.
+35445,Golden Fringe-fingered Lizard,Acanthodactylus aureus,121,unknown,uncommon,,uncommon,
+35466,North African Ocellated Lizard,Timon pater,68,unknown,uncommon,,uncommon,
+35519,Large Psammodromus,Psammodromus algirus,210,unknown,common,,common,
+35751,Western Snake-eyed Lizard,Ophisops occidentalis,24,unknown,rare,,rare,
+35800,Red-spotted Lizard,Mesalina rubropunctata,30,unknown,rare,,rare,
+35803,Olivier's Sand Lizard,Mesalina olivieri,41,unknown,rare,,rare,
+37205,Many-scaled Cylindrical Skink,Chalcides polylepis,107,unknown,uncommon,,uncommon,
+37225,Morocco Cylindrical Skink,Chalcides mionecton,61,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+37417,Stanger's Cape Verde Skink,Chioninia stangeri,6,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+37421,African Five-lined Skink,Trachylepis quinquetaeniata,335,unknown,common,,common,
+37476,Dumeril's Wedge-snouted Skink,Chalcides sphenopsiformis,55,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+37988,Vaillant's Cape Verde Skink,Chioninia vaillantii,9,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+38032,Fogo Island Skink,Chioninia fogoensis,34,unknown,rare,,rare,
+38046,Cape Verde Skink,Chioninia delalandii,30,unknown,rare,,rare,
+38475,Algerian Skink,Eumeces algeriensis,104,unknown,uncommon,,uncommon,
+39659,Green Sea Turtle,Chelonia mydas,423,unknown,common,,common,
+39665,Loggerhead Sea Turtle,Caretta caretta,111,unknown,uncommon,,unknown,The aggregate may include strandings alongside sightings of swimming turtles.
+39672,Hawksbill Sea Turtle,Eretmochelys imbricata,213,unknown,common,,common,
+39867,European Pond Turtle,Emys orbicularis,25,unknown,rare,,rare,
+39976,Mediterranean Turtle,Mauremys leprosa,567,unknown,common,,common,
+40023,Greek Tortoise,Testudo graeca,758,unknown,common,,common,
+40041,Egyptian Tortoise,Testudo kleinmanni,5,unknown,unknown,insufficient evidence,unknown,Few wild encounters are documented and the pool may include pet-trade or managed animals.
+40383,Kuhl's pipistrelle,Pipistrellus kuhlii,20,unknown,rare,,rare,
+40640,Greater Mouse-tailed Bat,Rhinopoma microphyllum,9,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+40645,Greater Horseshoe Bat,Rhinolophus ferrumequinum,14,unknown,very_rare,,very_rare,
+40673,Blasius's horseshoe bat,Rhinolophus blasii,10,unknown,very_rare,,very_rare,
+40695,Lesser Horseshoe Bat,Rhinolophus hipposideros,9,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+41298,European Free-tailed Bat,Tadarida teniotis,9,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+41481,Indo-Pacific Bottlenose Dolphin,Tursiops aduncus,81,unknown,uncommon,,uncommon,
+41482,Common Bottlenose Dolphin,Tursiops truncatus,47,unknown,rare,,rare,
+41496,Spinner Dolphin,Stenella longirostris,63,unknown,uncommon,,uncommon,
+41500,Pantropical Spotted Dolphin,Stenella attenuata,19,unknown,rare,,rare,
+41529,Long-finned Pilot Whale,Globicephala melas,10,unknown,very_rare,,very_rare,
+41566,Humpback Whale,Megaptera novaeangliae,8,unknown,unknown,insufficient evidence,unknown,The aggregate may include strandings alongside sightings of free-swimming whales.
+41834,Ratel,Mellivora capensis,9,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+41850,Eurasian Otter,Lutra lutra,12,unknown,very_rare,,very_rare,
+41900,Egyptian Mongoose,Herpestes ichneumon,51,unknown,rare,,rare,
+42057,Rüppell's Fox,Vulpes rueppellii,44,unknown,rare,,rare,
+42058,Fennec Fox,Vulpes zerda,77,unknown,uncommon,icons,uncommon,"Use the non-captive, non-sign observer threshold for this desert Icon and keep the result provisional."
+42069,Red Fox,Vulpes vulpes,187,unknown,common,near threshold,common,Keep the draft threshold tier near the boundary pending comparable range coverage.
+42134,Wild Boar,Sus scrofa,159,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+42261,Cuvier's Gazelle,Gazella cuvieri,42,unknown,rare,,unknown,The aggregate cannot reliably separate wild encounters from fenced or otherwise managed herds.
+42266,Dorcas Gazelle,Gazella dorcas,76,unknown,uncommon,,unknown,The aggregate cannot reliably separate wild encounters from fenced or otherwise managed herds.
+42352,Nubian Ibex,Capra nubiana,16,unknown,very_rare,near threshold,very_rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+42422,Aoudad,Ammotragus lervia,49,unknown,rare,,unknown,The aggregate cannot reliably separate wild encounters from fenced or otherwise managed herds.
+43059,North African Hedgehog,Atelerix algirus,170,unknown,common,essentials; near threshold,common,The regional observer count reaches the Common cutoff exactly. Keep the draft tier.
+43073,Desert Hedgehog,Paraechinus aethiopicus,52,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+43086,Rock Hyrax,Procavia capensis,45,unknown,rare,,rare,
+43151,European Rabbit,Oryctolagus cuniculus,16,unknown,very_rare,near threshold,very_rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+43452,Barbary Macaque,Macaca sylvanus,771,unknown,common,icons,common,Keep the threshold tier. Regional Icon standing and conservation status are independent of encounter rarity.
+43828,Atlas Gundi,Ctenodactylus gundi,44,unknown,rare,,rare,
+43830,Mzab Gundi,Massoutiera mzabi,13,unknown,very_rare,,very_rare,
+43834,Felou Gundi,Felovia vae,7,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+43903,Greater Egyptian Jerboa,Jaculus orientalis,6,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+43906,Lesser Egyptian Jerboa,Jaculus jaculus,100,unknown,uncommon,,uncommon,
+44171,Crested Porcupine,Hystrix cristata,35,unknown,rare,,rare,
+44187,North African Gerbil,Gerbillus campestris,10,unknown,very_rare,,very_rare,
+44189,Cheesman's Gerbil,Gerbillus cheesmani,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+44196,Lesser Egyptian Gerbil,Gerbillus gerbillus,44,unknown,rare,,rare,
+44199,Pygmy Gerbil,Gerbillus henleyi,10,unknown,very_rare,,very_rare,
+44241,Riggenbach's Gerbil,Gerbillus tarabuli,32,unknown,rare,,rare,
+44666,Libyan Jird,Meriones libycus,15,unknown,very_rare,,very_rare,
+44667,Sundevall's Jird,Meriones crassus,22,unknown,rare,,rare,
+44669,Shaw's Jird,Meriones shawii,28,unknown,rare,,rare,
+44688,Algerian Mouse,Mus spretus,9,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+45389,Fat-tailed Gerbil,Pachyuromys duprasi,33,unknown,rare,,rare,
+45503,Barbary Striped Grass Mouse,Lemniscomys barbarus,22,unknown,rare,,rare,
+45562,European Wood Mouse,Apodemus sylvaticus,10,unknown,very_rare,,very_rare,
+45588,Golden Spiny Mouse,Acomys russatus,5,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+45734,Fat Sand Rat,Psammomys obesus,201,unknown,common,,common,
+46241,Barbary Ground Squirrel,Atlantoxerus getulus,438,unknown,common,essentials,common,Strong observer evidence supports the threshold for this widespread-in-range Essential.
+46311,Dugong,Dugong dugon,126,unknown,uncommon,icons,uncommon,Keep the tier for encounters in the Egyptian Red Sea. Its concentration along the coast is not a tier adjustment.
+47241,Eastern Atlantic Trumpetfish,Aulostomus strigosus,46,unknown,rare,,rare,
+47242,Atlantic Bluespotted Cornetfish,Fistularia tabacaria,12,unknown,very_rare,,very_rare,
+47276,Common Stingray,Dasyatis pastinaca,5,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+47303,Honeycomb Moray,Muraena melanotis,50,unknown,rare,,rare,
+49402,Atlantic Sergeant Major,Abudefduf saxatilis,30,unknown,rare,,rare,
+49403,Indo-Pacific Sergeant Major,Abudefduf vaigiensis,545,unknown,common,,common,
+50968,Mediterranean Rainbow Wrasse,Coris julis,14,unknown,very_rare,,very_rare,
+50972,Ornate Wrasse,Thalassoma pavo,66,unknown,uncommon,,uncommon,
+52188,Whale Shark,Rhincodon typus,10,unknown,very_rare,,very_rare,
+52314,Whitetip Reef Shark,Triaenodon obesus,36,unknown,rare,,rare,
+53645,Ocellated Bronze Skink,Chalcides ocellatus,192,unknown,common,,common,
+57560,Cape Hare,Lepus capensis,24,unknown,rare,,rare,
+59202,Yellow-legged Gull,Larus michahellis,573,unknown,common,,common,
+59845,Lesser Kestrel,Falco naumanni,110,unknown,uncommon,,uncommon,
+62148,Whiskered Tern,Chlidonias hybrida,113,unknown,uncommon,,uncommon,
+63414,Cape Verde Gregory,Stegastes imbricatus,26,unknown,rare,,rare,
+64452,Mottled Grouper,Mycteroperca rubra,6,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+64705,Western House Martin,Delichon urbicum,84,unknown,uncommon,,uncommon,
+65426,Moroccan Painted Frog,Discoglossus scovazzi,69,unknown,uncommon,,uncommon,
+66335,Sahara Frog,Pelophylax saharicus,763,unknown,common,essentials,common,Keep the threshold tier. Reliance on freshwater does not by itself increase rarity.
+67244,,Tomopterna milletihorsini,3,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+68028,Indian Bullethead Parrotfish,Chlorurus sordidus,445,unknown,common,,common,
+68492,Tropical House Gecko,Hemidactylus mabouia,61,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+71085,Nile Monitor,Varanus niloticus,17,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+72494,Bar-tailed Lark,Ammomanes cinctura,189,unknown,common,,common,
+72516,Alpine Swift,Tachymarptis melba,69,unknown,uncommon,,uncommon,
+72572,Trumpeter Finch,Bucanetes githagineus,206,unknown,common,,common,
+72593,Cape Verde Shearwater,Calonectris edwardsii,13,unknown,very_rare,,very_rare,
+73222,Greater Flamingo,Phoenicopterus roseus,365,unknown,common,,common,
+73475,Black-crowned Tchagra,Tchagra senegalus,125,unknown,uncommon,,uncommon,
+73697,Atlas Dwarf Lizard,Atlantolacerta andreanskyi,37,unknown,rare,,rare,
+73710,Algerian Three-toed Skink,Chalcides mertensi,15,unknown,very_rare,,very_rare,
+73821,Horseshoe Whip Snake,Hemorrhois hippocrepis,219,unknown,common,,common,
+73858,Iberian False Smooth Snake,Macroprotodon brevis,101,unknown,uncommon,,uncommon,
+73921,Andalusian wall lizard,Podarcis vaucheri,272,unknown,common,,common,
+73940,Moroccan Rock Lizard,Scelarcis perspicillata,120,unknown,uncommon,,uncommon,
+73973,Atlas Ocellated Lizard,Timon tangitanus,83,unknown,uncommon,,uncommon,
+74190,Green Monkey,Chlorocebus sabaeus,24,unknown,rare,,rare,
+74572,Moroccan Jird,Meriones grandis,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+74717,Felten's myotis,Myotis punicus,23,unknown,rare,,rare,
+75042,Egyptian Rousette,Rousettus aegyptiacus,29,unknown,rare,,rare,
+84861,Red Scorpionfish,Scorpaena scrofa,7,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+84969,Short-snouted Seahorse,Hippocampus hippocampus,13,unknown,very_rare,,very_rare,
+94105,European Eel,Anguilla anguilla,22,unknown,rare,,unknown,The aggregate cannot distinguish routine live encounters from landed catches.
+97006,African Hind,Cephalopholis taeniops,52,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+97159,Red Sea Raccoon Butterflyfish,Chaetodon fasciatus,510,unknown,common,,common,
+97246,African Chameleon,Chamaeleo africanus,24,unknown,rare,,rare,
+97345,Thicklip Grey Mullet,Chelon labrosus,12,unknown,very_rare,,unknown,The aggregate cannot distinguish shore encounters from landed catches.
+97527,Sal Island Skink,Chioninia spinalis,67,unknown,uncommon,,uncommon,
+99688,Roman's Saw-scaled Viper,Echis leucogaster,71,unknown,uncommon,,uncommon,
+100119,Dusky Grouper,Epinephelus marginatus,27,unknown,rare,,rare,
+101484,Halavi's Guitarfish,Glaucostegus halavi,54,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+101906,Spiny Butterfly Ray,Gymnura altavela,5,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+102634,Red Sea Bannerfish,Heniochus intermedius,484,unknown,common,,common,
+102778,Reticulate Whipray,Himantura uarnak,67,unknown,uncommon,,uncommon,
+105610,Desert Lacerta,Mesalina guttulata,184,unknown,common,near threshold,common,Keep the draft threshold tier near the boundary pending comparable range coverage.
+112149,Guinean Parrotfish,Scarus hoefleri,36,unknown,rare,,rare,
+112372,Small-spotted Catshark,Scyliorhinus canicula,28,unknown,rare,,unknown,The aggregate cannot distinguish underwater encounters from fisheries records.
+113735,Bluespotted Fantail Ray,Taeniura lymma,640,unknown,common,,common,
+113987,Klunzinger's Wrasse,Thalassoma rueppellii,539,unknown,common,,common,
+114244,Marbled Torpedo,Torpedo marmorata,14,unknown,very_rare,,very_rare,
+114322,Desert Agama,Trapelus mutabilis,23,unknown,rare,,rare,
+114808,Moroccan Spiny-tailed Lizard,Uromastyx nigriventris,279,unknown,common,,common,
+116564,Checkerboard Worm Lizard,Trogonophis wiegmanni,84,unknown,uncommon,,uncommon,
+116923,Melodious Warbler,Hippolais polyglotta,73,unknown,uncommon,,uncommon,
+116999,Osprey,Pandion haliaetus,491,unknown,common,,common,
+117007,Western Bonelli's Warbler,Phylloscopus bonelli,60,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+117016,Common Chiffchaff,Phylloscopus collybita,307,unknown,common,,common,
+117055,Willow Warbler,Phylloscopus trochilus,115,unknown,uncommon,,uncommon,
+117081,Crowned Sandgrouse,Pterocles coronatus,112,unknown,uncommon,,uncommon,
+117088,Black-bellied Sandgrouse,Pterocles orientalis,85,unknown,uncommon,,uncommon,
+117091,Spotted Sandgrouse,Pterocles senegallus,100,unknown,uncommon,,uncommon,
+118590,Mediterranean Moray,Muraena helena,32,unknown,rare,,rare,
+118616,Spotted Seabass,Dicentrarchus punctatus,12,unknown,very_rare,,very_rare,
+118618,Red Mullet,Mullus barbatus,11,unknown,very_rare,,unknown,The aggregate cannot distinguish shore or dive encounters from fishery and market records.
+118663,Salema Porgy,Sarpa salpa,29,unknown,rare,,rare,
+118667,Common Two-banded Seabream,Diplodus vulgaris,32,unknown,rare,,rare,
+118669,White Sea Bream,Diplodus sargus,20,unknown,rare,,rare,
+118674,Painted Comber,Serranus scriba,20,unknown,rare,,rare,
+118675,Comber,Serranus cabrilla,17,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+118682,Mediterranean Damselfish,Chromis chromis,18,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+118688,Peacock Blenny,Salaria pavo,18,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+121738,White-spotted Eagle Ray,Aetobatus ocellatus,111,unknown,uncommon,,uncommon,
+123459,Indian Lionfish,Pterois miles,588,unknown,common,,common,
+127530,Lyretail Anthias,Pseudanthias squamipinnis,414,unknown,common,,common,
+134693,Spiny Toad,Bufo spinosus,53,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+144455,Great Egret,Ardea alba,79,unknown,uncommon,,uncommon,
+144467,Bonelli's Eagle,Aquila fasciata,137,unknown,uncommon,,uncommon,
+144501,Slender-billed Gull,Chroicocephalus genei,197,unknown,common,,common,
+144510,Black-headed Gull,Chroicocephalus ridibundus,213,unknown,common,,common,
+144517,Mediterranean Gull,Ichthyaetus melanocephalus,74,unknown,uncommon,,uncommon,
+144519,White-eyed Gull,Ichthyaetus leucophthalmus,237,unknown,common,,common,
+144520,Sooty Gull,Ichthyaetus hemprichii,104,unknown,uncommon,,uncommon,
+144522,Audouin's Gull,Ichthyaetus audouinii,148,unknown,uncommon,,uncommon,
+144536,Gull-billed Tern,Gelochelidon nilotica,109,unknown,uncommon,,uncommon,
+144537,Caspian Tern,Hydroprogne caspia,208,unknown,common,,common,
+144541,Sandwich Tern,Thalasseus sandvicensis,126,unknown,uncommon,,uncommon,
+144543,Lesser Crested Tern,Thalasseus bengalensis,54,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+144757,Hooded Crow,Corvus cornix,721,unknown,common,,common,
+144775,Thick-billed Lark,Ramphocoris clotbey,123,unknown,uncommon,,uncommon,
+144788,Eurasian Crag-Martin,Ptyonoprogne rupestris,77,unknown,uncommon,,uncommon,
+144850,African Blue Tit,Cyanistes teneriffae,266,unknown,common,,common,
+145026,Rufous-tailed Scrub-Robin,Cercotrichas galactotes,134,unknown,uncommon,,uncommon,
+145067,Atlas Flycatcher,Ficedula speculigera,33,unknown,rare,,rare,
+145124,Nile Valley Sunbird,Hedydipna metallica,99,unknown,uncommon,,uncommon,
+145291,Corn Bunting,Emberiza calandra,111,unknown,uncommon,,uncommon,
+145303,Eurasian Siskin,Spinus spinus,34,unknown,rare,,rare,
+145351,African Silverbill,Euodice cantans,17,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+145360,European Greenfinch,Chloris chloris,216,unknown,common,,common,
+145876,Tassilian Agama,Agama tassiliensis,36,unknown,rare,,rare,
+146284,Simon's Desert Racer,Mesalina simoni,60,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+146464,Helmethead Gecko,Tarentola chazaliae,136,unknown,uncommon,,uncommon,
+146471,Raso Wall Gecko,Tarentola raziana,2,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+155330,Egyptian Mouse-tailed Bat,Rhinopoma cystops,37,unknown,rare,,rare,
+180388,Indian Sailfin Tang,Zebrasoma desjardinii,500,unknown,common,,common,
+183176,Geoffroy's Trident Leaf-nosed Bat,Asellia tridens,38,unknown,rare,,rare,
+187001,Monrovia Doctorfish,Acanthurus monroviae,42,unknown,rare,,rare,
+187006,Sohal Surgeonfish,Acanthurus sohal,644,unknown,common,,common,
+200408,False Smooth Snake,Macroprotodon mauritanicus,31,unknown,rare,,rare,
+200829,Spotted Fringe-fingered Lizard,Acanthodactylus maculatus,24,unknown,rare,,rare,
+201180,Eastern Olivaceous Warbler,Iduna pallida,73,unknown,uncommon,,uncommon,
+201181,Western Olivaceous Warbler,Iduna opaca,76,unknown,uncommon,,uncommon,
+201192,European Stonechat,Saxicola rubicola,290,unknown,common,,common,
+201282,Common Moorhen,Gallinula chloropus,276,unknown,common,,common,
+203153,Great Tit,Parus major,167,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+204455,Common Reed Warbler,Acrocephalus scirpaceus,66,unknown,uncommon,,uncommon,
+204512,European Pied Flycatcher,Ficedula hypoleuca,113,unknown,uncommon,,uncommon,
+204519,White-throated Kingfisher,Halcyon smyrnensis,101,unknown,uncommon,,uncommon,
+204545,Western Yellow Wagtail,Motacilla flava,221,unknown,common,,common,
+245958,Gaisler's long-eared bat,Plecotus gaisleri,20,unknown,rare,,rare,
+318836,Common Snipe,Gallinago gallinago,72,unknown,uncommon,,uncommon,
+335075,Masked Puffer,Arothron diadematus,504,unknown,common,,common,
+336399,Eurasian Jackdaw,Coloeus monedula,161,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+339593,Ruff,Calidris pugnax,107,unknown,uncommon,,uncommon,
+341972,Nile Crocodile,Crocodylus niloticus,4,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+341973,West African Crocodile,Crocodylus suchus,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+343249,Red Sea Anemonefish,Amphiprion bicinctus,519,unknown,common,essentials,common,The regional observer total supports the threshold for a live reef encounter.
+356115,Maghrebian Bent-wing Bat,Miniopterus maghrebensis,10,unknown,very_rare,,very_rare,
+371414,African Wildcat,Felis lybica,39,unknown,rare,,rare,
+371764,Arabian Picasso Triggerfish,Rhinecanthus assasi,515,unknown,common,,common,
+411086,Western Cattle-Egret,Ardea ibis,1320,unknown,common,,common,
+435314,Blackchin Guitarfish,Glaucostegus cemiculus,10,unknown,very_rare,,unknown,The aggregate cannot distinguish underwater encounters from fisheries records.
+445866,Senegal seabream,Diplodus bellottii,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+465888,Pale Crag-Martin,Ptyonoprogne obsoleta,140,unknown,uncommon,,uncommon,
+472766,Eurasian Kestrel,Falco tinnunculus,837,unknown,common,,common,
+474333,African Swamphen,Porphyrio madagascariensis,115,unknown,uncommon,,uncommon,
+475028,Western Swamphen,Porphyrio porphyrio,49,unknown,rare,,rare,
+476526,Brongersma's Toad,Barbarophryne brongersmai,74,unknown,uncommon,,uncommon,
+476664,Nile Ridged Frog,Ptychadena nilotica,6,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+484479,Moroccan Plain Agama,Trapelus boehmei,110,unknown,uncommon,,uncommon,
+491023,West African Goatfish,Pseudupeneus prayensis,29,unknown,rare,,rare,
+516612,Black Stingray,Bathytoshia lata,7,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+517047,Mauritanian Toad,Sclerophrys mauritanica,678,unknown,common,,common,
+517048,Egyptian Toad,Sclerophrys regularis,71,unknown,uncommon,,uncommon,
+517049,Subdesert Toad,Sclerophrys xeros,10,unknown,very_rare,,very_rare,
+528136,Northern Elegant Gecko,Stenodactylus mauritanicus,170,unknown,common,near threshold,common,Keep the draft threshold tier near the boundary pending comparable range coverage.
+558438,Northern Shoveler,Spatula clypeata,149,unknown,uncommon,,uncommon,
+558441,Eurasian Wigeon,Mareca penelope,28,unknown,rare,,rare,
+558634,Eurasian Linnet,Linaria cannabina,161,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+559070,Great Gray Shrike,Lanius excubitor,514,unknown,common,,common,
+569428,Least Weasel,Mustela nivalis,36,unknown,rare,,rare,
+578093,Greater Short-toed Lark,Calandrella brachydactyla,88,unknown,uncommon,,uncommon,
+578607,Crested Lark,Galerida cristata,367,unknown,common,,common,
+606419,,Acanthodactylus margaritae,137,unknown,uncommon,,uncommon,
+611386,Guinean Tilapia,Coptodon guineensis,10,unknown,very_rare,,unknown,The aggregate cannot distinguish live encounters from landed catches.
+611400,Redbelly Tilapia,Coptodon zillii,47,unknown,rare,,unknown,The aggregate cannot distinguish wild encounters from landed catches and managed fish.
+612628,Striped Himri,Carasobarbus fritschii,6,unknown,unknown,insufficient evidence,unknown,The few river records need review for angling and handling before assigning a tier.
+623791,Zousfana barbel,Luciobarbus pallaryi,5,unknown,unknown,insufficient evidence,unknown,The few river records need review for angling and handling before assigning a tier.
+623965,Reef Manta Ray,Mobula alfredi,2,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+624069,Moroccan White Seabream,Diplodus cadenati,18,unknown,rare,near threshold,unknown,The aggregate cannot distinguish live coastal encounters from landed catches.
+624073,White Seabream,Diplodus lineatus,40,unknown,rare,,rare,
+765528,Savi's Pipistrelle,Hypsugo savii,9,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible observers. Leave the tier unknown.
+797722,Moila Snake,Malpolon moilensis,94,unknown,uncommon,,uncommon,
+825289,African Wolf,Canis lupaster,122,unknown,uncommon,,uncommon,
+827398,Maghreb Magpie,Pica mauritanica,369,unknown,common,,common,
+871611,Striped Ground Squirrel,Euxerus erythropus,11,unknown,very_rare,,very_rare,
+889754,Togo Fan-footed Gecko,Ptyodactylus togoensis,19,unknown,rare,,rare,
+925661,Northern Small-spotted Genet,Genetta genetta,52,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+966217,Carthaginian Tree Frog,Hyla carthaginiensis,18,unknown,rare,near threshold,rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+979867,Desert Sparrow,Passer simplex,216,unknown,common,,common,
+992054,African Green Toad,Bufotes boulengeri,419,unknown,common,,common,
+1015412,Tensift Trout,Salmo pellegrini,3,unknown,unknown,insufficient evidence,unknown,The few river records need review for angling and handling before assigning a tier.
+1031648,El Mouden Gecko,Saurodactylus elmoudenii,34,unknown,rare,,rare,
+1031649,Harris Gecko,Saurodactylus harrisii,117,unknown,uncommon,,uncommon,
+1123770,North African Sengi,Petrosaltator rozeti,43,unknown,rare,,rare,
+1225665,Boa Vista Leaf-toed Gecko,Hemidactylus boavistensis,15,unknown,very_rare,,very_rare,
+1289416,Fulvous Chatterer,Argya fulva,168,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+1289469,Spectacled Warbler,Curruca conspicillata,105,unknown,uncommon,,uncommon,
+1289470,Greater Whitethroat,Curruca communis,62,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+1289471,Western Subalpine Warbler,Curruca iberiae,107,unknown,uncommon,,uncommon,
+1289472,Sardinian Warbler,Curruca melanocephala,307,unknown,common,,common,
+1289476,Tristram's Warbler,Curruca deserticola,105,unknown,uncommon,,uncommon,
+1289478,African Desert Warbler,Curruca deserti,90,unknown,uncommon,,uncommon,
+1289480,Western Orphean Warbler,Curruca hortensis,60,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+1315932,Brown Chromis,Azurina multilineata,25,unknown,rare,,rare,
+1316428,,Tropidophoxinellus callensis,6,unknown,unknown,insufficient evidence,unknown,The few river records need review for angling and handling before assigning a tier.
+1316823,Draa barbel,Luciobarbus lepineyi,14,unknown,very_rare,,unknown,The few river records need review for angling and handling before assigning a tier.
+1367368,Bibron's Agama,Agama bibronii,496,unknown,common,,common,
+1423852,Seebohm's Wheatear,Oenanthe seebohmi,122,unknown,uncommon,,uncommon,
+1430300,African Green Bee-eater,Merops viridissimus,162,unknown,uncommon,near threshold,uncommon,Keep the draft threshold tier near the boundary pending comparable range coverage.
+1431635,African Hammada Jerboa,Jaculus hirtipes,15,unknown,very_rare,,very_rare,
+1455922,Laughing Dove,Spilopelia senegalensis,1123,unknown,common,essentials,common,Keep the threshold tier for this frequently reported Essential.
+1494783,Gilthead Seabream,Sparus aurata,23,unknown,rare,,unknown,The aggregate cannot distinguish live encounters from fishing and aquaculture records.
+1504820,African Chaffinch,Fringilla spodiogenys,414,unknown,common,,common,
+1505620,Kentish Plover,Anarhynchus alexandrinus,227,unknown,common,,common,
+1580336,Little Ringed Plover,Thinornis dubius,129,unknown,uncommon,,uncommon,
+1584768,European Red-rumped Swallow,Cecropis rufula,76,unknown,uncommon,,uncommon,
+1596109,Saharan Striped Polecat,Poecilictis libyca,12,unknown,very_rare,,very_rare,
+1596135,Meridional Serotine,Cnephaeus isabellinus,13,unknown,very_rare,,very_rare,
+1596251,Moroccan Hare,Lepus schlumbergeri,21,unknown,rare,,rare,
+1596252,West Sahara hare,Lepus saharae,16,unknown,very_rare,near threshold,very_rare,Keep the draft threshold tier near the boundary pending comparable range coverage.
+1596253,Mediterranean hare,Lepus mediterraneus,10,unknown,very_rare,,very_rare,
+1636180,Little Heron,Butorides atricapilla,196,unknown,common,,common,
+1720002,Maghreb Wheatear,Oenanthe halophila,107,unknown,uncommon,,uncommon,
+1720300,House Bunting,Fringillaria sahari,1307,unknown,common,essentials,common,Strong observer evidence supports the threshold for this settlement-associated Essential.

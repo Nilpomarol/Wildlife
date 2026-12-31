@@ -11,3 +11,11 @@ The Temperate East Asia poster uses the six layers supplied by the owner in `Wil
 The Boreal Europe poster uses the six original layers supplied by the owner in `Wildlife-WLD-53.zip`. The archive also supplies the regional palette and horizontal focus.
 
 The Siberia and Boreal Asia poster uses the six original layers supplied by the owner in `Wildlife-WLD-55-Baikal.zip`. It depicts an Amur tiger on the snowy shore of frozen Lake Baikal, and supplies the regional palette and horizontal focus.
+
+The Maghreb and Sahara poster uses the six original layers supplied by the owner in `Wildlife-WLD-56.zip`. The archive also supplies the regional palette and horizontal focus.
+
+The Eastern Europe / Steppe poster uses the six original layers supplied by the owner in `Wildlife-WLD-54.zip`. It depicts a great bustard among golden feather-grasses and poppies on the steppe with the sun low on the horizon, and supplies the regional palette and horizontal focus.
+
+The Sahel poster uses the six layers supplied by the owner in `Wildlife-WLD-57.zip`. The archive also supplies the regional palette and horizontal focus.
+
+The West / Central Tropical Africa poster uses the six original layers supplied by the owner in `Wildlife-WLD-58.zip`. It depicts a gorilla along a liana-draped rainforest river, and supplies the regional palette and horizontal focus.

@@ -129,7 +129,11 @@ private fun searchIn(regionKey: String): String = stringResource(
         AlbumRegions.CARIBBEAN -> R.string.search_in_caribbean
         AlbumRegions.TEMPERATE_EUROPE -> R.string.search_in_temperate_europe
         AlbumRegions.BOREAL_EUROPE -> R.string.search_in_boreal_europe
+        AlbumRegions.EASTERN_EUROPE_STEPPE -> R.string.search_in_eastern_europe_steppe
         AlbumRegions.SIBERIA_BOREAL_ASIA -> R.string.search_in_siberia_boreal_asia
+        AlbumRegions.MAGHREB_SAHARA -> R.string.search_in_maghreb_sahara
+        AlbumRegions.SAHEL -> R.string.search_in_sahel
+        AlbumRegions.WEST_CENTRAL_TROPICAL_AFRICA -> R.string.search_in_west_central_tropical_africa
         AlbumRegions.SOUTHERN_AFRICA -> R.string.search_in_southern_africa
         AlbumRegions.TEMPERATE_EAST_ASIA -> R.string.search_in_temperate_east_asia
         AlbumRegions.NORTH_AMERICA -> R.string.search_in_temperate_boreal_north_america

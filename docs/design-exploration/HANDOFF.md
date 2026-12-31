@@ -6,7 +6,7 @@
 ## Where things stand
 
 - The Àlbum redesign is finished: every step of the plan in `docs/ui_architecture.md`, section 11, is built and accepted, and the old look is deleted. Every screen was then polished with the owner.
-- Maps work offline, badges have three stars, and nine regions have a catalogue: Mediterranean Europe, Temperate Europe, Boreal Europe, East Africa, Southern Africa, Siberia and Boreal Asia, Temperate East Asia, Temperate / Boreal North America and the Caribbean.
+- Maps work offline, badges have three stars, and thirteen regions have a catalogue: Mediterranean Europe, Temperate Europe, Boreal Europe, Eastern Europe / Steppe, Siberia and Boreal Asia, Maghreb and Sahara, Sahel, West / Central Tropical Africa, East Africa, Southern Africa, Temperate East Asia, Temperate / Boreal North America and the Caribbean.
 - There are two apps, which can be on the same phone: "Wildlife dev" (`com.wildlife.feasibility`, the debug build) and "Wildlife" (`com.wildlife.app`, the release build, for testers).
 - What is pending is in Node, project WLD. Most of it is the regions that are left.
 - The documents to follow are `AGENTS.md`, `docs/style.md` and `docs/ui_architecture.md`. They win over this page and over the prototype.

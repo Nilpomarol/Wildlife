@@ -1,0 +1,7827 @@
+{
+  "candidates": [
+    {
+      "common_name": "Eurasian Red Squirrel",
+      "group": "mammals",
+      "observation_count": 4929,
+      "rank": 1,
+      "scientific_name": "Sciurus vulgaris",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 46001
+    },
+    {
+      "common_name": "Western Roe Deer",
+      "group": "mammals",
+      "observation_count": 4064,
+      "rank": 2,
+      "scientific_name": "Capreolus capreolus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 42184
+    },
+    {
+      "common_name": "Northern White-breasted Hedgehog",
+      "group": "mammals",
+      "observation_count": 3931,
+      "rank": 3,
+      "scientific_name": "Erinaceus roumanicus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 43048
+    },
+    {
+      "common_name": "European Mole",
+      "group": "mammals",
+      "observation_count": 2330,
+      "rank": 4,
+      "scientific_name": "Talpa europaea",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 46970
+    },
+    {
+      "common_name": "Red Fox",
+      "group": "mammals",
+      "observation_count": 2266,
+      "rank": 5,
+      "scientific_name": "Vulpes vulpes",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 42069
+    },
+    {
+      "common_name": "Brown Hare",
+      "group": "mammals",
+      "observation_count": 1821,
+      "rank": 6,
+      "scientific_name": "Lepus europaeus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 43128
+    },
+    {
+      "common_name": "Eurasian Beaver",
+      "group": "mammals",
+      "observation_count": 1787,
+      "rank": 7,
+      "scientific_name": "Castor fiber",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 43793
+    },
+    {
+      "common_name": "European Badger",
+      "group": "mammals",
+      "observation_count": 1360,
+      "rank": 8,
+      "scientific_name": "Meles meles",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 855297
+    },
+    {
+      "common_name": "Wild Boar",
+      "group": "mammals",
+      "observation_count": 1144,
+      "rank": 9,
+      "scientific_name": "Sus scrofa",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 42134
+    },
+    {
+      "common_name": "Red Deer",
+      "group": "mammals",
+      "observation_count": 885,
+      "rank": 10,
+      "scientific_name": "Cervus elaphus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 204113
+    },
+    {
+      "common_name": "Moose",
+      "group": "mammals",
+      "observation_count": 649,
+      "rank": 11,
+      "scientific_name": "Alces alces",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 522193
+    },
+    {
+      "common_name": "Brown Bear",
+      "group": "mammals",
+      "observation_count": 532,
+      "rank": 12,
+      "scientific_name": "Ursus arctos",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 41641
+    },
+    {
+      "common_name": "Common Shrew",
+      "group": "mammals",
+      "observation_count": 497,
+      "rank": 13,
+      "scientific_name": "Sorex araneus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 46414
+    },
+    {
+      "common_name": "European Ground Squirrel",
+      "group": "mammals",
+      "observation_count": 470,
+      "rank": 14,
+      "scientific_name": "Spermophilus citellus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 46037
+    },
+    {
+      "common_name": "Eurasian Otter",
+      "group": "mammals",
+      "observation_count": 455,
+      "rank": 15,
+      "scientific_name": "Lutra lutra",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 41850
+    },
+    {
+      "common_name": "Striped Field Mouse",
+      "group": "mammals",
+      "observation_count": 450,
+      "rank": 16,
+      "scientific_name": "Apodemus agrarius",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 45568
+    },
+    {
+      "common_name": "Bobak Marmot",
+      "group": "mammals",
+      "observation_count": 278,
+      "rank": 17,
+      "scientific_name": "Marmota bobak",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 46079
+    },
+    {
+      "common_name": "Eurasian Pine Marten",
+      "group": "mammals",
+      "observation_count": 266,
+      "rank": 18,
+      "scientific_name": "Martes martes",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 41796
+    },
+    {
+      "common_name": "Bank Vole",
+      "group": "mammals",
+      "observation_count": 239,
+      "rank": 19,
+      "scientific_name": "Clethrionomys glareolus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 1431273
+    },
+    {
+      "common_name": "Gray Wolf",
+      "group": "mammals",
+      "observation_count": 227,
+      "rank": 20,
+      "scientific_name": "Canis lupus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 42048
+    },
+    {
+      "common_name": "Stone Marten",
+      "group": "mammals",
+      "observation_count": 224,
+      "rank": 21,
+      "scientific_name": "Martes foina",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 41800
+    },
+    {
+      "common_name": "Least Weasel",
+      "group": "mammals",
+      "observation_count": 214,
+      "rank": 22,
+      "scientific_name": "Mustela nivalis",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 569428
+    },
+    {
+      "common_name": "Lesser White-toothed Shrew",
+      "group": "mammals",
+      "observation_count": 198,
+      "rank": 23,
+      "scientific_name": "Crocidura suaveolens",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 46631
+    },
+    {
+      "common_name": "Mound-building Mouse",
+      "group": "mammals",
+      "observation_count": 186,
+      "rank": 24,
+      "scientific_name": "Mus spicilegus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 44702
+    },
+    {
+      "common_name": "Golden Jackal",
+      "group": "mammals",
+      "observation_count": 183,
+      "rank": 25,
+      "scientific_name": "Canis aureus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 851014
+    },
+    {
+      "common_name": "Wisent",
+      "group": "mammals",
+      "observation_count": 181,
+      "rank": 26,
+      "scientific_name": "Bos bonasus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 1696537
+    },
+    {
+      "common_name": "Common Noctule",
+      "group": "mammals",
+      "observation_count": 159,
+      "rank": 27,
+      "scientific_name": "Nyctalus noctula",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 40572
+    },
+    {
+      "common_name": "Lesser Horseshoe Bat",
+      "group": "mammals",
+      "observation_count": 153,
+      "rank": 28,
+      "scientific_name": "Rhinolophus hipposideros",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 40695
+    },
+    {
+      "common_name": "Common Vole",
+      "group": "mammals",
+      "observation_count": 139,
+      "rank": 29,
+      "scientific_name": "Microtus arvalis",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 44280
+    },
+    {
+      "common_name": "Lesser Blind Molerat",
+      "group": "mammals",
+      "observation_count": 139,
+      "rank": 30,
+      "scientific_name": "Nannospalax leucodon",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 852247
+    },
+    {
+      "common_name": "European Fat Dormouse",
+      "group": "mammals",
+      "observation_count": 138,
+      "rank": 31,
+      "scientific_name": "Glis glis",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 74383
+    },
+    {
+      "common_name": "Greater Horseshoe Bat",
+      "group": "mammals",
+      "observation_count": 129,
+      "rank": 32,
+      "scientific_name": "Rhinolophus ferrumequinum",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 40645
+    },
+    {
+      "common_name": "Hazel Dormouse",
+      "group": "mammals",
+      "observation_count": 125,
+      "rank": 33,
+      "scientific_name": "Muscardinus avellanarius",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 45856
+    },
+    {
+      "common_name": "Eurasian Serotine",
+      "group": "mammals",
+      "observation_count": 122,
+      "rank": 34,
+      "scientific_name": "Cnephaeus serotinus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 1596127
+    },
+    {
+      "common_name": "European Wood Mouse",
+      "group": "mammals",
+      "observation_count": 119,
+      "rank": 35,
+      "scientific_name": "Apodemus sylvaticus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 45562
+    },
+    {
+      "common_name": "Eurasian Hamster",
+      "group": "mammals",
+      "observation_count": 113,
+      "rank": 36,
+      "scientific_name": "Cricetus cricetus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 45836
+    },
+    {
+      "common_name": "European Wildcat",
+      "group": "mammals",
+      "observation_count": 112,
+      "rank": 37,
+      "scientific_name": "Felis silvestris",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 922459
+    },
+    {
+      "common_name": "Yellow-necked Field Mouse",
+      "group": "mammals",
+      "observation_count": 105,
+      "rank": 38,
+      "scientific_name": "Apodemus flavicollis",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 45550
+    },
+    {
+      "common_name": "Particoloured Bat",
+      "group": "mammals",
+      "observation_count": 103,
+      "rank": 39,
+      "scientific_name": "Vespertilio murinus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 40446
+    },
+    {
+      "common_name": "Kuhl's pipistrelle",
+      "group": "mammals",
+      "observation_count": 98,
+      "rank": 40,
+      "scientific_name": "Pipistrellus kuhlii",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 40383
+    },
+    {
+      "common_name": "Eurasian Pygmy Shrew",
+      "group": "mammals",
+      "observation_count": 94,
+      "rank": 41,
+      "scientific_name": "Sorex minutus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 46471
+    },
+    {
+      "common_name": "Bicoloured Shrew",
+      "group": "mammals",
+      "observation_count": 91,
+      "rank": 42,
+      "scientific_name": "Crocidura leucodon",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 46663
+    },
+    {
+      "common_name": "Schreibers' Long-fingered Bat",
+      "group": "mammals",
+      "observation_count": 81,
+      "rank": 43,
+      "scientific_name": "Miniopterus schreibersii",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 57534
+    },
+    {
+      "common_name": "Greater Blind Molerat",
+      "group": "mammals",
+      "observation_count": 81,
+      "rank": 44,
+      "scientific_name": "Spalax microphthalmus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 44535
+    },
+    {
+      "common_name": "Eurasian Harvest Mouse",
+      "group": "mammals",
+      "observation_count": 74,
+      "rank": 45,
+      "scientific_name": "Micromys minutus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 45316
+    },
+    {
+      "common_name": "Eurasian Forest Dormouse",
+      "group": "mammals",
+      "observation_count": 66,
+      "rank": 46,
+      "scientific_name": "Dryomys nitedula",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 45867
+    },
+    {
+      "common_name": "Western Barbastelle",
+      "group": "mammals",
+      "observation_count": 64,
+      "rank": 47,
+      "scientific_name": "Barbastella barbastellus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 40581
+    },
+    {
+      "common_name": "Siberian Flying Squirrel",
+      "group": "mammals",
+      "observation_count": 58,
+      "rank": 48,
+      "scientific_name": "Pteromys volans",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 46146
+    },
+    {
+      "common_name": "Eurasian Water Shrew",
+      "group": "mammals",
+      "observation_count": 55,
+      "rank": 49,
+      "scientific_name": "Neomys fodiens",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 46859
+    },
+    {
+      "common_name": "Lesser mouse-eared bat",
+      "group": "mammals",
+      "observation_count": 54,
+      "rank": 50,
+      "scientific_name": "Myotis blythii",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 40317
+    },
+    {
+      "common_name": "Podolsk Blind Molerat",
+      "group": "mammals",
+      "observation_count": 54,
+      "rank": 51,
+      "scientific_name": "Spalax zemni",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 44533
+    },
+    {
+      "common_name": "European Water Vole",
+      "group": "mammals",
+      "observation_count": 50,
+      "rank": 52,
+      "scientific_name": "Arvicola amphibius",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 67819
+    },
+    {
+      "common_name": "Brown Long-eared Bat",
+      "group": "mammals",
+      "observation_count": 48,
+      "rank": 53,
+      "scientific_name": "Plecotus auritus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 40416
+    },
+    {
+      "common_name": "Daubenton's bat",
+      "group": "mammals",
+      "observation_count": 46,
+      "rank": 54,
+      "scientific_name": "Myotis daubentonii",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 424254
+    },
+    {
+      "common_name": "European Polecat",
+      "group": "mammals",
+      "observation_count": 44,
+      "rank": 55,
+      "scientific_name": "Mustela putorius",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 41812
+    },
+    {
+      "common_name": "Alpine Marmot",
+      "group": "mammals",
+      "observation_count": 42,
+      "rank": 56,
+      "scientific_name": "Marmota marmota",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 46082
+    },
+    {
+      "common_name": "Northern Serotine",
+      "group": "mammals",
+      "observation_count": 38,
+      "rank": 57,
+      "scientific_name": "Cnephaeus nilssonii",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 1596132
+    },
+    {
+      "common_name": "Grey Long-eared Bat",
+      "group": "mammals",
+      "observation_count": 37,
+      "rank": 58,
+      "scientific_name": "Plecotus austriacus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 40415
+    },
+    {
+      "common_name": "Eurasian Lynx",
+      "group": "mammals",
+      "observation_count": 34,
+      "rank": 59,
+      "scientific_name": "Lynx lynx",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 41979
+    },
+    {
+      "common_name": "Mouse-eared Bat",
+      "group": "mammals",
+      "observation_count": 34,
+      "rank": 60,
+      "scientific_name": "Myotis myotis",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 40291
+    },
+    {
+      "common_name": "Northern Chamois",
+      "group": "mammals",
+      "observation_count": 32,
+      "rank": 61,
+      "scientific_name": "Rupicapra rupicapra",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 42347
+    },
+    {
+      "common_name": "Common Bottlenose Dolphin",
+      "group": "mammals",
+      "observation_count": 32,
+      "rank": 62,
+      "scientific_name": "Tursiops truncatus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 41482
+    },
+    {
+      "common_name": "South European White-toothed Shrew",
+      "group": "mammals",
+      "observation_count": 30,
+      "rank": 63,
+      "scientific_name": "Crocidura fimbriata",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 1655578
+    },
+    {
+      "common_name": "Eurasian Stoat",
+      "group": "mammals",
+      "observation_count": 30,
+      "rank": 64,
+      "scientific_name": "Mustela erminea",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 41808
+    },
+    {
+      "common_name": "Grey Dwarf Hamster",
+      "group": "mammals",
+      "observation_count": 29,
+      "rank": 65,
+      "scientific_name": "Nothocricetulus migratorius",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 1431262
+    },
+    {
+      "common_name": "Harbour Porpoise",
+      "group": "mammals",
+      "observation_count": 28,
+      "rank": 66,
+      "scientific_name": "Phocoena phocoena",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 41440
+    },
+    {
+      "common_name": "Herb Field Mouse",
+      "group": "mammals",
+      "observation_count": 25,
+      "rank": 67,
+      "scientific_name": "Apodemus uralensis",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 45561
+    },
+    {
+      "common_name": "Bechstein's bat",
+      "group": "mammals",
+      "observation_count": 25,
+      "rank": 68,
+      "scientific_name": "Myotis bechsteinii",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 74697
+    },
+    {
+      "common_name": "Common Pipistrelle",
+      "group": "mammals",
+      "observation_count": 24,
+      "rank": 69,
+      "scientific_name": "Pipistrellus pipistrellus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 40364
+    },
+    {
+      "common_name": "Field Vole",
+      "group": "mammals",
+      "observation_count": 22,
+      "rank": 70,
+      "scientific_name": "Microtus agrestis",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 44282
+    },
+    {
+      "common_name": "Mountain Hare",
+      "group": "mammals",
+      "observation_count": 20,
+      "rank": 71,
+      "scientific_name": "Lepus timidus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 55908
+    },
+    {
+      "common_name": "Podolian Ground Squirrel",
+      "group": "mammals",
+      "observation_count": 20,
+      "rank": 72,
+      "scientific_name": "Spermophilus odessanus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 1575584
+    },
+    {
+      "common_name": "Geoffroy's Bat",
+      "group": "mammals",
+      "observation_count": 18,
+      "rank": 73,
+      "scientific_name": "Myotis emarginatus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 40281
+    },
+    {
+      "common_name": "Nathusius' Pipistrelle",
+      "group": "mammals",
+      "observation_count": 18,
+      "rank": 74,
+      "scientific_name": "Pipistrellus nathusii",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 40391
+    },
+    {
+      "common_name": "Soprano Pipistrelle",
+      "group": "mammals",
+      "observation_count": 16,
+      "rank": 75,
+      "scientific_name": "Pipistrellus pygmaeus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 74908
+    },
+    {
+      "common_name": "Northern Molevole",
+      "group": "mammals",
+      "observation_count": 15,
+      "rank": 76,
+      "scientific_name": "Ellobius talpinus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 45080
+    },
+    {
+      "common_name": "Savi's Pipistrelle",
+      "group": "mammals",
+      "observation_count": 15,
+      "rank": 77,
+      "scientific_name": "Hypsugo savii",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 765528
+    },
+    {
+      "common_name": "Lesser Noctule",
+      "group": "mammals",
+      "observation_count": 15,
+      "rank": 78,
+      "scientific_name": "Nyctalus leisleri",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 40573
+    },
+    {
+      "common_name": "Natterer's Bat",
+      "group": "mammals",
+      "observation_count": 13,
+      "rank": 79,
+      "scientific_name": "Myotis nattereri",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 210400
+    },
+    {
+      "common_name": "Mediterranean Water Shrew",
+      "group": "mammals",
+      "observation_count": 13,
+      "rank": 80,
+      "scientific_name": "Neomys milleri",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 1370695
+    },
+    {
+      "common_name": "Sandy Blind Molerat",
+      "group": "mammals",
+      "observation_count": 13,
+      "rank": 81,
+      "scientific_name": "Spalax arenarius",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 44531
+    },
+    {
+      "common_name": "Great Jerboa",
+      "group": "mammals",
+      "observation_count": 11,
+      "rank": 82,
+      "scientific_name": "Allactaga major",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 43855
+    },
+    {
+      "common_name": "Romanian Hamster",
+      "group": "mammals",
+      "observation_count": 11,
+      "rank": 83,
+      "scientific_name": "Mesocricetus newtoni",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 44918
+    },
+    {
+      "common_name": "Northern Birch Mouse",
+      "group": "mammals",
+      "observation_count": 9,
+      "rank": 84,
+      "scientific_name": "Sicista betulina",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 43872
+    },
+    {
+      "common_name": "Speckled Ground Squirrel",
+      "group": "mammals",
+      "observation_count": 9,
+      "rank": 85,
+      "scientific_name": "Spermophilus suslicus",
+      "selected": true,
+      "target": 85,
+      "taxon_id": 46047
+    },
+    {
+      "common_name": "Marbled Polecat",
+      "group": "mammals",
+      "observation_count": 9,
+      "rank": 86,
+      "scientific_name": "Vormela peregusna",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 41829
+    },
+    {
+      "common_name": "Social Vole",
+      "group": "mammals",
+      "observation_count": 8,
+      "rank": 87,
+      "scientific_name": "Microtus socialis",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 44295
+    },
+    {
+      "common_name": "Mediterranean horseshoe bat",
+      "group": "mammals",
+      "observation_count": 8,
+      "rank": 88,
+      "scientific_name": "Rhinolophus euryale",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 40677
+    },
+    {
+      "common_name": "Thick-tailed Three-toed Jerboa",
+      "group": "mammals",
+      "observation_count": 7,
+      "rank": 89,
+      "scientific_name": "Stylodipus telum",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 43897
+    },
+    {
+      "common_name": "Steppe Polecat",
+      "group": "mammals",
+      "observation_count": 6,
+      "rank": 90,
+      "scientific_name": "Mustela eversmanii",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 74670
+    },
+    {
+      "common_name": "Long-fingered Bat",
+      "group": "mammals",
+      "observation_count": 6,
+      "rank": 91,
+      "scientific_name": "Myotis capaccinii",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 40284
+    },
+    {
+      "common_name": "Southern Birch Mouse",
+      "group": "mammals",
+      "observation_count": 6,
+      "rank": 92,
+      "scientific_name": "Sicista subtilis",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 43864
+    },
+    {
+      "common_name": "Alpine Shrew",
+      "group": "mammals",
+      "observation_count": 6,
+      "rank": 93,
+      "scientific_name": "Sorex alpinus",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 46412
+    },
+    {
+      "common_name": "Balkan Blind Molerat",
+      "group": "mammals",
+      "observation_count": 6,
+      "rank": 94,
+      "scientific_name": "Spalax graecus",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 44534
+    },
+    {
+      "common_name": "European Free-tailed Bat",
+      "group": "mammals",
+      "observation_count": 6,
+      "rank": 95,
+      "scientific_name": "Tadarida teniotis",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 41298
+    },
+    {
+      "common_name": "European Snow Vole",
+      "group": "mammals",
+      "observation_count": 5,
+      "rank": 96,
+      "scientific_name": "Chionomys nivalis",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 45459
+    },
+    {
+      "common_name": "Tundra Vole",
+      "group": "mammals",
+      "observation_count": 4,
+      "rank": 97,
+      "scientific_name": "Alexandromys oeconomus",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 887383
+    },
+    {
+      "common_name": "Steppe Field Mouse",
+      "group": "mammals",
+      "observation_count": 4,
+      "rank": 98,
+      "scientific_name": "Apodemus witherbyi",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 74072
+    },
+    {
+      "common_name": "East European Gray Vole",
+      "group": "mammals",
+      "observation_count": 4,
+      "rank": 99,
+      "scientific_name": "Microtus rossiaemeridionalis",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 1431859
+    },
+    {
+      "common_name": "European Mink",
+      "group": "mammals",
+      "observation_count": 4,
+      "rank": 100,
+      "scientific_name": "Mustela lutreola",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 41805
+    },
+    {
+      "common_name": "Brandt's bat",
+      "group": "mammals",
+      "observation_count": 4,
+      "rank": 101,
+      "scientific_name": "Myotis brandtii",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 74699
+    },
+    {
+      "common_name": "Pygmy White-toothed Shrew",
+      "group": "mammals",
+      "observation_count": 4,
+      "rank": 102,
+      "scientific_name": "Suncus etruscus",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 852333
+    },
+    {
+      "common_name": "David's Myotis",
+      "group": "mammals",
+      "observation_count": 3,
+      "rank": 103,
+      "scientific_name": "Myotis davidii",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 74703
+    },
+    {
+      "common_name": "Whiskered Bat",
+      "group": "mammals",
+      "observation_count": 3,
+      "rank": 104,
+      "scientific_name": "Myotis mystacinus",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 40314
+    },
+    {
+      "common_name": "Common Dolphin",
+      "group": "mammals",
+      "observation_count": 2,
+      "rank": 105,
+      "scientific_name": "Delphinus delphis",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 41526
+    },
+    {
+      "common_name": "Common Hedgehog",
+      "group": "mammals",
+      "observation_count": 2,
+      "rank": 106,
+      "scientific_name": "Erinaceus europaeus",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 43042
+    },
+    {
+      "common_name": "European pine vole",
+      "group": "mammals",
+      "observation_count": 2,
+      "rank": 107,
+      "scientific_name": "Microtus subterraneus",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 44266
+    },
+    {
+      "common_name": "Alcathoe myotis",
+      "group": "mammals",
+      "observation_count": 2,
+      "rank": 108,
+      "scientific_name": "Myotis alcathoe",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 74692
+    },
+    {
+      "common_name": "pond bat",
+      "group": "mammals",
+      "observation_count": 2,
+      "rank": 109,
+      "scientific_name": "Myotis dasycneme",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 40308
+    },
+    {
+      "common_name": "Nannospalax hungaricus",
+      "group": "mammals",
+      "observation_count": 2,
+      "rank": 110,
+      "scientific_name": "Nannospalax hungaricus",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 1596191
+    },
+    {
+      "common_name": "Giant Noctule",
+      "group": "mammals",
+      "observation_count": 2,
+      "rank": 111,
+      "scientific_name": "Nyctalus lasiopterus",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 40576
+    },
+    {
+      "common_name": "Blasius's horseshoe bat",
+      "group": "mammals",
+      "observation_count": 2,
+      "rank": 112,
+      "scientific_name": "Rhinolophus blasii",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 40673
+    },
+    {
+      "common_name": "Mehely's horseshoe bat",
+      "group": "mammals",
+      "observation_count": 2,
+      "rank": 113,
+      "scientific_name": "Rhinolophus mehelyi",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 40691
+    },
+    {
+      "common_name": "Western Broad-toothed Field Mouse",
+      "group": "mammals",
+      "observation_count": 1,
+      "rank": 114,
+      "scientific_name": "Apodemus epimelas",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 74070
+    },
+    {
+      "common_name": "Russian Desman",
+      "group": "mammals",
+      "observation_count": 1,
+      "rank": 115,
+      "scientific_name": "Desmana moschata",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 47032
+    },
+    {
+      "common_name": "Günther's Vole",
+      "group": "mammals",
+      "observation_count": 1,
+      "rank": 116,
+      "scientific_name": "Microtus guentheri",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 44262
+    },
+    {
+      "common_name": "Balkan Short-tailed Mouse",
+      "group": "mammals",
+      "observation_count": 1,
+      "rank": 117,
+      "scientific_name": "Mus macedonicus",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 44693
+    },
+    {
+      "common_name": "Laxmann's Shrew",
+      "group": "mammals",
+      "observation_count": 1,
+      "rank": 118,
+      "scientific_name": "Sorex caecutiens",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 46410
+    },
+    {
+      "common_name": "Mehely's Blind Mole-Rat",
+      "group": "mammals",
+      "observation_count": 1,
+      "rank": 119,
+      "scientific_name": "Spalax antiquus",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 1453926
+    },
+    {
+      "common_name": "Mediterranean Mole",
+      "group": "mammals",
+      "observation_count": 1,
+      "rank": 120,
+      "scientific_name": "Talpa caeca",
+      "selected": false,
+      "target": 85,
+      "taxon_id": 46951
+    },
+    {
+      "common_name": "Mallard",
+      "group": "birds",
+      "observation_count": 13824,
+      "rank": 1,
+      "scientific_name": "Anas platyrhynchos",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 6930
+    },
+    {
+      "common_name": "Great Tit",
+      "group": "birds",
+      "observation_count": 9567,
+      "rank": 2,
+      "scientific_name": "Parus major",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 203153
+    },
+    {
+      "common_name": "Hooded Crow",
+      "group": "birds",
+      "observation_count": 9468,
+      "rank": 3,
+      "scientific_name": "Corvus cornix",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144757
+    },
+    {
+      "common_name": "Common Chaffinch",
+      "group": "birds",
+      "observation_count": 8261,
+      "rank": 4,
+      "scientific_name": "Fringilla coelebs",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 10070
+    },
+    {
+      "common_name": "Mute Swan",
+      "group": "birds",
+      "observation_count": 8098,
+      "rank": 5,
+      "scientific_name": "Cygnus olor",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 6921
+    },
+    {
+      "common_name": "Eurasian Blackbird",
+      "group": "birds",
+      "observation_count": 7806,
+      "rank": 6,
+      "scientific_name": "Turdus merula",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 12716
+    },
+    {
+      "common_name": "Common Wood-Pigeon",
+      "group": "birds",
+      "observation_count": 7316,
+      "rank": 7,
+      "scientific_name": "Columba palumbus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3048
+    },
+    {
+      "common_name": "Common Buzzard",
+      "group": "birds",
+      "observation_count": 7267,
+      "rank": 8,
+      "scientific_name": "Buteo buteo",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 204472
+    },
+    {
+      "common_name": "Eurasian Magpie",
+      "group": "birds",
+      "observation_count": 6840,
+      "rank": 9,
+      "scientific_name": "Pica pica",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 891696
+    },
+    {
+      "common_name": "Eurasian Coot",
+      "group": "birds",
+      "observation_count": 6476,
+      "rank": 10,
+      "scientific_name": "Fulica atra",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 482
+    },
+    {
+      "common_name": "European Starling",
+      "group": "birds",
+      "observation_count": 6405,
+      "rank": 11,
+      "scientific_name": "Sturnus vulgaris",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 14850
+    },
+    {
+      "common_name": "House Sparrow",
+      "group": "birds",
+      "observation_count": 6154,
+      "rank": 12,
+      "scientific_name": "Passer domesticus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13858
+    },
+    {
+      "common_name": "Black-headed Gull",
+      "group": "birds",
+      "observation_count": 6090,
+      "rank": 13,
+      "scientific_name": "Chroicocephalus ridibundus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144510
+    },
+    {
+      "common_name": "Grey Heron",
+      "group": "birds",
+      "observation_count": 5943,
+      "rank": 14,
+      "scientific_name": "Ardea cinerea",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4954
+    },
+    {
+      "common_name": "Rook",
+      "group": "birds",
+      "observation_count": 5927,
+      "rank": 15,
+      "scientific_name": "Corvus frugilegus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 8029
+    },
+    {
+      "common_name": "Red-backed Shrike",
+      "group": "birds",
+      "observation_count": 5866,
+      "rank": 16,
+      "scientific_name": "Lanius collurio",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 12038
+    },
+    {
+      "common_name": "White Wagtail",
+      "group": "birds",
+      "observation_count": 5866,
+      "rank": 17,
+      "scientific_name": "Motacilla alba",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13695
+    },
+    {
+      "common_name": "Eurasian Tree Sparrow",
+      "group": "birds",
+      "observation_count": 5511,
+      "rank": 18,
+      "scientific_name": "Passer montanus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13851
+    },
+    {
+      "common_name": "Great Spotted Woodpecker",
+      "group": "birds",
+      "observation_count": 5459,
+      "rank": 19,
+      "scientific_name": "Dendrocopos major",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 17871
+    },
+    {
+      "common_name": "White Stork",
+      "group": "birds",
+      "observation_count": 5444,
+      "rank": 20,
+      "scientific_name": "Ciconia ciconia",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4733
+    },
+    {
+      "common_name": "Eurasian Kestrel",
+      "group": "birds",
+      "observation_count": 5223,
+      "rank": 21,
+      "scientific_name": "Falco tinnunculus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 472766
+    },
+    {
+      "common_name": "Great Cormorant",
+      "group": "birds",
+      "observation_count": 5159,
+      "rank": 22,
+      "scientific_name": "Phalacrocorax carbo",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4270
+    },
+    {
+      "common_name": "Eurasian Jay",
+      "group": "birds",
+      "observation_count": 5006,
+      "rank": 23,
+      "scientific_name": "Garrulus glandarius",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 8088
+    },
+    {
+      "common_name": "Eurasian Blue Tit",
+      "group": "birds",
+      "observation_count": 4634,
+      "rank": 24,
+      "scientific_name": "Cyanistes caeruleus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144849
+    },
+    {
+      "common_name": "Eurasian Collared-Dove",
+      "group": "birds",
+      "observation_count": 4634,
+      "rank": 25,
+      "scientific_name": "Streptopelia decaocto",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 2969
+    },
+    {
+      "common_name": "Fieldfare",
+      "group": "birds",
+      "observation_count": 4351,
+      "rank": 26,
+      "scientific_name": "Turdus pilaris",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 12707
+    },
+    {
+      "common_name": "Barn Swallow",
+      "group": "birds",
+      "observation_count": 4335,
+      "rank": 27,
+      "scientific_name": "Hirundo rustica",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 11901
+    },
+    {
+      "common_name": "Great Egret",
+      "group": "birds",
+      "observation_count": 4302,
+      "rank": 28,
+      "scientific_name": "Ardea alba",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144455
+    },
+    {
+      "common_name": "Western Marsh Harrier",
+      "group": "birds",
+      "observation_count": 4119,
+      "rank": 29,
+      "scientific_name": "Circus aeruginosus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 5173
+    },
+    {
+      "common_name": "European Goldfinch",
+      "group": "birds",
+      "observation_count": 4114,
+      "rank": 30,
+      "scientific_name": "Carduelis carduelis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 9398
+    },
+    {
+      "common_name": "Great Crested Grebe",
+      "group": "birds",
+      "observation_count": 4108,
+      "rank": 31,
+      "scientific_name": "Podiceps cristatus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4208
+    },
+    {
+      "common_name": "Black Redstart",
+      "group": "birds",
+      "observation_count": 4043,
+      "rank": 32,
+      "scientific_name": "Phoenicurus ochruros",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13000
+    },
+    {
+      "common_name": "Eurasian Jackdaw",
+      "group": "birds",
+      "observation_count": 3976,
+      "rank": 33,
+      "scientific_name": "Coloeus monedula",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 336399
+    },
+    {
+      "common_name": "European Robin",
+      "group": "birds",
+      "observation_count": 3853,
+      "rank": 34,
+      "scientific_name": "Erithacus rubecula",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13094
+    },
+    {
+      "common_name": "Common Raven",
+      "group": "birds",
+      "observation_count": 3795,
+      "rank": 35,
+      "scientific_name": "Corvus corax",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 8010
+    },
+    {
+      "common_name": "Yellow-legged Gull",
+      "group": "birds",
+      "observation_count": 3654,
+      "rank": 36,
+      "scientific_name": "Larus michahellis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 59202
+    },
+    {
+      "common_name": "European Greenfinch",
+      "group": "birds",
+      "observation_count": 3581,
+      "rank": 37,
+      "scientific_name": "Chloris chloris",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 145360
+    },
+    {
+      "common_name": "Eurasian Moorhen",
+      "group": "birds",
+      "observation_count": 3087,
+      "rank": 38,
+      "scientific_name": "Gallinula chloropus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 201282
+    },
+    {
+      "common_name": "Eurasian Nuthatch",
+      "group": "birds",
+      "observation_count": 3053,
+      "rank": 39,
+      "scientific_name": "Sitta europaea",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 14824
+    },
+    {
+      "common_name": "Common Chiffchaff",
+      "group": "birds",
+      "observation_count": 3005,
+      "rank": 40,
+      "scientific_name": "Phylloscopus collybita",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 117016
+    },
+    {
+      "common_name": "Caspian Gull",
+      "group": "birds",
+      "observation_count": 2898,
+      "rank": 41,
+      "scientific_name": "Larus cachinnans",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4389
+    },
+    {
+      "common_name": "Song Thrush",
+      "group": "birds",
+      "observation_count": 2890,
+      "rank": 42,
+      "scientific_name": "Turdus philomelos",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 12748
+    },
+    {
+      "common_name": "Eurasian Linnet",
+      "group": "birds",
+      "observation_count": 2814,
+      "rank": 43,
+      "scientific_name": "Linaria cannabina",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 558634
+    },
+    {
+      "common_name": "Ring-necked Pheasant",
+      "group": "birds",
+      "observation_count": 2794,
+      "rank": 44,
+      "scientific_name": "Phasianus colchicus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 981
+    },
+    {
+      "common_name": "Yellowhammer",
+      "group": "birds",
+      "observation_count": 2677,
+      "rank": 45,
+      "scientific_name": "Emberiza citrinella",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 9195
+    },
+    {
+      "common_name": "Long-tailed Tit",
+      "group": "birds",
+      "observation_count": 2612,
+      "rank": 46,
+      "scientific_name": "Aegithalos caudatus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7278
+    },
+    {
+      "common_name": "Corn Bunting",
+      "group": "birds",
+      "observation_count": 2499,
+      "rank": 47,
+      "scientific_name": "Emberiza calandra",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 145291
+    },
+    {
+      "common_name": "Syrian Woodpecker",
+      "group": "birds",
+      "observation_count": 2471,
+      "rank": 48,
+      "scientific_name": "Dendrocopos syriacus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 17867
+    },
+    {
+      "common_name": "European Bee-eater",
+      "group": "birds",
+      "observation_count": 2419,
+      "rank": 49,
+      "scientific_name": "Merops apiaster",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 2191
+    },
+    {
+      "common_name": "Eurasian Sparrowhawk",
+      "group": "birds",
+      "observation_count": 2404,
+      "rank": 50,
+      "scientific_name": "Accipiter nisus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 5106
+    },
+    {
+      "common_name": "Common Pochard",
+      "group": "birds",
+      "observation_count": 2397,
+      "rank": 51,
+      "scientific_name": "Aythya ferina",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7045
+    },
+    {
+      "common_name": "Spotted Flycatcher",
+      "group": "birds",
+      "observation_count": 2217,
+      "rank": 52,
+      "scientific_name": "Muscicapa striata",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 12971
+    },
+    {
+      "common_name": "Western Yellow Wagtail",
+      "group": "birds",
+      "observation_count": 2161,
+      "rank": 53,
+      "scientific_name": "Motacilla flava",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 204545
+    },
+    {
+      "common_name": "Green-winged Teal",
+      "group": "birds",
+      "observation_count": 1987,
+      "rank": 54,
+      "scientific_name": "Anas crecca",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 6937
+    },
+    {
+      "common_name": "Ruff",
+      "group": "birds",
+      "observation_count": 1976,
+      "rank": 55,
+      "scientific_name": "Calidris pugnax",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 339593
+    },
+    {
+      "common_name": "Crested Lark",
+      "group": "birds",
+      "observation_count": 1963,
+      "rank": 56,
+      "scientific_name": "Galerida cristata",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 578607
+    },
+    {
+      "common_name": "Northern Lapwing",
+      "group": "birds",
+      "observation_count": 1961,
+      "rank": 57,
+      "scientific_name": "Vanellus vanellus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4857
+    },
+    {
+      "common_name": "Little Owl",
+      "group": "birds",
+      "observation_count": 1910,
+      "rank": 58,
+      "scientific_name": "Athene noctua",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 19998
+    },
+    {
+      "common_name": "Whinchat",
+      "group": "birds",
+      "observation_count": 1903,
+      "rank": 59,
+      "scientific_name": "Saxicola rubetra",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 12908
+    },
+    {
+      "common_name": "Eurasian Bullfinch",
+      "group": "birds",
+      "observation_count": 1890,
+      "rank": 60,
+      "scientific_name": "Pyrrhula pyrrhula",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 9462
+    },
+    {
+      "common_name": "Common Shelduck",
+      "group": "birds",
+      "observation_count": 1850,
+      "rank": 61,
+      "scientific_name": "Tadorna tadorna",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7067
+    },
+    {
+      "common_name": "Common Hoopoe",
+      "group": "birds",
+      "observation_count": 1850,
+      "rank": 62,
+      "scientific_name": "Upupa epops",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 20969
+    },
+    {
+      "common_name": "Northern Wheatear",
+      "group": "birds",
+      "observation_count": 1847,
+      "rank": 63,
+      "scientific_name": "Oenanthe oenanthe",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 12822
+    },
+    {
+      "common_name": "White-tailed Eagle",
+      "group": "birds",
+      "observation_count": 1840,
+      "rank": 64,
+      "scientific_name": "Haliaeetus albicilla",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 5309
+    },
+    {
+      "common_name": "Common Tern",
+      "group": "birds",
+      "observation_count": 1808,
+      "rank": 65,
+      "scientific_name": "Sterna hirundo",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4450
+    },
+    {
+      "common_name": "Little Egret",
+      "group": "birds",
+      "observation_count": 1781,
+      "rank": 66,
+      "scientific_name": "Egretta garzetta",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4943
+    },
+    {
+      "common_name": "Hawfinch",
+      "group": "birds",
+      "observation_count": 1736,
+      "rank": 67,
+      "scientific_name": "Coccothraustes coccothraustes",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 9801
+    },
+    {
+      "common_name": "Black-winged Stilt",
+      "group": "birds",
+      "observation_count": 1716,
+      "rank": 68,
+      "scientific_name": "Himantopus himantopus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4835
+    },
+    {
+      "common_name": "Eurasian Blackcap",
+      "group": "birds",
+      "observation_count": 1687,
+      "rank": 69,
+      "scientific_name": "Sylvia atricapilla",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 15282
+    },
+    {
+      "common_name": "Long-eared Owl",
+      "group": "birds",
+      "observation_count": 1668,
+      "rank": 70,
+      "scientific_name": "Asio otus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 20307
+    },
+    {
+      "common_name": "Wood Sandpiper",
+      "group": "birds",
+      "observation_count": 1668,
+      "rank": 71,
+      "scientific_name": "Tringa glareola",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3888
+    },
+    {
+      "common_name": "Eurasian Wren",
+      "group": "birds",
+      "observation_count": 1632,
+      "rank": 72,
+      "scientific_name": "Nannus troglodytes",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 1720028
+    },
+    {
+      "common_name": "Tufted Duck",
+      "group": "birds",
+      "observation_count": 1595,
+      "rank": 73,
+      "scientific_name": "Aythya fuligula",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7046
+    },
+    {
+      "common_name": "Little Grebe",
+      "group": "birds",
+      "observation_count": 1587,
+      "rank": 74,
+      "scientific_name": "Tachybaptus ruficollis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4237
+    },
+    {
+      "common_name": "Common Cuckoo",
+      "group": "birds",
+      "observation_count": 1565,
+      "rank": 75,
+      "scientific_name": "Cuculus canorus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 1907
+    },
+    {
+      "common_name": "Eared Grebe",
+      "group": "birds",
+      "observation_count": 1540,
+      "rank": 76,
+      "scientific_name": "Podiceps nigricollis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4205
+    },
+    {
+      "common_name": "Pygmy Cormorant",
+      "group": "birds",
+      "observation_count": 1501,
+      "rank": 77,
+      "scientific_name": "Microcarbo pygmaeus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 979813
+    },
+    {
+      "common_name": "Mistle Thrush",
+      "group": "birds",
+      "observation_count": 1495,
+      "rank": 78,
+      "scientific_name": "Turdus viscivorus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 12735
+    },
+    {
+      "common_name": "Common Kingfisher",
+      "group": "birds",
+      "observation_count": 1494,
+      "rank": 79,
+      "scientific_name": "Alcedo atthis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 2599
+    },
+    {
+      "common_name": "Great Reed Warbler",
+      "group": "birds",
+      "observation_count": 1486,
+      "rank": 80,
+      "scientific_name": "Acrocephalus arundinaceus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 204456
+    },
+    {
+      "common_name": "European Stonechat",
+      "group": "birds",
+      "observation_count": 1443,
+      "rank": 81,
+      "scientific_name": "Saxicola rubicola",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 201192
+    },
+    {
+      "common_name": "Marsh Tit",
+      "group": "birds",
+      "observation_count": 1408,
+      "rank": 82,
+      "scientific_name": "Poecile palustris",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144809
+    },
+    {
+      "common_name": "Eurasian Treecreeper",
+      "group": "birds",
+      "observation_count": 1401,
+      "rank": 83,
+      "scientific_name": "Certhia familiaris",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7450
+    },
+    {
+      "common_name": "Western House Martin",
+      "group": "birds",
+      "observation_count": 1387,
+      "rank": 84,
+      "scientific_name": "Delichon urbicum",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 64705
+    },
+    {
+      "common_name": "Middle Spotted Woodpecker",
+      "group": "birds",
+      "observation_count": 1387,
+      "rank": 85,
+      "scientific_name": "Dendrocoptes medius",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 792985
+    },
+    {
+      "common_name": "Common Redstart",
+      "group": "birds",
+      "observation_count": 1385,
+      "rank": 86,
+      "scientific_name": "Phoenicurus phoenicurus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 12992
+    },
+    {
+      "common_name": "Greater Whitethroat",
+      "group": "birds",
+      "observation_count": 1338,
+      "rank": 87,
+      "scientific_name": "Curruca communis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 1289470
+    },
+    {
+      "common_name": "Goldcrest",
+      "group": "birds",
+      "observation_count": 1328,
+      "rank": 88,
+      "scientific_name": "Regulus regulus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 793469
+    },
+    {
+      "common_name": "Eurasian Siskin",
+      "group": "birds",
+      "observation_count": 1318,
+      "rank": 89,
+      "scientific_name": "Spinus spinus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 145303
+    },
+    {
+      "common_name": "Common Swift",
+      "group": "birds",
+      "observation_count": 1307,
+      "rank": 90,
+      "scientific_name": "Apus apus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 6638
+    },
+    {
+      "common_name": "Little Ringed Plover",
+      "group": "birds",
+      "observation_count": 1248,
+      "rank": 91,
+      "scientific_name": "Thinornis dubius",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 1580336
+    },
+    {
+      "common_name": "Purple Heron",
+      "group": "birds",
+      "observation_count": 1245,
+      "rank": 92,
+      "scientific_name": "Ardea purpurea",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4951
+    },
+    {
+      "common_name": "Coal Tit",
+      "group": "birds",
+      "observation_count": 1241,
+      "rank": 93,
+      "scientific_name": "Periparus ater",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144823
+    },
+    {
+      "common_name": "Willow Warbler",
+      "group": "birds",
+      "observation_count": 1223,
+      "rank": 94,
+      "scientific_name": "Phylloscopus trochilus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 117055
+    },
+    {
+      "common_name": "Green Sandpiper",
+      "group": "birds",
+      "observation_count": 1198,
+      "rank": 95,
+      "scientific_name": "Tringa ochropus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3885
+    },
+    {
+      "common_name": "Black-crowned Night Heron",
+      "group": "birds",
+      "observation_count": 1193,
+      "rank": 96,
+      "scientific_name": "Nycticorax nycticorax",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4981
+    },
+    {
+      "common_name": "Common Goldeneye",
+      "group": "birds",
+      "observation_count": 1163,
+      "rank": 97,
+      "scientific_name": "Bucephala clangula",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 6990
+    },
+    {
+      "common_name": "Common Crane",
+      "group": "birds",
+      "observation_count": 1160,
+      "rank": 98,
+      "scientific_name": "Grus grus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 41
+    },
+    {
+      "common_name": "Garganey",
+      "group": "birds",
+      "observation_count": 1155,
+      "rank": 99,
+      "scientific_name": "Spatula querquedula",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 558429
+    },
+    {
+      "common_name": "Black Kite",
+      "group": "birds",
+      "observation_count": 1151,
+      "rank": 100,
+      "scientific_name": "Milvus migrans",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 5268
+    },
+    {
+      "common_name": "Grey-headed Woodpecker",
+      "group": "birds",
+      "observation_count": 1140,
+      "rank": 101,
+      "scientific_name": "Picus canus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 18301
+    },
+    {
+      "common_name": "Great Gray Shrike",
+      "group": "birds",
+      "observation_count": 1121,
+      "rank": 102,
+      "scientific_name": "Lanius excubitor",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 559070
+    },
+    {
+      "common_name": "Eurasian Hobby",
+      "group": "birds",
+      "observation_count": 1115,
+      "rank": 103,
+      "scientific_name": "Falco subbuteo",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4643
+    },
+    {
+      "common_name": "Lesser Grey Shrike",
+      "group": "birds",
+      "observation_count": 1112,
+      "rank": 104,
+      "scientific_name": "Lanius minor",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 12054
+    },
+    {
+      "common_name": "Grey Wagtail",
+      "group": "birds",
+      "observation_count": 1112,
+      "rank": 105,
+      "scientific_name": "Motacilla cinerea",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13688
+    },
+    {
+      "common_name": "Reed Bunting",
+      "group": "birds",
+      "observation_count": 1111,
+      "rank": 106,
+      "scientific_name": "Schoeniclus schoeniclus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 1720562
+    },
+    {
+      "common_name": "Bohemian Waxwing",
+      "group": "birds",
+      "observation_count": 1091,
+      "rank": 107,
+      "scientific_name": "Bombycilla garrulus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7429
+    },
+    {
+      "common_name": "Black Woodpecker",
+      "group": "birds",
+      "observation_count": 1088,
+      "rank": 108,
+      "scientific_name": "Dryocopus martius",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 17835
+    },
+    {
+      "common_name": "Common Sandpiper",
+      "group": "birds",
+      "observation_count": 1087,
+      "rank": 109,
+      "scientific_name": "Actitis hypoleucos",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3978
+    },
+    {
+      "common_name": "Gadwall",
+      "group": "birds",
+      "observation_count": 1083,
+      "rank": 110,
+      "scientific_name": "Mareca strepera",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 558439
+    },
+    {
+      "common_name": "Tree Pipit",
+      "group": "birds",
+      "observation_count": 1078,
+      "rank": 111,
+      "scientific_name": "Anthus trivialis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13711
+    },
+    {
+      "common_name": "Whiskered Tern",
+      "group": "birds",
+      "observation_count": 1074,
+      "rank": 112,
+      "scientific_name": "Chlidonias hybrida",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 62148
+    },
+    {
+      "common_name": "Northern Shoveler",
+      "group": "birds",
+      "observation_count": 1074,
+      "rank": 113,
+      "scientific_name": "Spatula clypeata",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 558438
+    },
+    {
+      "common_name": "Great White Pelican",
+      "group": "birds",
+      "observation_count": 1051,
+      "rank": 114,
+      "scientific_name": "Pelecanus onocrotalus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4327
+    },
+    {
+      "common_name": "Arctic Loon",
+      "group": "birds",
+      "observation_count": 1048,
+      "rank": 115,
+      "scientific_name": "Gavia arctica",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4623
+    },
+    {
+      "common_name": "Black Stork",
+      "group": "birds",
+      "observation_count": 1032,
+      "rank": 116,
+      "scientific_name": "Ciconia nigra",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4736
+    },
+    {
+      "common_name": "Eurasian Wigeon",
+      "group": "birds",
+      "observation_count": 1021,
+      "rank": 117,
+      "scientific_name": "Mareca penelope",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 558441
+    },
+    {
+      "common_name": "Eurasian Golden Oriole",
+      "group": "birds",
+      "observation_count": 1021,
+      "rank": 118,
+      "scientific_name": "Oriolus oriolus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 204556
+    },
+    {
+      "common_name": "Red-footed Falcon",
+      "group": "birds",
+      "observation_count": 1017,
+      "rank": 119,
+      "scientific_name": "Falco vespertinus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4641
+    },
+    {
+      "common_name": "Common Snipe",
+      "group": "birds",
+      "observation_count": 1011,
+      "rank": 120,
+      "scientific_name": "Gallinago gallinago",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 318836
+    },
+    {
+      "common_name": "Lesser Spotted Eagle",
+      "group": "birds",
+      "observation_count": 993,
+      "rank": 121,
+      "scientific_name": "Clanga pomarina",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 201033
+    },
+    {
+      "common_name": "Sedge Warbler",
+      "group": "birds",
+      "observation_count": 988,
+      "rank": 122,
+      "scientific_name": "Acrocephalus schoenobaenus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 116804
+    },
+    {
+      "common_name": "Eurasian Penduline-Tit",
+      "group": "birds",
+      "observation_count": 978,
+      "rank": 123,
+      "scientific_name": "Remiz pendulinus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13676
+    },
+    {
+      "common_name": "Common Gull",
+      "group": "birds",
+      "observation_count": 960,
+      "rank": 124,
+      "scientific_name": "Larus canus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4356
+    },
+    {
+      "common_name": "Hen Harrier",
+      "group": "birds",
+      "observation_count": 956,
+      "rank": 125,
+      "scientific_name": "Circus cyaneus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 559064
+    },
+    {
+      "common_name": "Greylag Goose",
+      "group": "birds",
+      "observation_count": 950,
+      "rank": 126,
+      "scientific_name": "Anser anser",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7018
+    },
+    {
+      "common_name": "Eurasian Green Woodpecker",
+      "group": "birds",
+      "observation_count": 920,
+      "rank": 127,
+      "scientific_name": "Picus viridis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144243
+    },
+    {
+      "common_name": "Collared Flycatcher",
+      "group": "birds",
+      "observation_count": 895,
+      "rank": 128,
+      "scientific_name": "Ficedula albicollis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13133
+    },
+    {
+      "common_name": "Eurasian Skylark",
+      "group": "birds",
+      "observation_count": 893,
+      "rank": 129,
+      "scientific_name": "Alauda arvensis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7347
+    },
+    {
+      "common_name": "Gray Partridge",
+      "group": "birds",
+      "observation_count": 890,
+      "rank": 130,
+      "scientific_name": "Perdix perdix",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 831
+    },
+    {
+      "common_name": "Tawny Owl",
+      "group": "birds",
+      "observation_count": 888,
+      "rank": 131,
+      "scientific_name": "Strix aluco",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 19898
+    },
+    {
+      "common_name": "Pied Avocet",
+      "group": "birds",
+      "observation_count": 886,
+      "rank": 132,
+      "scientific_name": "Recurvirostra avosetta",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4883
+    },
+    {
+      "common_name": "Brambling",
+      "group": "birds",
+      "observation_count": 879,
+      "rank": 133,
+      "scientific_name": "Fringilla montifringilla",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 10069
+    },
+    {
+      "common_name": "Common Merganser",
+      "group": "birds",
+      "observation_count": 862,
+      "rank": 134,
+      "scientific_name": "Mergus merganser",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7004
+    },
+    {
+      "common_name": "European Roller",
+      "group": "birds",
+      "observation_count": 834,
+      "rank": 135,
+      "scientific_name": "Coracias garrulus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 2266
+    },
+    {
+      "common_name": "Bluethroat",
+      "group": "birds",
+      "observation_count": 824,
+      "rank": 136,
+      "scientific_name": "Luscinia svecica",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13071
+    },
+    {
+      "common_name": "Lesser Whitethroat",
+      "group": "birds",
+      "observation_count": 816,
+      "rank": 137,
+      "scientific_name": "Curruca curruca",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 1289484
+    },
+    {
+      "common_name": "Common Greenshank",
+      "group": "birds",
+      "observation_count": 813,
+      "rank": 138,
+      "scientific_name": "Tringa nebularia",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3878
+    },
+    {
+      "common_name": "Lesser Spotted Woodpecker",
+      "group": "birds",
+      "observation_count": 795,
+      "rank": 139,
+      "scientific_name": "Dryobates minor",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 792977
+    },
+    {
+      "common_name": "Mediterranean Gull",
+      "group": "birds",
+      "observation_count": 778,
+      "rank": 140,
+      "scientific_name": "Ichthyaetus melanocephalus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144517
+    },
+    {
+      "common_name": "Greater White-fronted Goose",
+      "group": "birds",
+      "observation_count": 775,
+      "rank": 141,
+      "scientific_name": "Anser albifrons",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7019
+    },
+    {
+      "common_name": "Long-legged Buzzard",
+      "group": "birds",
+      "observation_count": 771,
+      "rank": 142,
+      "scientific_name": "Buteo rufinus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 5192
+    },
+    {
+      "common_name": "Bank Swallow",
+      "group": "birds",
+      "observation_count": 766,
+      "rank": 143,
+      "scientific_name": "Riparia riparia",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 11941
+    },
+    {
+      "common_name": "Squacco Heron",
+      "group": "birds",
+      "observation_count": 765,
+      "rank": 144,
+      "scientific_name": "Ardeola ralloides",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4994
+    },
+    {
+      "common_name": "Wood Warbler",
+      "group": "birds",
+      "observation_count": 762,
+      "rank": 145,
+      "scientific_name": "Phylloscopus sibilatrix",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 117048
+    },
+    {
+      "common_name": "Dunlin",
+      "group": "birds",
+      "observation_count": 740,
+      "rank": 146,
+      "scientific_name": "Calidris alpina",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3857
+    },
+    {
+      "common_name": "Pied Wheatear",
+      "group": "birds",
+      "observation_count": 732,
+      "rank": 147,
+      "scientific_name": "Oenanthe pleschanka",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 12830
+    },
+    {
+      "common_name": "Ruddy Shelduck",
+      "group": "birds",
+      "observation_count": 728,
+      "rank": 148,
+      "scientific_name": "Tadorna ferruginea",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7068
+    },
+    {
+      "common_name": "Glossy Ibis",
+      "group": "birds",
+      "observation_count": 726,
+      "rank": 149,
+      "scientific_name": "Plegadis falcinellus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3756
+    },
+    {
+      "common_name": "Eurasian Goshawk",
+      "group": "birds",
+      "observation_count": 701,
+      "rank": 150,
+      "scientific_name": "Astur gentilis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 1579015
+    },
+    {
+      "common_name": "European Honey-buzzard",
+      "group": "birds",
+      "observation_count": 691,
+      "rank": 151,
+      "scientific_name": "Pernis apivorus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 5325
+    },
+    {
+      "common_name": "Black-tailed Godwit",
+      "group": "birds",
+      "observation_count": 686,
+      "rank": 152,
+      "scientific_name": "Limosa limosa",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3947
+    },
+    {
+      "common_name": "European Turtle-Dove",
+      "group": "birds",
+      "observation_count": 670,
+      "rank": 153,
+      "scientific_name": "Streptopelia turtur",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 2938
+    },
+    {
+      "common_name": "European Pied Flycatcher",
+      "group": "birds",
+      "observation_count": 663,
+      "rank": 154,
+      "scientific_name": "Ficedula hypoleuca",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 204512
+    },
+    {
+      "common_name": "Bearded Reedling",
+      "group": "birds",
+      "observation_count": 657,
+      "rank": 155,
+      "scientific_name": "Panurus biarmicus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 117000
+    },
+    {
+      "common_name": "European Shag",
+      "group": "birds",
+      "observation_count": 653,
+      "rank": 156,
+      "scientific_name": "Gulosus aristotelis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 1289604
+    },
+    {
+      "common_name": "Whooper Swan",
+      "group": "birds",
+      "observation_count": 643,
+      "rank": 157,
+      "scientific_name": "Cygnus cygnus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 6916
+    },
+    {
+      "common_name": "Thrush Nightingale",
+      "group": "birds",
+      "observation_count": 643,
+      "rank": 158,
+      "scientific_name": "Luscinia luscinia",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13075
+    },
+    {
+      "common_name": "Eurasian Griffon",
+      "group": "birds",
+      "observation_count": 637,
+      "rank": 159,
+      "scientific_name": "Gyps fulvus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 5366
+    },
+    {
+      "common_name": "Ferruginous Duck",
+      "group": "birds",
+      "observation_count": 634,
+      "rank": 160,
+      "scientific_name": "Aythya nyroca",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7055
+    },
+    {
+      "common_name": "Little Bittern",
+      "group": "birds",
+      "observation_count": 626,
+      "rank": 161,
+      "scientific_name": "Botaurus minutus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 1578961
+    },
+    {
+      "common_name": "Short-toed Snake-Eagle",
+      "group": "birds",
+      "observation_count": 620,
+      "rank": 162,
+      "scientific_name": "Circaetus gallicus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 5242
+    },
+    {
+      "common_name": "European Serin",
+      "group": "birds",
+      "observation_count": 613,
+      "rank": 163,
+      "scientific_name": "Serinus serinus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 9236
+    },
+    {
+      "common_name": "Common Redshank",
+      "group": "birds",
+      "observation_count": 600,
+      "rank": 164,
+      "scientific_name": "Tringa totanus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3879
+    },
+    {
+      "common_name": "Sandwich Tern",
+      "group": "birds",
+      "observation_count": 590,
+      "rank": 165,
+      "scientific_name": "Thalasseus sandvicensis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144541
+    },
+    {
+      "common_name": "Black Tern",
+      "group": "birds",
+      "observation_count": 580,
+      "rank": 166,
+      "scientific_name": "Chlidonias niger",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4512
+    },
+    {
+      "common_name": "Rough-legged Hawk",
+      "group": "birds",
+      "observation_count": 565,
+      "rank": 167,
+      "scientific_name": "Buteo lagopus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 5200
+    },
+    {
+      "common_name": "Red-crested Pochard",
+      "group": "birds",
+      "observation_count": 554,
+      "rank": 168,
+      "scientific_name": "Netta rufina",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7122
+    },
+    {
+      "common_name": "Common Reed Warbler",
+      "group": "birds",
+      "observation_count": 542,
+      "rank": 169,
+      "scientific_name": "Acrocephalus scirpaceus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 204455
+    },
+    {
+      "common_name": "Stock Dove",
+      "group": "birds",
+      "observation_count": 534,
+      "rank": 170,
+      "scientific_name": "Columba oenas",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3033
+    },
+    {
+      "common_name": "Little Gull",
+      "group": "birds",
+      "observation_count": 534,
+      "rank": 171,
+      "scientific_name": "Hydrocoloeus minutus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144512
+    },
+    {
+      "common_name": "Common Firecrest",
+      "group": "birds",
+      "observation_count": 531,
+      "rank": 172,
+      "scientific_name": "Regulus ignicapilla",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 117097
+    },
+    {
+      "common_name": "Marsh Warbler",
+      "group": "birds",
+      "observation_count": 529,
+      "rank": 173,
+      "scientific_name": "Acrocephalus palustris",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 116802
+    },
+    {
+      "common_name": "Tawny Pipit",
+      "group": "birds",
+      "observation_count": 527,
+      "rank": 174,
+      "scientific_name": "Anthus campestris",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13712
+    },
+    {
+      "common_name": "Meadow Pipit",
+      "group": "birds",
+      "observation_count": 523,
+      "rank": 175,
+      "scientific_name": "Anthus pratensis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13729
+    },
+    {
+      "common_name": "Eurasian Wryneck",
+      "group": "birds",
+      "observation_count": 516,
+      "rank": 176,
+      "scientific_name": "Jynx torquilla",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 18448
+    },
+    {
+      "common_name": "Crested Tit",
+      "group": "birds",
+      "observation_count": 513,
+      "rank": 177,
+      "scientific_name": "Lophophanes cristatus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144830
+    },
+    {
+      "common_name": "Montagu's Harrier",
+      "group": "birds",
+      "observation_count": 511,
+      "rank": 178,
+      "scientific_name": "Circus pygargus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 5167
+    },
+    {
+      "common_name": "Ortolan Bunting",
+      "group": "birds",
+      "observation_count": 490,
+      "rank": 179,
+      "scientific_name": "Emberiza hortulana",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 9196
+    },
+    {
+      "common_name": "Eurasian Oystercatcher",
+      "group": "birds",
+      "observation_count": 483,
+      "rank": 180,
+      "scientific_name": "Haematopus ostralegus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4843
+    },
+    {
+      "common_name": "Common Nightingale",
+      "group": "birds",
+      "observation_count": 483,
+      "rank": 181,
+      "scientific_name": "Luscinia megarhynchos",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13079
+    },
+    {
+      "common_name": "Northern Pintail",
+      "group": "birds",
+      "observation_count": 480,
+      "rank": 182,
+      "scientific_name": "Anas acuta",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 6933
+    },
+    {
+      "common_name": "Spanish Sparrow",
+      "group": "birds",
+      "observation_count": 478,
+      "rank": 183,
+      "scientific_name": "Passer hispaniolensis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13854
+    },
+    {
+      "common_name": "Osprey",
+      "group": "birds",
+      "observation_count": 473,
+      "rank": 184,
+      "scientific_name": "Pandion haliaetus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 116999
+    },
+    {
+      "common_name": "Woodlark",
+      "group": "birds",
+      "observation_count": 470,
+      "rank": 185,
+      "scientific_name": "Lullula arborea",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7363
+    },
+    {
+      "common_name": "Smew",
+      "group": "birds",
+      "observation_count": 466,
+      "rank": 186,
+      "scientific_name": "Mergellus albellus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7192
+    },
+    {
+      "common_name": "Red-breasted Flycatcher",
+      "group": "birds",
+      "observation_count": 461,
+      "rank": 187,
+      "scientific_name": "Ficedula parva",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13113
+    },
+    {
+      "common_name": "Dalmatian Pelican",
+      "group": "birds",
+      "observation_count": 456,
+      "rank": 188,
+      "scientific_name": "Pelecanus crispus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4333
+    },
+    {
+      "common_name": "Water Rail",
+      "group": "birds",
+      "observation_count": 456,
+      "rank": 189,
+      "scientific_name": "Rallus aquaticus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 513926
+    },
+    {
+      "common_name": "Northern Nutcracker",
+      "group": "birds",
+      "observation_count": 450,
+      "rank": 190,
+      "scientific_name": "Nucifraga caryocatactes",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 204552
+    },
+    {
+      "common_name": "Redwing",
+      "group": "birds",
+      "observation_count": 450,
+      "rank": 191,
+      "scientific_name": "Turdus iliacus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 12749
+    },
+    {
+      "common_name": "Kentish Plover",
+      "group": "birds",
+      "observation_count": 433,
+      "rank": 192,
+      "scientific_name": "Anarhynchus alexandrinus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 1505620
+    },
+    {
+      "common_name": "Spotted Redshank",
+      "group": "birds",
+      "observation_count": 433,
+      "rank": 193,
+      "scientific_name": "Tringa erythropus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3882
+    },
+    {
+      "common_name": "Willow Tit",
+      "group": "birds",
+      "observation_count": 432,
+      "rank": 194,
+      "scientific_name": "Poecile montanus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144812
+    },
+    {
+      "common_name": "Little Stint",
+      "group": "birds",
+      "observation_count": 429,
+      "rank": 195,
+      "scientific_name": "Calidris minuta",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3838
+    },
+    {
+      "common_name": "Eurasian Spoonbill",
+      "group": "birds",
+      "observation_count": 426,
+      "rank": 196,
+      "scientific_name": "Platalea leucorodia",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3731
+    },
+    {
+      "common_name": "Water Pipit",
+      "group": "birds",
+      "observation_count": 415,
+      "rank": 197,
+      "scientific_name": "Anthus spinoletta",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13713
+    },
+    {
+      "common_name": "Dunnock",
+      "group": "birds",
+      "observation_count": 411,
+      "rank": 198,
+      "scientific_name": "Prunella modularis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13988
+    },
+    {
+      "common_name": "Calandra Lark",
+      "group": "birds",
+      "observation_count": 404,
+      "rank": 199,
+      "scientific_name": "Melanocorypha calandra",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7367
+    },
+    {
+      "common_name": "Booted Eagle",
+      "group": "birds",
+      "observation_count": 403,
+      "rank": 200,
+      "scientific_name": "Hieraaetus pennatus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 5154
+    },
+    {
+      "common_name": "Savi's Warbler",
+      "group": "birds",
+      "observation_count": 396,
+      "rank": 201,
+      "scientific_name": "Locustella luscinioides",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 116940
+    },
+    {
+      "common_name": "Common Ringed Plover",
+      "group": "birds",
+      "observation_count": 392,
+      "rank": 202,
+      "scientific_name": "Charadrius hiaticula",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4801
+    },
+    {
+      "common_name": "White-throated Dipper",
+      "group": "birds",
+      "observation_count": 387,
+      "rank": 203,
+      "scientific_name": "Cinclus cinclus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7647
+    },
+    {
+      "common_name": "Great Bustard",
+      "group": "birds",
+      "observation_count": 387,
+      "rank": 204,
+      "scientific_name": "Otis tarda",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 77
+    },
+    {
+      "common_name": "Isabelline Wheatear",
+      "group": "birds",
+      "observation_count": 380,
+      "rank": 205,
+      "scientific_name": "Oenanthe isabellina",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 12837
+    },
+    {
+      "common_name": "Citrine Wagtail",
+      "group": "birds",
+      "observation_count": 377,
+      "rank": 206,
+      "scientific_name": "Motacilla citreola",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 13687
+    },
+    {
+      "common_name": "Eurasian Curlew",
+      "group": "birds",
+      "observation_count": 372,
+      "rank": 207,
+      "scientific_name": "Numenius arquata",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3896
+    },
+    {
+      "common_name": "Red Crossbill",
+      "group": "birds",
+      "observation_count": 361,
+      "rank": 208,
+      "scientific_name": "Loxia curvirostra",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 10411
+    },
+    {
+      "common_name": "Black-bellied Plover",
+      "group": "birds",
+      "observation_count": 359,
+      "rank": 209,
+      "scientific_name": "Pluvialis squatarola",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4892
+    },
+    {
+      "common_name": "Black-headed Bunting",
+      "group": "birds",
+      "observation_count": 349,
+      "rank": 210,
+      "scientific_name": "Melophus melanocephalus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 1720219
+    },
+    {
+      "common_name": "Curlew Sandpiper",
+      "group": "birds",
+      "observation_count": 341,
+      "rank": 211,
+      "scientific_name": "Calidris ferruginea",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3863
+    },
+    {
+      "common_name": "Ural Owl",
+      "group": "birds",
+      "observation_count": 338,
+      "rank": 212,
+      "scientific_name": "Strix uralensis",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 19910
+    },
+    {
+      "common_name": "Peregrine Falcon",
+      "group": "birds",
+      "observation_count": 331,
+      "rank": 213,
+      "scientific_name": "Falco peregrinus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4647
+    },
+    {
+      "common_name": "Slender-billed Gull",
+      "group": "birds",
+      "observation_count": 324,
+      "rank": 214,
+      "scientific_name": "Chroicocephalus genei",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144501
+    },
+    {
+      "common_name": "Lesser Black-backed Gull",
+      "group": "birds",
+      "observation_count": 324,
+      "rank": 215,
+      "scientific_name": "Larus fuscus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4381
+    },
+    {
+      "common_name": "White-winged Tern",
+      "group": "birds",
+      "observation_count": 322,
+      "rank": 216,
+      "scientific_name": "Chlidonias leucopterus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4514
+    },
+    {
+      "common_name": "European Herring Gull",
+      "group": "birds",
+      "observation_count": 314,
+      "rank": 217,
+      "scientific_name": "Larus argentatus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 204533
+    },
+    {
+      "common_name": "Rock Pigeon",
+      "group": "birds",
+      "observation_count": 311,
+      "rank": 218,
+      "scientific_name": "Columba livia",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3017
+    },
+    {
+      "common_name": "Collared Pratincole",
+      "group": "birds",
+      "observation_count": 308,
+      "rank": 219,
+      "scientific_name": "Glareola pratincola",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4604
+    },
+    {
+      "common_name": "Garden Warbler",
+      "group": "birds",
+      "observation_count": 307,
+      "rank": 220,
+      "scientific_name": "Sylvia borin",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 15302
+    },
+    {
+      "common_name": "Demoiselle Crane",
+      "group": "birds",
+      "observation_count": 305,
+      "rank": 221,
+      "scientific_name": "Grus virgo",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 48
+    },
+    {
+      "common_name": "Rosy Starling",
+      "group": "birds",
+      "observation_count": 304,
+      "rank": 222,
+      "scientific_name": "Pastor roseus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 145108
+    },
+    {
+      "common_name": "Redpoll",
+      "group": "birds",
+      "observation_count": 301,
+      "rank": 223,
+      "scientific_name": "Acanthis flammea",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 145300
+    },
+    {
+      "common_name": "Icterine Warbler",
+      "group": "birds",
+      "observation_count": 299,
+      "rank": 224,
+      "scientific_name": "Hippolais icterina",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 116918
+    },
+    {
+      "common_name": "Sanderling",
+      "group": "birds",
+      "observation_count": 288,
+      "rank": 225,
+      "scientific_name": "Calidris alba",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3849
+    },
+    {
+      "common_name": "Red-necked Grebe",
+      "group": "birds",
+      "observation_count": 288,
+      "rank": 226,
+      "scientific_name": "Podiceps grisegena",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 4224
+    },
+    {
+      "common_name": "Gull-billed Tern",
+      "group": "birds",
+      "observation_count": 278,
+      "rank": 227,
+      "scientific_name": "Gelochelidon nilotica",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144536
+    },
+    {
+      "common_name": "Alpine Swift",
+      "group": "birds",
+      "observation_count": 276,
+      "rank": 228,
+      "scientific_name": "Tachymarptis melba",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 72516
+    },
+    {
+      "common_name": "Eurasian Scops-Owl",
+      "group": "birds",
+      "observation_count": 273,
+      "rank": 229,
+      "scientific_name": "Otus scops",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 20244
+    },
+    {
+      "common_name": "Greater Flamingo",
+      "group": "birds",
+      "observation_count": 272,
+      "rank": 230,
+      "scientific_name": "Phoenicopterus roseus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 73222
+    },
+    {
+      "common_name": "Ruddy Turnstone",
+      "group": "birds",
+      "observation_count": 260,
+      "rank": 231,
+      "scientific_name": "Arenaria interpres",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3938
+    },
+    {
+      "common_name": "Eurasian Woodcock",
+      "group": "birds",
+      "observation_count": 253,
+      "rank": 232,
+      "scientific_name": "Scolopax rusticola",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 3931
+    },
+    {
+      "common_name": "White-headed Duck",
+      "group": "birds",
+      "observation_count": 251,
+      "rank": 233,
+      "scientific_name": "Oxyura leucocephala",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 7081
+    },
+    {
+      "common_name": "Barred Warbler",
+      "group": "birds",
+      "observation_count": 244,
+      "rank": 234,
+      "scientific_name": "Curruca nisoria",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 1289488
+    },
+    {
+      "common_name": "Cirl Bunting",
+      "group": "birds",
+      "observation_count": 237,
+      "rank": 235,
+      "scientific_name": "Emberiza cirlus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 9192
+    },
+    {
+      "common_name": "White-backed Woodpecker",
+      "group": "birds",
+      "observation_count": 236,
+      "rank": 236,
+      "scientific_name": "Dendrocopos leucotos",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 17943
+    },
+    {
+      "common_name": "Short-eared Owl",
+      "group": "birds",
+      "observation_count": 235,
+      "rank": 237,
+      "scientific_name": "Asio flammeus",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 20315
+    },
+    {
+      "common_name": "European Red-rumped Swallow",
+      "group": "birds",
+      "observation_count": 234,
+      "rank": 238,
+      "scientific_name": "Cecropis rufula",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 1584768
+    },
+    {
+      "common_name": "Little Tern",
+      "group": "birds",
+      "observation_count": 233,
+      "rank": 239,
+      "scientific_name": "Sternula albifrons",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144529
+    },
+    {
+      "common_name": "Caspian Tern",
+      "group": "birds",
+      "observation_count": 231,
+      "rank": 240,
+      "scientific_name": "Hydroprogne caspia",
+      "selected": true,
+      "target": 240,
+      "taxon_id": 144537
+    },
+    {
+      "common_name": "Red-breasted Merganser",
+      "group": "birds",
+      "observation_count": 228,
+      "rank": 241,
+      "scientific_name": "Mergus serrator",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 6996
+    },
+    {
+      "common_name": "Eurasian Bittern",
+      "group": "birds",
+      "observation_count": 219,
+      "rank": 242,
+      "scientific_name": "Botaurus stellaris",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 5033
+    },
+    {
+      "common_name": "Eurasian Nightjar",
+      "group": "birds",
+      "observation_count": 217,
+      "rank": 243,
+      "scientific_name": "Caprimulgus europaeus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 19410
+    },
+    {
+      "common_name": "Greater Scaup",
+      "group": "birds",
+      "observation_count": 212,
+      "rank": 244,
+      "scientific_name": "Aythya marila",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 7047
+    },
+    {
+      "common_name": "Corn Crake",
+      "group": "birds",
+      "observation_count": 209,
+      "rank": 245,
+      "scientific_name": "Crex crex",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 443
+    },
+    {
+      "common_name": "Cinereous Vulture",
+      "group": "birds",
+      "observation_count": 206,
+      "rank": 246,
+      "scientific_name": "Aegypius monachus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 5382
+    },
+    {
+      "common_name": "Siberian Stonechat",
+      "group": "birds",
+      "observation_count": 204,
+      "rank": 247,
+      "scientific_name": "Saxicola maurus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 201193
+    },
+    {
+      "common_name": "Marsh Sandpiper",
+      "group": "birds",
+      "observation_count": 199,
+      "rank": 248,
+      "scientific_name": "Tringa stagnatilis",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 3881
+    },
+    {
+      "common_name": "Red-throated Pipit",
+      "group": "birds",
+      "observation_count": 198,
+      "rank": 249,
+      "scientific_name": "Anthus cervinus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 13721
+    },
+    {
+      "common_name": "Temminck's Stint",
+      "group": "birds",
+      "observation_count": 198,
+      "rank": 250,
+      "scientific_name": "Calidris temminckii",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 3837
+    },
+    {
+      "common_name": "Western Barn Owl",
+      "group": "birds",
+      "observation_count": 193,
+      "rank": 251,
+      "scientific_name": "Tyto alba",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 20445
+    },
+    {
+      "common_name": "Pallas's Gull",
+      "group": "birds",
+      "observation_count": 191,
+      "rank": 252,
+      "scientific_name": "Ichthyaetus ichthyaetus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 144521
+    },
+    {
+      "common_name": "European Golden-Plover",
+      "group": "birds",
+      "observation_count": 189,
+      "rank": 253,
+      "scientific_name": "Pluvialis apricaria",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4889
+    },
+    {
+      "common_name": "Woodchat Shrike",
+      "group": "birds",
+      "observation_count": 186,
+      "rank": 254,
+      "scientific_name": "Lanius senator",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 12039
+    },
+    {
+      "common_name": "Ring Ouzel",
+      "group": "birds",
+      "observation_count": 185,
+      "rank": 255,
+      "scientific_name": "Turdus torquatus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 12740
+    },
+    {
+      "common_name": "Horned Grebe",
+      "group": "birds",
+      "observation_count": 178,
+      "rank": 256,
+      "scientific_name": "Podiceps auritus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4209
+    },
+    {
+      "common_name": "Saker Falcon",
+      "group": "birds",
+      "observation_count": 171,
+      "rank": 257,
+      "scientific_name": "Falco cherrug",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4691
+    },
+    {
+      "common_name": "Pallid Harrier",
+      "group": "birds",
+      "observation_count": 170,
+      "rank": 258,
+      "scientific_name": "Circus macrourus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 5178
+    },
+    {
+      "common_name": "Little Crake",
+      "group": "birds",
+      "observation_count": 169,
+      "rank": 259,
+      "scientific_name": "Zapornia parva",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 508919
+    },
+    {
+      "common_name": "Eurasian Whimbrel",
+      "group": "birds",
+      "observation_count": 167,
+      "rank": 260,
+      "scientific_name": "Numenius phaeopus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 3901
+    },
+    {
+      "common_name": "Common Rosefinch",
+      "group": "birds",
+      "observation_count": 164,
+      "rank": 261,
+      "scientific_name": "Carpodacus erythrinus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 9639
+    },
+    {
+      "common_name": "Merlin",
+      "group": "birds",
+      "observation_count": 162,
+      "rank": 262,
+      "scientific_name": "Falco columbarius",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4672
+    },
+    {
+      "common_name": "Rock Bunting",
+      "group": "birds",
+      "observation_count": 151,
+      "rank": 263,
+      "scientific_name": "Emberiza cia",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 9193
+    },
+    {
+      "common_name": "Short-toed Treecreeper",
+      "group": "birds",
+      "observation_count": 148,
+      "rank": 264,
+      "scientific_name": "Certhia brachydactyla",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 7462
+    },
+    {
+      "common_name": "Chukar",
+      "group": "birds",
+      "observation_count": 147,
+      "rank": 265,
+      "scientific_name": "Alectoris chukar",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 846
+    },
+    {
+      "common_name": "Eastern Olivaceous Warbler",
+      "group": "birds",
+      "observation_count": 147,
+      "rank": 266,
+      "scientific_name": "Iduna pallida",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 201180
+    },
+    {
+      "common_name": "Greater Short-toed Lark",
+      "group": "birds",
+      "observation_count": 145,
+      "rank": 267,
+      "scientific_name": "Calandrella brachydactyla",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 578093
+    },
+    {
+      "common_name": "Eastern Imperial Eagle",
+      "group": "birds",
+      "observation_count": 137,
+      "rank": 268,
+      "scientific_name": "Aquila heliaca",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 5071
+    },
+    {
+      "common_name": "Common Quail",
+      "group": "birds",
+      "observation_count": 137,
+      "rank": 269,
+      "scientific_name": "Coturnix coturnix",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 804
+    },
+    {
+      "common_name": "Greater Spotted Eagle",
+      "group": "birds",
+      "observation_count": 135,
+      "rank": 270,
+      "scientific_name": "Clanga clanga",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 201035
+    },
+    {
+      "common_name": "Paddyfield Warbler",
+      "group": "birds",
+      "observation_count": 133,
+      "rank": 271,
+      "scientific_name": "Acrocephalus agricola",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 116791
+    },
+    {
+      "common_name": "River Warbler",
+      "group": "birds",
+      "observation_count": 125,
+      "rank": 272,
+      "scientific_name": "Locustella fluviatilis",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 116938
+    },
+    {
+      "common_name": "Western Cattle-Egret",
+      "group": "birds",
+      "observation_count": 123,
+      "rank": 273,
+      "scientific_name": "Ardea ibis",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 411086
+    },
+    {
+      "common_name": "Red-necked Phalarope",
+      "group": "birds",
+      "observation_count": 122,
+      "rank": 274,
+      "scientific_name": "Phalaropus lobatus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 3959
+    },
+    {
+      "common_name": "Broad-billed Sandpiper",
+      "group": "birds",
+      "observation_count": 121,
+      "rank": 275,
+      "scientific_name": "Calidris falcinellus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 339594
+    },
+    {
+      "common_name": "Velvet Scoter",
+      "group": "birds",
+      "observation_count": 120,
+      "rank": 276,
+      "scientific_name": "Melanitta fusca",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 850858
+    },
+    {
+      "common_name": "Spotted Crake",
+      "group": "birds",
+      "observation_count": 115,
+      "rank": 277,
+      "scientific_name": "Porzana porzana",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 178
+    },
+    {
+      "common_name": "Great Gray Owl",
+      "group": "birds",
+      "observation_count": 115,
+      "rank": 278,
+      "scientific_name": "Strix nebulosa",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 19890
+    },
+    {
+      "common_name": "Horned Lark",
+      "group": "birds",
+      "observation_count": 113,
+      "rank": 279,
+      "scientific_name": "Eremophila alpestris",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 7294
+    },
+    {
+      "common_name": "Black Grouse",
+      "group": "birds",
+      "observation_count": 112,
+      "rank": 280,
+      "scientific_name": "Lyrurus tetrix",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 1289697
+    },
+    {
+      "common_name": "Eurasian Pygmy-Owl",
+      "group": "birds",
+      "observation_count": 108,
+      "rank": 281,
+      "scientific_name": "Glaucidium passerinum",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 19848
+    },
+    {
+      "common_name": "Alpine Accentor",
+      "group": "birds",
+      "observation_count": 108,
+      "rank": 282,
+      "scientific_name": "Prunella collaris",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 13996
+    },
+    {
+      "common_name": "Levant Sparrowhawk",
+      "group": "birds",
+      "observation_count": 108,
+      "rank": 283,
+      "scientific_name": "Tachyspiza brevipes",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 1581937
+    },
+    {
+      "common_name": "Red-throated Loon",
+      "group": "birds",
+      "observation_count": 106,
+      "rank": 284,
+      "scientific_name": "Gavia stellata",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4627
+    },
+    {
+      "common_name": "Eurasian Stone-curlew",
+      "group": "birds",
+      "observation_count": 103,
+      "rank": 285,
+      "scientific_name": "Burhinus oedicnemus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4923
+    },
+    {
+      "common_name": "Red-breasted Goose",
+      "group": "birds",
+      "observation_count": 102,
+      "rank": 286,
+      "scientific_name": "Branta ruficollis",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 7102
+    },
+    {
+      "common_name": "Eurasian Three-toed Woodpecker",
+      "group": "birds",
+      "observation_count": 100,
+      "rank": 287,
+      "scientific_name": "Picoides tridactylus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 17669
+    },
+    {
+      "common_name": "Long-tailed Duck",
+      "group": "birds",
+      "observation_count": 96,
+      "rank": 288,
+      "scientific_name": "Clangula hyemalis",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 7170
+    },
+    {
+      "common_name": "Snow Bunting",
+      "group": "birds",
+      "observation_count": 95,
+      "rank": 289,
+      "scientific_name": "Plectrophenax nivalis",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 117059
+    },
+    {
+      "common_name": "Hazel Grouse",
+      "group": "birds",
+      "observation_count": 93,
+      "rank": 290,
+      "scientific_name": "Tetrastes bonasia",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 558443
+    },
+    {
+      "common_name": "Taiga Bean Goose",
+      "group": "birds",
+      "observation_count": 90,
+      "rank": 291,
+      "scientific_name": "Anser fabalis",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 7009
+    },
+    {
+      "common_name": "Golden Eagle",
+      "group": "birds",
+      "observation_count": 87,
+      "rank": 292,
+      "scientific_name": "Aquila chrysaetos",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 5074
+    },
+    {
+      "common_name": "Western Capercaillie",
+      "group": "birds",
+      "observation_count": 87,
+      "rank": 293,
+      "scientific_name": "Tetrao urogallus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 1026
+    },
+    {
+      "common_name": "Yelkouan Shearwater",
+      "group": "birds",
+      "observation_count": 85,
+      "rank": 294,
+      "scientific_name": "Puffinus yelkouan",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4109
+    },
+    {
+      "common_name": "Eurasian Crag-Martin",
+      "group": "birds",
+      "observation_count": 76,
+      "rank": 295,
+      "scientific_name": "Ptyonoprogne rupestris",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 144788
+    },
+    {
+      "common_name": "Sombre Tit",
+      "group": "birds",
+      "observation_count": 75,
+      "rank": 296,
+      "scientific_name": "Poecile lugubris",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 144808
+    },
+    {
+      "common_name": "Common Scoter",
+      "group": "birds",
+      "observation_count": 66,
+      "rank": 297,
+      "scientific_name": "Melanitta nigra",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 144221
+    },
+    {
+      "common_name": "Eastern Black-eared Wheatear",
+      "group": "birds",
+      "observation_count": 59,
+      "rank": 298,
+      "scientific_name": "Oenanthe melanoleuca",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 1286971
+    },
+    {
+      "common_name": "Tundra Bean Goose",
+      "group": "birds",
+      "observation_count": 58,
+      "rank": 299,
+      "scientific_name": "Anser serrirostris",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 144423
+    },
+    {
+      "common_name": "Jack Snipe",
+      "group": "birds",
+      "observation_count": 57,
+      "rank": 300,
+      "scientific_name": "Lymnocryptes minimus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 3911
+    },
+    {
+      "common_name": "Red Knot",
+      "group": "birds",
+      "observation_count": 55,
+      "rank": 301,
+      "scientific_name": "Calidris canutus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 3845
+    },
+    {
+      "common_name": "Lesser Kestrel",
+      "group": "birds",
+      "observation_count": 55,
+      "rank": 302,
+      "scientific_name": "Falco naumanni",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 59845
+    },
+    {
+      "common_name": "Barnacle Goose",
+      "group": "birds",
+      "observation_count": 54,
+      "rank": 303,
+      "scientific_name": "Branta leucopsis",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 7101
+    },
+    {
+      "common_name": "Eurasian Eagle-Owl",
+      "group": "birds",
+      "observation_count": 54,
+      "rank": 304,
+      "scientific_name": "Bubo bubo",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 20059
+    },
+    {
+      "common_name": "Egyptian Vulture",
+      "group": "birds",
+      "observation_count": 54,
+      "rank": 305,
+      "scientific_name": "Neophron percnopterus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 5361
+    },
+    {
+      "common_name": "Terek Sandpiper",
+      "group": "birds",
+      "observation_count": 53,
+      "rank": 306,
+      "scientific_name": "Xenus cinereus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 3969
+    },
+    {
+      "common_name": "Great Black-backed Gull",
+      "group": "birds",
+      "observation_count": 52,
+      "rank": 307,
+      "scientific_name": "Larus marinus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4368
+    },
+    {
+      "common_name": "Red Kite",
+      "group": "birds",
+      "observation_count": 52,
+      "rank": 308,
+      "scientific_name": "Milvus milvus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 5267
+    },
+    {
+      "common_name": "Moustached Warbler",
+      "group": "birds",
+      "observation_count": 48,
+      "rank": 309,
+      "scientific_name": "Acrocephalus melanopogon",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 116799
+    },
+    {
+      "common_name": "Bar-tailed Godwit",
+      "group": "birds",
+      "observation_count": 48,
+      "rank": 310,
+      "scientific_name": "Limosa lapponica",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 3951
+    },
+    {
+      "common_name": "Cetti's Warbler",
+      "group": "birds",
+      "observation_count": 47,
+      "rank": 311,
+      "scientific_name": "Cettia cetti",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 116858
+    },
+    {
+      "common_name": "Tundra Swan",
+      "group": "birds",
+      "observation_count": 47,
+      "rank": 312,
+      "scientific_name": "Cygnus columbianus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 6917
+    },
+    {
+      "common_name": "Wallcreeper",
+      "group": "birds",
+      "observation_count": 44,
+      "rank": 313,
+      "scientific_name": "Tichodroma muraria",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 14840
+    },
+    {
+      "common_name": "Great Snipe",
+      "group": "birds",
+      "observation_count": 43,
+      "rank": 314,
+      "scientific_name": "Gallinago media",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 3919
+    },
+    {
+      "common_name": "Rufous-tailed Rock-Thrush",
+      "group": "birds",
+      "observation_count": 43,
+      "rank": 315,
+      "scientific_name": "Monticola saxatilis",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 13140
+    },
+    {
+      "common_name": "Twite",
+      "group": "birds",
+      "observation_count": 40,
+      "rank": 316,
+      "scientific_name": "Linaria flavirostris",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 558633
+    },
+    {
+      "common_name": "Parasitic Jaeger",
+      "group": "birds",
+      "observation_count": 40,
+      "rank": 317,
+      "scientific_name": "Stercorarius parasiticus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4489
+    },
+    {
+      "common_name": "Pallid Swift",
+      "group": "birds",
+      "observation_count": 39,
+      "rank": 318,
+      "scientific_name": "Apus pallidus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 6643
+    },
+    {
+      "common_name": "Common Eider",
+      "group": "birds",
+      "observation_count": 37,
+      "rank": 319,
+      "scientific_name": "Somateria mollissima",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 7024
+    },
+    {
+      "common_name": "Aquatic Warbler",
+      "group": "birds",
+      "observation_count": 35,
+      "rank": 320,
+      "scientific_name": "Acrocephalus paludicola",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 117181
+    },
+    {
+      "common_name": "Common Grasshopper Warbler",
+      "group": "birds",
+      "observation_count": 35,
+      "rank": 321,
+      "scientific_name": "Locustella naevia",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 116941
+    },
+    {
+      "common_name": "Greenish Warbler",
+      "group": "birds",
+      "observation_count": 34,
+      "rank": 322,
+      "scientific_name": "Phylloscopus trochiloides",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 117054
+    },
+    {
+      "common_name": "Azure Tit",
+      "group": "birds",
+      "observation_count": 29,
+      "rank": 323,
+      "scientific_name": "Cyanistes cyanus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 144851
+    },
+    {
+      "common_name": "Blyth's Reed Warbler",
+      "group": "birds",
+      "observation_count": 28,
+      "rank": 324,
+      "scientific_name": "Acrocephalus dumetorum",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 116797
+    },
+    {
+      "common_name": "Lesser White-fronted Goose",
+      "group": "birds",
+      "observation_count": 28,
+      "rank": 325,
+      "scientific_name": "Anser erythropus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 7013
+    },
+    {
+      "common_name": "Boreal Owl",
+      "group": "birds",
+      "observation_count": 26,
+      "rank": 326,
+      "scientific_name": "Aegolius funereus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 20359
+    },
+    {
+      "common_name": "Semicollared Flycatcher",
+      "group": "birds",
+      "observation_count": 26,
+      "rank": 327,
+      "scientific_name": "Ficedula semitorquata",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 13126
+    },
+    {
+      "common_name": "Red Phalarope",
+      "group": "birds",
+      "observation_count": 25,
+      "rank": 328,
+      "scientific_name": "Phalaropus fulicarius",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 73203
+    },
+    {
+      "common_name": "Black-legged Kittiwake",
+      "group": "birds",
+      "observation_count": 24,
+      "rank": 329,
+      "scientific_name": "Rissa tridactyla",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4494
+    },
+    {
+      "common_name": "Hume's Leaf Warbler",
+      "group": "birds",
+      "observation_count": 23,
+      "rank": 330,
+      "scientific_name": "Phylloscopus humei",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 117026
+    },
+    {
+      "common_name": "Little Bustard",
+      "group": "birds",
+      "observation_count": 20,
+      "rank": 331,
+      "scientific_name": "Tetrax tetrax",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 132
+    },
+    {
+      "common_name": "Blue Rock-Thrush",
+      "group": "birds",
+      "observation_count": 19,
+      "rank": 332,
+      "scientific_name": "Monticola solitarius",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 13141
+    },
+    {
+      "common_name": "White-tailed Lapwing",
+      "group": "birds",
+      "observation_count": 19,
+      "rank": 333,
+      "scientific_name": "Vanellus leucurus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4860
+    },
+    {
+      "common_name": "Masked Shrike",
+      "group": "birds",
+      "observation_count": 18,
+      "rank": 334,
+      "scientific_name": "Lanius nubicus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 12023
+    },
+    {
+      "common_name": "Eurasian Dotterel",
+      "group": "birds",
+      "observation_count": 17,
+      "rank": 335,
+      "scientific_name": "Eudromias morinellus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4788
+    },
+    {
+      "common_name": "Pallas's Leaf Warbler",
+      "group": "birds",
+      "observation_count": 17,
+      "rank": 336,
+      "scientific_name": "Phylloscopus proregulus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 117041
+    },
+    {
+      "common_name": "Yellow-billed Chough",
+      "group": "birds",
+      "observation_count": 17,
+      "rank": 337,
+      "scientific_name": "Pyrrhocorax graculus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 8350
+    },
+    {
+      "common_name": "Black-winged Pratincole",
+      "group": "birds",
+      "observation_count": 16,
+      "rank": 338,
+      "scientific_name": "Glareola nordmanni",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4605
+    },
+    {
+      "common_name": "Eastern Orphean Warbler",
+      "group": "birds",
+      "observation_count": 14,
+      "rank": 339,
+      "scientific_name": "Curruca crassirostris",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 1289479
+    },
+    {
+      "common_name": "Olive-tree Warbler",
+      "group": "birds",
+      "observation_count": 14,
+      "rank": 340,
+      "scientific_name": "Hippolais olivetorum",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 116920
+    },
+    {
+      "common_name": "Yellow-browed Warbler",
+      "group": "birds",
+      "observation_count": 14,
+      "rank": 341,
+      "scientific_name": "Phylloscopus inornatus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 117028
+    },
+    {
+      "common_name": "Eastern Subalpine Warbler",
+      "group": "birds",
+      "observation_count": 13,
+      "rank": 342,
+      "scientific_name": "Curruca cantillans",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 1289200
+    },
+    {
+      "common_name": "Eleonora's Falcon",
+      "group": "birds",
+      "observation_count": 13,
+      "rank": 343,
+      "scientific_name": "Falco eleonorae",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4671
+    },
+    {
+      "common_name": "Booted Warbler",
+      "group": "birds",
+      "observation_count": 13,
+      "rank": 344,
+      "scientific_name": "Iduna caligata",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 201178
+    },
+    {
+      "common_name": "Blue-cheeked Bee-eater",
+      "group": "birds",
+      "observation_count": 11,
+      "rank": 345,
+      "scientific_name": "Merops persicus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 2245
+    },
+    {
+      "common_name": "Lapland Longspur",
+      "group": "birds",
+      "observation_count": 10,
+      "rank": 346,
+      "scientific_name": "Calcarius lapponicus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 116840
+    },
+    {
+      "common_name": "Common Loon",
+      "group": "birds",
+      "observation_count": 10,
+      "rank": 347,
+      "scientific_name": "Gavia immer",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4626
+    },
+    {
+      "common_name": "Sardinian Warbler",
+      "group": "birds",
+      "observation_count": 8,
+      "rank": 348,
+      "scientific_name": "Curruca melanocephala",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 1289472
+    },
+    {
+      "common_name": "Rustic Bunting",
+      "group": "birds",
+      "observation_count": 8,
+      "rank": 349,
+      "scientific_name": "Schoeniclus rusticus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 1081583
+    },
+    {
+      "common_name": "Steppe Eagle",
+      "group": "birds",
+      "observation_count": 7,
+      "rank": 350,
+      "scientific_name": "Aquila nipalensis",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 5083
+    },
+    {
+      "common_name": "Spur-winged Lapwing",
+      "group": "birds",
+      "observation_count": 7,
+      "rank": 351,
+      "scientific_name": "Vanellus spinosus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4866
+    },
+    {
+      "common_name": "Sabine's Gull",
+      "group": "birds",
+      "observation_count": 7,
+      "rank": 352,
+      "scientific_name": "Xema sabini",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4571
+    },
+    {
+      "common_name": "Turkestan Short-toed Lark",
+      "group": "birds",
+      "observation_count": 6,
+      "rank": 353,
+      "scientific_name": "Alaudala heinei",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 1287022
+    },
+    {
+      "common_name": "Western Rock Nuthatch",
+      "group": "birds",
+      "observation_count": 6,
+      "rank": 354,
+      "scientific_name": "Sitta neumayer",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 14811
+    },
+    {
+      "common_name": "Oriental Turtle-Dove",
+      "group": "birds",
+      "observation_count": 6,
+      "rank": 355,
+      "scientific_name": "Streptopelia orientalis",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 2927
+    },
+    {
+      "common_name": "Red-flanked Bluetail",
+      "group": "birds",
+      "observation_count": 6,
+      "rank": 356,
+      "scientific_name": "Tarsiger cyanurus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 210941
+    },
+    {
+      "common_name": "Rock Partridge",
+      "group": "birds",
+      "observation_count": 5,
+      "rank": 357,
+      "scientific_name": "Alectoris graeca",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 863
+    },
+    {
+      "common_name": "Pine Bunting",
+      "group": "birds",
+      "observation_count": 5,
+      "rank": 358,
+      "scientific_name": "Emberiza leucocephalos",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 9210
+    },
+    {
+      "common_name": "Yellow-billed Loon",
+      "group": "birds",
+      "observation_count": 5,
+      "rank": 359,
+      "scientific_name": "Gavia adamsii",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4622
+    },
+    {
+      "common_name": "Eastern Bonelli's Warbler",
+      "group": "birds",
+      "observation_count": 5,
+      "rank": 360,
+      "scientific_name": "Phylloscopus orientalis",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 144923
+    },
+    {
+      "common_name": "Pomarine Jaeger",
+      "group": "birds",
+      "observation_count": 5,
+      "rank": 361,
+      "scientific_name": "Stercorarius pomarinus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4491
+    },
+    {
+      "common_name": "Baillon's Crake",
+      "group": "birds",
+      "observation_count": 5,
+      "rank": 362,
+      "scientific_name": "Zapornia pusilla",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 508920
+    },
+    {
+      "common_name": "Pink-footed Goose",
+      "group": "birds",
+      "observation_count": 4,
+      "rank": 363,
+      "scientific_name": "Anser brachyrhynchus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 7007
+    },
+    {
+      "common_name": "Rock Pipit",
+      "group": "birds",
+      "observation_count": 4,
+      "rank": 364,
+      "scientific_name": "Anthus petrosus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 13734
+    },
+    {
+      "common_name": "Richard's Pipit",
+      "group": "birds",
+      "observation_count": 4,
+      "rank": 365,
+      "scientific_name": "Anthus richardi",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 13726
+    },
+    {
+      "common_name": "Great Spotted Cuckoo",
+      "group": "birds",
+      "observation_count": 4,
+      "rank": 366,
+      "scientific_name": "Clamator glandarius",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 1787
+    },
+    {
+      "common_name": "Pallas's Fish-Eagle",
+      "group": "birds",
+      "observation_count": 4,
+      "rank": 367,
+      "scientific_name": "Haliaeetus leucoryphus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 5312
+    },
+    {
+      "common_name": "Desert Wheatear",
+      "group": "birds",
+      "observation_count": 4,
+      "rank": 368,
+      "scientific_name": "Oenanthe deserti",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 12842
+    },
+    {
+      "common_name": "Laughing Dove",
+      "group": "birds",
+      "observation_count": 4,
+      "rank": 369,
+      "scientific_name": "Spilopelia senegalensis",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 1455922
+    },
+    {
+      "common_name": "Arctic Tern",
+      "group": "birds",
+      "observation_count": 4,
+      "rank": 370,
+      "scientific_name": "Sterna paradisaea",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4449
+    },
+    {
+      "common_name": "Sociable Lapwing",
+      "group": "birds",
+      "observation_count": 4,
+      "rank": 371,
+      "scientific_name": "Vanellus gregarius",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4858
+    },
+    {
+      "common_name": "Audouin's Gull",
+      "group": "birds",
+      "observation_count": 3,
+      "rank": 372,
+      "scientific_name": "Ichthyaetus audouinii",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 144522
+    },
+    {
+      "common_name": "Glaucous Gull",
+      "group": "birds",
+      "observation_count": 3,
+      "rank": 373,
+      "scientific_name": "Larus hyperboreus",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4349
+    },
+    {
+      "common_name": "Western Bonelli's Warbler",
+      "group": "birds",
+      "observation_count": 3,
+      "rank": 374,
+      "scientific_name": "Phylloscopus bonelli",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 117007
+    },
+    {
+      "common_name": "Great Skua",
+      "group": "birds",
+      "observation_count": 3,
+      "rank": 375,
+      "scientific_name": "Stercorarius skua",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 144297
+    },
+    {
+      "common_name": "Iceland Gull",
+      "group": "birds",
+      "observation_count": 2,
+      "rank": 376,
+      "scientific_name": "Larus glaucoides",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4361
+    },
+    {
+      "common_name": "Rock Sparrow",
+      "group": "birds",
+      "observation_count": 2,
+      "rank": 377,
+      "scientific_name": "Petronia petronia",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 14076
+    },
+    {
+      "common_name": "Pacific Golden-Plover",
+      "group": "birds",
+      "observation_count": 2,
+      "rank": 378,
+      "scientific_name": "Pluvialis fulva",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 4896
+    },
+    {
+      "common_name": "Red-billed Chough",
+      "group": "birds",
+      "observation_count": 2,
+      "rank": 379,
+      "scientific_name": "Pyrrhocorax pyrrhocorax",
+      "selected": false,
+      "target": 240,
+      "taxon_id": 8349
+    },
+    {
+      "common_name": "grass snake",
+      "group": "reptiles",
+      "observation_count": 3499,
+      "rank": 1,
+      "scientific_name": "Natrix natrix",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 966787
+    },
+    {
+      "common_name": "Sand Lizard",
+      "group": "reptiles",
+      "observation_count": 3471,
+      "rank": 2,
+      "scientific_name": "Lacerta agilis",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 35912
+    },
+    {
+      "common_name": "Green Lizard",
+      "group": "reptiles",
+      "observation_count": 3335,
+      "rank": 3,
+      "scientific_name": "Lacerta viridis",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 35854
+    },
+    {
+      "common_name": "European Pond Turtle",
+      "group": "reptiles",
+      "observation_count": 2882,
+      "rank": 4,
+      "scientific_name": "Emys orbicularis",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 39867
+    },
+    {
+      "common_name": "Common Wall Lizard",
+      "group": "reptiles",
+      "observation_count": 2725,
+      "rank": 5,
+      "scientific_name": "Podarcis muralis",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 55990
+    },
+    {
+      "common_name": "Eastern Slowworm",
+      "group": "reptiles",
+      "observation_count": 1687,
+      "rank": 6,
+      "scientific_name": "Anguis colchica",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 145895
+    },
+    {
+      "common_name": "Tessellated Water Snake",
+      "group": "reptiles",
+      "observation_count": 1599,
+      "rank": 7,
+      "scientific_name": "Natrix tessellata",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 64346
+    },
+    {
+      "common_name": "Balkan Wall Lizard",
+      "group": "reptiles",
+      "observation_count": 1122,
+      "rank": 8,
+      "scientific_name": "Podarcis tauricus",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 73920
+    },
+    {
+      "common_name": "Viviparous Lizard",
+      "group": "reptiles",
+      "observation_count": 984,
+      "rank": 9,
+      "scientific_name": "Zootoca vivipara",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 35453
+    },
+    {
+      "common_name": "Smooth Snake",
+      "group": "reptiles",
+      "observation_count": 848,
+      "rank": 10,
+      "scientific_name": "Coronella austriaca",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 26904
+    },
+    {
+      "common_name": "Caspian Whipsnake",
+      "group": "reptiles",
+      "observation_count": 782,
+      "rank": 11,
+      "scientific_name": "Dolichophis caspius",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 99496
+    },
+    {
+      "common_name": "Greek Tortoise",
+      "group": "reptiles",
+      "observation_count": 773,
+      "rank": 12,
+      "scientific_name": "Testudo graeca",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 40023
+    },
+    {
+      "common_name": "Crimean Rock Lizard",
+      "group": "reptiles",
+      "observation_count": 658,
+      "rank": 13,
+      "scientific_name": "Darevskia lindholmi",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 35394
+    },
+    {
+      "common_name": "Hermann's Tortoise",
+      "group": "reptiles",
+      "observation_count": 634,
+      "rank": 14,
+      "scientific_name": "Testudo hermanni",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 71212
+    },
+    {
+      "common_name": "Adder",
+      "group": "reptiles",
+      "observation_count": 612,
+      "rank": 15,
+      "scientific_name": "Vipera berus",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 966698
+    },
+    {
+      "common_name": "Aesculapian Snake",
+      "group": "reptiles",
+      "observation_count": 573,
+      "rank": 16,
+      "scientific_name": "Zamenis longissimus",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 74009
+    },
+    {
+      "common_name": "Kotschy's Gecko",
+      "group": "reptiles",
+      "observation_count": 375,
+      "rank": 17,
+      "scientific_name": "Mediodactylus kotschyi",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 146280
+    },
+    {
+      "common_name": "East-Four-lined Ratsnake",
+      "group": "reptiles",
+      "observation_count": 364,
+      "rank": 18,
+      "scientific_name": "Elaphe sauromates",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 30285
+    },
+    {
+      "common_name": "Mediterranean Thin-toed Gecko",
+      "group": "reptiles",
+      "observation_count": 289,
+      "rank": 19,
+      "scientific_name": "Mediodactylus danilewskii",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 738117
+    },
+    {
+      "common_name": "Long-nosed Viper",
+      "group": "reptiles",
+      "observation_count": 248,
+      "rank": 20,
+      "scientific_name": "Vipera ammodytes",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 1701177
+    },
+    {
+      "common_name": "Common Slowworm",
+      "group": "reptiles",
+      "observation_count": 244,
+      "rank": 21,
+      "scientific_name": "Anguis fragilis",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 343021
+    },
+    {
+      "common_name": "Steppe Viper",
+      "group": "reptiles",
+      "observation_count": 241,
+      "rank": 22,
+      "scientific_name": "Vipera renardi",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 114991
+    },
+    {
+      "common_name": "Steppe Runner",
+      "group": "reptiles",
+      "observation_count": 221,
+      "rank": 23,
+      "scientific_name": "Eremias arguta",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 36023
+    },
+    {
+      "common_name": "European Glass Lizard",
+      "group": "reptiles",
+      "observation_count": 210,
+      "rank": 24,
+      "scientific_name": "Pseudopus apodus",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 31975
+    },
+    {
+      "common_name": "European Copper Skink",
+      "group": "reptiles",
+      "observation_count": 180,
+      "rank": 25,
+      "scientific_name": "Ablepharus kitaibelii",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 73585
+    },
+    {
+      "common_name": "Nikolsky's Viper",
+      "group": "reptiles",
+      "observation_count": 114,
+      "rank": 26,
+      "scientific_name": "Vipera nikolskii",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 114990
+    },
+    {
+      "common_name": "Eastern Nose-horned Viper",
+      "group": "reptiles",
+      "observation_count": 101,
+      "rank": 27,
+      "scientific_name": "Vipera meridionalis",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 1701178
+    },
+    {
+      "common_name": "Meadow Lizard",
+      "group": "reptiles",
+      "observation_count": 99,
+      "rank": 28,
+      "scientific_name": "Darevskia praticola",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 35383
+    },
+    {
+      "common_name": "Erhard's Wall Lizard",
+      "group": "reptiles",
+      "observation_count": 58,
+      "rank": 29,
+      "scientific_name": "Podarcis erhardii",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 35677
+    },
+    {
+      "common_name": "East Aegean Green Lizard",
+      "group": "reptiles",
+      "observation_count": 48,
+      "rank": 30,
+      "scientific_name": "Lacerta diplochondrodes",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 1223390
+    },
+    {
+      "common_name": "Eastern Montpellier Snake",
+      "group": "reptiles",
+      "observation_count": 34,
+      "rank": 31,
+      "scientific_name": "Malpolon insignitus",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 29450
+    },
+    {
+      "common_name": "European Ratsnake",
+      "group": "reptiles",
+      "observation_count": 30,
+      "rank": 32,
+      "scientific_name": "Zamenis situla",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 74011
+    },
+    {
+      "common_name": "Eurasian Blind Snake",
+      "group": "reptiles",
+      "observation_count": 27,
+      "rank": 33,
+      "scientific_name": "Xerotyphlops vermicularis",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 514727
+    },
+    {
+      "common_name": "Steppe Ratsnake",
+      "group": "reptiles",
+      "observation_count": 22,
+      "rank": 34,
+      "scientific_name": "Elaphe dione",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 30282
+    },
+    {
+      "common_name": "Western Caspian Turtle",
+      "group": "reptiles",
+      "observation_count": 19,
+      "rank": 35,
+      "scientific_name": "Mauremys rivulata",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 105329
+    },
+    {
+      "common_name": "Red Whip Snake",
+      "group": "reptiles",
+      "observation_count": 19,
+      "rank": 36,
+      "scientific_name": "Platyceps collaris",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 73909
+    },
+    {
+      "common_name": "Javelin Sand Boa",
+      "group": "reptiles",
+      "observation_count": 15,
+      "rank": 37,
+      "scientific_name": "Eryx jaculus",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 100411
+    },
+    {
+      "common_name": "Dahl's Whip Snake",
+      "group": "reptiles",
+      "observation_count": 15,
+      "rank": 38,
+      "scientific_name": "Platyceps najadum",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 73910
+    },
+    {
+      "common_name": "Four-lined Snake",
+      "group": "reptiles",
+      "observation_count": 11,
+      "rank": 39,
+      "scientific_name": "Elaphe quatuorlineata",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 30237
+    },
+    {
+      "common_name": "Meadow Viper",
+      "group": "reptiles",
+      "observation_count": 11,
+      "rank": 40,
+      "scientific_name": "Vipera ursinii",
+      "selected": true,
+      "target": 40,
+      "taxon_id": 30901
+    },
+    {
+      "common_name": "Balkan Green Lizard",
+      "group": "reptiles",
+      "observation_count": 8,
+      "rank": 41,
+      "scientific_name": "Lacerta trilineata",
+      "selected": false,
+      "target": 40,
+      "taxon_id": 35871
+    },
+    {
+      "common_name": "Cat Snake",
+      "group": "reptiles",
+      "observation_count": 7,
+      "rank": 42,
+      "scientific_name": "Telescopus fallax",
+      "selected": false,
+      "target": 40,
+      "taxon_id": 64078
+    },
+    {
+      "common_name": "Mediterranean House Gecko",
+      "group": "reptiles",
+      "observation_count": 5,
+      "rank": 43,
+      "scientific_name": "Hemidactylus turcicus",
+      "selected": false,
+      "target": 40,
+      "taxon_id": 34435
+    },
+    {
+      "common_name": "Blue-throated Keeled Lizard",
+      "group": "reptiles",
+      "observation_count": 3,
+      "rank": 44,
+      "scientific_name": "Algyroides nigropunctatus",
+      "selected": false,
+      "target": 40,
+      "taxon_id": 36052
+    },
+    {
+      "common_name": "Sharp-snouted Rock Lizard",
+      "group": "reptiles",
+      "observation_count": 1,
+      "rank": 45,
+      "scientific_name": "Dalmatolacerta oxycephala",
+      "selected": false,
+      "target": 40,
+      "taxon_id": 73747
+    },
+    {
+      "common_name": "Balkan Whip Snake",
+      "group": "reptiles",
+      "observation_count": 1,
+      "rank": 46,
+      "scientific_name": "Hierophis gemonensis",
+      "selected": false,
+      "target": 40,
+      "taxon_id": 29917
+    },
+    {
+      "common_name": "Snake-eyed Lizard",
+      "group": "reptiles",
+      "observation_count": 1,
+      "rank": 47,
+      "scientific_name": "Ophisops elegans",
+      "selected": false,
+      "target": 40,
+      "taxon_id": 35760
+    },
+    {
+      "common_name": "European Perch",
+      "group": "fish",
+      "observation_count": 678,
+      "rank": 1,
+      "scientific_name": "Perca fluviatilis",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 109062
+    },
+    {
+      "common_name": "Common Rudd",
+      "group": "fish",
+      "observation_count": 528,
+      "rank": 2,
+      "scientific_name": "Scardinius erythrophthalmus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 112118
+    },
+    {
+      "common_name": "Bleak",
+      "group": "fish",
+      "observation_count": 454,
+      "rank": 3,
+      "scientific_name": "Alburnus alburnus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 93611
+    },
+    {
+      "common_name": "Common Roach",
+      "group": "fish",
+      "observation_count": 418,
+      "rank": 4,
+      "scientific_name": "Rutilus rutilus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 69989
+    },
+    {
+      "common_name": "European Chub",
+      "group": "fish",
+      "observation_count": 402,
+      "rank": 5,
+      "scientific_name": "Squalius cephalus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 113003
+    },
+    {
+      "common_name": "Northern Pike",
+      "group": "fish",
+      "observation_count": 394,
+      "rank": 6,
+      "scientific_name": "Esox lucius",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 55387
+    },
+    {
+      "common_name": "Round Goby",
+      "group": "fish",
+      "observation_count": 241,
+      "rank": 7,
+      "scientific_name": "Neogobius melanostomus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 106743
+    },
+    {
+      "common_name": "Monkey Goby",
+      "group": "fish",
+      "observation_count": 220,
+      "rank": 8,
+      "scientific_name": "Neogobius fluviatilis",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 106742
+    },
+    {
+      "common_name": "Silver Bream",
+      "group": "fish",
+      "observation_count": 208,
+      "rank": 9,
+      "scientific_name": "Blicca bjoerkna",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 95811
+    },
+    {
+      "common_name": "Common Bream",
+      "group": "fish",
+      "observation_count": 203,
+      "rank": 10,
+      "scientific_name": "Abramis brama",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 92984
+    },
+    {
+      "common_name": "European Bitterling",
+      "group": "fish",
+      "observation_count": 189,
+      "rank": 11,
+      "scientific_name": "Rhodeus amarus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 111757
+    },
+    {
+      "common_name": "Zander",
+      "group": "fish",
+      "observation_count": 143,
+      "rank": 12,
+      "scientific_name": "Sander lucioperca",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 48156
+    },
+    {
+      "common_name": "Black-striped Pipefish",
+      "group": "fish",
+      "observation_count": 127,
+      "rank": 13,
+      "scientific_name": "Syngnathus abaster",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 113578
+    },
+    {
+      "common_name": "Rusty Blenny",
+      "group": "fish",
+      "observation_count": 117,
+      "rank": 14,
+      "scientific_name": "Parablennius sanguinolentus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 118686
+    },
+    {
+      "common_name": "Spined Loach",
+      "group": "fish",
+      "observation_count": 111,
+      "rank": 15,
+      "scientific_name": "Cobitis taenia",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 98114
+    },
+    {
+      "common_name": "Ruffe",
+      "group": "fish",
+      "observation_count": 109,
+      "rank": 16,
+      "scientific_name": "Gymnocephalus cernua",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 101887
+    },
+    {
+      "common_name": "Sunbleak",
+      "group": "fish",
+      "observation_count": 106,
+      "rank": 17,
+      "scientific_name": "Leucaspius delineatus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 104519
+    },
+    {
+      "common_name": "Wels Catfish",
+      "group": "fish",
+      "observation_count": 106,
+      "rank": 18,
+      "scientific_name": "Silurus glanis",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 112581
+    },
+    {
+      "common_name": "Tench",
+      "group": "fish",
+      "observation_count": 97,
+      "rank": 19,
+      "scientific_name": "Tinca tinca",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 114177
+    },
+    {
+      "common_name": "Common Gudgeon",
+      "group": "fish",
+      "observation_count": 95,
+      "rank": 20,
+      "scientific_name": "Gobio gobio",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 101585
+    },
+    {
+      "common_name": "Threespine Stickleback",
+      "group": "fish",
+      "observation_count": 77,
+      "rank": 21,
+      "scientific_name": "Gasterosteus aculeatus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 48403
+    },
+    {
+      "common_name": "Asp",
+      "group": "fish",
+      "observation_count": 76,
+      "rank": 22,
+      "scientific_name": "Leuciscus aspius",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 613166
+    },
+    {
+      "common_name": "Phoxinus marsilii",
+      "group": "fish",
+      "observation_count": 68,
+      "rank": 23,
+      "scientific_name": "Phoxinus marsilii",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 1316250
+    },
+    {
+      "common_name": "Racer Goby",
+      "group": "fish",
+      "observation_count": 66,
+      "rank": 24,
+      "scientific_name": "Babka gymnotrachelus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 95020
+    },
+    {
+      "common_name": "Long-snouted Seahorse",
+      "group": "fish",
+      "observation_count": 61,
+      "rank": 25,
+      "scientific_name": "Hippocampus guttulatus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 102821
+    },
+    {
+      "common_name": "Western Tubenose Goby",
+      "group": "fish",
+      "observation_count": 61,
+      "rank": 26,
+      "scientific_name": "Proterorhinus semilunaris",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 110671
+    },
+    {
+      "common_name": "Brown Trout",
+      "group": "fish",
+      "observation_count": 61,
+      "rank": 27,
+      "scientific_name": "Salmo trutta",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 47518
+    },
+    {
+      "common_name": "Common Dace",
+      "group": "fish",
+      "observation_count": 59,
+      "rank": 28,
+      "scientific_name": "Leuciscus leuciscus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 104526
+    },
+    {
+      "common_name": "Sphinx Blenny",
+      "group": "fish",
+      "observation_count": 56,
+      "rank": 29,
+      "scientific_name": "Aidablennius sphynx",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 118693
+    },
+    {
+      "common_name": "Taran",
+      "group": "fish",
+      "observation_count": 55,
+      "rank": 30,
+      "scientific_name": "Rutilus heckelii",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 111893
+    },
+    {
+      "common_name": "Peacock Blenny",
+      "group": "fish",
+      "observation_count": 53,
+      "rank": 31,
+      "scientific_name": "Salaria pavo",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 118688
+    },
+    {
+      "common_name": "Black Scorpionfish",
+      "group": "fish",
+      "observation_count": 46,
+      "rank": 32,
+      "scientific_name": "Scorpaena porcus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 118631
+    },
+    {
+      "common_name": "Common Barbel",
+      "group": "fish",
+      "observation_count": 45,
+      "rank": 33,
+      "scientific_name": "Barbus barbus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 95147
+    },
+    {
+      "common_name": "Knout Goby",
+      "group": "fish",
+      "observation_count": 43,
+      "rank": 34,
+      "scientific_name": "Mesogobius batrachocephalus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 105631
+    },
+    {
+      "common_name": "Ocellated Wrasse",
+      "group": "fish",
+      "observation_count": 42,
+      "rank": 35,
+      "scientific_name": "Symphodus ocellatus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 113534
+    },
+    {
+      "common_name": "Broadnosed Pipefish",
+      "group": "fish",
+      "observation_count": 42,
+      "rank": 36,
+      "scientific_name": "Syngnathus typhle",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 118625
+    },
+    {
+      "common_name": "Common Nase",
+      "group": "fish",
+      "observation_count": 38,
+      "rank": 37,
+      "scientific_name": "Chondrostoma nasus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 97708
+    },
+    {
+      "common_name": "East Atlantic Peacock Wrasse",
+      "group": "fish",
+      "observation_count": 38,
+      "rank": 38,
+      "scientific_name": "Symphodus tinca",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 52554
+    },
+    {
+      "common_name": "Tentacled Blenny",
+      "group": "fish",
+      "observation_count": 37,
+      "rank": 39,
+      "scientific_name": "Parablennius tentacularis",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 118687
+    },
+    {
+      "common_name": "Schneider",
+      "group": "fish",
+      "observation_count": 35,
+      "rank": 40,
+      "scientific_name": "Alburnoides bipunctatus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 93603
+    },
+    {
+      "common_name": "European Weatherfish",
+      "group": "fish",
+      "observation_count": 35,
+      "rank": 41,
+      "scientific_name": "Misgurnus fossilis",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 105910
+    },
+    {
+      "common_name": "Giant Goby",
+      "group": "fish",
+      "observation_count": 33,
+      "rank": 42,
+      "scientific_name": "Gobius cobitis",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 118703
+    },
+    {
+      "common_name": "Russian Spirlin",
+      "group": "fish",
+      "observation_count": 32,
+      "rank": 43,
+      "scientific_name": "Alburnoides rossicus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 187040
+    },
+    {
+      "common_name": "Black Sea Chub",
+      "group": "fish",
+      "observation_count": 32,
+      "rank": 44,
+      "scientific_name": "Petroleuciscus borysthenicus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 109213
+    },
+    {
+      "common_name": "Red Mullet",
+      "group": "fish",
+      "observation_count": 30,
+      "rank": 45,
+      "scientific_name": "Mullus barbatus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 118618
+    },
+    {
+      "common_name": "Marbled Goby",
+      "group": "fish",
+      "observation_count": 30,
+      "rank": 46,
+      "scientific_name": "Pomatoschistus marmoratus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 338050
+    },
+    {
+      "common_name": "Southern Nine-spined Stickleback",
+      "group": "fish",
+      "observation_count": 30,
+      "rank": 47,
+      "scientific_name": "Pungitius platygaster",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 111270
+    },
+    {
+      "common_name": "Romanian barbel",
+      "group": "fish",
+      "observation_count": 29,
+      "rank": 48,
+      "scientific_name": "Barbus petenyi",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 95317
+    },
+    {
+      "common_name": "Stone Loach",
+      "group": "fish",
+      "observation_count": 27,
+      "rank": 49,
+      "scientific_name": "Barbatula barbatula",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 95099
+    },
+    {
+      "common_name": "Orfe",
+      "group": "fish",
+      "observation_count": 27,
+      "rank": 50,
+      "scientific_name": "Leuciscus idus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 104525
+    },
+    {
+      "common_name": "Five-spotted Wrasse",
+      "group": "fish",
+      "observation_count": 25,
+      "rank": 51,
+      "scientific_name": "Symphodus roissali",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 113535
+    },
+    {
+      "common_name": "Annular Seabream",
+      "group": "fish",
+      "observation_count": 23,
+      "rank": 52,
+      "scientific_name": "Diplodus annularis",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 118665
+    },
+    {
+      "common_name": "Bighead Goby",
+      "group": "fish",
+      "observation_count": 23,
+      "rank": 53,
+      "scientific_name": "Ponticola kessleri",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 110054
+    },
+    {
+      "common_name": "Mediterranean Damselfish",
+      "group": "fish",
+      "observation_count": 22,
+      "rank": 54,
+      "scientific_name": "Chromis chromis",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 118682
+    },
+    {
+      "common_name": "Danubian Spined Loach",
+      "group": "fish",
+      "observation_count": 21,
+      "rank": 55,
+      "scientific_name": "Cobitis elongatoides",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 98097
+    },
+    {
+      "common_name": "Ponticola odessicus",
+      "group": "fish",
+      "observation_count": 21,
+      "rank": 56,
+      "scientific_name": "Ponticola odessicus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 1313100
+    },
+    {
+      "common_name": "Black Sea Brill",
+      "group": "fish",
+      "observation_count": 21,
+      "rank": 57,
+      "scientific_name": "Scophthalmus maeoticus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 620430
+    },
+    {
+      "common_name": "Big-scale Sand Smelt",
+      "group": "fish",
+      "observation_count": 20,
+      "rank": 58,
+      "scientific_name": "Atherina boyeri",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 94786
+    },
+    {
+      "common_name": "European Bullhead",
+      "group": "fish",
+      "observation_count": 20,
+      "rank": 59,
+      "scientific_name": "Cottus gobio",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 47635
+    },
+    {
+      "common_name": "Grey Wrasse",
+      "group": "fish",
+      "observation_count": 20,
+      "rank": 60,
+      "scientific_name": "Symphodus cinereus",
+      "selected": true,
+      "target": 60,
+      "taxon_id": 113529
+    },
+    {
+      "common_name": "Mediterranean Horse Mackerel",
+      "group": "fish",
+      "observation_count": 20,
+      "rank": 61,
+      "scientific_name": "Trachurus mediterraneus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118694
+    },
+    {
+      "common_name": "White-eye Bream",
+      "group": "fish",
+      "observation_count": 19,
+      "rank": 62,
+      "scientific_name": "Ballerus sapa",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 95072
+    },
+    {
+      "common_name": "Garfish",
+      "group": "fish",
+      "observation_count": 19,
+      "rank": 63,
+      "scientific_name": "Belone belone",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118597
+    },
+    {
+      "common_name": "Crucian Carp",
+      "group": "fish",
+      "observation_count": 18,
+      "rank": 64,
+      "scientific_name": "Carassius carassius",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 96744
+    },
+    {
+      "common_name": "Danubian Minnow",
+      "group": "fish",
+      "observation_count": 18,
+      "rank": 65,
+      "scientific_name": "Phoxinus csikii",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1316254
+    },
+    {
+      "common_name": "Zope",
+      "group": "fish",
+      "observation_count": 17,
+      "rank": 66,
+      "scientific_name": "Ballerus ballerus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 95071
+    },
+    {
+      "common_name": "Bucchich's Goby",
+      "group": "fish",
+      "observation_count": 17,
+      "rank": 67,
+      "scientific_name": "Gobius bucchichi",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118708
+    },
+    {
+      "common_name": "Rock Goby",
+      "group": "fish",
+      "observation_count": 16,
+      "rank": 68,
+      "scientific_name": "Gobius paganellus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118706
+    },
+    {
+      "common_name": "Vimba Bream",
+      "group": "fish",
+      "observation_count": 16,
+      "rank": 69,
+      "scientific_name": "Vimba vimba",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 114979
+    },
+    {
+      "common_name": "Carpathian barbel",
+      "group": "fish",
+      "observation_count": 14,
+      "rank": 70,
+      "scientific_name": "Barbus carpathicus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 95174
+    },
+    {
+      "common_name": "Struma Spined Loach",
+      "group": "fish",
+      "observation_count": 14,
+      "rank": 71,
+      "scientific_name": "Cobitis strumicae",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 98113
+    },
+    {
+      "common_name": "Bluefish",
+      "group": "fish",
+      "observation_count": 14,
+      "rank": 72,
+      "scientific_name": "Pomatomus saltatrix",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 50984
+    },
+    {
+      "common_name": "Painted Comber",
+      "group": "fish",
+      "observation_count": 14,
+      "rank": 73,
+      "scientific_name": "Serranus scriba",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118674
+    },
+    {
+      "common_name": "Danube Barbel",
+      "group": "fish",
+      "observation_count": 13,
+      "rank": 74,
+      "scientific_name": "Barbus balcanicus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 95146
+    },
+    {
+      "common_name": "Roche's Snake Blenny",
+      "group": "fish",
+      "observation_count": 13,
+      "rank": 75,
+      "scientific_name": "Ophidion rochei",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 187795
+    },
+    {
+      "common_name": "Maritza Chub",
+      "group": "fish",
+      "observation_count": 13,
+      "rank": 76,
+      "scientific_name": "Squalius orpheus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 113013
+    },
+    {
+      "common_name": "Atlantic Stargazer",
+      "group": "fish",
+      "observation_count": 13,
+      "rank": 77,
+      "scientific_name": "Uranoscopus scaber",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118641
+    },
+    {
+      "common_name": "Donets Ruffe",
+      "group": "fish",
+      "observation_count": 12,
+      "rank": 78,
+      "scientific_name": "Gymnocephalus acerina",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 101884
+    },
+    {
+      "common_name": "Burbot",
+      "group": "fish",
+      "observation_count": 12,
+      "rank": 79,
+      "scientific_name": "Lota lota",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 104813
+    },
+    {
+      "common_name": "Black Sea Sprat",
+      "group": "fish",
+      "observation_count": 11,
+      "rank": 80,
+      "scientific_name": "Clupeonella cultriventris",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 97995
+    },
+    {
+      "common_name": "Grass Goby",
+      "group": "fish",
+      "observation_count": 11,
+      "rank": 81,
+      "scientific_name": "Gobius ophiocephalus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1316692
+    },
+    {
+      "common_name": "Mediterranean Sand Eel",
+      "group": "fish",
+      "observation_count": 11,
+      "rank": 82,
+      "scientific_name": "Gymnammodytes cicerelus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118615
+    },
+    {
+      "common_name": "Pinchuk's Goby",
+      "group": "fish",
+      "observation_count": 11,
+      "rank": 83,
+      "scientific_name": "Ponticola cephalargoides",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 446401
+    },
+    {
+      "common_name": "Sailfin Dragonet",
+      "group": "fish",
+      "observation_count": 10,
+      "rank": 84,
+      "scientific_name": "Callionymus pusillus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118716
+    },
+    {
+      "common_name": "European Anchovy",
+      "group": "fish",
+      "observation_count": 10,
+      "rank": 85,
+      "scientific_name": "Engraulis encrasicolus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 51910
+    },
+    {
+      "common_name": "Black Goby",
+      "group": "fish",
+      "observation_count": 10,
+      "rank": 86,
+      "scientific_name": "Gobius niger",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118704
+    },
+    {
+      "common_name": "Schraetzer",
+      "group": "fish",
+      "observation_count": 10,
+      "rank": 87,
+      "scientific_name": "Gymnocephalus schraetser",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 101888
+    },
+    {
+      "common_name": "Whiting",
+      "group": "fish",
+      "observation_count": 10,
+      "rank": 88,
+      "scientific_name": "Merlangius merlangus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 430553
+    },
+    {
+      "common_name": "Tubenose Goby",
+      "group": "fish",
+      "observation_count": 10,
+      "rank": 89,
+      "scientific_name": "Proterorhinus marmoratus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 110669
+    },
+    {
+      "common_name": "Trachurus ponticus",
+      "group": "fish",
+      "observation_count": 10,
+      "rank": 90,
+      "scientific_name": "Trachurus ponticus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1315357
+    },
+    {
+      "common_name": "Pontic Shad",
+      "group": "fish",
+      "observation_count": 9,
+      "rank": 91,
+      "scientific_name": "Alosa immaculata",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 93705
+    },
+    {
+      "common_name": "Montagu's Blenny",
+      "group": "fish",
+      "observation_count": 9,
+      "rank": 92,
+      "scientific_name": "Coryphoblennius galerita",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118692
+    },
+    {
+      "common_name": "Carpathian Gudgeon",
+      "group": "fish",
+      "observation_count": 9,
+      "rank": 93,
+      "scientific_name": "Gobio carpathicus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 101582
+    },
+    {
+      "common_name": "Ratan Goby",
+      "group": "fish",
+      "observation_count": 9,
+      "rank": 94,
+      "scientific_name": "Ponticola ratan",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 614797
+    },
+    {
+      "common_name": "Balkan Golden Loach",
+      "group": "fish",
+      "observation_count": 9,
+      "rank": 95,
+      "scientific_name": "Sabanejewia balcanica",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 111909
+    },
+    {
+      "common_name": "Starry Sturgeon",
+      "group": "fish",
+      "observation_count": 8,
+      "rank": 96,
+      "scientific_name": "Acipenser stellatus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 93192
+    },
+    {
+      "common_name": "Shore Rockling",
+      "group": "fish",
+      "observation_count": 8,
+      "rank": 97,
+      "scientific_name": "Gaidropsarus mediterraneus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118602
+    },
+    {
+      "common_name": "European Flounder",
+      "group": "fish",
+      "observation_count": 8,
+      "rank": 98,
+      "scientific_name": "Platichthys flesus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 109631
+    },
+    {
+      "common_name": "Mushroom goby",
+      "group": "fish",
+      "observation_count": 8,
+      "rank": 99,
+      "scientific_name": "Ponticola eurycephalus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 110052
+    },
+    {
+      "common_name": "Greater Weever",
+      "group": "fish",
+      "observation_count": 8,
+      "rank": 100,
+      "scientific_name": "Trachinus draco",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118652
+    },
+    {
+      "common_name": "Atherina pontica",
+      "group": "fish",
+      "observation_count": 7,
+      "rank": 101,
+      "scientific_name": "Atherina pontica",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1663629
+    },
+    {
+      "common_name": "Stellate Tadpole-Goby",
+      "group": "fish",
+      "observation_count": 7,
+      "rank": 102,
+      "scientific_name": "Benthophilus stellatus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 95729
+    },
+    {
+      "common_name": "Risso's Dragonet",
+      "group": "fish",
+      "observation_count": 7,
+      "rank": 103,
+      "scientific_name": "Callionymus risso",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118715
+    },
+    {
+      "common_name": "Sea Mullet",
+      "group": "fish",
+      "observation_count": 7,
+      "rank": 104,
+      "scientific_name": "Mugil cephalus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 106222
+    },
+    {
+      "common_name": "Ziege",
+      "group": "fish",
+      "observation_count": 7,
+      "rank": 105,
+      "scientific_name": "Pelecus cultratus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 109013
+    },
+    {
+      "common_name": "Ninespine Stickleback",
+      "group": "fish",
+      "observation_count": 7,
+      "rank": 106,
+      "scientific_name": "Pungitius pungitius",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 48399
+    },
+    {
+      "common_name": "Sterlet",
+      "group": "fish",
+      "observation_count": 6,
+      "rank": 107,
+      "scientific_name": "Acipenser ruthenus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 93189
+    },
+    {
+      "common_name": "European Eel",
+      "group": "fish",
+      "observation_count": 6,
+      "rank": 108,
+      "scientific_name": "Anguilla anguilla",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 94105
+    },
+    {
+      "common_name": "Sharpsnout Seabream",
+      "group": "fish",
+      "observation_count": 6,
+      "rank": 109,
+      "scientific_name": "Diplodus puntazzo",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 53696
+    },
+    {
+      "common_name": "European Sprat",
+      "group": "fish",
+      "observation_count": 6,
+      "rank": 110,
+      "scientific_name": "Sprattus sprattus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 324532
+    },
+    {
+      "common_name": "Red-black Triplefin",
+      "group": "fish",
+      "observation_count": 6,
+      "rank": 111,
+      "scientific_name": "Tripterygion tripteronotum",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 188591
+    },
+    {
+      "common_name": "Golden Grey Mullet",
+      "group": "fish",
+      "observation_count": 5,
+      "rank": 112,
+      "scientific_name": "Chelon auratus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 786323
+    },
+    {
+      "common_name": "Danube Ruffe",
+      "group": "fish",
+      "observation_count": 5,
+      "rank": 113,
+      "scientific_name": "Gymnocephalus baloni",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 101886
+    },
+    {
+      "common_name": "Northern Minnow",
+      "group": "fish",
+      "observation_count": 5,
+      "rank": 114,
+      "scientific_name": "Phoxinus isetensis",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1545615
+    },
+    {
+      "common_name": "Phoxinus strandjae",
+      "group": "fish",
+      "observation_count": 5,
+      "rank": 115,
+      "scientific_name": "Phoxinus strandjae",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 109318
+    },
+    {
+      "common_name": "Black Sea Roach",
+      "group": "fish",
+      "observation_count": 5,
+      "rank": 116,
+      "scientific_name": "Rutilus frisii",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 111892
+    },
+    {
+      "common_name": "Black Sea Salmon",
+      "group": "fish",
+      "observation_count": 5,
+      "rank": 117,
+      "scientific_name": "Salmo labrax",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 111942
+    },
+    {
+      "common_name": "Brown Meagre",
+      "group": "fish",
+      "observation_count": 5,
+      "rank": 118,
+      "scientific_name": "Sciaena umbra",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118683
+    },
+    {
+      "common_name": "Southern Sand Smelt",
+      "group": "fish",
+      "observation_count": 4,
+      "rank": 119,
+      "scientific_name": "Atherina hepsetus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118595
+    },
+    {
+      "common_name": "Salgir gudgeon",
+      "group": "fish",
+      "observation_count": 4,
+      "rank": 120,
+      "scientific_name": "Gobio krymensis",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 101589
+    },
+    {
+      "common_name": "Balkan Gudgeon",
+      "group": "fish",
+      "observation_count": 4,
+      "rank": 121,
+      "scientific_name": "Gobio obtusirostris",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 101592
+    },
+    {
+      "common_name": "Zvonimir's Blenny",
+      "group": "fish",
+      "observation_count": 4,
+      "rank": 122,
+      "scientific_name": "Parablennius zvonimiri",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 108412
+    },
+    {
+      "common_name": "Blackhand Sole",
+      "group": "fish",
+      "observation_count": 4,
+      "rank": 123,
+      "scientific_name": "Pegusa nasuta",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 367968
+    },
+    {
+      "common_name": "Northern Whitefin Gudgeon",
+      "group": "fish",
+      "observation_count": 4,
+      "rank": 124,
+      "scientific_name": "Romanogobio belingi",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 111858
+    },
+    {
+      "common_name": "Danube Gudgeon",
+      "group": "fish",
+      "observation_count": 4,
+      "rank": 125,
+      "scientific_name": "Romanogobio uranoscopus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 111866
+    },
+    {
+      "common_name": "Aral Roach",
+      "group": "fish",
+      "observation_count": 4,
+      "rank": 126,
+      "scientific_name": "Rutilus lacustris",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1316269
+    },
+    {
+      "common_name": "Greater Pipefish",
+      "group": "fish",
+      "observation_count": 4,
+      "rank": 127,
+      "scientific_name": "Syngnathus acus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118624
+    },
+    {
+      "common_name": "European Grayling",
+      "group": "fish",
+      "observation_count": 4,
+      "rank": 128,
+      "scientific_name": "Thymallus thymallus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 114127
+    },
+    {
+      "common_name": "Atlantic Horse Mackerel",
+      "group": "fish",
+      "observation_count": 4,
+      "rank": 129,
+      "scientific_name": "Trachurus trachurus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118695
+    },
+    {
+      "common_name": "Beluga",
+      "group": "fish",
+      "observation_count": 3,
+      "rank": 130,
+      "scientific_name": "Acipenser huso",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1718072
+    },
+    {
+      "common_name": "Crimean Spirlin",
+      "group": "fish",
+      "observation_count": 3,
+      "rank": 131,
+      "scientific_name": "Alburnoides maculatus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 187039
+    },
+    {
+      "common_name": "Crimean barbel",
+      "group": "fish",
+      "observation_count": 3,
+      "rank": 132,
+      "scientific_name": "Barbus tauricus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 95361
+    },
+    {
+      "common_name": "Chondrostoma ohridanum",
+      "group": "fish",
+      "observation_count": 3,
+      "rank": 133,
+      "scientific_name": "Chondrostoma ohridanum",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1545577
+    },
+    {
+      "common_name": "Ukrainian Gudgeon",
+      "group": "fish",
+      "observation_count": 3,
+      "rank": 134,
+      "scientific_name": "Gobio sarmaticus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 101595
+    },
+    {
+      "common_name": "Caucasian Dwarf Goby",
+      "group": "fish",
+      "observation_count": 3,
+      "rank": 135,
+      "scientific_name": "Knipowitschia caucasica",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 103701
+    },
+    {
+      "common_name": "Straightnose Pipefish",
+      "group": "fish",
+      "observation_count": 3,
+      "rank": 136,
+      "scientific_name": "Nerophis ophidion",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118623
+    },
+    {
+      "common_name": "Albanian Minnow",
+      "group": "fish",
+      "observation_count": 3,
+      "rank": 137,
+      "scientific_name": "Pachychilon pictum",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 108154
+    },
+    {
+      "common_name": "Sand Sole",
+      "group": "fish",
+      "observation_count": 3,
+      "rank": 138,
+      "scientific_name": "Pegusa lascaris",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118635
+    },
+    {
+      "common_name": "Black Sea Flounder",
+      "group": "fish",
+      "observation_count": 3,
+      "rank": 139,
+      "scientific_name": "Platichthys luscus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1316544
+    },
+    {
+      "common_name": "Sabanejewia baltica",
+      "group": "fish",
+      "observation_count": 3,
+      "rank": 140,
+      "scientific_name": "Sabanejewia baltica",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 111910
+    },
+    {
+      "common_name": "Blotched Picarel",
+      "group": "fish",
+      "observation_count": 3,
+      "rank": 141,
+      "scientific_name": "Spicara maena",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118711
+    },
+    {
+      "common_name": "Squalius platyceps",
+      "group": "fish",
+      "observation_count": 3,
+      "rank": 142,
+      "scientific_name": "Squalius platyceps",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 113016
+    },
+    {
+      "common_name": "Syngnathus variegatus",
+      "group": "fish",
+      "observation_count": 3,
+      "rank": 143,
+      "scientific_name": "Syngnathus variegatus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 446546
+    },
+    {
+      "common_name": "Alburnoides tzanevi",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 144,
+      "scientific_name": "Alburnoides tzanevi",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1315559
+    },
+    {
+      "common_name": "Skadar bleak",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 145,
+      "scientific_name": "Alburnus scoranza",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 93628
+    },
+    {
+      "common_name": "Dnieper barbel",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 146,
+      "scientific_name": "Barbus borysthenicus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 612594
+    },
+    {
+      "common_name": "Southern Barbel",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 147,
+      "scientific_name": "Barbus meridionalis",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 95277
+    },
+    {
+      "common_name": "Strumica Barbel",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 148,
+      "scientific_name": "Barbus strumicae",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 95353
+    },
+    {
+      "common_name": "Vardar Nase",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 149,
+      "scientific_name": "Chondrostoma vardarense",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 97714
+    },
+    {
+      "common_name": "Chromogobius zebratus",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 150,
+      "scientific_name": "Chromogobius zebratus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 97762
+    },
+    {
+      "common_name": "Cobitis pontica",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 151,
+      "scientific_name": "Cobitis pontica",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 98109
+    },
+    {
+      "common_name": "Connemarra Clingfish",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 152,
+      "scientific_name": "Lepadogaster candolii",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118606
+    },
+    {
+      "common_name": "Black Sea Blenny",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 153,
+      "scientific_name": "Parablennius ponticus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1316709
+    },
+    {
+      "common_name": "Aegean Minnow",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 154,
+      "scientific_name": "Phoxinus strymonicus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 109319
+    },
+    {
+      "common_name": "Flatsnout Goby",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 155,
+      "scientific_name": "Ponticola platyrostris",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 446403
+    },
+    {
+      "common_name": "Eastern Tubenose Goby",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 156,
+      "scientific_name": "Proterorhinus nasalis",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 110670
+    },
+    {
+      "common_name": "Romanogobio vladykovi",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 157,
+      "scientific_name": "Romanogobio vladykovi",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 111867
+    },
+    {
+      "common_name": "Visovac's Trout",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 158,
+      "scientific_name": "Salmo visovacensis",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1366889
+    },
+    {
+      "common_name": "Volga Pikeperch",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 159,
+      "scientific_name": "Sander volgensis",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 112031
+    },
+    {
+      "common_name": "Atlantic Bonito",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 160,
+      "scientific_name": "Sarda sarda",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 56940
+    },
+    {
+      "common_name": "Picarel",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 161,
+      "scientific_name": "Spicara smaris",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118712
+    },
+    {
+      "common_name": "Souffia",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 162,
+      "scientific_name": "Telestes souffia",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 113865
+    },
+    {
+      "common_name": "Common Drum",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 163,
+      "scientific_name": "Umbrina cirrosa",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118680
+    },
+    {
+      "common_name": "Danube streber",
+      "group": "fish",
+      "observation_count": 2,
+      "rank": 164,
+      "scientific_name": "Zingel streber",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 115269
+    },
+    {
+      "common_name": "Caucasian sturgeon",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 165,
+      "scientific_name": "Acipenser colchicus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1313098
+    },
+    {
+      "common_name": "Danube sturgeon",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 166,
+      "scientific_name": "Acipenser gueldenstaedtii",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 93182
+    },
+    {
+      "common_name": "Ohrid spirlin",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 167,
+      "scientific_name": "Alburnoides ohridanus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 93607
+    },
+    {
+      "common_name": "Crimea shemaya",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 168,
+      "scientific_name": "Alburnus mentoides",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 93622
+    },
+    {
+      "common_name": "Alburnus sarmaticus",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 169,
+      "scientific_name": "Alburnus sarmaticus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 93626
+    },
+    {
+      "common_name": "Paeostom Shad",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 170,
+      "scientific_name": "Alosa tanaica",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 93710
+    },
+    {
+      "common_name": "Alpine Bullhead",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 171,
+      "scientific_name": "Alpinocottus poecilopus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1508385
+    },
+    {
+      "common_name": "Transparent Goby",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 172,
+      "scientific_name": "Aphia minuta",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 344754
+    },
+    {
+      "common_name": "Grohmann's Scald-fish",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 173,
+      "scientific_name": "Arnoglossus grohmanni",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 445669
+    },
+    {
+      "common_name": "Barbatula sturanyi",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 174,
+      "scientific_name": "Barbatula sturanyi",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 95104
+    },
+    {
+      "common_name": "Thracian Barbel",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 175,
+      "scientific_name": "Barbus cyclolepis",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 95188
+    },
+    {
+      "common_name": "Macedonian Barbel",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 176,
+      "scientific_name": "Barbus macedonicus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 95260
+    },
+    {
+      "common_name": "Tub Gurnard",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 177,
+      "scientific_name": "Chelidonichthys lucerna",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118628
+    },
+    {
+      "common_name": "Banded Goby",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 178,
+      "scientific_name": "Chromogobius quadrivittatus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 97761
+    },
+    {
+      "common_name": "Siberian Spined Loach",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 179,
+      "scientific_name": "Cobitis melanoleuca",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 98104
+    },
+    {
+      "common_name": "Ohrid Spined Loach",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 180,
+      "scientific_name": "Cobitis ohridana",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 98107
+    },
+    {
+      "common_name": "Cottus cyclophthalmus",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 181,
+      "scientific_name": "Cottus cyclophthalmus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1439735
+    },
+    {
+      "common_name": "Baltic Sculpin",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 182,
+      "scientific_name": "Cottus microstomus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 98578
+    },
+    {
+      "common_name": "White Anchovy",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 183,
+      "scientific_name": "Engraulis albidus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 445934
+    },
+    {
+      "common_name": "Steinitz's Goby",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 184,
+      "scientific_name": "Gammogobius steinitzi",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 101218
+    },
+    {
+      "common_name": "Gobio balcanicus",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 185,
+      "scientific_name": "Gobio balcanicus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 1315286
+    },
+    {
+      "common_name": "Don Gudgeon",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 186,
+      "scientific_name": "Gobio brevicirris",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 101580
+    },
+    {
+      "common_name": "Ohrid Gudgeon",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 187,
+      "scientific_name": "Gobio ohridanus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 101594
+    },
+    {
+      "common_name": "Red-mouthed Goby",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 188,
+      "scientific_name": "Gobius cruentatus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118702
+    },
+    {
+      "common_name": "Shore Clingfish",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 189,
+      "scientific_name": "Lepadogaster lepadogaster",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 472138
+    },
+    {
+      "common_name": "Striped Red Mullet",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 190,
+      "scientific_name": "Mullus surmuletus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 118619
+    },
+    {
+      "common_name": "Bulgarian stone loach",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 191,
+      "scientific_name": "Oxynoemacheilus bureschi",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 108104
+    },
+    {
+      "common_name": "Padanian Goby",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 192,
+      "scientific_name": "Padogobius bonelli",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 108184
+    },
+    {
+      "common_name": "Mystery Blenny",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 193,
+      "scientific_name": "Parablennius incognitus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 120637
+    },
+    {
+      "common_name": "Common Percarina",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 194,
+      "scientific_name": "Percarina demidoffii",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 109064
+    },
+    {
+      "common_name": "Whitefin Gudgeon",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 195,
+      "scientific_name": "Romanogobio albipinnatus",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 111856
+    },
+    {
+      "common_name": "Golden Spined Loach",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 196,
+      "scientific_name": "Sabanejewia aurata",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 111908
+    },
+    {
+      "common_name": "Sabanejewia bulgarica",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 197,
+      "scientific_name": "Sabanejewia bulgarica",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 111911
+    },
+    {
+      "common_name": "Eastern Carpathian golden loach",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 198,
+      "scientific_name": "Sabanejewia vallachica",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 111916
+    },
+    {
+      "common_name": "Petzea rudd",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 199,
+      "scientific_name": "Scardinius racovitzai",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 112123
+    },
+    {
+      "common_name": "Narrow-snouted Pipefish",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 200,
+      "scientific_name": "Syngnathus tenuirostris",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 188499
+    },
+    {
+      "common_name": "Macedonian Vimba",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 201,
+      "scientific_name": "Vimba melanops",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 114978
+    },
+    {
+      "common_name": "Common zingel",
+      "group": "fish",
+      "observation_count": 1,
+      "rank": 202,
+      "scientific_name": "Zingel zingel",
+      "selected": false,
+      "target": 60,
+      "taxon_id": 115270
+    },
+    {
+      "common_name": "Common Stingray",
+      "group": "sharks_rays",
+      "observation_count": 23,
+      "rank": 1,
+      "scientific_name": "Dasyatis pastinaca",
+      "selected": true,
+      "target": 4,
+      "taxon_id": 47276
+    },
+    {
+      "common_name": "Thornback Skate",
+      "group": "sharks_rays",
+      "observation_count": 12,
+      "rank": 2,
+      "scientific_name": "Raja clavata",
+      "selected": true,
+      "target": 4,
+      "taxon_id": 48397
+    },
+    {
+      "common_name": "Spiny Dogfish",
+      "group": "sharks_rays",
+      "observation_count": 5,
+      "rank": 3,
+      "scientific_name": "Squalus acanthias",
+      "selected": true,
+      "target": 4,
+      "taxon_id": 52306
+    },
+    {
+      "common_name": "Tortonese's Stingray",
+      "group": "sharks_rays",
+      "observation_count": 2,
+      "rank": 4,
+      "scientific_name": "Dasyatis tortonesei",
+      "selected": true,
+      "target": 4,
+      "taxon_id": 120666
+    },
+    {
+      "common_name": "Marsh Frog",
+      "group": "amphibians",
+      "observation_count": 4588,
+      "rank": 1,
+      "scientific_name": "Pelophylax ridibundus",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 1319807
+    },
+    {
+      "common_name": "European Toad",
+      "group": "amphibians",
+      "observation_count": 2634,
+      "rank": 2,
+      "scientific_name": "Bufo bufo",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 326296
+    },
+    {
+      "common_name": "European Common Frog",
+      "group": "amphibians",
+      "observation_count": 2354,
+      "rank": 3,
+      "scientific_name": "Rana temporaria",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 25591
+    },
+    {
+      "common_name": "Fire Salamander",
+      "group": "amphibians",
+      "observation_count": 1750,
+      "rank": 4,
+      "scientific_name": "Salamandra salamandra",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 27726
+    },
+    {
+      "common_name": "Yellow-bellied Toad",
+      "group": "amphibians",
+      "observation_count": 1728,
+      "rank": 5,
+      "scientific_name": "Bombina variegata",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 556621
+    },
+    {
+      "common_name": "Green Toad",
+      "group": "amphibians",
+      "observation_count": 1643,
+      "rank": 6,
+      "scientific_name": "Bufotes viridis",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 1453013
+    },
+    {
+      "common_name": "Eastern Tree Frog",
+      "group": "amphibians",
+      "observation_count": 1522,
+      "rank": 7,
+      "scientific_name": "Hyla orientalis",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 70647
+    },
+    {
+      "common_name": "Agile Frog",
+      "group": "amphibians",
+      "observation_count": 947,
+      "rank": 8,
+      "scientific_name": "Rana dalmatina",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 25669
+    },
+    {
+      "common_name": "Moor Frog",
+      "group": "amphibians",
+      "observation_count": 742,
+      "rank": 9,
+      "scientific_name": "Rana arvalis",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 25488
+    },
+    {
+      "common_name": "Common Spadefoot",
+      "group": "amphibians",
+      "observation_count": 663,
+      "rank": 10,
+      "scientific_name": "Pelobates fuscus",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 25312
+    },
+    {
+      "common_name": "European Fire-Bellied Toad",
+      "group": "amphibians",
+      "observation_count": 576,
+      "rank": 11,
+      "scientific_name": "Bombina bombina",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 24495
+    },
+    {
+      "common_name": "Smooth Newt",
+      "group": "amphibians",
+      "observation_count": 402,
+      "rank": 12,
+      "scientific_name": "Lissotriton vulgaris",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 556656
+    },
+    {
+      "common_name": "Carpathian Newt",
+      "group": "amphibians",
+      "observation_count": 319,
+      "rank": 13,
+      "scientific_name": "Lissotriton montandoni",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 64381
+    },
+    {
+      "common_name": "Great Crested Newt",
+      "group": "amphibians",
+      "observation_count": 290,
+      "rank": 14,
+      "scientific_name": "Triturus cristatus",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 27718
+    },
+    {
+      "common_name": "Edible Frog",
+      "group": "amphibians",
+      "observation_count": 239,
+      "rank": 15,
+      "scientific_name": "Pelophylax esculentus",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 66322
+    },
+    {
+      "common_name": "Bosnian alpine newt",
+      "group": "amphibians",
+      "observation_count": 196,
+      "rank": 16,
+      "scientific_name": "Mesotriton reiseri",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 1711774
+    },
+    {
+      "common_name": "European Tree Frog",
+      "group": "amphibians",
+      "observation_count": 159,
+      "rank": 17,
+      "scientific_name": "Hyla arborea",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 424147
+    },
+    {
+      "common_name": "Greek frog",
+      "group": "amphibians",
+      "observation_count": 151,
+      "rank": 18,
+      "scientific_name": "Rana graeca",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 25697
+    },
+    {
+      "common_name": "Pallas' Spadefoot",
+      "group": "amphibians",
+      "observation_count": 92,
+      "rank": 19,
+      "scientific_name": "Pelobates vespertinus",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 733747
+    },
+    {
+      "common_name": "Pool Frog",
+      "group": "amphibians",
+      "observation_count": 75,
+      "rank": 20,
+      "scientific_name": "Pelophylax lessonae",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 1558164
+    },
+    {
+      "common_name": "Balkan-Anatolian Crested Newt",
+      "group": "amphibians",
+      "observation_count": 72,
+      "rank": 21,
+      "scientific_name": "Triturus ivanbureschi",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 476663
+    },
+    {
+      "common_name": "Balkan Spadefoot",
+      "group": "amphibians",
+      "observation_count": 60,
+      "rank": 22,
+      "scientific_name": "Pelobates balcanicus",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 1176954
+    },
+    {
+      "common_name": "Turkish Smooth Newt",
+      "group": "amphibians",
+      "observation_count": 51,
+      "rank": 23,
+      "scientific_name": "Lissotriton schmidtleri",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 717585
+    },
+    {
+      "common_name": "Danube Crested Newt",
+      "group": "amphibians",
+      "observation_count": 42,
+      "rank": 24,
+      "scientific_name": "Triturus dobrogicus",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 27705
+    },
+    {
+      "common_name": "Southern Crested Newt",
+      "group": "amphibians",
+      "observation_count": 16,
+      "rank": 25,
+      "scientific_name": "Triturus karelinii",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 27723
+    },
+    {
+      "common_name": "Macedonian Crested Newt",
+      "group": "amphibians",
+      "observation_count": 13,
+      "rank": 26,
+      "scientific_name": "Triturus macedonicus",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 70972
+    },
+    {
+      "common_name": "Natterjack Toad",
+      "group": "amphibians",
+      "observation_count": 6,
+      "rank": 27,
+      "scientific_name": "Epidalea calamita",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 65450
+    },
+    {
+      "common_name": "Vlasina alpine newt",
+      "group": "amphibians",
+      "observation_count": 3,
+      "rank": 28,
+      "scientific_name": "Mesotriton similis",
+      "selected": true,
+      "target": 28,
+      "taxon_id": 1722692
+    },
+    {
+      "common_name": "Alpine newt",
+      "group": "amphibians",
+      "observation_count": 2,
+      "rank": 29,
+      "scientific_name": "Mesotriton alpestris",
+      "selected": false,
+      "target": 28,
+      "taxon_id": 1725771
+    },
+    {
+      "common_name": "Alpine Salamander",
+      "group": "amphibians",
+      "observation_count": 2,
+      "rank": 30,
+      "scientific_name": "Salamandra atra",
+      "selected": false,
+      "target": 28,
+      "taxon_id": 27735
+    }
+  ],
+  "policy_version": "wildlife-catalogue-v1",
+  "region": "eastern_europe_steppe",
+  "schema_version": 1
+}

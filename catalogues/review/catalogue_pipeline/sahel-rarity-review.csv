@@ -1,0 +1,416 @@
+taxon_id,name,scientific_name,observers,current,suggested,review_reason,approved,decision_note
+50,Black Crowned Crane,Balearica pavonina,66,unknown,common,icons,common,Direct records include the same species in flight in The Gambia. The regional distinct-observer count is above the Common threshold.
+62,African Finfoot,Podica senegalensis,44,unknown,common,,common,
+109,Arabian Bustard,Ardeotis arabs,22,unknown,uncommon,,uncommon,
+1224,Stone Partridge,Ptilopachus petrosus,55,unknown,common,,common,
+1428,Helmeted Guineafowl,Numida meleagris,91,unknown,common,,common,
+1670,Senegal Coucal,Centropus senegalensis,220,unknown,common,,common,
+1730,Klaas's Cuckoo,Chrysococcyx klaas,45,unknown,common,,common,
+1738,Diederik Cuckoo,Chrysococcyx caprius,33,unknown,common,near threshold,common,Retain the provisional count-based tier pending comparable geographic coverage.
+1793,Levaillant's Cuckoo,Clamator levaillantii,39,unknown,common,,common,
+2185,Little Bee-eater,Merops pusillus,212,unknown,common,,common,
+2191,European Bee-eater,Merops apiaster,30,unknown,common,near threshold,common,Retain the provisional count-based tier pending comparable geographic coverage.
+2203,Swallow-tailed Bee-eater,Merops hirundineus,79,unknown,common,,common,
+2220,Northern Carmine Bee-eater,Merops nubicus,45,unknown,common,,common,
+2223,Red-throated Bee-eater,Merops bulocki,119,unknown,common,,common,
+2240,White-throated Bee-eater,Merops albicollis,74,unknown,common,,common,
+2245,Blue-cheeked Bee-eater,Merops persicus,129,unknown,common,,common,
+2264,Blue-bellied Roller,Coracias cyanogaster,135,unknown,common,,common,
+2265,Abyssinian Roller,Coracias abyssinicus,303,unknown,common,essentials,common,Retain the provisional regional threshold tier for this directly observable checklist species.
+2288,Broad-billed Roller,Eurystomus glaucurus,136,unknown,common,,common,
+2328,Gray-headed Kingfisher,Halcyon leucocephala,97,unknown,common,,common,
+2334,Striped Kingfisher,Halcyon chelicuti,65,unknown,common,,common,
+2337,Woodland Kingfisher,Halcyon senegalensis,95,unknown,common,,common,
+2341,Blue-breasted Kingfisher,Halcyon malimbica,133,unknown,common,,common,
+2662,Pied Kingfisher,Ceryle rudis,261,unknown,common,essentials,common,Retain the provisional regional threshold tier for this directly observable checklist species.
+2934,Vinaceous Dove,Streptopelia vinacea,106,unknown,common,,common,
+2951,Mourning Collared Dove,Streptopelia decipiens,146,unknown,common,,common,
+2988,Red-eyed Dove,Streptopelia semitorquata,129,unknown,common,,common,
+3036,Speckled Pigeon,Columba guinea,200,unknown,common,,common,
+3326,Blue-spotted Wood-Dove,Turtur afer,65,unknown,common,,common,
+3332,Black-billed Wood-Dove,Turtur abyssinicus,134,unknown,common,,common,
+3340,Bruce's Green-Pigeon,Treron waalia,60,unknown,common,,common,
+3652,Namaqua Dove,Oena capensis,153,unknown,common,,common,
+3695,Blue-naped Mousebird,Urocolius macrourus,56,unknown,common,,common,
+3731,Eurasian Spoonbill,Platalea leucorodia,58,unknown,common,,common,
+3734,African Spoonbill,Platalea alba,96,unknown,common,,common,
+3739,African Sacred Ibis,Threskiornis aethiopicus,117,unknown,common,,common,
+3743,Hadada Ibis,Bostrychia hagedash,71,unknown,common,,common,
+3834,Hamerkop,Scopus umbretta,184,unknown,common,,common,
+3838,Little Stint,Calidris minuta,44,unknown,common,,common,
+3849,Sanderling,Calidris alba,50,unknown,common,,common,
+3878,Common Greenshank,Tringa nebularia,108,unknown,common,,common,
+3879,Common Redshank,Tringa totanus,62,unknown,common,,common,
+3888,Wood Sandpiper,Tringa glareola,61,unknown,common,,common,
+3901,Eurasian Whimbrel,Numenius phaeopus,153,unknown,common,,common,
+3938,Ruddy Turnstone,Arenaria interpres,60,unknown,common,,common,
+3951,Bar-tailed Godwit,Limosa lapponica,54,unknown,common,,common,
+3978,Common Sandpiper,Actitis hypoleucos,114,unknown,common,,common,
+3999,Greater Painted-Snipe,Rostratula benghalensis,52,unknown,common,,common,
+4270,Great Cormorant,Phalacrocorax carbo,174,unknown,common,,common,
+4327,Great White Pelican,Pelecanus onocrotalus,171,unknown,common,,common,
+4335,Pink-backed Pelican,Pelecanus rufescens,198,unknown,common,,common,
+4381,Lesser Black-backed Gull,Larus fuscus,58,unknown,common,,common,
+4585,African Jacana,Actophilornis africanus,157,unknown,common,,common,
+4609,Egyptian Plover,Pluvianus aegyptius,101,unknown,common,,common,
+4670,Red-necked Falcon,Falco chicquera,61,unknown,common,,common,
+4684,Lanner Falcon,Falco biarmicus,51,unknown,common,,common,
+4688,Gray Kestrel,Falco ardosiaceus,93,unknown,common,,common,
+4744,Yellow-billed Stork,Mycteria ibis,105,unknown,common,,common,
+4754,Saddle-billed Stork,Ephippiorhynchus senegalensis,26,unknown,uncommon,,uncommon,
+4801,Common Ringed Plover,Charadrius hiaticula,81,unknown,common,,common,
+4835,Black-winged Stilt,Himantopus himantopus,131,unknown,common,,common,
+4866,Spur-winged Lapwing,Vanellus spinosus,286,unknown,common,,common,
+4868,Wattled Lapwing,Vanellus senegallus,159,unknown,common,,common,
+4876,Black-headed Lapwing,Vanellus tectus,110,unknown,common,,common,
+4892,Black-bellied Plover,Pluvialis squatarola,59,unknown,common,,common,
+4928,Senegal Thick-knee,Burhinus senegalensis,217,unknown,common,,common,
+4934,Black Heron,Egretta ardesiaca,109,unknown,common,,common,
+4935,Western Reef Heron,Egretta gularis,269,unknown,common,,common,
+4943,Little Egret,Egretta garzetta,98,unknown,common,,common,
+4951,Purple Heron,Ardea purpurea,106,unknown,common,,common,
+4954,Grey Heron,Ardea cinerea,173,unknown,common,,common,
+4969,Goliath Heron,Ardea goliath,95,unknown,common,,common,
+4972,Black-headed Heron,Ardea melanocephala,112,unknown,common,,common,
+4981,Black-crowned Night Heron,Nycticorax nycticorax,82,unknown,common,,common,
+4994,Squacco Heron,Ardeola ralloides,165,unknown,common,,common,
+5066,African Darter,Anhinga rufa,159,unknown,common,,common,
+5173,Western Marsh Harrier,Circus aeruginosus,55,unknown,common,,common,
+5231,Bateleur,Terathopius ecaudatus,48,unknown,common,,common,
+5241,Brown Snake-Eagle,Circaetus cinereus,62,unknown,common,,common,
+5246,African Harrier-Hawk,Polyboroides typus,122,unknown,common,,common,
+5268,Black Kite,Milvus migrans,331,unknown,common,,common,
+5335,Long-crested Eagle,Lophaetus occipitalis,63,unknown,common,,common,
+5340,Dark Chanting-Goshawk,Melierax metabates,92,unknown,common,,common,
+5363,White-backed Vulture,Gyps africanus,67,unknown,common,,common,
+5376,Grasshopper Buzzard,Butastur rufipennis,80,unknown,common,,common,
+5418,Palm-nut Vulture,Gypohierax angolensis,136,unknown,common,,common,
+5426,Hooded Vulture,Necrosyrtes monachus,276,unknown,common,,common,
+5430,Lizard Buzzard,Kaupifalco monogrammicus,97,unknown,common,,common,
+5437,Abyssinian Ground-Hornbill,Bucorvus abyssinicus,82,unknown,common,,common,
+6612,Little Swift,Apus affinis,50,unknown,common,,common,
+6681,African Palm Swift,Cypsiurus parvus,66,unknown,common,,common,
+6898,White-faced Whistling-Duck,Dendrocygna viduata,153,unknown,common,,common,
+7146,Spur-winged Goose,Plectropterus gambensis,90,unknown,common,,common,
+7160,Knob-billed Duck,Sarkidiornis melanotos,41,unknown,common,,common,
+7248,Western Plantain-eater,Crinifer piscator,228,unknown,common,,common,
+7375,Chestnut-backed Sparrow-Lark,Eremopterix leucotis,59,unknown,common,,common,
+7376,Black-crowned Sparrow-Lark,Eremopterix nigriceps,23,unknown,uncommon,,uncommon,
+7697,Zitting Cisticola,Cisticola juncidis,47,unknown,common,,common,
+7729,Tawny-flanked Prinia,Prinia subflava,90,unknown,common,,common,
+7868,African Golden Oriole,Oriolus auratus,58,unknown,common,,common,
+8038,Pied Crow,Corvus albus,226,unknown,common,,common,
+8209,Yellow-crowned Gonolek,Laniarius barbarus,215,unknown,common,,common,
+8268,Fork-tailed Drongo,Dicrurus adsimilis,93,unknown,common,,common,
+8295,Northern Puffback,Dryoscopus gambensis,65,unknown,common,,common,
+8354,African Paradise-Flycatcher,Terpsiphone viridis,69,unknown,common,,common,
+8363,Black-headed Paradise-Flycatcher,Terpsiphone rufiventer,69,unknown,common,,common,
+8371,Piapiac,Ptilostomus afer,138,unknown,common,,common,
+8454,Brown-throated Wattle-eye,Platysteira cyanea,67,unknown,common,,common,
+11896,Wire-tailed Swallow,Hirundo smithii,86,unknown,common,,common,
+11915,Red-chested Swallow,Hirundo lucida,77,unknown,common,,common,
+12039,Woodchat Shrike,Lanius senator,70,unknown,common,,common,
+12057,Yellow-billed Shrike,Corvinella corvina,146,unknown,common,,common,
+12709,African Thrush,Turdus pelios,113,unknown,common,,common,
+12785,Snowy-crowned Robin-Chat,Cossypha niveicapilla,53,unknown,common,,common,
+12832,White-crowned Wheatear,Oenanthe leucopyga,13,unknown,uncommon,,uncommon,
+12868,Northern Anteater-Chat,Myrmecocichla aethiops,41,unknown,common,,common,
+12985,Swamp Flycatcher,Muscicapa aquatica,39,unknown,common,,common,
+12992,Common Redstart,Phoenicurus phoenicurus,40,unknown,common,,common,
+13057,Black Scrub-Robin,Cercotrichas podobe,43,unknown,common,,common,
+13188,Northern Black-Flycatcher,Melaenornis edolioides,62,unknown,common,,common,
+13359,Mouse-brown Sunbird,Anthreptes gabonicus,32,unknown,common,near threshold,common,Retain the provisional count-based tier pending comparable geographic coverage.
+13766,Black-rumped Waxbill,Estrilda troglodytes,93,unknown,common,,common,
+13780,Orange-cheeked Waxbill,Estrilda melpoda,57,unknown,common,,common,
+13791,Vitelline Masked-Weaver,Ploceus vitellinus,47,unknown,common,,common,
+13792,Little Weaver,Ploceus luteolus,86,unknown,common,,common,
+13793,Black-headed Weaver,Ploceus melanocephalus,109,unknown,common,,common,
+13796,Village Weaver,Ploceus cucullatus,245,unknown,common,essentials,common,Retain the provisional regional threshold tier for this directly observable checklist species.
+13849,Sudan Golden Sparrow,Passer luteus,73,unknown,common,,common,
+13858,House Sparrow,Passer domesticus,95,unknown,common,,common,
+13870,Northern Grey-headed Sparrow,Passer griseus,159,unknown,common,,common,
+13966,Northern Red Bishop,Euplectes franciscanus,141,unknown,common,,common,
+13974,Yellow-crowned Bishop,Euplectes afer,26,unknown,uncommon,,uncommon,
+14005,Red-billed Quelea,Quelea quelea,115,unknown,common,,common,
+14010,Village Indigobird,Vidua chalybeata,113,unknown,common,,common,
+14011,Pin-tailed Whydah,Vidua macroura,60,unknown,common,,common,
+14027,Red-cheeked Cordonbleu,Uraeginthus bengalus,225,unknown,common,,common,
+14051,Red-billed Firefinch,Lagonosticta senegala,282,unknown,common,essentials,common,Retain the provisional regional threshold tier for this directly observable checklist species.
+14096,Cut-throat Finch,Amadina fasciata,56,unknown,common,,common,
+14112,Chestnut-crowned Sparrow-Weaver,Plocepasser superciliosus,22,unknown,uncommon,,uncommon,
+14144,White-billed Buffalo-Weaver,Bubalornis albirostris,96,unknown,common,,common,
+14588,Common Bulbul,Pycnonotus barbatus,229,unknown,common,,common,
+14923,Greater Blue-eared Starling,Lamprotornis chalybaeus,124,unknown,common,,common,
+14926,Chestnut-bellied Starling,Lamprotornis pulcher,72,unknown,common,,common,
+14927,Purple Starling,Lamprotornis purpureus,119,unknown,common,,common,
+14928,Long-tailed Glossy Starling,Lamprotornis caudatus,280,unknown,common,,common,
+14938,Bronze-tailed Starling,Lamprotornis chalcurus,67,unknown,common,,common,
+15057,Brown Babbler,Turdoides plebejus,142,unknown,common,,common,
+15247,Northern Crombec,Sylvietta brachyura,64,unknown,common,,common,
+17458,Northern Yellow White-eye,Zosterops senegalensis,48,unknown,common,,common,
+17570,Greater Honeyguide,Indicator indicator,63,unknown,common,,common,
+17616,Fine-spotted Woodpecker,Campethera punctuligera,76,unknown,common,,common,
+18911,Rose-ringed Parakeet,Psittacula krameri,133,unknown,common,,common,
+19052,Senegal Parrot,Poicephalus senegalus,131,unknown,common,,common,
+19531,Long-tailed Nightjar,Caprimulgus climacurus,89,unknown,common,,common,
+19882,Pearl-spotted Owlet,Glaucidium perlatum,81,unknown,common,,common,
+20934,Green Woodhoopoe,Phoeniculus purpureus,128,unknown,common,,common,
+20969,Common Hoopoe,Upupa epops,70,unknown,common,,common,
+23329,Chalky Reed Frog,Hyperolius nitidulus,6,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+23404,Savannah Forest Tree Frog,Leptopelis bufonides,3,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+23439,Rusty Forest Tree Frog,Leptopelis viridis,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+23500,Brown Running Frog,Kassina fusca,4,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+23507,Double-banded Running Frog,Kassina cassinoides,3,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+23512,Senegal Running Frog,Kassina senegalensis,19,unknown,uncommon,,uncommon,
+24901,West African Rubber Frog,Phrynomantis microps,11,unknown,uncommon,near threshold,uncommon,Retain the provisional count-based tier pending comparable geographic coverage.
+25383,Natal Puddle Frog,Phrynobatrachus natalensis,15,unknown,uncommon,,uncommon,
+25742,Dakar Grassland Frog,Ptychadena trinodis,4,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+25744,Sharp-nosed ridged frog,Ptychadena oxyrhynchus,4,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+25747,,Ptychadena tournieri,2,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+25759,Broad-banded Grass Frog,Ptychadena bibroni,15,unknown,uncommon,,uncommon,
+25764,Central Grassland Frog,Ptychadena tellinii,4,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+25782,Mascarene Ridged Frog,Ptychadena mascareniensis,6,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+26197,Edible bullfrog,Pyxicephalus edulis,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+26261,Crowned bullfrog,Hoplobatrachus occipitalis,80,unknown,common,,common,
+28454,Blue Nile Cat Snake,Telescopus gezirae,1,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+28986,Elegant Sand Racer,Psammophis elegans,20,unknown,uncommon,,uncommon,
+29525,Spotted Wolf Snake,Lycophidion albomaculatum,7,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+29760,Brown House Snake,Boaedon fuliginosus,10,unknown,very_rare,near threshold,very_rare,Retain the provisional count-based tier pending comparable geographic coverage.
+30476,Black-necked Spitting Cobra,Naja nigricollis,16,unknown,uncommon,,uncommon,
+30479,Egyptian Cobra,Naja haje,4,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+30810,Desert Horned Viper,Cerastes cerastes,5,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+30851,Puff Adder,Bitis arietans,23,unknown,uncommon,,uncommon,
+31088,Egyptian Saw-scaled Viper,Echis pyramidum,3,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+31119,Gambia Agama,Agama weidholzi,5,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+31121,Senegal Agama,Agama sankaranica,6,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+31129,False Agama,Agama paragama,5,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+31149,Bouet's Agama,Agama boueti,4,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+32152,African Rock Python,Python sebae,52,unknown,common,,common,
+32158,Ball Python,Python regius,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+32481,Sahel Thread Snake,Myriopholis narirostris,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+32817,Senegal Chameleon,Chamaeleo senegalensis,39,unknown,common,,common,
+32845,Graceful Chameleon,Chamaeleo gracilis,21,unknown,uncommon,,uncommon,
+33600,Sierra Leone Wall Gecko,Tarentola parvicarinata,15,unknown,uncommon,,uncommon,
+33615,Ringed Wall Gecko,Tarentola annularis,17,unknown,uncommon,,uncommon,
+33874,Ragazzi’s Fan-footed gecko,Ptyodactylus ragazzii,9,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+33879,Yellow Fan-fingered Gecko,Ptyodactylus hasselquistii,10,unknown,very_rare,near threshold,very_rare,Retain the provisional count-based tier pending comparable geographic coverage.
+34320,Chevron-throated dwarf gecko,Lygodactylus gutturalis,19,unknown,uncommon,,uncommon,
+34422,West African Fat-tailed Gecko,Hemitheconyx caudicinctus,14,unknown,uncommon,,uncommon,
+34496,West African House Gecko,Hemidactylus angulatus,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+35408,Duméril's Fringe-fingered Lizard,Acanthodactylus dumerilii,9,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+37421,African Five-lined Skink,Trachylepis quinquetaeniata,44,unknown,common,,common,
+37450,Senegal Mabuya,Trachylepis affinis,59,unknown,common,,common,
+39456,Savannah Monitor,Varanus exanthematicus,22,unknown,uncommon,,uncommon,
+39544,Senegal Flapshell Turtle,Cyclanorbis senegalensis,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+39545,Nubian Flapshell Turtle,Cyclanorbis elegans,3,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+39659,Green Sea Turtle,Chelonia mydas,18,unknown,uncommon,,unknown,Coastal records can mix direct encounters with strandings or nesting evidence.
+40089,African Spurred Tortoise,Centrochelys sulcata,64,unknown,common,icons,common,The sampled iNaturalist observations span several Sahel countries and the regional observer count exceeds the Common threshold.
+40134,Adanson’s Turtle,Pelusios adansonii,6,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+40812,Gambian Epauletted Fruit Bat,Epomophorus gambianus,133,unknown,common,,common,
+40827,Straw-coloured Fruit Bat,Eidolon helvum,81,unknown,common,,common,
+41195,Hairy Slit-faced Bat,Nycteris hispida,10,unknown,very_rare,near threshold,very_rare,Retain the provisional count-based tier pending comparable geographic coverage.
+41328,Yellow-winged Bat,Lavia frons,31,unknown,common,near threshold,common,Retain the provisional count-based tier pending comparable geographic coverage.
+41380,Mauritian Tomb Bat,Taphozous mauritianus,22,unknown,uncommon,,uncommon,
+41381,Egyptian Tomb Bat,Taphozous perforatus,10,unknown,very_rare,near threshold,very_rare,Retain the provisional count-based tier pending comparable geographic coverage.
+41482,Common Bottlenose Dolphin,Tursiops truncatus,29,unknown,uncommon,near threshold,unknown,Coastal dolphin records can include strandings and uneven survey effort.
+41487,Atlantic Humpback Dolphin,Sousa teuszii,12,unknown,uncommon,near threshold,unknown,Coastal dolphin records can include strandings and uneven survey effort.
+41627,African Civet,Civettictis civetta,24,unknown,uncommon,,uncommon,
+41834,Ratel,Mellivora capensis,11,unknown,uncommon,near threshold,uncommon,Retain the provisional count-based tier pending comparable geographic coverage.
+41886,Spotted Hyena,Crocuta crocuta,29,unknown,uncommon,near threshold,uncommon,Retain the provisional count-based tier pending comparable geographic coverage.
+41900,Egyptian Mongoose,Herpestes ichneumon,22,unknown,uncommon,,uncommon,
+41919,Marsh Mongoose,Atilax paludinosus,33,unknown,common,near threshold,common,Retain the provisional count-based tier pending comparable geographic coverage.
+41921,Banded Mongoose,Mungos mungo,32,unknown,common,near threshold,common,Retain the provisional count-based tier pending comparable geographic coverage.
+41939,White-tailed Mongoose,Ichneumia albicauda,18,unknown,uncommon,,uncommon,
+42058,Fennec Fox,Vulpes zerda,7,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+42064,Pale Fox,Vulpes pallida,14,unknown,uncommon,,uncommon,
+42122,Common Warthog,Phacochoerus africanus,173,unknown,common,,common,
+42149,Common Hippopotamus,Hippopotamus amphibius,103,unknown,common,,common,
+42266,Dorcas Gazelle,Gazella dorcas,17,unknown,uncommon,,uncommon,
+42304,Bohor Reedbuck,Redunca redunca,12,unknown,uncommon,near threshold,uncommon,Retain the provisional count-based tier pending comparable geographic coverage.
+42310,Scimitar-horned Oryx,Oryx dammah,3,unknown,unknown,icons; insufficient evidence,unknown,Three distinct observers in Chad after excluding Senegal's managed reintroduction records. Below the ten-observer minimum.
+42332,Roan Antelope,Hippotragus equinus,80,unknown,common,,common,
+42341,Northern Bushbuck,Tragelaphus scriptus,83,unknown,common,,common,
+42380,Oribi,Ourebia ourebi,32,unknown,common,near threshold,common,Retain the provisional count-based tier pending comparable geographic coverage.
+42405,African Buffalo,Syncerus caffer,50,unknown,common,,common,
+42422,Aoudad,Ammotragus lervia,3,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+42424,Bush Duiker,Sylvicapra grimmia,22,unknown,uncommon,,uncommon,
+43055,Four-toed Hedgehog,Atelerix albiventris,51,unknown,common,,common,
+43086,Rock Hyrax,Procavia capensis,22,unknown,uncommon,,uncommon,
+43462,Patas Monkey,Erythrocebus patas,199,unknown,common,,common,
+43523,Grivet Monkey,Chlorocebus aethiops,5,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+43565,Northern Lesser Galago,Galago senegalensis,13,unknown,uncommon,,uncommon,
+43694,African Savanna Elephant,Loxodonta africana,29,unknown,uncommon,near threshold,uncommon,Retain the provisional count-based tier pending comparable geographic coverage.
+44171,Crested Porcupine,Hystrix cristata,15,unknown,uncommon,,uncommon,
+44512,Northern Giant Pouched Rat,Cricetomys gambianus,28,unknown,uncommon,near threshold,uncommon,Retain the provisional count-based tier pending comparable geographic coverage.
+45671,Nile Grass Rat,Arvicanthis niloticus,13,unknown,uncommon,,uncommon,
+45957,Fire-footed Rope Squirrel,Funisciurus pyrropus,3,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+46195,Gambian Sun Squirrel,Heliosciurus gambianus,144,unknown,common,,common,
+46320,African Manatee,Trichechus senegalensis,9,unknown,unknown,insufficient evidence,unknown,Survey and indirect evidence may dominate the sparse coastal manatee records.
+47062,Aardvark,Orycteropus afer,7,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+52314,Whitetip Reef Shark,Triaenodon obesus,2,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+52457,Threadfin Butterflyfish,Chaetodon auriga,3,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+57560,Cape Hare,Lepus capensis,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+59691,Four-banded butterflyfish,Chaetodon hoefleri,7,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+62148,Whiskered Tern,Chlidonias hybrida,34,unknown,common,,common,
+64836,Pyjama Spiny Reed Frog,Afrixalus vittiger,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+65579,Galam white-lipped frog,Hylarana galamensis,38,unknown,common,,common,
+67836,Atlantic Mudskipper,Periophthalmus barbarus,132,unknown,common,essentials,common,Direct shore observations show the species on mud and rocks. The distinct-observer count clears the Common threshold.
+68056,Rainbow Agama,Agama agama,344,unknown,common,essentials,common,Retain the provisional regional threshold tier for this directly observable checklist species.
+68069,Lusitanian toadfish,Halobatrachus didactylus,21,unknown,uncommon,,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+68492,Tropical House Gecko,Hemidactylus mabouia,42,unknown,common,,common,
+70675,Spatz's Reed Frog,Hyperolius spatzi,1,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+71085,Nile Monitor,Varanus niloticus,322,unknown,common,essentials,common,Retain the provisional regional threshold tier for this directly observable checklist species.
+72725,Beaudouin's Snake-Eagle,Circaetus beaudouini,57,unknown,common,,common,
+73010,Giant Kingfisher,Megaceryle maxima,104,unknown,common,,common,
+73222,Greater Flamingo,Phoenicopterus roseus,53,unknown,common,,common,
+73475,Black-crowned Tchagra,Tchagra senegalus,60,unknown,common,,common,
+74190,Green Monkey,Chlorocebus sabaeus,368,unknown,common,essentials,common,Retain the provisional regional threshold tier for this directly observable checklist species.
+74191,Tantalus Monkey,Chlorocebus tantalus,14,unknown,uncommon,,uncommon,
+74319,Red-fronted Gazelle,Eudorcas rufifrons,10,unknown,very_rare,icons; near threshold,unknown,Only ten distinct observers and the sample includes camera-trap records. The direct-encounter total could fall below the threshold.
+74355,West African Large-spotted Genet,Genetta pardina,11,unknown,uncommon,near threshold,uncommon,Retain the provisional count-based tier pending comparable geographic coverage.
+74414,Common Slender Mongoose,Herpestes sanguineus,12,unknown,uncommon,near threshold,uncommon,Retain the provisional count-based tier pending comparable geographic coverage.
+74832,Olive Baboon,Papio anubis,28,unknown,uncommon,near threshold,uncommon,Retain the provisional count-based tier pending comparable geographic coverage.
+74833,Guinea Baboon,Papio papio,176,unknown,common,,common,
+82779,Sharptooth Catfish,Clarias gariepinus,9,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+82808,Red-lipped Snake,Crotaphopeltis hotamboeia,12,unknown,uncommon,near threshold,uncommon,Retain the provisional count-based tier pending comparable geographic coverage.
+85377,Helmeted Turtle,Pelomedusa subrufa,9,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+93453,Redmouth Grouper,Aethaloperca rogaa,3,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+94385,Banded Lampeye,Aplocheilichthys spilauchen,3,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+96998,Niger Hind,Cephalopholis nigri,3,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+97159,Red Sea Raccoon Butterflyfish,Chaetodon fasciatus,4,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+97246,African Chameleon,Chamaeleo africanus,22,unknown,uncommon,,uncommon,
+97925,Mudfish,Clarias anguillaris,9,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+99109,Marbled Stingray,Dasyatis marmorata,2,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+99125,Gans’ Egg Eater,Dasypeltis gansi,6,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+99688,Roman's Saw-scaled Viper,Echis leucogaster,9,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+100567,Bonga Shad,Ethmalosa fimbriata,22,unknown,uncommon,,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+102045,Checkerboard Wrasse,Halichoeres hortulanus,4,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+102481,Banded Jewelfish,Hemichromis fasciatus,12,unknown,uncommon,near threshold,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+102742,African Arowana,Heterotis niloticus,9,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+102809,West African Seahorse,Hippocampus algiricus,12,unknown,uncommon,near threshold,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+103820,African carp,Labeo senegalensis,3,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+104102,Nile Perch,Lates niloticus,6,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+105131,Electric Catfish,Malapterurus electricus,4,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+107152,,Nothobranchius virgatus,1,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+109023,West African Mud Turtle,Pelusios castaneus,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+109305,Common Bush Snake,Philothamnus irregularis,7,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+112141,Rusty Parrotfish,Scarus ferrugineus,3,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+112197,Silver Butter Catfish,Schilbe intermedius,5,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+113735,Bluespotted Fantail Ray,Taeniura lymma,4,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+113934,Fahaka Puffer,Tetraodon lineatus,5,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+114238,Rosette Torpedo,Torpedo bauchotae,1,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+114292,Fire-sided Skink,Trachylepis perrotetii,62,unknown,common,,common,
+115233,Striped Panray,Zanobatus schoenleinii,10,unknown,very_rare,near threshold,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+116831,Yellow-billed Oxpecker,Buphagus africanus,113,unknown,common,,common,
+116952,Vieillot's Barbet,Lybius vieilloti,79,unknown,common,,common,
+116999,Osprey,Pandion haliaetus,170,unknown,common,,common,
+117062,Yellow-fronted Tinkerbird,Pogoniulus chrysoconus,77,unknown,common,,common,
+117070,White-crested Helmetshrike,Prionops plumatus,56,unknown,common,,common,
+117083,Chestnut-bellied Sandgrouse,Pterocles exustus,26,unknown,uncommon,,uncommon,
+117090,Four-banded Sandgrouse,Pterocles quadricinctus,58,unknown,common,,common,
+120651,Bennett's Puffer,Ephippion guttifer,24,unknown,uncommon,,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+121301,Mango Tilapia,Sarotherodon galilaeus,4,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+121324,Nile Tilapia,Oreochromis niloticus,9,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+121328,Nile Bichir,Polypterus bichir,2,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+134958,Ahl's River Frog,Phrynobatrachus latifrons,5,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+144455,Great Egret,Ardea alba,197,unknown,common,,common,
+144460,Gabar Goshawk,Micronisus gabar,37,unknown,common,,common,
+144469,Wahlberg's Eagle,Hieraaetus wahlbergi,54,unknown,common,,common,
+144501,Slender-billed Gull,Chroicocephalus genei,89,unknown,common,,common,
+144508,Gray-hooded Gull,Chroicocephalus cirrocephalus,154,unknown,common,,common,
+144536,Gull-billed Tern,Gelochelidon nilotica,68,unknown,common,,common,
+144537,Caspian Tern,Hydroprogne caspia,136,unknown,common,,common,
+144541,Sandwich Tern,Thalasseus sandvicensis,73,unknown,common,,common,
+144591,Northern White-faced Owl,Ptilopsis leucotis,62,unknown,common,,common,
+144593,Grayish Eagle-Owl,Bubo cinerascens,70,unknown,common,,common,
+144651,Malachite Kingfisher,Corythornis cristatus,148,unknown,common,,common,
+144655,African Pygmy Kingfisher,Ispidina picta,72,unknown,common,,common,
+144659,Purple Roller,Coracias naevius,85,unknown,common,,common,
+144661,Western Red-billed Hornbill,Tockus kempi,314,unknown,common,,common,
+144890,Yellow-gorgeted Greenbul,Atimastillas flavicollis,49,unknown,common,,common,
+145010,Blackcap Babbler,Turdoides reinwardtii,86,unknown,common,,common,
+145123,Pygmy Sunbird,Hedydipna platura,78,unknown,common,,common,
+145143,Scarlet-chested Sunbird,Chalcomitra senegalensis,97,unknown,common,,common,
+145169,Beautiful Sunbird,Cinnyris pulchellus,227,unknown,common,,common,
+145182,Splendid Sunbird,Cinnyris coccinigastrus,72,unknown,common,,common,
+145188,Variable Sunbird,Cinnyris venustus,86,unknown,common,,common,
+145351,African Silverbill,Euodice cantans,124,unknown,common,,common,
+145876,Tassilian Agama,Agama tassiliensis,7,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+179880,Blue-green Chromis,Chromis viridis,3,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+187001,Monrovia Doctorfish,Acanthurus monroviae,8,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+187006,Sohal Surgeonfish,Acanthurus sohal,5,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+200166,Boé Agama,Agama boensis,16,unknown,uncommon,,uncommon,
+201031,Marabou Stork,Leptoptilos crumenifer,51,unknown,common,,common,
+203820,Northern Red-billed Hornbill,Tockus erythrorhynchus,43,unknown,common,,common,
+204507,Senegal Eremomela,Eremomela pusilla,61,unknown,common,,common,
+204545,Western Yellow Wagtail,Motacilla flava,64,unknown,common,,common,
+230431,Blackchin Tilapia,Sarotherodon melanotheron,23,unknown,uncommon,,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+318700,Western hinge-back tortoise,Kinixys nogueyi,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+327608,Rüppell's Griffon,Gyps rueppelli,62,unknown,common,,common,
+339593,Ruff,Calidris pugnax,45,unknown,common,,common,
+341973,West African Crocodile,Crocodylus suchus,268,unknown,common,icons,common,Records include direct sightings across the region as well as visits to sacred crocodile ponds. Retain the provisional threshold tier.
+343249,Red Sea Anemonefish,Amphiprion bicinctus,3,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+359362,Red Sea Goatfish,Parupeneus forsskali,7,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+367670,White-crowned Robin-Chat,Cossypha albicapillus,89,unknown,common,,common,
+367700,Bronze Mannikin,Spermestes cucullata,108,unknown,common,,common,
+371414,African Wildcat,Felis lybica,15,unknown,uncommon,,uncommon,
+371764,Arabian Picasso Triggerfish,Rhinecanthus assasi,3,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+411086,Western Cattle-Egret,Ardea ibis,209,unknown,common,,common,
+435314,Blackchin Guitarfish,Glaucostegus cemiculus,15,unknown,uncommon,,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+474333,African Swamphen,Porphyrio madagascariensis,62,unknown,common,,common,
+493799,Senegal Bichir,Polypterus senegalus,2,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+495940,Double-spurred Spurfowl,Pternistis bicalcaratus,98,unknown,common,,common,
+508246,Reed Cormorant,Microcarbo africanus,195,unknown,common,,common,
+508918,Black Crake,Zapornia flavirostra,86,unknown,common,,common,
+512166,African Gray Hornbill,Lophoceros nasutus,168,unknown,common,,common,
+517048,Egyptian Toad,Sclerophrys regularis,156,unknown,common,essentials,common,Retain the provisional regional threshold tier for this directly observable checklist species.
+517049,Subdesert Toad,Sclerophrys xeros,17,unknown,uncommon,,uncommon,
+517122,Penton's Toad,Sclerophrys pentoni,5,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+540137,Olive Grass Racer,Psammophis phillipsii,10,unknown,very_rare,near threshold,very_rare,Retain the provisional count-based tier pending comparable geographic coverage.
+545699,Senegal Mormyrid,Mormyrus rume,5,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+558600,White-rumped Seedeater,Crithagra leucopygia,61,unknown,common,,common,
+558601,Yellow-fronted Canary,Crithagra mozambica,78,unknown,common,,common,
+560430,Coastal Terrapin,Pelomedusa olivacea,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+560451,Eritrean Gazelle,Eudorcas tilonura,2,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+578607,Crested Lark,Galerida cristata,96,unknown,common,,common,
+611386,Guinean Tilapia,Coptodon guineensis,16,unknown,uncommon,,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+611400,Redbelly Tilapia,Coptodon zillii,4,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+617431,African Moony,Monodactylus sebae,15,unknown,uncommon,,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+620476,Senegalese rockfish,Scorpaena laevis,3,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+621064,Guinean Barracuda,Sphyraena afra,9,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+623837,Pearl Stingray,Fontitrygon margaritella,12,unknown,uncommon,near threshold,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+733757,Hallowell's Toad,Sclerophrys maculata,11,unknown,uncommon,near threshold,uncommon,Retain the provisional count-based tier pending comparable geographic coverage.
+797597,Peters's Rock Agama,Agama picticauda,81,unknown,common,,common,
+797732,West African Banded Cobra,Naja savannula,29,unknown,uncommon,near threshold,uncommon,Retain the provisional count-based tier pending comparable geographic coverage.
+825289,African Wolf,Canis lupaster,69,unknown,common,,common,
+871611,Striped Ground Squirrel,Euxerus erythropus,111,unknown,common,essentials,common,Retain the provisional regional threshold tier for this directly observable checklist species.
+889754,Togo Fan-footed Gecko,Ptyodactylus togoensis,11,unknown,uncommon,near threshold,uncommon,Retain the provisional count-based tier pending comparable geographic coverage.
+965984,West African Whip Snake,Psammophis afroccidentalis,13,unknown,uncommon,,uncommon,
+979641,Green-backed Camaroptera,Camaroptera brachyura,89,unknown,common,,common,
+979727,Sahel Bush Sparrow,Gymnoris dentata,55,unknown,common,,common,
+1210965,Side-striped Jackal,Lupulella adusta,16,unknown,uncommon,,uncommon,
+1286928,West African Crested Tern,Thalasseus albididorsalis,77,unknown,common,,common,
+1289375,Lavender Waxbill,Glaucestrilda caerulescens,102,unknown,common,,common,
+1303403,Round Fantail Stingray,Taeniurops grabatus,3,unknown,unknown,insufficient evidence,unknown,Regional observer totals can mix direct field sightings with catches or landed animals. Leave encounter rarity unknown pending record-type review.
+1369317,Blue Nile Patas Monkey,Erythrocebus poliophaeus,2,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+1403063,Senegambian Wall Gecko,Tarentola senegambiae,72,unknown,common,,common,
+1429237,African Woolly-necked Stork,Ciconia microscelis,60,unknown,common,,common,
+1430300,African Green Bee-eater,Merops viridissimus,88,unknown,common,,common,
+1430997,Red-flanked Duiker,Cephalophorus rufilatus,27,unknown,uncommon,near threshold,uncommon,Retain the provisional count-based tier pending comparable geographic coverage.
+1431125,Peter's Dwarf Epauletted Fruit Bat,Epomophorus pusillus,14,unknown,uncommon,,uncommon,
+1440666,Olive-naped Weaver,Ploceus brachypterus,81,unknown,common,,common,
+1441745,Verreaux's Eagle-Owl,Ketupa lactea,80,unknown,common,,common,
+1455922,Laughing Dove,Spilopelia senegalensis,302,unknown,common,,common,
+1505274,West African Pied Hornbill,Lophoceros semifasciatus,64,unknown,common,,common,
+1505670,African Fish-Eagle,Icthyophaga vocifer,127,unknown,common,,common,
+1505778,Yellow-billed Egret,Ardea brachyrhyncha,70,unknown,common,,common,
+1505963,Savile's Bustard,Lophotis savilei,18,unknown,uncommon,,uncommon,
+1506279,African Grey Woodpecker,Dendropicos goertae,126,unknown,common,,common,
+1506318,Bearded Barbet,Pogonornis dubius,129,unknown,common,,common,
+1558607,African Savanna Hare,Lepus microtis,23,unknown,uncommon,,uncommon,
+1583224,Shikra,Tachyspiza badia,112,unknown,common,,common,
+1585428,Violet Turaco,Tauraco violaceus,90,unknown,common,,common,
+1636180,Little Heron,Butorides atricapilla,120,unknown,common,,common,
+1643992,Rusty-spotted Genet,Genetta fieldiana,8,unknown,unknown,insufficient evidence,unknown,Fewer than ten eligible distinct observers.
+1714115,,Hemidactylus guineensis,57,unknown,common,,common,
+1720296,Gosling's Bunting,Fringillaria goslingi,47,unknown,common,,common,

@@ -17,7 +17,11 @@
     <string name="region_caribbean">Carib</string>
     <string name="region_temperate_europe">Europa temperada</string>
     <string name="region_boreal_europe">Europa boreal</string>
+    <string name="region_eastern_europe_steppe">Europa oriental / estepa</string>
+    <string name="region_sahel">Sahel</string>
     <string name="region_siberia_boreal_asia">Sibèria i Àsia boreal</string>
+    <string name="region_maghreb_sahara">Magrib i Sàhara</string>
+    <string name="region_west_central_tropical_africa">Àfrica tropical occidental / central</string>
     <string name="region_southern_africa">Àfrica meridional</string>
     <string name="region_temperate_east_asia">Àsia oriental temperada</string>
     <string name="region_temperate_boreal_north_america">Amèrica del Nord temperada / boreal</string>
@@ -158,7 +162,11 @@
     <string name="search_in_caribbean">Cerca al Carib</string>
     <string name="search_in_temperate_europe">Cerca a l’Europa temperada</string>
     <string name="search_in_boreal_europe">Cerca a l’Europa boreal</string>
+    <string name="search_in_eastern_europe_steppe">Cerca a l’Europa oriental i l’estepa</string>
+    <string name="search_in_sahel">Cerca al Sahel</string>
     <string name="search_in_siberia_boreal_asia">Cerca a Sibèria i l’Àsia boreal</string>
+    <string name="search_in_maghreb_sahara">Cerca al Magrib i al Sàhara</string>
+    <string name="search_in_west_central_tropical_africa">Cerca a l’Àfrica tropical occidental i central</string>
     <string name="search_in_southern_africa">Cerca a l’Àfrica meridional</string>
     <string name="search_in_temperate_east_asia">Cerca a l’Àsia oriental temperada</string>
     <string name="search_in_temperate_boreal_north_america">Cerca a l’Amèrica del Nord</string>

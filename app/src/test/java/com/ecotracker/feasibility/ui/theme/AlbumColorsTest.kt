@@ -12,7 +12,9 @@ class AlbumColorsTest {
         val regions = listOf(
             AlbumRegions.MEDITERRANEAN, AlbumRegions.EAST_AFRICA, AlbumRegions.CARIBBEAN,
             AlbumRegions.TEMPERATE_EUROPE, AlbumRegions.SOUTHERN_AFRICA, AlbumRegions.TEMPERATE_EAST_ASIA,
-            AlbumRegions.NORTH_AMERICA, AlbumRegions.BOREAL_EUROPE, AlbumRegions.SIBERIA_BOREAL_ASIA,
+            AlbumRegions.NORTH_AMERICA, AlbumRegions.BOREAL_EUROPE, AlbumRegions.EASTERN_EUROPE_STEPPE,
+            AlbumRegions.SIBERIA_BOREAL_ASIA, AlbumRegions.MAGHREB_SAHARA,
+            AlbumRegions.SAHEL, AlbumRegions.WEST_CENTRAL_TROPICAL_AFRICA,
         )
         val celebrations = regions.map { "celebration in $it" to celebrationColors(it) } +
             ("new rank" to NewRankColors) + ("finished list" to ListCompleteColors)

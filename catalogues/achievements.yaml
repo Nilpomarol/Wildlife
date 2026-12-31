@@ -70,6 +70,52 @@
       "region": "east_africa"
     },
     {
+      "catalogue_version": "eastern-europe-steppe-draft-e1ca96dd48",
+      "essentials": [
+        43048,
+        43128,
+        43793,
+        4733,
+        144455,
+        5173,
+        12038,
+        145291,
+        39867,
+        24495
+      ],
+      "icons": [
+        1696537,
+        41641,
+        46079,
+        4333,
+        77
+      ],
+      "region": "eastern_europe_steppe"
+    },
+    {
+      "catalogue_version": "maghreb-sahara-draft-8e1f0c52e2",
+      "essentials": [
+        46241,
+        43059,
+        1720300,
+        1455922,
+        14588,
+        20969,
+        13855,
+        35437,
+        66335,
+        343249
+      ],
+      "icons": [
+        43452,
+        42058,
+        3753,
+        30810,
+        46311
+      ],
+      "region": "maghreb_sahara"
+    },
+    {
       "catalogue_version": "mediterranean-europe-auto-ceeaefe294-3",
       "essentials": [
         13094,
@@ -91,6 +137,29 @@
         5081
       ],
       "region": "mediterranean_europe"
+    },
+    {
+      "catalogue_version": "sahel-draft-0bd71c405d",
+      "essentials": [
+        74190,
+        871611,
+        13796,
+        14051,
+        2265,
+        2662,
+        68056,
+        71085,
+        517048,
+        67836
+      ],
+      "icons": [
+        74319,
+        42310,
+        50,
+        341973,
+        40089
+      ],
+      "region": "sahel"
     },
     {
       "catalogue_version": "siberia-boreal-asia-draft-5fc7928d3b",
@@ -206,6 +275,29 @@
         5309
       ],
       "region": "temperate_europe"
+    },
+    {
+      "catalogue_version": "west-central-tropical-africa-draft-e9e2b716df",
+      "essentials": [
+        40827,
+        43485,
+        46196,
+        7250,
+        5418,
+        2337,
+        507915,
+        4585,
+        26138,
+        26261
+      ],
+      "icons": [
+        43580,
+        42155,
+        74192,
+        43533,
+        19269
+      ],
+      "region": "west_central_tropical_africa"
     }
   ],
   "schema_version": 1

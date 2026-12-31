@@ -89,7 +89,11 @@ internal fun ArtPieces() = Page {
         AlbumRegions.CARIBBEAN to listOf(300, 0),
         AlbumRegions.NORTH_AMERICA to listOf(300, 0),
         AlbumRegions.BOREAL_EUROPE to listOf(300, 0),
+        AlbumRegions.EASTERN_EUROPE_STEPPE to listOf(300, 0),
         AlbumRegions.SIBERIA_BOREAL_ASIA to listOf(300, 0),
+        AlbumRegions.MAGHREB_SAHARA to listOf(300, 0),
+        AlbumRegions.SAHEL to listOf(300, 0),
+        AlbumRegions.WEST_CENTRAL_TROPICAL_AFRICA to listOf(300, 0),
     ).forEach { (region, counts) ->
         RegionTheme(region) {
             Row(

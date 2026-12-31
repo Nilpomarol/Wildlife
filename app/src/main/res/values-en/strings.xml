@@ -16,7 +16,11 @@
     <string name="region_caribbean">Caribbean</string>
     <string name="region_temperate_europe">Temperate Europe</string>
     <string name="region_boreal_europe">Boreal Europe</string>
+    <string name="region_eastern_europe_steppe">Eastern Europe / Steppe</string>
+    <string name="region_sahel">Sahel</string>
     <string name="region_siberia_boreal_asia">Siberia and Boreal Asia</string>
+    <string name="region_maghreb_sahara">Maghreb and Sahara</string>
+    <string name="region_west_central_tropical_africa">West / Central Tropical Africa</string>
     <string name="region_southern_africa">Southern Africa</string>
     <string name="region_temperate_east_asia">Temperate East Asia</string>
     <string name="region_temperate_boreal_north_america">Temperate / Boreal North America</string>
@@ -155,7 +159,11 @@
     <string name="search_in_caribbean">Search in the Caribbean</string>
     <string name="search_in_temperate_europe">Search in Temperate Europe</string>
     <string name="search_in_boreal_europe">Search in Boreal Europe</string>
+    <string name="search_in_eastern_europe_steppe">Search in Eastern Europe and the Steppe</string>
+    <string name="search_in_sahel">Search in the Sahel</string>
     <string name="search_in_siberia_boreal_asia">Search in Siberia and Boreal Asia</string>
+    <string name="search_in_maghreb_sahara">Search in Maghreb and Sahara</string>
+    <string name="search_in_west_central_tropical_africa">Search in West and Central Tropical Africa</string>
     <string name="search_in_southern_africa">Search in Southern Africa</string>
     <string name="search_in_temperate_east_asia">Search in Temperate East Asia</string>
     <string name="search_in_temperate_boreal_north_america">Search in North America</string>

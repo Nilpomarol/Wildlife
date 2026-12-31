@@ -180,16 +180,16 @@
       "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
       "provider": "wikimedia_commons",
       "reason": "authoring_review",
-      "rejected_at_ms": 1798584196486,
-      "source_url": "https://commons.wikimedia.org/wiki/File:Rostroraja_alba.jpg",
+      "rejected_at_ms": 1798584298544,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rostroraja_alba_gran_canaria.jpg",
       "taxon_id": 61753
     },
     {
       "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
       "provider": "wikimedia_commons",
       "reason": "authoring_review",
-      "rejected_at_ms": 1798584298544,
-      "source_url": "https://commons.wikimedia.org/wiki/File:Rostroraja_alba_gran_canaria.jpg",
+      "rejected_at_ms": 1798584196486,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Rostroraja_alba.jpg",
       "taxon_id": 61753
     },
     {
@@ -281,12 +281,28 @@
       "taxon_id": 110144
     },
     {
+      "catalogue_generation_id": null,
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798660324296,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Stamp_of_Azerbaijan_-_1993_-_Colnect_173722_-_Caspian_Kutum_Rutilus_frisii_kutum.jpeg",
+      "taxon_id": 111892
+    },
+    {
       "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
       "provider": "wikimedia_commons",
       "reason": "authoring_review",
       "rejected_at_ms": 1798585103225,
       "source_url": "https://commons.wikimedia.org/wiki/File:Thymallus_thymallus_P%C3%A9nzes_p%C3%A9r.jpg",
       "taxon_id": 114127
+    },
+    {
+      "catalogue_generation_id": null,
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798660324296,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Stamp_of_Ukraine_s1794_Zingel_streber.jpg",
+      "taxon_id": 115269
     },
     {
       "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
@@ -383,6 +399,14 @@
       "rejected_at_ms": 1798585304274,
       "source_url": "https://commons.wikimedia.org/wiki/File:Bochum_-_Botanischer_Garten_-_Pelophylax_lessonae_01_ies.jpg",
       "taxon_id": 1558164
+    },
+    {
+      "catalogue_generation_id": null,
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798660324296,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Acipenser_Huso,_The_great_Sturgeon_(NYPL_b13637086-403967).tiff",
+      "taxon_id": 1718072
     }
   ],
   "schema_version": 1

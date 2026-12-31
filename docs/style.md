@@ -86,7 +86,15 @@ Temperate East Asia takes its dawn rose from the winter sunrise reflected on the
 
 Boreal Europe uses the palette supplied with its poster. The light page, slot and line are `#CBDFE9`, `#B6CDDD` and `#8FA7C2`, with `inkSoft` `#354D64`, `number` `#723018` and `accent` `#8C371B`. The dark page, surface, slot and line are `#101E2B`, `#1C3445`, `#172B3B` and `#355368`. Other colours follow the Mediterranean palette.
 
+Eastern Europe / Steppe uses the palette supplied with its poster. The light page, slot and line are `#F5EACF`, `#E8D8AE` and `#BFA671`, with `inkSoft` `#49472C`, `number` `#6C311F` and `accent` `#8E321A`. The dark page, surface, slot and line are `#132427`, `#233A39`, `#1A2F30` and `#49645A`. Its celebration uses `#245558` for the page, `#48786C` for the light and `#1B3336` for panels. Other colours follow the Mediterranean palette.
+
 Siberia and Boreal Asia takes its winter ice blue from Lake Baikal in its poster. The light page, slot and line are `#D2DEED`, `#BFCFE4` and `#98B0CE`, with `inkSoft` `#394766`, `number` `#712B18` and `accent` `#913518`. The dark page, surface, slot and line are `#101D33`, `#223553`, `#1A2944` and `#425E80`. Its celebration uses `#295179` for the page, `#386E95` for the light and `#162F50` for panels.
+
+Maghreb and Sahara uses the palette supplied with its poster. The light page, slot and line are `#F8E5C8`, `#F0D1AD` and `#C89472`, with `inkSoft` `#60404A`, `number` `#792E22` and `accent` `#913317`. The dark page, surface, slot and line are `#24182C`, `#3A2339`, `#301D32` and `#71435A`. Other colours follow the Mediterranean palette.
+
+Sahel uses the palette supplied with its poster. The light page, slot and line are `#F6E9CE`, `#EAD5AD` and `#BF9365`, with `inkSoft` `#50403B`, `number` `#712A1C` and `accent` `#913A16`. The dark page, surface, slot and line are `#171A2A`, `#283044`, `#212637` and `#516578`. Other colours follow the Mediterranean palette.
+
+West / Central Tropical Africa uses the palette supplied with its poster. The light page, slot and line are `#E2EBD4`, `#CDDDBF` and `#8BAB83`, with `inkSoft` `#314D40`, `number` `#723318` and `accent` `#8B3216`. The dark page, surface, slot and line are `#0B2029`, `#16353B`, `#0F2B32` and `#3D6764`. Its celebration uses `#195952` for the page, `#368570` for the light and `#122F38` for panels. Other colours follow the Mediterranean palette.
 
 `heat` has four steps, from a few to many, for the table of groups by month. Light: `#F3DFBD`, `#DFAB87`, `#9F4A2A`, `#5F2814`. Dark: `#5D3340`, `#8A4A35`, `#D99440`, `#FBD77C`. The number is always written on top, in `ink` on the first two and in `onButton` on the others.
 
@@ -112,7 +120,11 @@ A new region needs its page colours here and its six pictures before its album o
 | Celebration in Temperate East Asia | `#732D3D`, light `#8B4051`, panels `#4A1925` | `#FFF5DC` | `#F8C64E` |
 | Celebration in Temperate / Boreal North America | `#234A60`, light `#396179`, panels `#172F40` | `#FFF5DC` | `#F8C64E` |
 | Celebration in Boreal Europe | `#1F5061`, light `#286D78`, panels `#142F48` | `#FFF5DC` | `#F8C64E` |
+| Celebration in Eastern Europe / Steppe | `#245558`, light `#48786C`, panels `#1B3336` | `#FFF5DC` | `#F8C64E` |
 | Celebration in Siberia and Boreal Asia | `#295179`, light `#386E95`, panels `#162F50` | `#FFF5DC` | `#F8C64E` |
+| Celebration in Maghreb and Sahara | `#81384B`, light `#BD593C`, panels `#47233B` | `#FFF5DC` | `#F8C64E` |
+| Celebration in Sahel | `#215264`, light `#347980`, panels `#222B41` | `#FFF5DC` | `#F8C64E` |
+| Celebration in West / Central Tropical Africa | `#195952`, light `#368570`, panels `#122F38` | `#FFF5DC` | `#F8C64E` |
 | New rank | `#3A1838`, light `#5A2B53`, panels `#220A21` | `#FFF5DC` | `#F8C64E` |
 | Finished list, its celebration | `#E2B049`, light `#F0C767` | aubergine | clay |
 | Camera button | `#C14C25` | `#FFF5DC` | — |

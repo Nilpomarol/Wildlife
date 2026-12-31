@@ -1,0 +1,2852 @@
+{
+  "filters": {
+    "captive": "false",
+    "order": "desc",
+    "order_by": "observations_count",
+    "rank": "species",
+    "verifiable": "true"
+  },
+  "missing_pages": [],
+  "pages": [
+    {
+      "candidates": [
+        {
+          "common_name": "Fire-footed Rope Squirrel",
+          "local_rank": 22,
+          "observation_count": 9,
+          "on_regional_shortlist": false,
+          "scientific_name": "Funisciurus pyrropus",
+          "taxon_id": 45957
+        },
+        {
+          "common_name": "Forest Elephant",
+          "local_rank": 25,
+          "observation_count": 8,
+          "on_regional_shortlist": false,
+          "scientific_name": "Loxodonta cyclotis",
+          "taxon_id": 357910
+        },
+        {
+          "common_name": "Rüppell's horseshoe bat",
+          "local_rank": 29,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Rhinolophus fumigatus",
+          "taxon_id": 40684
+        },
+        {
+          "common_name": "Hausa Genet",
+          "local_rank": 30,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Genetta thierryi",
+          "taxon_id": 41596
+        }
+      ],
+      "group": "mammals",
+      "place": "Burkina Faso",
+      "place_id": 8510,
+      "total_results": 55
+    },
+    {
+      "candidates": [],
+      "group": "birds",
+      "place": "Burkina Faso",
+      "place_id": 8510,
+      "total_results": 261
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "West African Rainbow Lizard",
+          "local_rank": 12,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Agama africana",
+          "taxon_id": 200165
+        },
+        {
+          "common_name": "Katian Spitting Cobra",
+          "local_rank": 15,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Naja katiensis",
+          "taxon_id": 30490
+        },
+        {
+          "common_name": "African Wall Gecko",
+          "local_rank": 17,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Tarentola ephippiata",
+          "taxon_id": 33608
+        },
+        {
+          "common_name": "Central African Egg-eating Snake",
+          "local_rank": 20,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Dasypeltis fasciata",
+          "taxon_id": 26734
+        },
+        {
+          "common_name": "Dorr's Racer",
+          "local_rank": 21,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Bamanophis dorri",
+          "taxon_id": 27131
+        },
+        {
+          "common_name": "Smith's African Water Snake",
+          "local_rank": 22,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Grayia smithii",
+          "taxon_id": 29987
+        },
+        {
+          "common_name": "Sahara Sand Boa",
+          "local_rank": 24,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Eryx muelleri",
+          "taxon_id": 32202
+        },
+        {
+          "common_name": "Pond Slider",
+          "local_rank": 28,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Trachemys scripta",
+          "taxon_id": 39782
+        }
+      ],
+      "group": "reptiles",
+      "place": "Burkina Faso",
+      "place_id": 8510,
+      "total_results": 36
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Nile Perch",
+          "local_rank": 1,
+          "observation_count": 5,
+          "on_regional_shortlist": true,
+          "scientific_name": "Lates niloticus",
+          "taxon_id": 104102
+        },
+        {
+          "common_name": "Cornish Jack",
+          "local_rank": 2,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Mormyrops anguilloides",
+          "taxon_id": 106161
+        },
+        {
+          "common_name": "Silver Butter Catfish",
+          "local_rank": 3,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Schilbe intermedius",
+          "taxon_id": 112197
+        },
+        {
+          "common_name": "Synodontis koensis",
+          "local_rank": 4,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Synodontis koensis",
+          "taxon_id": 113629
+        },
+        {
+          "common_name": "Senegal Mormyrid",
+          "local_rank": 5,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Mormyrus rume",
+          "taxon_id": 545699
+        },
+        {
+          "common_name": "Goldfish",
+          "local_rank": 6,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Carassius auratus",
+          "taxon_id": 58612
+        },
+        {
+          "common_name": "Sharptooth Catfish",
+          "local_rank": 7,
+          "observation_count": 1,
+          "on_regional_shortlist": true,
+          "scientific_name": "Clarias gariepinus",
+          "taxon_id": 82779
+        },
+        {
+          "common_name": "Citharinus latus",
+          "local_rank": 8,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Citharinus latus",
+          "taxon_id": 97900
+        },
+        {
+          "common_name": "Aba",
+          "local_rank": 9,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Gymnarchus niloticus",
+          "taxon_id": 101881
+        },
+        {
+          "common_name": "African Arowana",
+          "local_rank": 10,
+          "observation_count": 1,
+          "on_regional_shortlist": true,
+          "scientific_name": "Heterotis niloticus",
+          "taxon_id": 102742
+        },
+        {
+          "common_name": "Marcusen's mormyrid",
+          "local_rank": 11,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Hippopotamyrus pictus",
+          "taxon_id": 102854
+        },
+        {
+          "common_name": "Nile Tigerfish",
+          "local_rank": 12,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Hydrocynus brevis",
+          "taxon_id": 103021
+        },
+        {
+          "common_name": "African carp",
+          "local_rank": 13,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Labeo senegalensis",
+          "taxon_id": 103820
+        },
+        {
+          "common_name": "Electric Catfish",
+          "local_rank": 14,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Malapterurus electricus",
+          "taxon_id": 105131
+        },
+        {
+          "common_name": "Senegal Minnow",
+          "local_rank": 15,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Raiamas senegalensis",
+          "taxon_id": 111510
+        },
+        {
+          "common_name": "Mango Tilapia",
+          "local_rank": 16,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Sarotherodon galilaeus",
+          "taxon_id": 121301
+        },
+        {
+          "common_name": "Nile Tilapia",
+          "local_rank": 17,
+          "observation_count": 1,
+          "on_regional_shortlist": true,
+          "scientific_name": "Oreochromis niloticus",
+          "taxon_id": 121324
+        },
+        {
+          "common_name": "Saddled Bichir",
+          "local_rank": 18,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Polypterus endlicherii",
+          "taxon_id": 205917
+        }
+      ],
+      "group": "fish",
+      "place": "Burkina Faso",
+      "place_id": 8510,
+      "total_results": 18
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Medine grassland frog",
+          "local_rank": 5,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ptychadena pumilio",
+          "taxon_id": 25758
+        }
+      ],
+      "group": "amphibians",
+      "place": "Burkina Faso",
+      "place_id": 8510,
+      "total_results": 5
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Fennec Fox",
+          "local_rank": 21,
+          "observation_count": 9,
+          "on_regional_shortlist": false,
+          "scientific_name": "Vulpes zerda",
+          "taxon_id": 42058
+        },
+        {
+          "common_name": "Aoudad",
+          "local_rank": 25,
+          "observation_count": 7,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ammotragus lervia",
+          "taxon_id": 42422
+        }
+      ],
+      "group": "mammals",
+      "place": "Chad",
+      "place_id": 7074,
+      "total_results": 78
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "White-crowned Wheatear",
+          "local_rank": 25,
+          "observation_count": 20,
+          "on_regional_shortlist": false,
+          "scientific_name": "Oenanthe leucopyga",
+          "taxon_id": 12832
+        },
+        {
+          "common_name": "European Turtle-Dove",
+          "local_rank": 27,
+          "observation_count": 19,
+          "on_regional_shortlist": false,
+          "scientific_name": "Streptopelia turtur",
+          "taxon_id": 2938
+        },
+        {
+          "common_name": "Black-headed Gonolek",
+          "local_rank": 30,
+          "observation_count": 19,
+          "on_regional_shortlist": false,
+          "scientific_name": "Laniarius erythrogaster",
+          "taxon_id": 8208
+        }
+      ],
+      "group": "birds",
+      "place": "Chad",
+      "place_id": 7074,
+      "total_results": 335
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Nubian Flapshell Turtle",
+          "local_rank": 8,
+          "observation_count": 6,
+          "on_regional_shortlist": false,
+          "scientific_name": "Cyclanorbis elegans",
+          "taxon_id": 39545
+        },
+        {
+          "common_name": "Sudan Mastigure",
+          "local_rank": 14,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Uromastyx dispar",
+          "taxon_id": 31319
+        },
+        {
+          "common_name": "Northern Stripe-bellied Sand Snake",
+          "local_rank": 15,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Psammophis sudanensis",
+          "taxon_id": 28965
+        },
+        {
+          "common_name": "Bell’s Hingeback Tortoise",
+          "local_rank": 18,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Kinixys belliana",
+          "taxon_id": 40065
+        },
+        {
+          "common_name": "Olive Whip Snake",
+          "local_rank": 19,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Psammophis mossambicus",
+          "taxon_id": 56629
+        },
+        {
+          "common_name": "Long-lined House Snake",
+          "local_rank": 21,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Boaedon longilineatus",
+          "taxon_id": 558842
+        },
+        {
+          "common_name": "West African Cat Snake",
+          "local_rank": 22,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Telescopus variegatus",
+          "taxon_id": 28444
+        },
+        {
+          "common_name": "Spotted Bush Snake",
+          "local_rank": 24,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Philothamnus semivariegatus",
+          "taxon_id": 29073
+        },
+        {
+          "common_name": "Green Night Adder",
+          "local_rank": 25,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Causus resimus",
+          "taxon_id": 30819
+        },
+        {
+          "common_name": "Long Fringe-fingered Lizard",
+          "local_rank": 29,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Acanthodactylus longipes",
+          "taxon_id": 35425
+        }
+      ],
+      "group": "reptiles",
+      "place": "Chad",
+      "place_id": 7074,
+      "total_results": 63
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Sharptooth Catfish",
+          "local_rank": 1,
+          "observation_count": 5,
+          "on_regional_shortlist": true,
+          "scientific_name": "Clarias gariepinus",
+          "taxon_id": 82779
+        },
+        {
+          "common_name": "Labeo parvus",
+          "local_rank": 2,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Labeo parvus",
+          "taxon_id": 103804
+        },
+        {
+          "common_name": "Mudfish",
+          "local_rank": 3,
+          "observation_count": 3,
+          "on_regional_shortlist": true,
+          "scientific_name": "Clarias anguillaris",
+          "taxon_id": 97925
+        },
+        {
+          "common_name": "Nothobranchius virgatus",
+          "local_rank": 4,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Nothobranchius virgatus",
+          "taxon_id": 107152
+        },
+        {
+          "common_name": "Nile Bichir",
+          "local_rank": 5,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Polypterus bichir",
+          "taxon_id": 121328
+        },
+        {
+          "common_name": "Silversides",
+          "local_rank": 6,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Alestes baremoze",
+          "taxon_id": 55203
+        },
+        {
+          "common_name": "Giraffe Catfish",
+          "local_rank": 7,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Auchenoglanis occidentalis",
+          "taxon_id": 94905
+        },
+        {
+          "common_name": "Black Nile Catfish",
+          "local_rank": 8,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Bagrus bajad",
+          "taxon_id": 95042
+        },
+        {
+          "common_name": "African Pike Characin",
+          "local_rank": 9,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Hepsetus odoe",
+          "taxon_id": 102645
+        },
+        {
+          "common_name": "African Arowana",
+          "local_rank": 10,
+          "observation_count": 1,
+          "on_regional_shortlist": true,
+          "scientific_name": "Heterotis niloticus",
+          "taxon_id": 102742
+        },
+        {
+          "common_name": "Redeye Labeo",
+          "local_rank": 11,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Labeo cylindricus",
+          "taxon_id": 103769
+        },
+        {
+          "common_name": "Senegalese Bulldog",
+          "local_rank": 12,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Marcusenius senegalensis",
+          "taxon_id": 105203
+        },
+        {
+          "common_name": "Mormyrus hasselquistii",
+          "local_rank": 13,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Mormyrus hasselquistii",
+          "taxon_id": 106181
+        },
+        {
+          "common_name": "Mandi",
+          "local_rank": 14,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Synodontis clarias",
+          "taxon_id": 113605
+        },
+        {
+          "common_name": "Nile Tilapia",
+          "local_rank": 15,
+          "observation_count": 1,
+          "on_regional_shortlist": true,
+          "scientific_name": "Oreochromis niloticus",
+          "taxon_id": 121324
+        },
+        {
+          "common_name": "Senegal Mormyrid",
+          "local_rank": 16,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Mormyrus rume",
+          "taxon_id": 545699
+        },
+        {
+          "common_name": "Blackstripe Barb",
+          "local_rank": 17,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Enteromius macrops",
+          "taxon_id": 612825
+        }
+      ],
+      "group": "fish",
+      "place": "Chad",
+      "place_id": 7074,
+      "total_results": 17
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Guinea Snout-burrower",
+          "local_rank": 12,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Hemisus guineensis",
+          "taxon_id": 24454
+        },
+        {
+          "common_name": "Mottled Shovel-nosed Frog",
+          "local_rank": 13,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Hemisus marmoratus",
+          "taxon_id": 24462
+        },
+        {
+          "common_name": "Dakar Grassland Frog",
+          "local_rank": 14,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ptychadena trinodis",
+          "taxon_id": 25742
+        },
+        {
+          "common_name": "Medine grassland frog",
+          "local_rank": 15,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ptychadena pumilio",
+          "taxon_id": 25758
+        }
+      ],
+      "group": "amphibians",
+      "place": "Chad",
+      "place_id": 7074,
+      "total_results": 15
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Maxwell's Duiker",
+          "local_rank": 18,
+          "observation_count": 5,
+          "on_regional_shortlist": false,
+          "scientific_name": "Philantomba maxwellii",
+          "taxon_id": 74869
+        },
+        {
+          "common_name": "Tiny Pygmy Mouse",
+          "local_rank": 24,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Mus minutoides",
+          "taxon_id": 44716
+        },
+        {
+          "common_name": "African Clawless Otter",
+          "local_rank": 25,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Lutra capensis",
+          "taxon_id": 1638841
+        },
+        {
+          "common_name": "White-bellied House Bat",
+          "local_rank": 26,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Scotophilus leucogaster",
+          "taxon_id": 40435
+        },
+        {
+          "common_name": "Hairy Slit-faced Bat",
+          "local_rank": 27,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Nycteris hispida",
+          "taxon_id": 41195
+        },
+        {
+          "common_name": "Zorilla",
+          "local_rank": 29,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ictonyx striatus",
+          "taxon_id": 41822
+        }
+      ],
+      "group": "mammals",
+      "place": "The Gambia",
+      "place_id": 7063,
+      "total_results": 46
+    },
+    {
+      "candidates": [],
+      "group": "birds",
+      "place": "The Gambia",
+      "place_id": 7063,
+      "total_results": 426
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Western Green Mamba",
+          "local_rank": 20,
+          "observation_count": 5,
+          "on_regional_shortlist": false,
+          "scientific_name": "Dendroaspis viridis",
+          "taxon_id": 30407
+        },
+        {
+          "common_name": "Olive Ridley Sea Turtle",
+          "local_rank": 25,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Lepidochelys olivacea",
+          "taxon_id": 39670
+        },
+        {
+          "common_name": "Ugly Worm Lizard",
+          "local_rank": 28,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Cynisca feae",
+          "taxon_id": 31705
+        }
+      ],
+      "group": "reptiles",
+      "place": "The Gambia",
+      "place_id": 7063,
+      "total_results": 52
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Atlantic Mudskipper",
+          "local_rank": 1,
+          "observation_count": 178,
+          "on_regional_shortlist": true,
+          "scientific_name": "Periophthalmus barbarus",
+          "taxon_id": 67836
+        },
+        {
+          "common_name": "Bennett's Puffer",
+          "local_rank": 2,
+          "observation_count": 25,
+          "on_regional_shortlist": true,
+          "scientific_name": "Ephippion guttifer",
+          "taxon_id": 120651
+        },
+        {
+          "common_name": "Bonga Shad",
+          "local_rank": 3,
+          "observation_count": 23,
+          "on_regional_shortlist": true,
+          "scientific_name": "Ethmalosa fimbriata",
+          "taxon_id": 100567
+        },
+        {
+          "common_name": "Guinean burrfish",
+          "local_rank": 4,
+          "observation_count": 22,
+          "on_regional_shortlist": true,
+          "scientific_name": "Chilomycterus mauretanicus",
+          "taxon_id": 1316460
+        },
+        {
+          "common_name": "Lusitanian toadfish",
+          "local_rank": 5,
+          "observation_count": 18,
+          "on_regional_shortlist": true,
+          "scientific_name": "Halobatrachus didactylus",
+          "taxon_id": 68069
+        },
+        {
+          "common_name": "Blackchin Tilapia",
+          "local_rank": 6,
+          "observation_count": 18,
+          "on_regional_shortlist": true,
+          "scientific_name": "Sarotherodon melanotheron",
+          "taxon_id": 230431
+        },
+        {
+          "common_name": "Planehead Filefish",
+          "local_rank": 7,
+          "observation_count": 15,
+          "on_regional_shortlist": true,
+          "scientific_name": "Stephanolepis hispida",
+          "taxon_id": 132526
+        },
+        {
+          "common_name": "Atlantic Bumper",
+          "local_rank": 8,
+          "observation_count": 14,
+          "on_regional_shortlist": true,
+          "scientific_name": "Chloroscombrus chrysurus",
+          "taxon_id": 179633
+        },
+        {
+          "common_name": "Guinean Tilapia",
+          "local_rank": 9,
+          "observation_count": 12,
+          "on_regional_shortlist": true,
+          "scientific_name": "Coptodon guineensis",
+          "taxon_id": 611386
+        },
+        {
+          "common_name": "Banded Lampeye",
+          "local_rank": 10,
+          "observation_count": 11,
+          "on_regional_shortlist": true,
+          "scientific_name": "Aplocheilichthys spilauchen",
+          "taxon_id": 94385
+        },
+        {
+          "common_name": "African Moony",
+          "local_rank": 11,
+          "observation_count": 9,
+          "on_regional_shortlist": true,
+          "scientific_name": "Monodactylus sebae",
+          "taxon_id": 617431
+        },
+        {
+          "common_name": "Spotted Porcupinefish",
+          "local_rank": 12,
+          "observation_count": 8,
+          "on_regional_shortlist": true,
+          "scientific_name": "Diodon hystrix",
+          "taxon_id": 52313
+        },
+        {
+          "common_name": "Lesser African Threadfin",
+          "local_rank": 13,
+          "observation_count": 8,
+          "on_regional_shortlist": true,
+          "scientific_name": "Galeoides decadactylus",
+          "taxon_id": 68078
+        },
+        {
+          "common_name": "Banded Jewelfish",
+          "local_rank": 14,
+          "observation_count": 8,
+          "on_regional_shortlist": true,
+          "scientific_name": "Hemichromis fasciatus",
+          "taxon_id": 102481
+        },
+        {
+          "common_name": "West African Seahorse",
+          "local_rank": 15,
+          "observation_count": 7,
+          "on_regional_shortlist": true,
+          "scientific_name": "Hippocampus algiricus",
+          "taxon_id": 102809
+        },
+        {
+          "common_name": "Saddled Snake Eel",
+          "local_rank": 16,
+          "observation_count": 6,
+          "on_regional_shortlist": true,
+          "scientific_name": "Pisodonophis semicinctus",
+          "taxon_id": 120670
+        },
+        {
+          "common_name": "Longspined Porcupinefish",
+          "local_rank": 17,
+          "observation_count": 5,
+          "on_regional_shortlist": true,
+          "scientific_name": "Diodon holocanthus",
+          "taxon_id": 49269
+        },
+        {
+          "common_name": "Spotfin Burrfish",
+          "local_rank": 18,
+          "observation_count": 5,
+          "on_regional_shortlist": true,
+          "scientific_name": "Chilomycterus reticulatus",
+          "taxon_id": 49927
+        },
+        {
+          "common_name": "Madeiran Sardinella",
+          "local_rank": 19,
+          "observation_count": 5,
+          "on_regional_shortlist": true,
+          "scientific_name": "Sardinella maderensis",
+          "taxon_id": 120632
+        },
+        {
+          "common_name": "West African Ilisha",
+          "local_rank": 20,
+          "observation_count": 5,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ilisha africana",
+          "taxon_id": 325685
+        },
+        {
+          "common_name": "African Sicklefish",
+          "local_rank": 21,
+          "observation_count": 5,
+          "on_regional_shortlist": true,
+          "scientific_name": "Drepane africana",
+          "taxon_id": 461215
+        },
+        {
+          "common_name": "Bigeye Grunt",
+          "local_rank": 22,
+          "observation_count": 5,
+          "on_regional_shortlist": true,
+          "scientific_name": "Brachydeuterus auritus",
+          "taxon_id": 500543
+        },
+        {
+          "common_name": "Largescaled Mullet",
+          "local_rank": 23,
+          "observation_count": 5,
+          "on_regional_shortlist": false,
+          "scientific_name": "Parachelon grandisquamis",
+          "taxon_id": 623952
+        },
+        {
+          "common_name": "Atlantic Bluespotted Cornetfish",
+          "local_rank": 24,
+          "observation_count": 4,
+          "on_regional_shortlist": true,
+          "scientific_name": "Fistularia tabacaria",
+          "taxon_id": 47242
+        },
+        {
+          "common_name": "Rubber-lip Grunt",
+          "local_rank": 25,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Plectorhinchus mediterraneus",
+          "taxon_id": 479674
+        },
+        {
+          "common_name": "Cassava Croaker",
+          "local_rank": 26,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Pseudotolithus senegalensis",
+          "taxon_id": 491025
+        },
+        {
+          "common_name": "Royal Threadfin",
+          "local_rank": 27,
+          "observation_count": 4,
+          "on_regional_shortlist": true,
+          "scientific_name": "Pentanemus quinquarius",
+          "taxon_id": 491026
+        },
+        {
+          "common_name": "Giant African Threadfin",
+          "local_rank": 28,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Polydactylus quadrifilis",
+          "taxon_id": 519253
+        },
+        {
+          "common_name": "Senegal needlefish",
+          "local_rank": 29,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Strongylura senegalensis",
+          "taxon_id": 609287
+        },
+        {
+          "common_name": "Parrot grunt",
+          "local_rank": 30,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Pomadasys perotaei",
+          "taxon_id": 615165
+        }
+      ],
+      "group": "fish",
+      "place": "The Gambia",
+      "place_id": 7063,
+      "total_results": 89
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Blackchin Guitarfish",
+          "local_rank": 1,
+          "observation_count": 7,
+          "on_regional_shortlist": true,
+          "scientific_name": "Glaucostegus cemiculus",
+          "taxon_id": 435314
+        },
+        {
+          "common_name": "Pearl Stingray",
+          "local_rank": 2,
+          "observation_count": 5,
+          "on_regional_shortlist": true,
+          "scientific_name": "Fontitrygon margaritella",
+          "taxon_id": 623837
+        },
+        {
+          "common_name": "Striped Panray",
+          "local_rank": 3,
+          "observation_count": 3,
+          "on_regional_shortlist": true,
+          "scientific_name": "Zanobatus schoenleinii",
+          "taxon_id": 115233
+        },
+        {
+          "common_name": "Daisy Stingray",
+          "local_rank": 4,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Fontitrygon margarita",
+          "taxon_id": 623836
+        },
+        {
+          "common_name": "Bull Shark",
+          "local_rank": 5,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Carcharhinus leucas",
+          "taxon_id": 84996
+        },
+        {
+          "common_name": "Common Sawfish",
+          "local_rank": 6,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Pristis pristis",
+          "taxon_id": 110381
+        },
+        {
+          "common_name": "Round Fantail Stingray",
+          "local_rank": 7,
+          "observation_count": 1,
+          "on_regional_shortlist": true,
+          "scientific_name": "Taeniurops grabatus",
+          "taxon_id": 1303403
+        }
+      ],
+      "group": "sharks_rays",
+      "place": "The Gambia",
+      "place_id": 7063,
+      "total_results": 7
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Western Reed Frog",
+          "local_rank": 16,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Hyperolius occidentalis",
+          "taxon_id": 23313
+        },
+        {
+          "common_name": "Ornate frog",
+          "local_rank": 19,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Hildebrandtia ornata",
+          "taxon_id": 26117
+        },
+        {
+          "common_name": "Four-lined Spiny Reed Frog",
+          "local_rank": 20,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Afrixalus quadrivittatus",
+          "taxon_id": 64835
+        },
+        {
+          "common_name": "Tropical Clawed Frog",
+          "local_rank": 21,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Xenopus tropicalis",
+          "taxon_id": 134636
+        },
+        {
+          "common_name": "Common Reed Frog",
+          "local_rank": 22,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Hyperolius viridiflavus",
+          "taxon_id": 134942
+        },
+        {
+          "common_name": "African Green Toad",
+          "local_rank": 23,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Bufotes boulengeri",
+          "taxon_id": 992054
+        }
+      ],
+      "group": "amphibians",
+      "place": "The Gambia",
+      "place_id": 7063,
+      "total_results": 23
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Striped leaf-nosed bat",
+          "local_rank": 10,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Macronycteris vittata",
+          "taxon_id": 851017
+        },
+        {
+          "common_name": "Jones's roundleaf bat",
+          "local_rank": 11,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Hipposideros jonesi",
+          "taxon_id": 40754
+        },
+        {
+          "common_name": "Geoffroy's Trident Leaf-nosed Bat",
+          "local_rank": 15,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Asellia tridens",
+          "taxon_id": 183176
+        },
+        {
+          "common_name": "Light-winged Lesser House Bat",
+          "local_rank": 16,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Scotoecus albofuscus",
+          "taxon_id": 40428
+        },
+        {
+          "common_name": "Greenish House Bat",
+          "local_rank": 17,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Scotophilus viridis",
+          "taxon_id": 40433
+        },
+        {
+          "common_name": "Rüppell's horseshoe bat",
+          "local_rank": 18,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Rhinolophus fumigatus",
+          "taxon_id": 40684
+        },
+        {
+          "common_name": "African Palm-civet",
+          "local_rank": 19,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Nandinia binotata",
+          "taxon_id": 41582
+        },
+        {
+          "common_name": "Gambian Mongoose",
+          "local_rank": 24,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Mungos gambianus",
+          "taxon_id": 41922
+        },
+        {
+          "common_name": "Forest Giant Pouched Rat",
+          "local_rank": 29,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Cricetomys emini",
+          "taxon_id": 44513
+        },
+        {
+          "common_name": "Slender Gerbil",
+          "local_rank": 30,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Taterillus gracilis",
+          "taxon_id": 44522
+        }
+      ],
+      "group": "mammals",
+      "place": "Mali",
+      "place_id": 7846,
+      "total_results": 42
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Eurasian Kestrel",
+          "local_rank": 19,
+          "observation_count": 15,
+          "on_regional_shortlist": false,
+          "scientific_name": "Falco tinnunculus",
+          "taxon_id": 472766
+        },
+        {
+          "common_name": "Neumann's Starling",
+          "local_rank": 20,
+          "observation_count": 14,
+          "on_regional_shortlist": false,
+          "scientific_name": "Onychognathus neumanni",
+          "taxon_id": 145112
+        }
+      ],
+      "group": "birds",
+      "place": "Mali",
+      "place_id": 7846,
+      "total_results": 264
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Dorr's Racer",
+          "local_rank": 10,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Bamanophis dorri",
+          "taxon_id": 27131
+        },
+        {
+          "common_name": "Katian Spitting Cobra",
+          "local_rank": 12,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Naja katiensis",
+          "taxon_id": 30490
+        },
+        {
+          "common_name": "Mocquard's Cylindrical Skink",
+          "local_rank": 17,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Chalcides pulchellus",
+          "taxon_id": 37215
+        },
+        {
+          "common_name": "African Saw-scaled Viper",
+          "local_rank": 20,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Echis ocellatus",
+          "taxon_id": 99689
+        },
+        {
+          "common_name": "Joger's Saw-scaled Viper",
+          "local_rank": 25,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Echis jogeri",
+          "taxon_id": 31095
+        },
+        {
+          "common_name": "Gambia Agama",
+          "local_rank": 26,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Agama weidholzi",
+          "taxon_id": 31119
+        },
+        {
+          "common_name": "African Wall Gecko",
+          "local_rank": 28,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Tarentola ephippiata",
+          "taxon_id": 33608
+        }
+      ],
+      "group": "reptiles",
+      "place": "Mali",
+      "place_id": 7846,
+      "total_results": 39
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Mudfish",
+          "local_rank": 1,
+          "observation_count": 3,
+          "on_regional_shortlist": true,
+          "scientific_name": "Clarias anguillaris",
+          "taxon_id": 97925
+        },
+        {
+          "common_name": "Mango Tilapia",
+          "local_rank": 2,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Sarotherodon galilaeus",
+          "taxon_id": 121301
+        },
+        {
+          "common_name": "Redbelly Tilapia",
+          "local_rank": 3,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Coptodon zillii",
+          "taxon_id": 611400
+        },
+        {
+          "common_name": "Blackstripe Barb",
+          "local_rank": 4,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Enteromius macrops",
+          "taxon_id": 612825
+        },
+        {
+          "common_name": "Enteromius pobeguini",
+          "local_rank": 5,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Enteromius pobeguini",
+          "taxon_id": 612863
+        },
+        {
+          "common_name": "Silversides",
+          "local_rank": 6,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Alestes baremoze",
+          "taxon_id": 55203
+        },
+        {
+          "common_name": "Sharptooth Catfish",
+          "local_rank": 7,
+          "observation_count": 2,
+          "on_regional_shortlist": true,
+          "scientific_name": "Clarias gariepinus",
+          "taxon_id": 82779
+        },
+        {
+          "common_name": "True big-scale tetra",
+          "local_rank": 8,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Brycinus macrolepidotus",
+          "taxon_id": 96092
+        },
+        {
+          "common_name": "Silver Butter Catfish",
+          "local_rank": 9,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Schilbe intermedius",
+          "taxon_id": 112197
+        },
+        {
+          "common_name": "Elongated Turkana Robber",
+          "local_rank": 10,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Micralestes elongatus",
+          "taxon_id": 121326
+        },
+        {
+          "common_name": "Jewel Cichlid",
+          "local_rank": 11,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Rubricatochromis guttatus",
+          "taxon_id": 1439792
+        },
+        {
+          "common_name": "Striped Tigerfish",
+          "local_rank": 12,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Hydrocynus vittatus",
+          "taxon_id": 82777
+        },
+        {
+          "common_name": "Bagrus filamentosus",
+          "local_rank": 13,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Bagrus filamentosus",
+          "taxon_id": 95045
+        },
+        {
+          "common_name": "Günther's Mouthbrooder",
+          "local_rank": 14,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Chromidotilapia guntheri",
+          "taxon_id": 97741
+        },
+        {
+          "common_name": "Chrysichthys nigrodigitatus",
+          "local_rank": 15,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Chrysichthys nigrodigitatus",
+          "taxon_id": 97790
+        },
+        {
+          "common_name": "Widehead Catfish",
+          "local_rank": 16,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Clarotes laticeps",
+          "taxon_id": 97957
+        },
+        {
+          "common_name": "Tailspot Ctenopoma",
+          "local_rank": 17,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ctenopoma kingsleyae",
+          "taxon_id": 98764
+        },
+        {
+          "common_name": "Epiplatys bifasciatus",
+          "local_rank": 18,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Epiplatys bifasciatus",
+          "taxon_id": 100166
+        },
+        {
+          "common_name": "Banded Jewelfish",
+          "local_rank": 19,
+          "observation_count": 1,
+          "on_regional_shortlist": true,
+          "scientific_name": "Hemichromis fasciatus",
+          "taxon_id": 102481
+        },
+        {
+          "common_name": "African carp",
+          "local_rank": 20,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Labeo senegalensis",
+          "taxon_id": 103820
+        },
+        {
+          "common_name": "Nile Perch",
+          "local_rank": 21,
+          "observation_count": 1,
+          "on_regional_shortlist": true,
+          "scientific_name": "Lates niloticus",
+          "taxon_id": 104102
+        },
+        {
+          "common_name": "Electric Catfish",
+          "local_rank": 22,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Malapterurus electricus",
+          "taxon_id": 105131
+        },
+        {
+          "common_name": "Paradistichodus dimidiatus",
+          "local_rank": 23,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Paradistichodus dimidiatus",
+          "taxon_id": 108475
+        },
+        {
+          "common_name": "Senegal Minnow",
+          "local_rank": 24,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Raiamas senegalensis",
+          "taxon_id": 111510
+        },
+        {
+          "common_name": "African glass catfish",
+          "local_rank": 25,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Schilbe mystus",
+          "taxon_id": 112204
+        },
+        {
+          "common_name": "Wahrindi",
+          "local_rank": 26,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Synodontis schall",
+          "taxon_id": 113675
+        },
+        {
+          "common_name": "Fahaka Puffer",
+          "local_rank": 27,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Tetraodon lineatus",
+          "taxon_id": 113934
+        },
+        {
+          "common_name": "Pfaff's Lampeye",
+          "local_rank": 28,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Micropanchax pfaffi",
+          "taxon_id": 341382
+        },
+        {
+          "common_name": "Enteromius baudoni",
+          "local_rank": 29,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Enteromius baudoni",
+          "taxon_id": 612745
+        },
+        {
+          "common_name": "Elephant Fish",
+          "local_rank": 30,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Pollimyrus isidori",
+          "taxon_id": 617564
+        }
+      ],
+      "group": "fish",
+      "place": "Mali",
+      "place_id": 7846,
+      "total_results": 32
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Ptychadena tournieri",
+          "local_rank": 7,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ptychadena tournieri",
+          "taxon_id": 25747
+        },
+        {
+          "common_name": "Phrynobatrachus francisci",
+          "local_rank": 15,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Phrynobatrachus francisci",
+          "taxon_id": 25359
+        }
+      ],
+      "group": "amphibians",
+      "place": "Mali",
+      "place_id": 7846,
+      "total_results": 18
+    },
+    {
+      "candidates": [],
+      "group": "mammals",
+      "place": "Niger",
+      "place_id": 8515,
+      "total_results": 47
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Abdim's Stork",
+          "local_rank": 6,
+          "observation_count": 27,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ciconia abdimii",
+          "taxon_id": 4732
+        }
+      ],
+      "group": "birds",
+      "place": "Niger",
+      "place_id": 8515,
+      "total_results": 162
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Tripoli Gecko",
+          "local_rank": 12,
+          "observation_count": 5,
+          "on_regional_shortlist": false,
+          "scientific_name": "Tropiocolotes tripolitanus",
+          "taxon_id": 33547
+        },
+        {
+          "common_name": "Geyr’s Spiny-tailed Lizard",
+          "local_rank": 16,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Uromastyx geyri",
+          "taxon_id": 31317
+        },
+        {
+          "common_name": "Peters' Banded Skink",
+          "local_rank": 17,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Scincopus fasciatus",
+          "taxon_id": 37646
+        },
+        {
+          "common_name": "Moroccan Plain Agama",
+          "local_rank": 18,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Trapelus boehmei",
+          "taxon_id": 484479
+        },
+        {
+          "common_name": "Sahara Sand Boa",
+          "local_rank": 21,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Eryx muelleri",
+          "taxon_id": 32202
+        },
+        {
+          "common_name": "Gambia Blind Snake",
+          "local_rank": 22,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Myriopholis algeriensis",
+          "taxon_id": 32543
+        },
+        {
+          "common_name": "Guinea Fringe-fingered Lizard",
+          "local_rank": 23,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Acanthodactylus guineensis",
+          "taxon_id": 35428
+        },
+        {
+          "common_name": "Delisle's Wedge-snouted Skink",
+          "local_rank": 24,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Chalcides delislei",
+          "taxon_id": 37478
+        },
+        {
+          "common_name": "Hoggar Wall Gecko",
+          "local_rank": 28,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Tarentola hoggarensis",
+          "taxon_id": 1403065
+        }
+      ],
+      "group": "reptiles",
+      "place": "Niger",
+      "place_id": 8515,
+      "total_results": 28
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Fahaka Puffer",
+          "local_rank": 1,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Tetraodon lineatus",
+          "taxon_id": 113934
+        },
+        {
+          "common_name": "Grass-eater",
+          "local_rank": 2,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Distichodus rostratus",
+          "taxon_id": 99472
+        },
+        {
+          "common_name": "Nile Tilapia",
+          "local_rank": 3,
+          "observation_count": 2,
+          "on_regional_shortlist": true,
+          "scientific_name": "Oreochromis niloticus",
+          "taxon_id": 121324
+        },
+        {
+          "common_name": "Moon Fish",
+          "local_rank": 4,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Citharinus citharus",
+          "taxon_id": 611714
+        },
+        {
+          "common_name": "Sharptooth Catfish",
+          "local_rank": 5,
+          "observation_count": 1,
+          "on_regional_shortlist": true,
+          "scientific_name": "Clarias gariepinus",
+          "taxon_id": 82779
+        },
+        {
+          "common_name": "African Arowana",
+          "local_rank": 6,
+          "observation_count": 1,
+          "on_regional_shortlist": true,
+          "scientific_name": "Heterotis niloticus",
+          "taxon_id": 102742
+        },
+        {
+          "common_name": "Nile Perch",
+          "local_rank": 7,
+          "observation_count": 1,
+          "on_regional_shortlist": true,
+          "scientific_name": "Lates niloticus",
+          "taxon_id": 104102
+        },
+        {
+          "common_name": "Electric Catfish",
+          "local_rank": 8,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Malapterurus electricus",
+          "taxon_id": 105131
+        },
+        {
+          "common_name": "Senegal Mormyrid",
+          "local_rank": 9,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Mormyrus rume",
+          "taxon_id": 545699
+        }
+      ],
+      "group": "fish",
+      "place": "Niger",
+      "place_id": 8515,
+      "total_results": 9
+    },
+    {
+      "candidates": [],
+      "group": "amphibians",
+      "place": "Niger",
+      "place_id": 8515,
+      "total_results": 8
+    },
+    {
+      "candidates": [],
+      "group": "mammals",
+      "place": "Senegal",
+      "place_id": 6845,
+      "total_results": 109
+    },
+    {
+      "candidates": [],
+      "group": "birds",
+      "place": "Senegal",
+      "place_id": 6845,
+      "total_results": 482
+    },
+    {
+      "candidates": [],
+      "group": "reptiles",
+      "place": "Senegal",
+      "place_id": 6845,
+      "total_results": 77
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Atlantic Mudskipper",
+          "local_rank": 1,
+          "observation_count": 45,
+          "on_regional_shortlist": true,
+          "scientific_name": "Periophthalmus barbarus",
+          "taxon_id": 67836
+        },
+        {
+          "common_name": "Bennett's Puffer",
+          "local_rank": 2,
+          "observation_count": 21,
+          "on_regional_shortlist": true,
+          "scientific_name": "Ephippion guttifer",
+          "taxon_id": 120651
+        },
+        {
+          "common_name": "Spotfin Burrfish",
+          "local_rank": 3,
+          "observation_count": 19,
+          "on_regional_shortlist": true,
+          "scientific_name": "Chilomycterus reticulatus",
+          "taxon_id": 49927
+        },
+        {
+          "common_name": "Guinean burrfish",
+          "local_rank": 4,
+          "observation_count": 19,
+          "on_regional_shortlist": true,
+          "scientific_name": "Chilomycterus mauretanicus",
+          "taxon_id": 1316460
+        },
+        {
+          "common_name": "Planehead Filefish",
+          "local_rank": 5,
+          "observation_count": 18,
+          "on_regional_shortlist": true,
+          "scientific_name": "Stephanolepis hispida",
+          "taxon_id": 132526
+        },
+        {
+          "common_name": "Honeycomb Moray",
+          "local_rank": 6,
+          "observation_count": 17,
+          "on_regional_shortlist": true,
+          "scientific_name": "Muraena melanotis",
+          "taxon_id": 47303
+        },
+        {
+          "common_name": "Longspined Porcupinefish",
+          "local_rank": 7,
+          "observation_count": 15,
+          "on_regional_shortlist": true,
+          "scientific_name": "Diodon holocanthus",
+          "taxon_id": 49269
+        },
+        {
+          "common_name": "Atlantic Bluespotted Cornetfish",
+          "local_rank": 8,
+          "observation_count": 14,
+          "on_regional_shortlist": true,
+          "scientific_name": "Fistularia tabacaria",
+          "taxon_id": 47242
+        },
+        {
+          "common_name": "Dark Moray",
+          "local_rank": 9,
+          "observation_count": 14,
+          "on_regional_shortlist": true,
+          "scientific_name": "Gymnothorax afer",
+          "taxon_id": 47306
+        },
+        {
+          "common_name": "Saddled Snake Eel",
+          "local_rank": 10,
+          "observation_count": 14,
+          "on_regional_shortlist": true,
+          "scientific_name": "Pisodonophis semicinctus",
+          "taxon_id": 120670
+        },
+        {
+          "common_name": "Guinean Tilapia",
+          "local_rank": 11,
+          "observation_count": 14,
+          "on_regional_shortlist": true,
+          "scientific_name": "Coptodon guineensis",
+          "taxon_id": 611386
+        },
+        {
+          "common_name": "African Moony",
+          "local_rank": 12,
+          "observation_count": 14,
+          "on_regional_shortlist": true,
+          "scientific_name": "Monodactylus sebae",
+          "taxon_id": 617431
+        },
+        {
+          "common_name": "Niger Hind",
+          "local_rank": 13,
+          "observation_count": 13,
+          "on_regional_shortlist": true,
+          "scientific_name": "Cephalopholis nigri",
+          "taxon_id": 96998
+        },
+        {
+          "common_name": "Monrovia Doctorfish",
+          "local_rank": 14,
+          "observation_count": 13,
+          "on_regional_shortlist": true,
+          "scientific_name": "Acanthurus monroviae",
+          "taxon_id": 187001
+        },
+        {
+          "common_name": "Blackchin Tilapia",
+          "local_rank": 15,
+          "observation_count": 13,
+          "on_regional_shortlist": true,
+          "scientific_name": "Sarotherodon melanotheron",
+          "taxon_id": 230431
+        },
+        {
+          "common_name": "Four-banded butterflyfish",
+          "local_rank": 16,
+          "observation_count": 12,
+          "on_regional_shortlist": true,
+          "scientific_name": "Chaetodon hoefleri",
+          "taxon_id": 59691
+        },
+        {
+          "common_name": "Bonga Shad",
+          "local_rank": 17,
+          "observation_count": 12,
+          "on_regional_shortlist": true,
+          "scientific_name": "Ethmalosa fimbriata",
+          "taxon_id": 100567
+        },
+        {
+          "common_name": "Senegalese rockfish",
+          "local_rank": 18,
+          "observation_count": 12,
+          "on_regional_shortlist": true,
+          "scientific_name": "Scorpaena laevis",
+          "taxon_id": 620476
+        },
+        {
+          "common_name": "Lusitanian toadfish",
+          "local_rank": 19,
+          "observation_count": 11,
+          "on_regional_shortlist": true,
+          "scientific_name": "Halobatrachus didactylus",
+          "taxon_id": 68069
+        },
+        {
+          "common_name": "Guinean Barracuda",
+          "local_rank": 20,
+          "observation_count": 11,
+          "on_regional_shortlist": true,
+          "scientific_name": "Sphyraena afra",
+          "taxon_id": 621064
+        },
+        {
+          "common_name": "Guinean Puffer",
+          "local_rank": 21,
+          "observation_count": 10,
+          "on_regional_shortlist": true,
+          "scientific_name": "Sphoeroides marmoratus",
+          "taxon_id": 342289
+        },
+        {
+          "common_name": "African Sicklefish",
+          "local_rank": 22,
+          "observation_count": 10,
+          "on_regional_shortlist": true,
+          "scientific_name": "Drepane africana",
+          "taxon_id": 461215
+        },
+        {
+          "common_name": "West African Goatfish",
+          "local_rank": 23,
+          "observation_count": 10,
+          "on_regional_shortlist": true,
+          "scientific_name": "Pseudupeneus prayensis",
+          "taxon_id": 491023
+        },
+        {
+          "common_name": "Blackbar Hogfish",
+          "local_rank": 24,
+          "observation_count": 9,
+          "on_regional_shortlist": true,
+          "scientific_name": "Bodianus speciosus",
+          "taxon_id": 95843
+        },
+        {
+          "common_name": "West African Seahorse",
+          "local_rank": 25,
+          "observation_count": 9,
+          "on_regional_shortlist": true,
+          "scientific_name": "Hippocampus algiricus",
+          "taxon_id": 102809
+        },
+        {
+          "common_name": "Pebbletooth Moray",
+          "local_rank": 26,
+          "observation_count": 9,
+          "on_regional_shortlist": false,
+          "scientific_name": "Echidna peli",
+          "taxon_id": 617657
+        },
+        {
+          "common_name": "Gulf Coris",
+          "local_rank": 27,
+          "observation_count": 8,
+          "on_regional_shortlist": false,
+          "scientific_name": "Coris atlantica",
+          "taxon_id": 98498
+        },
+        {
+          "common_name": "Banded Jewelfish",
+          "local_rank": 28,
+          "observation_count": 7,
+          "on_regional_shortlist": true,
+          "scientific_name": "Hemichromis fasciatus",
+          "taxon_id": 102481
+        },
+        {
+          "common_name": "Rock-pool Blenny",
+          "local_rank": 29,
+          "observation_count": 7,
+          "on_regional_shortlist": false,
+          "scientific_name": "Parablennius parvicornis",
+          "taxon_id": 108409
+        },
+        {
+          "common_name": "Guinean Parrotfish",
+          "local_rank": 30,
+          "observation_count": 7,
+          "on_regional_shortlist": false,
+          "scientific_name": "Scarus hoefleri",
+          "taxon_id": 112149
+        }
+      ],
+      "group": "fish",
+      "place": "Senegal",
+      "place_id": 6845,
+      "total_results": 199
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Striped Panray",
+          "local_rank": 1,
+          "observation_count": 60,
+          "on_regional_shortlist": true,
+          "scientific_name": "Zanobatus schoenleinii",
+          "taxon_id": 115233
+        },
+        {
+          "common_name": "Round Fantail Stingray",
+          "local_rank": 2,
+          "observation_count": 19,
+          "on_regional_shortlist": true,
+          "scientific_name": "Taeniurops grabatus",
+          "taxon_id": 1303403
+        },
+        {
+          "common_name": "Blackchin Guitarfish",
+          "local_rank": 3,
+          "observation_count": 16,
+          "on_regional_shortlist": true,
+          "scientific_name": "Glaucostegus cemiculus",
+          "taxon_id": 435314
+        },
+        {
+          "common_name": "Pearl Stingray",
+          "local_rank": 4,
+          "observation_count": 13,
+          "on_regional_shortlist": true,
+          "scientific_name": "Fontitrygon margaritella",
+          "taxon_id": 623837
+        },
+        {
+          "common_name": "Marbled Stingray",
+          "local_rank": 5,
+          "observation_count": 4,
+          "on_regional_shortlist": true,
+          "scientific_name": "Dasyatis marmorata",
+          "taxon_id": 99109
+        },
+        {
+          "common_name": "Rosette Torpedo",
+          "local_rank": 6,
+          "observation_count": 3,
+          "on_regional_shortlist": true,
+          "scientific_name": "Torpedo bauchotae",
+          "taxon_id": 114238
+        },
+        {
+          "common_name": "Nurse Shark",
+          "local_rank": 7,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ginglymostoma cirratum",
+          "taxon_id": 49964
+        },
+        {
+          "common_name": "West African Torpedo",
+          "local_rank": 8,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Torpedo mackayana",
+          "taxon_id": 114242
+        },
+        {
+          "common_name": "Smooth Hammerhead",
+          "local_rank": 9,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Sphyrna zygaena",
+          "taxon_id": 56765
+        },
+        {
+          "common_name": "Shortfin Mako",
+          "local_rank": 10,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Isurus oxyrinchus",
+          "taxon_id": 69677
+        },
+        {
+          "common_name": "Bull Shark",
+          "local_rank": 11,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Carcharhinus leucas",
+          "taxon_id": 84996
+        },
+        {
+          "common_name": "Bigeye Thresher Shark",
+          "local_rank": 12,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Alopias superciliosus",
+          "taxon_id": 93695
+        },
+        {
+          "common_name": "Spinetail Devil Ray",
+          "local_rank": 13,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Mobula mobular",
+          "taxon_id": 105923
+        },
+        {
+          "common_name": "Pelagic Stingray",
+          "local_rank": 14,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Pteroplatytrygon violacea",
+          "taxon_id": 111212
+        },
+        {
+          "common_name": "Lusitanian Cownose Ray",
+          "local_rank": 15,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Rhinoptera marginata",
+          "taxon_id": 111725
+        },
+        {
+          "common_name": "Milk Shark",
+          "local_rank": 16,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Rhizoprionodon acutus",
+          "taxon_id": 111746
+        },
+        {
+          "common_name": "Tortonese's Stingray",
+          "local_rank": 17,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Dasyatis tortonesei",
+          "taxon_id": 120666
+        },
+        {
+          "common_name": "Black Stingray",
+          "local_rank": 18,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Bathytoshia lata",
+          "taxon_id": 516612
+        },
+        {
+          "common_name": "Smalltooth Stingray",
+          "local_rank": 19,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Hypanus rudis",
+          "taxon_id": 623854
+        },
+        {
+          "common_name": "Séret's Butterfly Ray",
+          "local_rank": 20,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Gymnura sereti",
+          "taxon_id": 786283
+        }
+      ],
+      "group": "sharks_rays",
+      "place": "Senegal",
+      "place_id": 6845,
+      "total_results": 20
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Dakar Grassland Frog",
+          "local_rank": 14,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ptychadena trinodis",
+          "taxon_id": 25742
+        },
+        {
+          "common_name": "Ptychadena retropunctata",
+          "local_rank": 16,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ptychadena retropunctata",
+          "taxon_id": 25756
+        },
+        {
+          "common_name": "Ornate frog",
+          "local_rank": 18,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Hildebrandtia ornata",
+          "taxon_id": 26117
+        },
+        {
+          "common_name": "Ptychadena tournieri",
+          "local_rank": 22,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ptychadena tournieri",
+          "taxon_id": 25747
+        },
+        {
+          "common_name": "Four-lined Spiny Reed Frog",
+          "local_rank": 23,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Afrixalus quadrivittatus",
+          "taxon_id": 64835
+        }
+      ],
+      "group": "amphibians",
+      "place": "Senegal",
+      "place_id": 6845,
+      "total_results": 24
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Blue Nile Patas Monkey",
+          "local_rank": 5,
+          "observation_count": 6,
+          "on_regional_shortlist": false,
+          "scientific_name": "Erythrocebus poliophaeus",
+          "taxon_id": 1369317
+        },
+        {
+          "common_name": "Kob",
+          "local_rank": 11,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Kobus kob",
+          "taxon_id": 42330
+        },
+        {
+          "common_name": "Eritrean Gazelle",
+          "local_rank": 14,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Eudorcas tilonura",
+          "taxon_id": 560451
+        },
+        {
+          "common_name": "Naked-rumped Tomb Bat",
+          "local_rank": 15,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Taphozous nudiventris",
+          "taxon_id": 41377
+        },
+        {
+          "common_name": "Rüppell's Fox",
+          "local_rank": 17,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Vulpes rueppellii",
+          "taxon_id": 42057
+        },
+        {
+          "common_name": "Aoudad",
+          "local_rank": 21,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ammotragus lervia",
+          "taxon_id": 42422
+        },
+        {
+          "common_name": "Lion",
+          "local_rank": 26,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Panthera leo",
+          "taxon_id": 41964
+        },
+        {
+          "common_name": "Bushpig",
+          "local_rank": 27,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Potamochoerus larvatus",
+          "taxon_id": 42138
+        },
+        {
+          "common_name": "Waterbuck",
+          "local_rank": 28,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Kobus ellipsiprymnus",
+          "taxon_id": 42328
+        },
+        {
+          "common_name": "Desert Hedgehog",
+          "local_rank": 29,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Paraechinus aethiopicus",
+          "taxon_id": 43073
+        }
+      ],
+      "group": "mammals",
+      "place": "Sudan",
+      "place_id": 7064,
+      "total_results": 39
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Egyptian Vulture",
+          "local_rank": 19,
+          "observation_count": 13,
+          "on_regional_shortlist": false,
+          "scientific_name": "Neophron percnopterus",
+          "taxon_id": 5361
+        },
+        {
+          "common_name": "Nile Valley Sunbird",
+          "local_rank": 21,
+          "observation_count": 13,
+          "on_regional_shortlist": false,
+          "scientific_name": "Hedydipna metallica",
+          "taxon_id": 145124
+        },
+        {
+          "common_name": "Abdim's Stork",
+          "local_rank": 24,
+          "observation_count": 11,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ciconia abdimii",
+          "taxon_id": 4732
+        },
+        {
+          "common_name": "Northern Masked-Weaver",
+          "local_rank": 26,
+          "observation_count": 11,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ploceus taeniopterus",
+          "taxon_id": 13839
+        }
+      ],
+      "group": "birds",
+      "place": "Sudan",
+      "place_id": 7064,
+      "total_results": 264
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Saharan Ocellated Skink",
+          "local_rank": 10,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Chalcides humilis",
+          "taxon_id": 1670497
+        },
+        {
+          "common_name": "Flowered Whip Snake",
+          "local_rank": 11,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Platyceps florulentus",
+          "taxon_id": 27082
+        },
+        {
+          "common_name": "Forskal Sand Snake",
+          "local_rank": 12,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Psammophis schokari",
+          "taxon_id": 28966
+        },
+        {
+          "common_name": "Spiny Agama",
+          "local_rank": 13,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Agama spinosa",
+          "taxon_id": 31120
+        },
+        {
+          "common_name": "Elegant Short-fingered Gecko",
+          "local_rank": 14,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Stenodactylus sthenodactylus",
+          "taxon_id": 33629
+        },
+        {
+          "common_name": "Nubian Spitting Cobra",
+          "local_rank": 15,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Naja nubiae",
+          "taxon_id": 106448
+        },
+        {
+          "common_name": "Phillips' Burrowing Asp",
+          "local_rank": 16,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Atractaspis phillipsi",
+          "taxon_id": 145961
+        },
+        {
+          "common_name": "North East African Desert Agama",
+          "local_rank": 17,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Pseudotrapelus chlodnickii",
+          "taxon_id": 484767
+        },
+        {
+          "common_name": "Hissing Sand Snake",
+          "local_rank": 18,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Psammophis sibilans",
+          "taxon_id": 28958
+        },
+        {
+          "common_name": "Northern Stripe-bellied Sand Snake",
+          "local_rank": 19,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Psammophis sudanensis",
+          "taxon_id": 28965
+        },
+        {
+          "common_name": "Indian Garden Lizard",
+          "local_rank": 21,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Calotes versicolor",
+          "taxon_id": 31281
+        },
+        {
+          "common_name": "East African Sand Boa",
+          "local_rank": 23,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Eryx colubrinus",
+          "taxon_id": 32208
+        },
+        {
+          "common_name": "Anderson's Short-fingered Gecko",
+          "local_rank": 24,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Stenodactylus petrii",
+          "taxon_id": 33633
+        },
+        {
+          "common_name": "Red Sea gecko",
+          "local_rank": 25,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Hemidactylus sinaitus",
+          "taxon_id": 34462
+        },
+        {
+          "common_name": "Hawksbill Sea Turtle",
+          "local_rank": 27,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Eretmochelys imbricata",
+          "taxon_id": 39672
+        },
+        {
+          "common_name": "Eyed Dabb Lizard",
+          "local_rank": 28,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Uromastyx ocellata",
+          "taxon_id": 114809
+        },
+        {
+          "common_name": "Watson’s Burrowing Asp",
+          "local_rank": 29,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Atractaspis watsoni",
+          "taxon_id": 116512
+        },
+        {
+          "common_name": "Eritrean Helmeted Turtle",
+          "local_rank": 30,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Pelomedusa gehafie",
+          "taxon_id": 560428
+        }
+      ],
+      "group": "reptiles",
+      "place": "Sudan",
+      "place_id": 7064,
+      "total_results": 50
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Red Sea Goatfish",
+          "local_rank": 1,
+          "observation_count": 15,
+          "on_regional_shortlist": true,
+          "scientific_name": "Parupeneus forsskali",
+          "taxon_id": 359362
+        },
+        {
+          "common_name": "Checkerboard Wrasse",
+          "local_rank": 2,
+          "observation_count": 11,
+          "on_regional_shortlist": true,
+          "scientific_name": "Halichoeres hortulanus",
+          "taxon_id": 102045
+        },
+        {
+          "common_name": "Blue-green Chromis",
+          "local_rank": 3,
+          "observation_count": 9,
+          "on_regional_shortlist": false,
+          "scientific_name": "Chromis viridis",
+          "taxon_id": 179880
+        },
+        {
+          "common_name": "Yellowstripe Goatfish",
+          "local_rank": 4,
+          "observation_count": 8,
+          "on_regional_shortlist": false,
+          "scientific_name": "Mulloidichthys flavolineatus",
+          "taxon_id": 123346
+        },
+        {
+          "common_name": "Threadfin Butterflyfish",
+          "local_rank": 5,
+          "observation_count": 7,
+          "on_regional_shortlist": false,
+          "scientific_name": "Chaetodon auriga",
+          "taxon_id": 52457
+        },
+        {
+          "common_name": "Rusty Parrotfish",
+          "local_rank": 6,
+          "observation_count": 7,
+          "on_regional_shortlist": false,
+          "scientific_name": "Scarus ferrugineus",
+          "taxon_id": 112141
+        },
+        {
+          "common_name": "Blackspotted Rubberlip",
+          "local_rank": 7,
+          "observation_count": 7,
+          "on_regional_shortlist": false,
+          "scientific_name": "Plectorhinchus gaterinus",
+          "taxon_id": 338765
+        },
+        {
+          "common_name": "Redmouth Grouper",
+          "local_rank": 8,
+          "observation_count": 6,
+          "on_regional_shortlist": false,
+          "scientific_name": "Aethaloperca rogaa",
+          "taxon_id": 93453
+        },
+        {
+          "common_name": "Exquisite Butterflyfish",
+          "local_rank": 9,
+          "observation_count": 6,
+          "on_regional_shortlist": false,
+          "scientific_name": "Chaetodon austriacus",
+          "taxon_id": 97145
+        },
+        {
+          "common_name": "Indian Sailfin Tang",
+          "local_rank": 10,
+          "observation_count": 6,
+          "on_regional_shortlist": false,
+          "scientific_name": "Zebrasoma desjardinii",
+          "taxon_id": 180388
+        },
+        {
+          "common_name": "Sohal Surgeonfish",
+          "local_rank": 11,
+          "observation_count": 6,
+          "on_regional_shortlist": false,
+          "scientific_name": "Acanthurus sohal",
+          "taxon_id": 187006
+        },
+        {
+          "common_name": "Red Sea Anemonefish",
+          "local_rank": 12,
+          "observation_count": 6,
+          "on_regional_shortlist": false,
+          "scientific_name": "Amphiprion bicinctus",
+          "taxon_id": 343249
+        },
+        {
+          "common_name": "Coral Grouper",
+          "local_rank": 13,
+          "observation_count": 5,
+          "on_regional_shortlist": false,
+          "scientific_name": "Cephalopholis miniata",
+          "taxon_id": 49639
+        },
+        {
+          "common_name": "Two-spot Red Snapper",
+          "local_rank": 14,
+          "observation_count": 5,
+          "on_regional_shortlist": false,
+          "scientific_name": "Lutjanus bohar",
+          "taxon_id": 68030
+        },
+        {
+          "common_name": "Klunzinger's Wrasse",
+          "local_rank": 15,
+          "observation_count": 5,
+          "on_regional_shortlist": false,
+          "scientific_name": "Thalassoma rueppellii",
+          "taxon_id": 113987
+        },
+        {
+          "common_name": "Arabian Picasso Triggerfish",
+          "local_rank": 16,
+          "observation_count": 5,
+          "on_regional_shortlist": false,
+          "scientific_name": "Rhinecanthus assasi",
+          "taxon_id": 371764
+        },
+        {
+          "common_name": "Indo-Pacific Sergeant Major",
+          "local_rank": 17,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Abudefduf vaigiensis",
+          "taxon_id": 49403
+        },
+        {
+          "common_name": "Dusky Gregory",
+          "local_rank": 18,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Stegastes nigricans",
+          "taxon_id": 49922
+        },
+        {
+          "common_name": "Red Sea Steephead Parrotfish",
+          "local_rank": 19,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Chlorurus gibbus",
+          "taxon_id": 68027
+        },
+        {
+          "common_name": "Red Sea Raccoon Butterflyfish",
+          "local_rank": 20,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Chaetodon fasciatus",
+          "taxon_id": 97159
+        },
+        {
+          "common_name": "Red Sea Bannerfish",
+          "local_rank": 21,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Heniochus intermedius",
+          "taxon_id": 102634
+        },
+        {
+          "common_name": "Sulfur Damsel",
+          "local_rank": 22,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Pomacentrus sulfureus",
+          "taxon_id": 119310
+        },
+        {
+          "common_name": "Nile Tilapia",
+          "local_rank": 23,
+          "observation_count": 4,
+          "on_regional_shortlist": true,
+          "scientific_name": "Oreochromis niloticus",
+          "taxon_id": 121324
+        },
+        {
+          "common_name": "Lined Bristletooth",
+          "local_rank": 24,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ctenochaetus striatus",
+          "taxon_id": 180389
+        },
+        {
+          "common_name": "Honeycomb Rabbitfish",
+          "local_rank": 25,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Siganus stellatus",
+          "taxon_id": 180400
+        },
+        {
+          "common_name": "Onespot Demoiselle",
+          "local_rank": 26,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Chrysiptera unimaculata",
+          "taxon_id": 338073
+        },
+        {
+          "common_name": "Bluethroat Triggerfish",
+          "local_rank": 27,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Sufflamen albicaudatum",
+          "taxon_id": 362290
+        },
+        {
+          "common_name": "Red Sea Mimic Blenny",
+          "local_rank": 28,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Ecsenius gravieri",
+          "taxon_id": 445883
+        },
+        {
+          "common_name": "Orange-spotted Trevally",
+          "local_rank": 29,
+          "observation_count": 4,
+          "on_regional_shortlist": false,
+          "scientific_name": "Flavocaranx bajad",
+          "taxon_id": 1360061
+        },
+        {
+          "common_name": "Swarthy Parrotfish",
+          "local_rank": 30,
+          "observation_count": 3,
+          "on_regional_shortlist": false,
+          "scientific_name": "Scarus niger",
+          "taxon_id": 68025
+        }
+      ],
+      "group": "fish",
+      "place": "Sudan",
+      "place_id": 7064,
+      "total_results": 215
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Bluespotted Fantail Ray",
+          "local_rank": 1,
+          "observation_count": 5,
+          "on_regional_shortlist": true,
+          "scientific_name": "Taeniura lymma",
+          "taxon_id": 113735
+        },
+        {
+          "common_name": "Silky Shark",
+          "local_rank": 2,
+          "observation_count": 3,
+          "on_regional_shortlist": true,
+          "scientific_name": "Carcharhinus falciformis",
+          "taxon_id": 96754
+        },
+        {
+          "common_name": "Whitetip Reef Shark",
+          "local_rank": 3,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Triaenodon obesus",
+          "taxon_id": 52314
+        },
+        {
+          "common_name": "Scalloped Hammerhead",
+          "local_rank": 4,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Sphyrna lewini",
+          "taxon_id": 56764
+        },
+        {
+          "common_name": "Cowtail Stingray",
+          "local_rank": 5,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Pastinachus sephen",
+          "taxon_id": 47277
+        },
+        {
+          "common_name": "Spot-tail Shark",
+          "local_rank": 6,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Carcharhinus sorrah",
+          "taxon_id": 96767
+        },
+        {
+          "common_name": "Whitespotted Guitarfish",
+          "local_rank": 7,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Rhynchobatus australiae",
+          "taxon_id": 111775
+        },
+        {
+          "common_name": "Bowmouth Guitarfish",
+          "local_rank": 8,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Rhina ancylostomus",
+          "taxon_id": 1303415
+        }
+      ],
+      "group": "sharks_rays",
+      "place": "Sudan",
+      "place_id": 7064,
+      "total_results": 8
+    },
+    {
+      "candidates": [
+        {
+          "common_name": "Bocage's Tree Frog",
+          "local_rank": 4,
+          "observation_count": 2,
+          "on_regional_shortlist": false,
+          "scientific_name": "Leptopelis bocagii",
+          "taxon_id": 23423
+        },
+        {
+          "common_name": "Kachowski's Sand Frog",
+          "local_rank": 7,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Tomopterna kachowskii",
+          "taxon_id": 134831
+        },
+        {
+          "common_name": "Dodson's Toad",
+          "local_rank": 8,
+          "observation_count": 1,
+          "on_regional_shortlist": false,
+          "scientific_name": "Vandijkophrynus dodsoni",
+          "taxon_id": 1651340
+        }
+      ],
+      "group": "amphibians",
+      "place": "Sudan",
+      "place_id": 7064,
+      "total_results": 8
+    }
+  ],
+  "per_page": 30,
+  "policy_version": "wildlife-catalogue-v1",
+  "region": "sahel",
+  "retrieved_at": "2026-12-30T18:36:35+00:00",
+  "schema_version": 1,
+  "selection": "First 30 ranked species per country and group. Fish and coastal sharks and rays retain shortlist overlap for aquatic balance review. Other groups show only species outside the regional shortlist.",
+  "source": "https://api.inaturalist.org/v1/observations/species_counts"
+}
