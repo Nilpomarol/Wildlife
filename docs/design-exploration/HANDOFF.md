@@ -1,7 +1,7 @@
 # Handoff — Wildlife after the Àlbum redesign
 
 **Date:** 30 December 2026
-**Branch:** `album/rank-emblems`, at version 0.1.5 (`versionCode` 6). It includes `album/invertebrates`. `main` is at 0.1.2.
+**Branch:** `album/rank-emblems`, at version 0.1.6 (`versionCode` 7). It includes `album/invertebrates`. `main` is at 0.1.2.
 
 ## Where things stand
 
