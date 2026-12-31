@@ -34,7 +34,7 @@
       "icons": 5,
       "region": "maghreb_sahara",
       "taxa": 488,
-      "version": "maghreb-sahara-draft-8e1f0c52e2"
+      "version": "maghreb-sahara-auto-678a40c1f5"
     },
     {
       "essentials": 10,
@@ -48,7 +48,7 @@
       "icons": 5,
       "region": "sahel",
       "taxa": 415,
-      "version": "sahel-draft-0bd71c405d"
+      "version": "sahel-auto-4a149e80e6"
     },
     {
       "essentials": 10,
@@ -93,32 +93,32 @@
       "version": "west-central-tropical-africa-draft-e9e2b716df"
     }
   ],
-  "conservation_records": 678,
+  "conservation_records": 690,
   "conservation_waivers": 0,
-  "database_sha256": "0e2d015458711bb88819a7bc35987ec8c4c25ea3d09bafb346237c08303b50b8",
+  "database_sha256": "37898a490249ecf15c190ec7915399434d8efacbabc5844983eb23bcb54854c7",
   "description_waivers": 0,
-  "descriptions": 3915,
-  "generated_at": "2026-12-31T10:56:47Z",
-  "generation_id": "catalogue-v63-20261231T105647Z",
-  "generation_sequence": 63,
-  "global_taxa": 6135,
-  "logical_database_digest": "39dd1eb53003029cfab36928c077f37e898e253aebfbb7ae6b2f1544c2ada318",
-  "media_direct_taxa": 3697,
-  "media_records": 9445,
-  "media_rejections": 51,
+  "descriptions": 3979,
+  "generated_at": "2026-12-31T14:10:54Z",
+  "generation_id": "catalogue-v70-20261231T141054Z",
+  "generation_sequence": 70,
+  "global_taxa": 6585,
+  "logical_database_digest": "5da38ce3912b5985d0a886bbcf908e8836a8280e1707720ca35c54f231a72e19",
+  "media_direct_taxa": 3932,
+  "media_records": 10064,
+  "media_rejections": 74,
   "media_waivers": 1,
   "minimum_app_version": 1,
-  "missing_published_conservation": 3881,
-  "missing_published_descriptions": 659,
+  "missing_published_conservation": 3869,
+  "missing_published_descriptions": 595,
   "published_taxa": 4557,
-  "published_taxa_using_group_silhouettes": 835,
-  "published_taxa_with_curated_silhouettes": 3722,
-  "published_taxa_with_family_silhouettes": 3607,
-  "published_taxa_with_photos": 3686,
-  "published_taxa_with_specific_silhouettes": 2114,
+  "published_taxa_using_group_silhouettes": 572,
+  "published_taxa_with_curated_silhouettes": 3985,
+  "published_taxa_with_family_silhouettes": 3867,
+  "published_taxa_with_photos": 3921,
+  "published_taxa_with_specific_silhouettes": 2238,
   "published_taxa_without_catalan_names": 2380,
   "published_taxa_without_common_names": 13,
   "release_status": "draft",
   "schema_version": 6,
-  "source_digest": "cc59e9af42c2ec1b764445e4850f394015589205c55b64a3218142885c304258"
+  "source_digest": "37cf31b9e84d91b647afaebe854fc44057288442da26d932cd8111fee49acb5c"
 }

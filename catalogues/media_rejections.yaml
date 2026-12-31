@@ -81,12 +81,28 @@
       "taxon_id": 32972
     },
     {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724871428,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Habitat_de_Quedenfeldtia_trachyblepharus_dans_le_haut_Atlas_Marocain.JPG",
+      "taxon_id": 33869
+    },
+    {
       "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
       "provider": "wikimedia_commons",
       "reason": "authoring_review",
       "rejected_at_ms": 1798584196484,
       "source_url": "https://commons.wikimedia.org/wiki/File:Acontias_meleagris_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ12600063.tif",
       "taxon_id": 37301
+    },
+    {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724864003,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Carapace_T.werneri_destra,_T.kleinmanni_sinistra.JPG",
+      "taxon_id": 40041
     },
     {
       "catalogue_generation_id": "catalogue-v30-20261227T081526Z",
@@ -103,6 +119,14 @@
       "rejected_at_ms": 1798329600000,
       "source_url": "https://commons.wikimedia.org/wiki/File:Noctilio_leporinus_-_1700-1880_-_Print_-_Iconographia_Zoologica_-_Special_Collections_University_of_Amsterdam_-_UBA01_IZ20800007.tif",
       "taxon_id": 41200
+    },
+    {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724931363,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Zoologie._Mammif%C3%A8res._Chauve-souris_d%27%C3%89gypte._Ost%C3%A9ologie._1.1%27.1%22._Nyct%C3%A8re_de_la_th%C3%A9ba%C3%AFde;_2.2%27.2%22._Rhinolophe_trident;_3.3%27.3%22._Nyctin%C3%B4me_d%27%C3%89gypte;_4.4%27.4%22.4%27%22._Taphien_perfor%C3%A9;_5.5%27.5%22._(NYPL_b14212718-1268468).jpg",
+      "taxon_id": 41381
     },
     {
       "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
@@ -129,12 +153,44 @@
       "taxon_id": 41975
     },
     {
+      "catalogue_generation_id": "catalogue-v68-20261231T135514Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798726120401,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Pale_fox_(Vulpes_pallida)_(cropped).jpg",
+      "taxon_id": 42064
+    },
+    {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724943437,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Vulpes_pallida_D%C3%A9serts_MNHN.jpg",
+      "taxon_id": 42064
+    },
+    {
       "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
       "provider": "wikimedia_commons",
       "reason": "authoring_review",
       "rejected_at_ms": 1798585304271,
       "source_url": "https://commons.wikimedia.org/wiki/File:Muntjac_or_barking_or_rib-faced_deer_mammals_muntiacus_reevesi.jpg",
       "taxon_id": 42187
+    },
+    {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724909747,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gazelle_dorcas_RBG_(17).jpg",
+      "taxon_id": 42266
+    },
+    {
+      "catalogue_generation_id": "catalogue-v68-20261231T135514Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798726123161,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Gazelle_dorcas_RBG_(19).jpg",
+      "taxon_id": 42266
     },
     {
       "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
@@ -217,6 +273,22 @@
       "taxon_id": 69989
     },
     {
+      "catalogue_generation_id": "catalogue-v65-20261231T125115Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798723849423,
+      "source_url": "https://commons.wikimedia.org/wiki/File:La_gazelle.jpg",
+      "taxon_id": 74319
+    },
+    {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724923841,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Genetta_pardina_344140333.jpg",
+      "taxon_id": 74355
+    },
+    {
       "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
       "provider": "wikimedia_commons",
       "reason": "authoring_review",
@@ -249,12 +321,36 @@
       "taxon_id": 96744
     },
     {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724954695,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Cephalopholis_nigri.jpg",
+      "taxon_id": 96998
+    },
+    {
       "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
       "provider": "wikimedia_commons",
       "reason": "authoring_review",
       "rejected_at_ms": 1798585304273,
       "source_url": "https://commons.wikimedia.org/wiki/File:Clupea_harengus_Atlantic.jpg",
       "taxon_id": 97990
+    },
+    {
+      "catalogue_generation_id": "catalogue-v68-20261231T135514Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798726126834,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dasyatis_marmorata_(10.3897-BDJ.8.e51100)_Figure_2_c.jpg",
+      "taxon_id": 99109
+    },
+    {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724952553,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Dasyatis_marmorata_(10.3897-BDJ.8.e51100)_Figure_2_d.jpg",
+      "taxon_id": 99109
     },
     {
       "catalogue_generation_id": "catalogue-v37-20261229T221602Z",
@@ -289,12 +385,52 @@
       "taxon_id": 111892
     },
     {
+      "catalogue_generation_id": "catalogue-v68-20261231T135514Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798726132097,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Tetraodon_lineatus_14553846.jpg",
+      "taxon_id": 113934
+    },
+    {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "inaturalist",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724961605,
+      "source_url": "https://www.inaturalist.org/photos/14553852",
+      "taxon_id": 113934
+    },
+    {
       "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
       "provider": "wikimedia_commons",
       "reason": "authoring_review",
       "rejected_at_ms": 1798585103225,
       "source_url": "https://commons.wikimedia.org/wiki/File:Thymallus_thymallus_P%C3%A9nzes_p%C3%A9r.jpg",
       "taxon_id": 114127
+    },
+    {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724817307,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Life_in_Motion_Fig_73.png",
+      "taxon_id": 114244
+    },
+    {
+      "catalogue_generation_id": "catalogue-v68-20261231T135514Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798726130390,
+      "source_url": "https://commons.wikimedia.org/wiki/File:PDB_1oed_EBI.jpg",
+      "taxon_id": 114244
+    },
+    {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724946578,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Zanobatus_schoenleinii_106999110.jpg",
+      "taxon_id": 115233
     },
     {
       "catalogue_generation_id": null,
@@ -311,6 +447,30 @@
       "rejected_at_ms": 1798585304273,
       "source_url": "https://commons.wikimedia.org/wiki/File:Atlantic_mackerel_(Scomber_scombrus).jpg",
       "taxon_id": 118678
+    },
+    {
+      "catalogue_generation_id": "catalogue-v68-20261231T135514Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798726133601,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ephippion_guttifer_crop.JPG",
+      "taxon_id": 120651
+    },
+    {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724894478,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Ephippion_guttifer.JPG",
+      "taxon_id": 120651
+    },
+    {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724957331,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Lapradei.jpg",
+      "taxon_id": 121328
     },
     {
       "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
@@ -393,12 +553,36 @@
       "taxon_id": 614223
     },
     {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "inaturalist",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724847515,
+      "source_url": "https://www.inaturalist.org/photos/30172994",
+      "taxon_id": 1316428
+    },
+    {
       "catalogue_generation_id": "catalogue-v38-20261229T224557Z",
       "provider": "wikimedia_commons",
       "reason": "authoring_review",
       "rejected_at_ms": 1798585304274,
       "source_url": "https://commons.wikimedia.org/wiki/File:Bochum_-_Botanischer_Garten_-_Pelophylax_lessonae_01_ies.jpg",
       "taxon_id": 1558164
+    },
+    {
+      "catalogue_generation_id": "catalogue-v66-20261231T133905Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798724880089,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Egyptian_mustelids.jpg",
+      "taxon_id": 1596109
+    },
+    {
+      "catalogue_generation_id": "catalogue-v68-20261231T135514Z",
+      "provider": "wikimedia_commons",
+      "reason": "authoring_review",
+      "rejected_at_ms": 1798726138004,
+      "source_url": "https://commons.wikimedia.org/wiki/File:Poecilictis_genital_organs.webp",
+      "taxon_id": 1596109
     },
     {
       "catalogue_generation_id": null,

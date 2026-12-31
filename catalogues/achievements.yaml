@@ -93,7 +93,7 @@
       "region": "eastern_europe_steppe"
     },
     {
-      "catalogue_version": "maghreb-sahara-draft-8e1f0c52e2",
+      "catalogue_version": "maghreb-sahara-auto-678a40c1f5",
       "essentials": [
         46241,
         43059,
@@ -139,7 +139,7 @@
       "region": "mediterranean_europe"
     },
     {
-      "catalogue_version": "sahel-draft-0bd71c405d",
+      "catalogue_version": "sahel-auto-4a149e80e6",
       "essentials": [
         74190,
         871611,

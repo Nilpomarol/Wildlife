@@ -449,7 +449,7 @@ Bosc's Fringe-toed Lizard, Sahara Frog and Red Sea Anemonefish. The five Icons a
 Barbary Macaque, Fennec Fox, Northern Bald Ibis, Desert Horned Viper and Dugong.
 The checklists cover island, desert, inland and reef encounters.
 All 15 checklist species have licence-verified reference photographs. The draft
-has attributed reference photographs for 294 species and provides silhouettes
+has attributed reference photographs for 457 species and provides silhouettes
 for species without a reference photograph.
 
 The [rarity evidence](../catalogues/review/catalogue_pipeline/maghreb_sahara-rarity-evidence.json)
@@ -467,7 +467,7 @@ and [regional palette](style.md#32-page-colours-one-set-per-region).
 The [regional sources](../catalogues/regions/sahel/) contain 415 species across
 59 mammals, 227 birds, 57 reptiles, 40 ray-finned fish, 8 sharks and rays, and 24
 amphibians. The [regional snapshot](../catalogues/review/catalogue_pipeline/sahel-candidates.json)
-contains 996 iNaturalist candidates across Burkina Faso, Chad, The Gambia, Mali, Niger,
+contains 986 iNaturalist candidates across Burkina Faso, Chad, The Gambia, Mali, Niger,
 Senegal and Sudan. The 38 queries in the
 [country-level snapshot](../catalogues/review/catalogue_pipeline/sahel-focused-candidates.json)
 surface 212 distinct taxa outside the initial shortlist, with local fish counts for
@@ -484,7 +484,7 @@ Firefinch, Abyssinian Roller, Pied Kingfisher, Rainbow Agama, Nile Monitor, Egyp
 Toad and Atlantic Mudskipper. The Icons are Red-fronted Gazelle, Scimitar-horned Oryx,
 Black Crowned Crane, West African Crocodile and African Spurred Tortoise. Fourteen
 checklist species have licensed direct photos. Red-fronted Gazelle uses the silhouette
-fallback under a media waiver.
+fallback under a media waiver. In all, 369 species have attributed reference photographs.
 
 The [rarity evidence](../catalogues/review/catalogue_pipeline/sahel-rarity-evidence.json)
 uses a pool of 2,341 regional observers and provisional thresholds of 30 for Common
