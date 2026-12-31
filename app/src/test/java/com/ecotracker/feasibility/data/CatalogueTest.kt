@@ -140,7 +140,7 @@ class CatalogueTest {
 
     @Test
     fun `every album has its numbers, series and texts in both languages`() {
-        assertEquals(36, catalogue.series.size)
+        assertEquals(46, catalogue.series.size)
         assertEquals(24, catalogue.regionTexts.size)
         assertEquals("Europa mediterrània", catalogue.regionTexts.getValue("mediterranean_europe").catalan)
         val series = catalogue.series.map { it.key }.toSet()
@@ -196,7 +196,8 @@ class CatalogueTest {
         assertEquals(album.icons.single { it.found }.card, page(icon).card)
         assertFalse("a captive animal is not a sighting", page(captive).found)
         assertTrue(page(OUTSIDE_GUIDES).found)
-        assertEquals(NoNumber.OUTSIDE_CATALOGUE, page(OUTSIDE_GUIDES).noNumber)
+        assertEquals(NoNumber.INVERTEBRATE, page(OUTSIDE_GUIDES).noNumber)
+        assertEquals("the snail fills in the landscape too", 1 to 2, album.found to album.inLandscape)
     }
 
     private companion object {

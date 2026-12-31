@@ -154,7 +154,7 @@ private fun SelectedRegion(region: RegionOnMap, album: Album?, modifier: Modifie
     }
     Box(panel) {
         RegionRow(
-            album.regionKey, album.found, listOf(albumCount(album)), onOpen, divider = false,
+            album.regionKey, album.inLandscape, listOf(albumCount(album)), onOpen, divider = false,
         ) {
             FlowRow(
                 Modifier.padding(top = WildlifeSpacing.Micro),
@@ -211,7 +211,7 @@ private fun RegionList(state: CollectionUiState, actions: CollectionActions, mod
 /** The album of a region in a list, with what the user has of it. */
 @Composable
 internal fun AlbumRow(album: Album, here: String?, onClick: () -> Unit) = RegionRow(
-    album.regionKey, album.found,
+    album.regionKey, album.inLandscape,
     if (album.found == 0) listOf(pluralStringResource(R.plurals.album_to_find, album.total, album.total)) else listOf(
         albumCount(album),
         stringResource(
@@ -265,7 +265,7 @@ private fun LazyListScope.regionCards(albums: List<Album>, columns: Int, onRegio
         WideCardRow(row, columns) { album, modifier ->
             RegionCard(
                 album.regionKey,
-                album.found,
+                album.inLandscape,
                 if (album.found == 0) {
                     pluralStringResource(R.plurals.region_line_empty, album.total, album.total)
                 } else {

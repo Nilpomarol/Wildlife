@@ -91,7 +91,12 @@ class AlbumTest {
         assertEquals("a seal is no carnivore here", "cete", series("Mammalia", "Mammalia", "Carnivora", "Phocidae"))
         assertEquals("carn", series("Mammalia", "Mammalia", "Carnivora", "Herpestidae"))
         assertEquals("avx", series("Aves", "Aves", "Sphenisciformes", "Spheniscidae"))
-        assertNull("no album has insects", series("Insecta", "Insecta", "Odonata", "Libellulidae"))
+        assertEquals("libe", series("Insecta", "Insecta", "Odonata", "Libellulidae"))
+        assertEquals("inse", series("Insecta", "Insecta", "Hemiptera", "Cicadidae"))
+        assertEquals("aran", series("Arachnida", "Arachnida", "Araneae", "Araneidae"))
+        assertEquals("iNaturalist only says that a crab is an animal", "crus", series("Animalia", "Malacostraca", "Decapoda", "Carcinidae"))
+        assertEquals("nor of a shark", "alta", series("Animalia", "Chondrichthyes", "Carcharhiniformes", "Carcharhinidae"))
+        assertNull("a plant has none", series("Plantae", "", null, null))
         assertEquals("another catalogue has the lion", "carn", series("Mammalia", "", null, null, id = LION))
         assertNull("until its family is known", album("mediterranean_europe", testObservation(1, UNLISTED, SPAIN).copy(iconicTaxon = "Aves")).outside.single().seriesKey)
     }
@@ -119,6 +124,28 @@ class AlbumTest {
         assertEquals(listOf("series-ducks: 6 2 3 7"), rows(album, rarities = rare + EncounterRarity.VERY_RARE, squares = true))
         assertEquals(2, album.count("birds", FoundFilter.ALL, rare))
         assertEquals(1, album.count(null, FoundFilter.FOUND, rare))
+    }
+
+    @Test
+    fun `invertebrates have series of their own and count for the landscape but not in the total`() {
+        val seen = listOf(1L to "Lepidoptera", 2L to "Odonata", 3L to "Lepidoptera").map { (i, order) ->
+            testObservation(i, UNLISTED + i, SPAIN).copy(iconicTaxon = "Insecta") to Lineage(UNLISTED + i, "Insecta", order, null)
+        }
+        val poppy = testObservation(4, UNLISTED, SPAIN).copy(iconicTaxon = "Plantae")
+        val snapshot = snapshot(testObservation(5, ROBIN, SPAIN), poppy, *seen.map { it.first }.toTypedArray())
+            .copy(lineages = seen.associate { it.second.taxonId to it.second })
+        val album = albums(snapshot, catalogue).first { it.regionKey == "mediterranean_europe" }
+        assertEquals(listOf(1, 798, 3, 4), listOf(album.found, album.total, album.invertebrates, album.inLandscape))
+        assertEquals("only the plant says so", listOf(UNLISTED), album.outside.filter { it.card.isOutside }.map { it.taxonId })
+        assertEquals(listOf(3, 3, 0), FoundFilter.entries.map { album.count("invertebrates", it) })
+        assertEquals("not in the count of the catalogue", 798, album.count(null, FoundFilter.ALL))
+
+        val group = albumRows(album, "invertebrates", FoundFilter.ALL, AlbumOrder.SERIES, emptySet(), 3)
+        assertEquals(listOf("extra-note", "series-papa", "series-libe"), group.filter { it !is AlbumRow.Cards }.map(AlbumRow::key))
+        assertEquals(listOf(2, 1), group.filterIsInstance<AlbumRow.SeriesHeading>().map { it.outside })
+        val squares = albumRows(album, null, FoundFilter.FOUND, AlbumOrder.SERIES, emptySet(), 3, squares = true)
+        assertEquals(listOf("squares-series-tord", "extra-note", "squares-series-papa", "squares-series-libe", "squares-outside"), squares.map(AlbumRow::key))
+        assertTrue("nothing to find", albumRows(album, "invertebrates", FoundFilter.TO_FIND, AlbumOrder.SERIES, emptySet(), 3).isEmpty())
     }
 
     @Test
@@ -156,6 +183,7 @@ class AlbumTest {
         when (row) {
             is AlbumRow.SeriesHeading -> row.progress.series.key
             is AlbumRow.OutsideHeading -> "outside"
+            is AlbumRow.ExtraSeriesNote -> "note"
             is AlbumRow.Squares -> "${row.heading.key}: ${row.entries.joinToString(" ") { it.taxonId.toString() }}"
             is AlbumRow.Cards -> row.entries.map { it.taxonId.toString() }
                 .plus(listOfNotNull(row.rest.takeIf { it > 0 }?.let { "+$it" }, "less".takeIf { row.closes })).joinToString(" ")

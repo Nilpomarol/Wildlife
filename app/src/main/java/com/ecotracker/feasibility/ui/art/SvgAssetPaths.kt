@@ -70,7 +70,7 @@ fun DrawScope.withFittedPath(path: Path?, draw: DrawScope.(path: Path, scale: Fl
     }
 }
 
-/** The bundled CC0 drawing of a group of animals. It marks a group, never a species. */
+/** The bundled drawing of a group of animals. It marks a group, never a species. */
 @Composable
 fun TaxonSilhouette(groupKey: String, color: Color, modifier: Modifier = Modifier) {
     val path = rememberSvgAssetPath("taxon-glyphs/$groupKey.svg")

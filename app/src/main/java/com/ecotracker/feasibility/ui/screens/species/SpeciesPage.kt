@@ -5,6 +5,7 @@ import androidx.compose.runtime.Immutable
 import com.wildlife.feasibility.CataloguePhotoPolicy
 import com.wildlife.feasibility.ShortCredit
 import com.wildlife.feasibility.CatalogueText
+import com.wildlife.feasibility.INVERTEBRATES
 import com.wildlife.feasibility.ObservationDensityCell
 import com.wildlife.feasibility.data.Catalogue
 import com.wildlife.feasibility.data.Observation
@@ -41,6 +42,8 @@ data class SpeciesSighting(
 enum class NoNumber {
     /** The catalogue of the region does not list it. */
     OUTSIDE_CATALOGUE,
+    /** The same, but it is in a series of its own and counts for the landscape. */
+    INVERTEBRATE,
     /** Seen where there is no album yet. */
     REGION_WITHOUT_ALBUM,
     /** Seen at sea or where the location is private. */
@@ -180,7 +183,7 @@ internal fun speciesPage(
 
     val album = albums(snapshot, catalogue).firstOrNull { it.regionKey == region }
     val entry = album?.entries?.firstOrNull { it.taxonId == taxonId }
-        ?: withoutNumber(own, content, catalogue.namedTaxa()).firstOrNull()
+        ?: withoutNumber(own, snapshot, catalogue, catalogue.namedTaxa()).firstOrNull()
     val card = entry?.card?.copy(taxonId = taxonId) ?: run {
         val commonName = info?.commonName ?: label?.ifBlank { null }
         SpeciesCardModel(
@@ -199,11 +202,12 @@ internal fun speciesPage(
         card = card,
         scientificName = (info?.scientificName ?: entry?.scientificName)?.takeIf { it != card.name && it.isNotEmpty() },
         regionKey = region,
-        series = album?.series?.firstOrNull { it.series.key == entry?.seriesKey }
+        series = album?.series?.firstOrNull { it.series.key == entry?.seriesKey && card.number != null }
             ?.let { SpeciesSeries(it.series.key, it.series.name, it.found, it.total) },
         noNumber = when {
             card.number != null -> null
             own.isNotEmpty() && own.all { it.speciesId == null } -> NoNumber.NOT_IDENTIFIED
+            region != null && card.found && card.group == INVERTEBRATES -> NoNumber.INVERTEBRATE
             region != null || own.isEmpty() -> NoNumber.OUTSIDE_CATALOGUE
             own.any { content.regionOf(it) != null } -> NoNumber.REGION_WITHOUT_ALBUM
             else -> NoNumber.UNKNOWN_REGION

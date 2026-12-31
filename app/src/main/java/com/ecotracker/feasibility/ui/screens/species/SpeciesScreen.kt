@@ -405,6 +405,7 @@ private fun Facts(page: SpeciesPage, actions: SpeciesActions) = Column {
 private fun noNumberText(reason: NoNumber, regionKey: String?): String = stringResource(
     when (reason) {
         NoNumber.OUTSIDE_CATALOGUE -> if (regionKey != null) R.string.species_outside else R.string.species_no_album
+        NoNumber.INVERTEBRATE -> R.string.species_invertebrate
         NoNumber.REGION_WITHOUT_ALBUM -> R.string.species_region_without_album
         NoNumber.UNKNOWN_REGION -> R.string.species_unknown_region
         NoNumber.NOT_IDENTIFIED -> R.string.species_not_identified

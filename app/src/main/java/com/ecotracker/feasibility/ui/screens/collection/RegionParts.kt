@@ -57,7 +57,7 @@ internal fun RegionHead(album: Album, pictureHeight: Dp, onRegions: () -> Unit, 
 private fun HeadPanel(album: Album, pictureHeight: Dp, emblem: @Composable BoxScope.() -> Unit) {
     val colors = AlbumTheme.colors
     Box(Modifier.fillMaxWidth().height(pictureHeight)) {
-        RegionPoster(album.regionKey, posterLayers(album.found), decorative = true)
+        RegionPoster(album.regionKey, posterLayers(album.inLandscape), decorative = true)
         emblem()
     }
     Column(
@@ -74,8 +74,8 @@ private fun HeadPanel(album: Album, pictureHeight: Dp, emblem: @Composable BoxSc
             style = AlbumTheme.type.section, color = colors.ink,
         )
         Text(album.countText(), style = AlbumTheme.type.body, color = colors.ink)
-        PosterSteps(posterLayers(album.found), Modifier.padding(top = 2.dp))
-        RegionPosterCaption(album.found)
+        PosterSteps(posterLayers(album.inLandscape), Modifier.padding(top = 2.dp))
+        RegionPosterCaption(album.inLandscape)
     }
 }
 
@@ -88,9 +88,12 @@ private fun Album.countText() = buildAnnotatedString {
     val at = toAnnotatedString().indexOf(number.toString())
     val style: SpanStyle = AlbumTheme.type.cardNameTwo.toSpanStyle().copy(color = colors.number)
     if (at >= 0) addStyle(style, at, at + number.toString().length)
-    if (outside.isNotEmpty()) withStyle(SpanStyle(color = colors.inkSoft)) {
-        append(" · ")
-        append(pluralStringResource(R.plurals.album_outside, outside.size, outside.size))
+    val others = outside.size - invertebrates
+    listOf(R.plurals.album_invertebrates to invertebrates, R.plurals.album_outside to others).filter { it.second > 0 }.forEach { (text, count) ->
+        withStyle(SpanStyle(color = colors.inkSoft)) {
+            append(" · ")
+            append(pluralStringResource(text, count, count))
+        }
     }
 }
 

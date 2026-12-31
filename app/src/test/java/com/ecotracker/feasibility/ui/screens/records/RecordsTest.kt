@@ -115,7 +115,8 @@ class RecordsTest {
             listOf(2025 to setOf(lynx.uuid), 2024 to setOf(first.uuid), null to setOf(undated.uuid)),
             parts(AnimalsView.SPECIES, AnimalGrouping.YEAR).map { (part, own) -> (part as AnimalPart.Year).year to own },
         )
-        assertEquals(listOf("birds", "mammals", OTHER_GROUP), listOf(first, lynx, snail).map { records.sighting(it.uuid)!!.filterGroup })
+        assertEquals(listOf("birds", "mammals", "invertebrates"), listOf(first, lynx, snail).map { records.sighting(it.uuid)!!.filterGroup })
+        assertEquals(OTHER_GROUP, records(snail.copy(iconicTaxon = "Plantae")).sightings.single().filterGroup)
         assertEquals(
             listOf(setOf(again.uuid, lynx.uuid), setOf(first.uuid), setOf(snail.uuid), setOf(undated.uuid)),
             parts(AnimalsView.SIGHTINGS, AnimalGrouping.OUTING).map { it.second },

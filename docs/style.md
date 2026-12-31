@@ -262,7 +262,7 @@ One illustrated landscape per region, with something typical of it, in six layer
 | 100 | The animals |
 | 250 | The plants in front |
 
-A caption says how many species are missing for the next layer. The poster never shows a percentage.
+The invertebrates found in the region count too, although its catalogue does not list them. A caption says how many species are missing for the next layer. The poster never shows a percentage.
 
 ### 8.2 Rank emblem
 
@@ -346,7 +346,7 @@ Everything the user has seen, in any region, with one switch: **Species, Sightin
 
 - **Cards** are compact: a 3:2 photo, one line for the name and one for the rest. The day has no year when the heading says it. Three in a row, or two; the choice is kept.
 - **Finding:** a magnifier opens a slim field in the place of the filter. It finds any name of the user's own animals and ignores the filter, which cannot be seen then. Back or the cross closes it.
-- **Filter** by animal group. Insects and others without an album are "Others".
+- **Filter** by animal group. Invertebrates have theirs. Plants and what has no group are "Others".
 - **One menu** filters the species by rarity, as in a region (§10.5), groups by year or outing and has the columns. The name of an outing opens its page.
 - The switch and the filter stay on top while the list scrolls, except with large text.
 - The emblem has the same mark as the home when the data is old or there is no connection.
@@ -392,7 +392,7 @@ Agreed on 27 December 2026.
 
 One page has everything about a region, agreed on 27 December 2026. It replaced Collection and the page of a region.
 
-- **The head:** the landscape of the region, and over its lower edge a panel with everything about it: the name, "129 of 925 species · 3 outside the catalogue", the steps of the landscape with their numbers, and what is missing for the next one. The found number leads.
+- **The head:** the landscape of the region, and over its lower edge a panel with everything about it: the name, "129 of 925 species · 4 invertebrates · 3 outside the catalogue", the steps of the landscape with their numbers, and what is missing for the next one. The found number leads.
 - **Totes les regions (All regions)**, a wide button with a map and an arrow under the panel, opens the page of the regions (§10.6), the only place to choose another one. There will be too many to show them here. A region starts from its top and keeps the filters, order and columns.
 - Below, in this order: the **Icons** and the **Essentials**, each in a carousel with the found ones first, and **All the species**. Where they were found is on the map of Animals.
 - All, Found and To find. Then search, the animal groups, each with the count of what the list shows, and the menu. Both rows stay visible while scrolling.
@@ -402,6 +402,7 @@ One page has everything about a region, agreed on 27 December 2026. It replaced 
 - **One menu**, the same as in Animals, has the rarity, the order (by series, most recently found, seen most often, name) and the columns: three by default, or two. The columns are one setting for both pages.
 - **Filter by rarity:** the four levels, each with its leaves, which is also where they are explained. More than one can be on, and none means all. It goes together with the group and with Found and To find, and the counts follow it. While it is on, a line under the groups has the levels and how many species there are, with a cross to clear it. Species without a reviewed level are not shown then.
 - Names have one line, as in Animals.
+- **Invertebrates** have their own series, such as Butterflies and moths, or Spiders and scorpions, and their own filter. The catalogues hardly have any, so a series appears with the first species found in it, and its heading says how many there are, "3 species", with nothing to find. Before the first of them, one sentence says that they are not part of the catalogue but count for the landscape. Their cards are like the others, without a number, and do not say "Outside the catalogue". They never change the total. Decided by the owner on 30 December 2026.
 
 ### 10.6 Regions
 
@@ -542,7 +543,7 @@ One page for the account and its data, opened from the profile, Settings and the
 
 ### 10.16 What has no number, or is in no region
 
-- **Outside the catalogue:** a solid card without a number that says "Outside the catalogue", in its series and after the others. A series that the catalogue does not have gets its own heading, without a count. What has no series, such as an insect, is in a section after the last one. The count above says how many there are, and they are never part of the total.
+- **Outside the catalogue:** a solid card without a number that says "Outside the catalogue", in its series and after the others. A series that the catalogue does not have gets its own heading, without a count. What has no series, such as a plant, is in a section after the last one. Invertebrates are not shown like this: §10.5. The count above says how many there are, and they are never part of the total.
 - **Seen in a region without a catalogue:** only in Animals and in the profile. They count in the user's history and enter the region when it has one.
 - Both have a species page with the user's photo and the reason there is no number.
 - **Not identified to species, and captive:** not cards. They appear in their day of their outing, with a label, and together on the page **No són a cap regió (In no region)**, always with the reason. An animal without a species shows its scientific name in italics; a captive one has an outlined label.

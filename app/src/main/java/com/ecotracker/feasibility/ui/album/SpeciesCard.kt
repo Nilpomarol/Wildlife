@@ -62,7 +62,7 @@ import com.wildlife.feasibility.ui.theme.WildlifeSpacing
 data class SpeciesCardModel(
     val taxonId: Long,
     val name: String,
-    /** `birds`, `mammals`, `reptiles`, `amphibians` or `fish`. */
+    /** `birds`, `mammals`, `reptiles`, `amphibians`, `fish` or `invertebrates`. */
     val group: String,
     /** Null for a species outside the catalogue. */
     val number: Int?,

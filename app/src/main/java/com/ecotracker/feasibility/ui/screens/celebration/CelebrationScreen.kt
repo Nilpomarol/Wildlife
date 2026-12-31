@@ -560,7 +560,7 @@ private fun Past(page: CelebrationUi.Past, motion: Motion, actions: CelebrationA
             SectionHeader(stringResource(R.string.home_regions), first = true)
             Carousel(page.regions, Album::regionKey, AlbumDimens.CarouselWide) { album, modifier ->
                 RegionCard(
-                    album.regionKey, album.found, stringResource(R.string.count_of, album.found, album.total),
+                    album.regionKey, album.inLandscape, stringResource(R.string.count_of, album.found, album.total),
                     { actions.onRegion(album.regionKey) }, modifier, small = true,
                 )
             }

@@ -25,6 +25,7 @@ import androidx.compose.ui.geometry.center
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.drawscope.DrawScope
 import androidx.compose.ui.graphics.drawscope.Stroke
+import androidx.compose.ui.res.pluralStringResource
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.semantics.clearAndSetSemantics
@@ -81,10 +82,12 @@ private fun DrawScope.square(color: Color, at: Offset = Offset.Zero, hole: Color
 @Composable
 internal fun SeriesSquares(row: AlbumRow.Squares, onOpen: () -> Unit) {
     val colors = AlbumTheme.colors
-    val progress = (row.heading as? AlbumRow.SeriesHeading)?.progress
+    val heading = row.heading as? AlbumRow.SeriesHeading
+    val progress = heading?.progress
     val outside = stringResource(R.string.outside_title)
     val name = progress?.series?.name?.text() ?: outside
     val count = progress?.takeIf { it.total > 0 }?.let { stringResource(R.string.count_of, it.found, it.total) }
+        ?: heading?.takeIf { it.isExtra }?.let { pluralStringResource(R.plurals.species_count, it.outside, it.outside) }
     val description = listOfNotNull(name, count, outside.takeIf { count == null && progress != null }).joinToString()
     Column(
         Modifier
@@ -114,7 +117,7 @@ internal fun SeriesSquares(row: AlbumRow.Squares, onOpen: () -> Unit) {
                     val at = Offset(i % perRow * step, i / perRow * step)
                     when {
                         !entry.found -> square(colors.line, at)
-                        entry.card.number == null -> square(colors.accent, at, filled = false)
+                        entry.card.isOutside -> square(colors.accent, at, filled = false)
                         entry.card.icon -> square(colors.iconFrame, at, colors.page)
                         else -> square(colors.accent, at)
                     }

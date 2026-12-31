@@ -63,7 +63,7 @@ class WildlifeRepositoryTest {
     @Test
     fun `asks once for the families of animals that no guide has`() = runBlocking {
         fun taxon(id: Long, iconic: String) = JSONObject().put("id", id).put("name", "Name $id").put("rank_level", 10).put("iconic_taxon_name", iconic)
-        listOf(10L to "Aves", 20L to "Mammalia", 21L to "Aves", 30L to "Insecta").forEachIndexed { i, (id, iconic) ->
+        listOf(10L to "Aves", 20L to "Mammalia", 21L to "Aves", 30L to "Insecta", 31L to "Animalia", 40L to "Plantae").forEachIndexed { i, (id, iconic) ->
             server.put(i + 1L, updatedAtMs = DAY) { put("taxon", taxon(id, iconic)).put("place_ids", JSONArray(listOf(6774))) }
         }
         // Its region has no guide, so no album can show it.
@@ -73,7 +73,7 @@ class WildlifeRepositoryTest {
         server.species[20] = JSONObject().put("id", 20).put("ancestors", JSONArray(ancestors))
         linkAndSync()
         assertEquals(
-            mapOf(20L to Lineage(20, "Mammalia", "Carnivora", "Phocidae"), 21L to Lineage(21, null, null, null)),
+            mapOf(20L to Lineage(20, "Mammalia", "Carnivora", "Phocidae"), 21L to Lineage(21, null, null, null), 30L to Lineage(30, null, null, null), 31L to Lineage(31, null, null, null)),
             repository.snapshot.first().lineages,
         )
         val asked = server.requests.size

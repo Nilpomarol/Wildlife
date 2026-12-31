@@ -12,7 +12,7 @@ except ImportError:  # Direct `python tools/generate_catalogues.py` usage.
     from catalogue_content import fail, require_schema, required_string
 
 
-SERIES_GROUPS = {"birds", "mammals", "reptiles", "amphibians", "fish"}
+SERIES_GROUPS = {"birds", "mammals", "reptiles", "amphibians", "fish", "invertebrates"}
 
 
 def validate_series(document: dict) -> list[dict]:

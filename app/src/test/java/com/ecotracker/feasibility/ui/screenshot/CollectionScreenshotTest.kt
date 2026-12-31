@@ -92,10 +92,19 @@ class CollectionScreenshotTest {
                     scientificName = if (i == 0) "Trachemys scripta" else "Unlisted $i", iconicTaxon = if (i == 0) "Reptilia" else null,
                 )
             } +
+            listOf("Swallowtail" to "Insecta", "Painted Lady" to "Insecta", "Emperor Dragonfly" to "Insecta", "Wasp Spider" to "Arachnida")
+                .mapIndexed { i, (name, iconic) ->
+                    seen(910_000_000L + i, 6774, 41.0, 2.0).copy(
+                        commonName = name, scientificName = "Unlisted invertebrate $i", iconicTaxon = iconic,
+                        photoUrl = "https://photos.test/$i.jpg".takeIf { i != 1 },
+                    )
+                } +
             listOf(13094L, 42069L).map { seen(it, 7207, 50.0, 10.0).copy(id = 1_000_000_000 + it, uuid = "north-$it") }
     }
 
-    private val slider = mapOf(900_000_000L to Lineage(900_000_000L, "Reptilia", "Testudines", "Emydidae"))
+    private val slider = mapOf(900_000_000L to Lineage(900_000_000L, "Reptilia", "Testudines", "Emydidae")) +
+        listOf("Insecta" to "Lepidoptera", "Insecta" to "Lepidoptera", "Insecta" to "Odonata", "Arachnida" to "Araneae")
+            .mapIndexed { i, (ofClass, order) -> (910_000_000L + i).let { it to Lineage(it, ofClass, order, null) } }
 
     private fun state(sightings: List<Observation>, open: OpenAlbum?, linked: Boolean = true): CollectionUiState {
         val content = catalogue.gameContent()
@@ -144,6 +153,7 @@ class CollectionScreenshotTest {
             Shot("jump") { Album(jump = "carn") },
             Shot("outside") { Album(jump = "tort") },
             Shot("squares", tap = "Quadrets") { Album() },
+            Shot("invertebrates") { Album(jump = "alta") },
             Shot("search-first") { SearchScreen(full.album!!, full.albums, actions) },
             Shot("search-start") { SearchScreen(full.album!!, full.albums, actions, recent = recent) },
             Shot("search") { SearchScreen(full.album!!, full.albums, actions, "anec") },

@@ -10,6 +10,7 @@
     <string name="group_reptiles">Reptiles</string>
     <string name="group_amphibians">Amphibians</string>
     <string name="group_fish">Fish</string>
+    <string name="group_invertebrates">Invertebrates</string>
 
     <string name="region_mediterranean_europe">Mediterranean Europe</string>
     <string name="region_east_africa">East Africa</string>
@@ -77,6 +78,10 @@
         <item quantity="one">%1$d species to find</item>
         <item quantity="other">%1$d species to find</item>
     </plurals>
+    <plurals name="album_invertebrates">
+        <item quantity="one">%1$d invertebrate</item>
+        <item quantity="other">%1$d invertebrates</item>
+    </plurals>
     <plurals name="album_outside">
         <item quantity="one">%1$d outside the catalogue</item>
         <item quantity="other">%1$d outside the catalogue</item>
@@ -106,6 +111,7 @@
     </plurals>
     <string name="outside_title">Outside the catalogue</string>
     <string name="outside_text">You found them here, but they are not in the catalogue of the region. They have no number.</string>
+    <string name="extra_series_text">These series are not part of the catalogue of the region, but each species you find counts for the landscape.</string>
 
     <string name="none_found_title">You have not found any here yet</string>
     <plurals name="none_found_text">
@@ -116,6 +122,8 @@
     <string name="none_missing_title">Nothing is missing</string>
     <string name="none_missing_text">You have found every species in this group.</string>
     <string name="none_missing_action">Show what you found</string>
+    <string name="none_listed_title">There is nothing to complete here</string>
+    <string name="none_listed_text">Invertebrates are not in the catalogue of this region. The ones you find are added to their series.</string>
 
     <string name="squares_found">Found</string>
     <string name="squares_icon">Icon found</string>
@@ -216,6 +224,7 @@
     <string name="species_extinct_wild">Extinct in the wild (IUCN)</string>
     <string name="species_extinct">Extinct (IUCN)</string>
     <string name="species_outside">Not in the catalogue of the region: it has no number and is not part of the total.</string>
+    <string name="species_invertebrate">It is not in the catalogue of the region and has no number, but it counts for the landscape.</string>
     <string name="species_no_album">It is in no region, so it has no number.</string>
     <string name="species_region_without_album">Seen in a region that has no catalogue yet. It already counts in your history and will go into the region when it has one.</string>
     <string name="species_unknown_region">The region where you saw it is not known, so it is in none.</string>

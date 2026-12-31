@@ -256,7 +256,7 @@ internal fun Records.named(cards: List<AnimalCard>, query: String): List<AnimalC
     return cards.filter { it.sighting.isNamed(text) || it.sighting.card?.taxonId in inAlbums }
 }
 
-/** The group a filter shows it in. Insects and others without an album are together. */
+/** The group a filter shows it in. Plants and all that has no group are together. */
 internal val Sighting.filterGroup: String get() = group.takeIf { own -> GROUPS.any { it.first == own } } ?: OTHER_GROUP
 
 internal const val OTHER_GROUP = "other"
@@ -286,7 +286,7 @@ internal fun records(
     val named = catalogue.namedTaxa()
     val counted = snapshot.observations.filter { !it.captive && it.speciesId != null }
     // Also names captive animals.
-    val loose = withoutNumber(snapshot.observations.filter { it.speciesId != null }, content, named)
+    val loose = withoutNumber(snapshot.observations.filter { it.speciesId != null }, snapshot, catalogue, named)
         .associateBy(AlbumEntry::taxonId)
     val firsts = counted.filter { it.day != null }.groupBy(content::collectionTaxon)
         .mapTo(HashSet()) { (_, own) -> own.minWith(OLDEST_FIRST).id }

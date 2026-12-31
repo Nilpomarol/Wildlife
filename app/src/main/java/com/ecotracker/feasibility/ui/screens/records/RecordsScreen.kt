@@ -221,7 +221,7 @@ private fun Regions(albums: List<Album>, actions: RecordsActions, @StringRes tit
 private fun RegionCards(albums: List<Album>, actions: RecordsActions) =
     Carousel(albums.sortedByDescending(Album::found).take(FEW), Album::regionKey, AlbumDimens.CarouselWide) { album, modifier ->
         RegionCard(
-            album.regionKey, album.found, stringResource(R.string.count_of, album.found, album.total),
+            album.regionKey, album.inLandscape, stringResource(R.string.count_of, album.found, album.total),
             { actions.onRegion(album.regionKey) }, modifier, small = true,
         )
     }

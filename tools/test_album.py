@@ -79,7 +79,7 @@ class AlbumNumberTest(unittest.TestCase):
     def test_the_app_database_has_the_stored_numbers_and_series(self):
         path = ROOT / "app/src/main/assets/catalogues/catalogue.sqlite"
         with sqlite3.connect(f"{path.as_uri()}?mode=ro&immutable=1", uri=True) as database:
-            self.assertEqual(36, database.execute("SELECT COUNT(*) FROM series").fetchone()[0])
+            self.assertEqual(46, database.execute("SELECT COUNT(*) FROM series").fetchone()[0])
             for source in (ROOT / "catalogues/regions").glob("*/album_numbers.yaml"):
                 stored = json.loads(source.read_text(encoding="utf-8"))
                 published = database.execute(

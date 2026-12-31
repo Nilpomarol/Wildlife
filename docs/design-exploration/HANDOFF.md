@@ -1,7 +1,7 @@
 # Handoff — Wildlife after the Àlbum redesign
 
 **Date:** 30 December 2026
-**Branch:** `album/rank-emblems`, at version 0.1.3 (`versionCode` 4). `main` is at 0.1.2.
+**Branch:** `album/invertebrates`, at version 0.1.4 (`versionCode` 5). `main` is at 0.1.2.
 
 ## Where things stand
 
@@ -112,7 +112,7 @@ python -m tools.catalogue verify
 $env:JAVA_HOME = "C:\Program Files\Android\Android Studio\jbr"; .\gradlew.bat :app:testDebugUnitTest :app:assembleDebug "-Proborazzi.test.record=true"
 ```
 
-On 30 December 2026: 316 Android tests with 2 skipped, and 67 tool tests.
+On 30 December 2026: 317 Android tests with 2 skipped, and 67 tool tests.
 
 The app for testers is `.\gradlew.bat assembleRelease`. A new version needs higher numbers in `app/build.gradle`.
 

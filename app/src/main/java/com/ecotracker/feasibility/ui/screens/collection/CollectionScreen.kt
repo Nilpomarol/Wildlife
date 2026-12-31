@@ -43,6 +43,7 @@ import androidx.compose.ui.semantics.heading
 import androidx.compose.ui.unit.dp
 import com.wildlife.feasibility.OpenAlbumReason
 import com.wildlife.feasibility.EncounterRarity
+import com.wildlife.feasibility.INVERTEBRATES
 import com.wildlife.feasibility.R
 import com.wildlife.feasibility.ui.album.AlbumIcons
 import com.wildlife.feasibility.ui.album.ChoiceRow
@@ -141,7 +142,9 @@ private fun AlbumPage(
     onColumns: (Int) -> Unit,
     emblem: @Composable BoxScope.() -> Unit,
 ) {
-    var group by rememberSaveable { mutableStateOf<String?>(null) }
+    var chosenGroup by rememberSaveable { mutableStateOf<String?>(null) }
+    // Not every region has invertebrates.
+    val group = chosenGroup?.takeIf { it in album.groups.map { (key) -> key } }
     var filter by rememberSaveable { mutableStateOf(FoundFilter.ALL) }
     var order by rememberSaveable { mutableStateOf(AlbumOrder.SERIES) }
     var rarities by rememberSaveable { mutableStateOf(arrayListOf<EncounterRarity>()) }
@@ -177,7 +180,7 @@ private fun AlbumPage(
     LaunchedEffect(jump, album.regionKey) {
         if (jump == null || jump.regionKey != album.regionKey) return@LaunchedEffect
         if (jump.seriesKey != null) {
-            group = null
+            chosenGroup = null
             filter = FoundFilter.ALL
             rarities = arrayListOf()
             order = AlbumOrder.SERIES
@@ -218,7 +221,7 @@ private fun AlbumPage(
         val controls = @Composable {
             AlbumControls(
                 album, group, filter, rarities.toSet(), landscape && controlsStay,
-                onGroup = { group = it },
+                onGroup = { chosenGroup = it },
                 onFilter = { filter = it },
                 onSearch = actions.onSearch,
                 onAnyRarity = { rarities = arrayListOf() },
@@ -236,7 +239,7 @@ private fun AlbumPage(
                 )
             }
         }
-        if (squares && rows.isNotEmpty()) item("names") { SquareNames(outside = album.outside.isNotEmpty()) }
+        if (squares && rows.isNotEmpty()) item("names") { SquareNames(outside = album.outside.any { it.card.isOutside }) }
         items(rows, key = AlbumRow::key, contentType = { it::class }) { row ->
             when (row) {
                 is AlbumRow.SeriesHeading -> {
@@ -244,11 +247,13 @@ private fun AlbumPage(
                     val open = key !in collapsed
                     SectionHeader(
                         row.progress.series.name.text(), small = true,
+                        detail = if (row.isExtra) pluralStringResource(R.plurals.species_count, row.outside, row.outside) else "",
                         progress = (row.progress.found to row.progress.total).takeIf { row.progress.total > 0 },
                         open = open, onAction = { collapsed = ArrayList(if (open) collapsed + key else collapsed - key) },
                     )
                 }
                 is AlbumRow.OutsideHeading -> OutsideHeading()
+                is AlbumRow.ExtraSeriesNote -> SeriesNote(stringResource(R.string.extra_series_text), Modifier.padding(top = WildlifeSpacing.Screen))
                 is AlbumRow.Squares -> SeriesSquares(row) {
                     order = AlbumOrder.SERIES
                     (row.heading as? AlbumRow.SeriesHeading)?.let { collapsed = ArrayList(collapsed - it.progress.series.key) }
@@ -316,7 +321,11 @@ internal val GROUPS = listOf(
     "reptiles" to R.string.group_reptiles,
     "amphibians" to R.string.group_amphibians,
     "fish" to R.string.group_fish,
+    INVERTEBRATES to R.string.group_invertebrates,
 )
+
+/** The ones of its filter. The invertebrates are there once it has one. */
+private val Album.groups get() = GROUPS.filter { (key) -> key != INVERTEBRATES || has(key) }
 
 @Composable
 private fun AlbumControls(
@@ -332,6 +341,7 @@ private fun AlbumControls(
     menu: @Composable () -> Unit,
     modifier: Modifier = Modifier,
 ) {
+    val options = remember(album) { album.groups }
     val groups = @Composable { place: Modifier ->
         Row(place.padding(horizontal = WildlifeSpacing.Micro), verticalAlignment = Alignment.CenterVertically) {
             IconCircle(
@@ -340,9 +350,9 @@ private fun AlbumControls(
             )
             FilterRow(
                 listOf(FilterOption(stringResource(R.string.all), count = album.count(null, filter, rarities))) +
-                    GROUPS.map { (key, name) -> FilterOption(stringResource(name), key, album.count(key, filter, rarities)) },
-                selected = GROUPS.indexOfFirst { it.first == group } + 1,
-                onSelect = { onGroup(GROUPS.getOrNull(it - 1)?.first) },
+                    options.map { (key, name) -> FilterOption(stringResource(name), key, album.count(key, filter, rarities)) },
+                selected = options.indexOfFirst { it.first == group } + 1,
+                onSelect = { onGroup(options.getOrNull(it - 1)?.first) },
                 modifier = Modifier.weight(1f),
                 start = WildlifeSpacing.Small,
             )
@@ -373,19 +383,20 @@ private fun AlbumControls(
 @Composable
 private fun OutsideHeading() = Column {
     SectionHeader(stringResource(R.string.outside_title), small = true)
-    Text(
-        stringResource(R.string.outside_text),
-        Modifier.padding(horizontal = WildlifeSpacing.Screen).padding(bottom = WildlifeSpacing.Card),
-        style = AlbumTheme.type.small,
-        color = AlbumTheme.colors.inkSoft,
-    )
+    SeriesNote(stringResource(R.string.outside_text), Modifier.padding(bottom = WildlifeSpacing.Card))
 }
+
+@Composable
+private fun SeriesNote(text: String, modifier: Modifier) = Text(
+    text, modifier.padding(horizontal = WildlifeSpacing.Screen),
+    style = AlbumTheme.type.small, color = AlbumTheme.colors.inkSoft,
+)
 
 /** What goes under the name: how often in that order, and the day when there is room or it matters. */
 @Composable
 private fun AlbumEntry.line(order: AlbumOrder, columns: Int): String? = when {
     !found -> null
-    card.number == null -> stringResource(R.string.outside_title)
+    card.isOutside -> stringResource(R.string.outside_title)
     order == AlbumOrder.MOST_SEEN -> pluralStringResource(R.plurals.sightings, sightings, sightings)
     order == AlbumOrder.NEWEST || columns == 2 -> foundOn?.shortText(appLocale())
     else -> null
@@ -395,8 +406,10 @@ private fun AlbumEntry.line(order: AlbumOrder, columns: Int): String? = when {
 private fun NothingToShow(album: Album, group: String?, filter: FoundFilter, onFilter: (FoundFilter) -> Unit) {
     val missing = album.entries.count { !it.found && (group == null || it.card.group == group) }
     if (filter == FoundFilter.TO_FIND) {
+        val listed = group != INVERTEBRATES || album.entries.any { it.card.group == group }
         WildlifeMessage(
-            stringResource(R.string.none_missing_title), stringResource(R.string.none_missing_text),
+            stringResource(if (listed) R.string.none_missing_title else R.string.none_listed_title),
+            stringResource(if (listed) R.string.none_missing_text else R.string.none_listed_text),
             action = stringResource(R.string.none_missing_action), onAction = { onFilter(FoundFilter.FOUND) },
         )
     } else {

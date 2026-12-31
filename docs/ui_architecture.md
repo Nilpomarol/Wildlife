@@ -179,7 +179,7 @@ An outing takes its towns if they are one or two, or else its districts, regions
 
 ### 6.2 Series and album numbers
 
-**In the catalogue since 25 December 2026.** The 36 series, their Catalan and English names and the orders and families of each are in `catalogues/series.yaml`. The numbers are in `catalogues/regions/<region>/album_numbers.yaml`. The app database has both in `series` and `regional_taxon`; no screen reads them yet.
+**In the catalogue since 25 December 2026.** The 46 series (10 of them of invertebrates, since 30 December 2026), their Catalan and English names and the orders and families of each are in `catalogues/series.yaml`. The numbers are in `catalogues/regions/<region>/album_numbers.yaml`. The app database has both in `series` and `regional_taxon`; no screen reads them yet.
 
 The album number is the position in the region's catalogue, in series order. If it were calculated each time, a new catalogue version would shift the numbers: the prototype follows the number of reports inside each series, and refreshing that order with the reports of 25 December 2026 moves 306 of 800 numbers in the Mediterranean, 501 of 931 in East Africa and 434 of 813 in the Caribbean.
 
@@ -333,6 +333,7 @@ Layout and content are in `style.md` §10. This section has the behaviour that m
 - Opens on the region where the phone is. The user can open another for that session. Without a location it opens the last known region, or the one of the latest sighting, and says so; it never picks one silently.
 - A sighting counts only in the region where it was made.
 - Extra discoveries have no number and say that they are outside the catalogue. `albums()` puts each in its series: the one another catalogue gives it, or else the one of its family, order or class in `catalogues/series.yaml`, which the build copies into the app. `sync()` asks iNaturalist for those once, 30 species per request, and keeps them in the table `lineage`. It asks only for animals seen in a region with a catalogue that no catalogue has. Until the answer is there, and for what has no series, they go at the end. They never change the total, the Essentials or the Icons.
+- **Invertebrates** are the group `INVERTEBRATES`, with series of their own. iNaturalist only says "Animalia" of a crab or a shark, so their group comes from their series. `Album.inLandscape` is what fills in the landscape everywhere: the species of the catalogue and the invertebrates. `Album.found` is still the one of every count. `AlbumRow.ExtraSeriesNote` is the sentence before the series that the catalogue does not have, and `SpeciesCardModel.isOutside` says which cards say "Outside the catalogue". They give no regional XP and have no award.
 - Species from regions without a catalogue stay in the user's history: they are in Animals and in the profile.
 - Captive animals do not count. Sightings without a species are not cards. Both remain visible in their outing and on one shared page, with the reason: see `style.md` §10.16.
 - `SearchScreen` is one page with two routes, which differ in what its switch starts with. `search` in `AlbumSearch.kt` decides everything it shows: `searchAlbums` for one region, `searchEverywhere` for all of them, and only if nothing matches, the same with one wrong letter (`SearchText.guess`). It works offline.

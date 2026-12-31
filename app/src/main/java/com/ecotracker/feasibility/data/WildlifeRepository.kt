@@ -1,6 +1,7 @@
 package com.wildlife.feasibility.data
 
 import android.content.Context
+import com.wildlife.feasibility.OTHER_ANIMALS
 import com.wildlife.feasibility.RemoteDataException
 import com.wildlife.feasibility.game.Celebration
 import com.wildlife.feasibility.game.GameContent
@@ -220,7 +221,7 @@ class WildlifeRepository internal constructor(
     private suspend fun findLineages() {
         val known = dao.observeLineages().first().mapTo(HashSet(), Lineage::taxonId)
         observations.first()
-            .filter { !it.captive && it.speciesId != null && taxonGroupForClass(it.iconicTaxon) != null }
+            .filter { !it.captive && it.speciesId != null && (it.iconicTaxon == OTHER_ANIMALS || taxonGroupForClass(it.iconicTaxon) != null) }
             .filter { gameContent.guideOf(it) != null }
             .mapNotNull(gameContent::collectionTaxon).distinct()
             .filter { taxon -> taxon !in known && gameContent.guides.none { taxon in it.rarity } }
